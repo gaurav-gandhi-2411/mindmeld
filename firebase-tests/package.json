@@ -11,8 +11,8 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "@firebase/rules-unit-testing": "^5.0.1",
-    "firebase": "^12.15.0",
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.5.1",
     "firebase-tools": "^15.33.0",
     "puppeteer-core": "^25.13.0"
   }
