@@ -1,4 +1,10 @@
 version: 2
+# Grouping: uv and npm version updates were already grouped, but their security
+# updates were not (a group applies to version updates only unless it says
+# `applies-to: security-updates`), so every transitive advisory arrived as its own
+# lockfile PR: 31 open on 2026-12-17. uv and npm now also group minor/patch security
+# updates; github-actions gets a minor/patch version-update group (it had none).
+# Majors stay individual on purpose: each one needs its own look.
 updates:
   # Python — generator/ (uv: uv.lock lives here, not at repo root)
   - package-ecosystem: uv
@@ -11,6 +17,11 @@ updates:
     open-pull-requests-limit: 5
     groups:
       minor-and-patch:
+        update-types:
+          - minor
+          - patch
+      security-minor-and-patch:
+        applies-to: security-updates
         update-types:
           - minor
           - patch
@@ -33,6 +44,11 @@ updates:
         update-types:
           - minor
           - patch
+      security-minor-and-patch:
+        applies-to: security-updates
+        update-types:
+          - minor
+          - patch
     assignees:
       - gaurav-gandhi-2411
     labels:
@@ -47,6 +63,11 @@ updates:
       time: "06:00"
       timezone: UTC
     open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
     assignees:
       - gaurav-gandhi-2411
     labels:
