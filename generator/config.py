@@ -109,6 +109,17 @@ QSIM_OFFSET = 1.0
 
 START_DATE = date(2026, 6, 12)
 
+# Schedule epoch 2 (GG decision 2026-12-18). Epoch 1 is the hand-curated 68-pair cycle
+# (secrets_{lang}.txt / clues-{lang}.txt), indexed from START_DATE; every date before
+# EPOCH2_START keeps exactly that mapping, so already-published payloads never change.
+# From EPOCH2_START the schedule reads secrets_{lang}_v2.txt / clues-{lang}-v2.txt
+# (180 MODEL-GENERATED pairs, LLM-consensus selected, not human-curated -- see
+# evals/secrets_v2/README.md), indexed from EPOCH2_START. Epoch 2 cycles after 180 days
+# (EPOCH2_START + 180 = 2027-06-16), which would repeat a secret within 365 days: add an
+# epoch 3 before that date.
+EPOCH2_START = date(2026, 12, 18)
+SECRETS_V2_SUFFIX = "_v2"
+
 # ---------------------------------------------------------------------------
 # Anti-cheat salt derivation
 # Salt is deterministic per (date, lang) but not guessable without knowing the scheme.

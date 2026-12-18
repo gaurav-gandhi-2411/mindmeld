@@ -102,11 +102,11 @@ def _run_build(
     import build as _build  # local module inside generator/
     import build_onboarding  # local module inside generator/
 
-    from clues import clue_for_date, load_clues
+    from clues import clue_for_date, load_clues, v2_clues_path
     from embeddings import embed_vocab
     from manifest import build_manifest, write_manifest
     from payload import build_payload, write_payload
-    from schedule import load_schedule, secret_for_date, validate_schedule
+    from schedule import load_schedule, secret_for_date, v2_schedule_path, validate_schedule
     from vocab import apply_devanagari_patch
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -132,6 +132,11 @@ def _run_build(
         print(f"[{lang}] Validating schedule...")
         try:
             validate_schedule(lang, vocab, schedule)
+            # Epoch 2 (config.EPOCH2_START): same validation, clue count must pair.
+            schedule_v2 = load_schedule(lang, v2_schedule_path(lang))
+            validate_schedule(lang, vocab, schedule_v2)
+            if len(load_clues(lang, v2_clues_path(lang))) != len(schedule_v2):
+                raise ValueError(f"epoch-2 clue/secret count mismatch for {lang}")
         except ValueError as exc:
             print(f"[{lang}] Schedule validation FAILED:\n{exc}")
             sys.exit(1)
@@ -144,8 +149,9 @@ def _run_build(
 
         day_records: list[dict] = []
         for puzzle_date in days_list:
-            secret = secret_for_date(puzzle_date, lang, schedule)
-            clue = clue_for_date(puzzle_date, lang, clues)
+            # None -> date-keyed epoch dispatch (epoch 1 before EPOCH2_START, unchanged).
+            secret = secret_for_date(puzzle_date, lang)
+            clue = clue_for_date(puzzle_date, lang)
             payload = build_payload(vocab, matrix, secret, lang, puzzle_date, clue=clue)
             out_path = write_payload(payload, out_dir, lang, puzzle_date)
             file_bytes = out_path.stat().st_size
