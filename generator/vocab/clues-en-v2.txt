@@ -1,0 +1,183 @@
+# English clues (epoch 2) -- one per line, keyed line-by-line to secrets_en_v2.txt
+# <=~12 words each; frames domain without naming the answer
+# MODEL-WRITTEN (Claude, 2026-12-18), NOT human-reviewed; checked by build_packs.clue_leak_reason
+Stop signs, ripe tomatoes, and every embarrassed cheek
+Six strings, a campfire, and one friend who knows four chords
+The invisible room where every thought lives and wanders
+Made every morning, unmade every night, missed all afternoon
+Still water ringed by shore, perfect for a rowboat afternoon
+Round, bright, and it jingles with every wave of the wrist
+What oranges give up when squeezed, poured at breakfast
+Taken without thinking, held underwater, and it fogs up a mirror
+The thing with feathers that keeps you going through bad days
+Cloudless skies, deep oceans, and the mood of a sad song
+Your parent's sister, armed with cheek pinches and secret sweets
+Graphite in wood, sharpened down until it's a stub
+Soaked overnight; the heart of hummus and a spicy curry
+Lectures, hostels, and the years between school and a first job
+Tiny seeds that crackle in hot oil before the curry begins
+Sits in the middle of your face and knows when dinner's ready
+Clucks in the yard, crosses roads for reasons nobody knows
+Dad's dad, keeper of long stories and the TV remote
+Carved with a grin every October, then baked into pie
+Oil or watercolor on canvas, hung where everyone can admire it
+A wide serving dish carrying a feast from kitchen to table
+Carries your stuff to school, the shop, and the airport
+Says cheese before you do; holds a thousand smiles
+Acts, a stage, a curtain call, and plenty of tears
+Two wheels, two pedals, and a balance you never forget
+Mom's mom: the one who insists you haven't eaten enough
+Woven from wicker, it carries picnic lunches or laundry
+Asks 'why' forty times a day and outgrows shoes overnight
+The greens on your plate that parents insist you finish
+Cucumber's tangy second life in a jar of brine
+Salty drops that come with onions, sad films and joy
+Doctors guard it, gyms promise it, and it's worth more than riches
+Pages bound between covers; better than the film, usually
+Snow, milk, clouds, and a fresh page before the first word
+The cold cupboard you open hoping something new appeared
+Downward dog, deep breaths, and a mat on the floor at dawn
+Lid, seat, and a flush; every home has at least one
+Brushed twice daily, they chew, bite, and flash a smile
+Five fingers, one palm, raised to wave or shake hello
+From first cry to last breath, the whole story in between
+Weights, treadmills, and resolutions made every January
+Four walls, a door, and a little space to call your own
+The hours between the office and bed, as the sky turns orange
+A tiny dried flower bud that numbs a toothache
+Shares your parents, borrows your clothes without asking
+The joint that bends to sit and creaks when you climb stairs
+Frozen water that clinks in your glass on a hot afternoon
+Hangs from the waist and twirls when you spin
+The bride after the honeymoon, partner for good
+Your little girl, no matter how grown up she gets
+What was always meant to happen, written in the stars
+Blindfolded, holding scales, and weighing every case fairly
+Five on each hand, pointed, wagged, and crossed for luck
+What you're in when mum uses your full name
+Feet move, music plays, and nobody's watching
+Bitter syrup or tiny tablets, taken twice daily after meals
+Four wheels, a steering wheel, and a fight over the front seat
+The line on a map where one country ends and another begins
+Earned slowly, lost quickly, and owed to your elders
+A small ledge outside the flat for plants, tea, and the view
+The king of summer fruit, sticky down to the elbow
+Popeye's secret strength, cooked down to a green puree
+Pure delight, the feeling behind a child's laugh
+Brown, sour pods that give chutney its pucker
+Bat, ball, and a match that can last five days
+Wound twice around the neck when winter winds bite
+Orange, crunchy, and supposedly great for your eyesight
+Sunrise to sunset; the sun's single shift
+Bristles and paste, morning and night, at the bathroom sink
+What a caged bird dreams of, and nations celebrate yearly
+Above the top floor, it keeps the rain off everyone's heads
+Puckered for a kiss and chapped every winter
+Sliced, toasted, buttered; the baker's daily loaf
+Frequencies, a dial, and voices crackling from far away
+Grows from a flower, ripe and sweet, nature's own dessert
+Verses, a chorus, and a tune stuck in your head all day
+Yellow condiment on hot dogs; its seeds pop in hot oil
+Sour yellow citrus, squeezed over fish or into a cold drink
+An adult who once was a girl; she's half of humanity
+Knobbly root that warms tea and spices up a stir-fry
+Opens for food, words, and yawns; home of the tongue
+Green pods that perfume chai and sweet rice pudding
+A young lad, all scraped knees and endless energy
+Yesterday's tomorrow, happening right now
+Leafy herb sprinkled on dal; some say it tastes like soap
+Gills, fins, scales; it swims and never blinks
+Parent's brother, quick with a bad joke at the wedding
+Leather strap with a buckle, holding up your trousers
+What fills nine to five, Monday through Friday
+A grown-up boy, the one addressed as sir
+Carries your bag, shrugs, and offers a place to cry on
+Eighteen wheels hauling cargo on the long highway
+Spoon, fork, ladle; the kitchen's tools for eating and cooking
+Smaller than a mountain, perfect for rolling down
+Curved yellow fruit, a monkey's favorite, with a slippery peel
+White grains steamed in a pot, beside every curry
+Yellow cab with a meter, hailed from the curb
+Worn over everything else, buttoned up against the winter cold
+Mashed, fried, or baked; it grows underground with many eyes
+Tiles, a mirror, a towel, and a shower that sings back
+The long exhale when the exam ends and the results are fine
+The sweet last course you always make room for
+It flies when you're having fun and heals all wounds
+Small still water where ducks paddle and frogs croak
+The streets around your home where everyone knows your dog
+Doors open to hanging clothes, and maybe even Narnia
+The groom after the honeymoon; still can't find his keys
+A menu, a waiter, and a bill at the end of dinner
+Shines in medals, bangles, and every pirate's chest
+Slippery bar that turns to suds under running water
+Twinkles at night; also what you call a famous actor
+Pungent cloves that keep vampires and close conversations away
+Your sibling's daughter, delighted when you visit with gifts
+Sugar wrapped in colorful paper, sold at every corner shop
+Boiled noodles from Italy, twirled around a fork
+Glass or plastic, holds water, sometimes a message at sea
+Windows to the soul, blinking thousands of times a day
+Beats about seventy times a minute and gets broken in love songs
+Made from trees, folded into planes, written on in exams
+Open sign on the door, shelves inside, a till at the counter
+Second place, grandma's cutlery, the lining on every cloud
+The first face you ever saw, and the first word for many
+Fluffed, flipped to the cool side, and hugged all night
+Ground wheat that dusts the rolling pin before every roti
+Where the smoke escapes and Santa supposedly sneaks in
+The dry-mouthed need that only water truly fixes
+Grass, leaves, and the light that says go
+Sunflowers, school buses, and egg yolks
+Wobbly, creamy, served in a bowl at the end of dinner
+Keeps the doctor away, and fell on Newton's head
+Cultured milk, thick and tangy, cooling beside spicy food
+A young lass, pigtails optional
+Warms your face, dries the washing, wakes you through curtains
+Ends with a curly mark and waits for an answer
+Curled bark that smells of sweet rolls and winter baking
+Crunchy, peppery root, red outside and white within
+Soft, backless footwear that hides under the bed
+Holds up your head and wears the tie
+Laced, buckled, or slipped on, it comes in pairs
+The man who taught you to ride and claims to know everything
+Deep sadness that lingers long after the goodbye
+A parent's boy, the junior in a family business
+Your sibling's boy, who thinks you're the cool relative
+Layers upon layers, and it makes you cry when you chop
+Rings, buzzes, and never leaves your pocket
+Yards of cloth wound around the head, crowning a groom
+When the guns go quiet and the dove flies free
+Sweet white crystals stirred into tea
+Four legs, a back, and somewhere to sit at the table
+What makes your heart race when the lights go out
+Laid by a hen, cracked into a pan for breakfast
+Hearts, roses, and a feeling no poem fully captures
+Dark earth where seeds sprout and worms live
+Domes, minarets, and the call to prayer five times a day
+Small green spheres that roll off the plate and hide in pods
+Open land for crops, cows, or a game of football
+Turns orange in autumn and falls without a sound
+What the witness swears to tell, the whole of it
+Rolling fields and quiet lanes far from the city's noise
+What everyone chases and money supposedly can't buy
+Round-bottomed pan for a sizzling stir-fry
+Three pounds of grey matter running the whole show
+Golden spice that stains fingers and gives curry its colour
+Knock on it, slam it, or hold it open for others
+Running the same bad scenario on loop at 3 AM
+What a vegetarian skips at the barbecue
+Collar, buttons, and sleeves, tucked in for the office
+Travels through air as vibrations; the ear's only job
+A golden circle slipped on at a proposal
+Bristles on a stick; sweeps floors or flies a witch
+Your pal, your mate, the one who has your back
+Raised for approval or a ride, and every phone's main typist
+Big round fruit with a thick rind and sweet juicy flesh
+Skipped across ponds and thrown in glass houses
+The aunts and cousins who show up for every wedding
+Jingles in your pocket and opens the front door
+White crystals from the sea, shaken over chips
+What a stubbed toe sends straight up to your brain
+Blushing cheeks and a quiet voice that hides from the crowd
+Where the heart is, and where you kick off your shoes
