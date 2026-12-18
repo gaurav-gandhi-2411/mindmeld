@@ -129,11 +129,21 @@ jobs:
         working-directory: app
         run: flutter pub get
 
-      - uses: nanasess/setup-chromedriver@v3
+      # Chrome pinned to the 158 milestone (Chrome for Testing) for this job only.
+      # With the runner's Chrome 159.0.8154.58 (first seen 2026-12-18) every wasm
+      # `flutter drive` hangs after "being served" until the 22-min timeout, on main's
+      # own a4b2d31 too (rerun of run 50091833026, which passed on 158.0.8127.88 the day
+      # before). e2e-web keeps the runner's live Chrome, so it is the canary for when a
+      # newer Chrome works again; unpin then.
+      - uses: browser-actions/setup-chrome@v2
+        id: chrome
+        with:
+          chrome-version: 158
+          install-chromedriver: true
 
       - name: Start chromedriver
         run: |
-          chromedriver --port=4444 &
+          "${{ steps.chrome.outputs.chromedriver-path }}" --port=4444 &
           sleep 2
           curl -sf http://localhost:4444/status
 
@@ -145,6 +155,7 @@ jobs:
             --target=integration_test/app_test.dart \
             -d web-server \
             --browser-name=chrome \
+            --chrome-binary="${{ steps.chrome.outputs.chrome-path }}" \
             --web-port=7359 \
             --wasm
 
@@ -156,6 +167,7 @@ jobs:
             --target=integration_test/first_session_test.dart \
             -d web-server \
             --browser-name=chrome \
+            --chrome-binary="${{ steps.chrome.outputs.chrome-path }}" \
             --web-port=7360 \
             --wasm
 
@@ -189,5 +201,5 @@ jobs:
             curl -sf -o /dev/null http://localhost:8321/ && break
             sleep 1
           done
-          CHROME_PATH="$(which google-chrome || which chromium-browser || which chromium)" \
+          CHROME_PATH="${{ steps.chrome.outputs.chrome-path }}" \
             node firebase-tests/wasm_storage_check.js http://localhost:8321/
