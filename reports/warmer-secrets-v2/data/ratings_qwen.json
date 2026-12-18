@@ -1,0 +1,2930 @@
+{
+ "i000": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are the same and refer to the same everyday concept, are spelled correctly, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i001": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the human brain, are common everyday terms, and are family-friendly.",
+  "accept": true
+ },
+ "i002": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a container used for carrying items, and are commonly known and used in everyday life.",
+  "accept": true
+ },
+ "i003": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same family member, are commonly used, and are appropriate.",
+  "accept": true
+ },
+ "i004": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of 'harvest' in their respective languages and meet all criteria.",
+  "accept": true
+ },
+ "i005": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a female relative, niece and sister's daughter, respectively. They are common and easily guessable. No offensive or divisive content.",
+  "accept": true
+ },
+ "i006": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to floor coverings used in homes and religious places, easily guessable and universally understood.",
+  "accept": true
+ },
+ "i007": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a chicken, are common in everyday use, and are not offensive in any way.",
+  "accept": true
+ },
+ "i008": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Same word, clear and everyday use.",
+  "accept": true
+ },
+ "i009": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "The English 'sky' and Hinglish 'sadak' do not point at the same everyday concept. 'Sky' refers to the atmosphere above the earth, while 'sadak' means 'road' in Hindi.",
+  "accept": false
+ },
+ "i010": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to everyday concepts, are spelled correctly, and are not divisive or offensive.",
+  "accept": true
+ },
+ "i011": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of 'salt', are commonly used, and meet all criteria.",
+  "accept": true
+ },
+ "i012": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the spice clove, commonly used in cooking. The word is not obscure and is easily guessable through semantic clues. It has a single, clear meaning and is family-friendly.",
+  "accept": true
+ },
+ "i013": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and correctly spelled, point at the same everyday concept, and are not divisive or offensive.",
+  "accept": true
+ },
+ "i014": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a vessel used for transportation over water, easily guessable and universally understood.",
+  "accept": true
+ },
+ "i015": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are real, correctly spelled, and point at the same everyday concept. The word is not obscure or offensive.",
+  "accept": true
+ },
+ "i016": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a type of water flow in nature, are commonly known, and are appropriate for everyday use.",
+  "accept": true
+ },
+ "i017": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same leafy green vegetable, are commonly known, and are family-friendly.",
+  "accept": true
+ },
+ "i018": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday object, are common and easy to guess, have a single meaning, and are not offensive in any way.",
+  "accept": true
+ },
+ "i019": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms with a single, clear meaning and are family-friendly.",
+  "accept": true
+ },
+ "i020": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i021": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a female adult in everyday life, are commonly used, and meet the criteria across both languages.",
+  "accept": true
+ },
+ "i022": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the concept of well-being or fitness, are common and easily guessable, and are free of any offensive or divisive content.",
+  "accept": true
+ },
+ "i023": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms for medication in their respective languages and cultures.",
+  "accept": true
+ },
+ "i024": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday vegetable, are commonly known, and meet all criteria.",
+  "accept": true
+ },
+ "i025": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of a male parent figure, are common and easily guessable, have a single clear meaning, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i026": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms with a single, clear meaning and are family-friendly.",
+  "accept": true
+ },
+ "i027": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i028": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday fruit, are commonly known, and meet all criteria.",
+  "accept": true
+ },
+ "i029": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday vegetable, are commonly known, and are appropriate for family use.",
+  "accept": true
+ },
+ "i030": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of a male family member, are commonly used, and are not offensive.",
+  "accept": true
+ },
+ "i031": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Chamcha is not a common everyday word in Hindi, and it does not clearly relate to a spoon in meaning.",
+  "accept": false
+ },
+ "i032": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of a dwelling place, are common and easily guessable, have a single primary meaning, and are not offensive in any way.",
+  "accept": true
+ },
+ "i033": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to family connections and are commonly used in everyday Indian contexts.",
+  "accept": true
+ },
+ "i034": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to soil in their respective languages and are commonly used in everyday contexts.",
+  "accept": true
+ },
+ "i035": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i036": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "tele is not a valid word in English or Hinglish, and does not point to the same everyday concept as television.",
+  "accept": false
+ },
+ "i037": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same root vegetable, are commonly known, and are appropriate for everyday use.",
+  "accept": true
+ },
+ "i038": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms for the concept of sleeping, easily guessable and free of any offensive connotations.",
+  "accept": true
+ },
+ "i039": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms with a single, clear meaning and are family-friendly.",
+  "accept": true
+ },
+ "i040": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the concept of anger in their respective languages and are commonly used in everyday conversation.",
+  "accept": true
+ },
+ "i041": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i042": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a blanket in their respective languages and are commonly used.",
+  "accept": true
+ },
+ "i043": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are real, correctly spelled, and point at the same everyday concept. The word is not obscure or offensive.",
+  "accept": true
+ },
+ "i044": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Tel is not a real word in English or Hindi, and does not point at the same everyday concept as 'oil'.",
+  "accept": false
+ },
+ "i045": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same headwear in Indian culture and are commonly known.",
+  "accept": true
+ },
+ "i046": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms in their respective languages and point to the same concept. They are not obscure or abstract, and their meanings are unambiguous and inoffensive.",
+  "accept": true
+ },
+ "i047": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the concept of liberty or independence, are commonly used and spelled correctly in their respective languages, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i048": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of 'rice', are common and easily guessable, have a single dominant meaning, and are not offensive in any way.",
+  "accept": true
+ },
+ "i049": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of a town or city, are common and easily guessable, have a single dominant meaning, and are not offensive in any way.",
+  "accept": true
+ },
+ "i050": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same seed used in cooking and baking, and are commonly known and used in everyday life.",
+  "accept": true
+ },
+ "i051": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a mirror, are common and easily guessable, have a single primary meaning, and are not offensive.",
+  "accept": true
+ },
+ "i052": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same body part and are commonly used in everyday language.",
+  "accept": true
+ },
+ "i053": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are real, correctly spelled, and point at the same everyday concept. The word is common and not divisive.",
+  "accept": true
+ },
+ "i054": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the fruit 'grapes' in their respective languages and are commonly known and used.",
+  "accept": true
+ },
+ "i055": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of a marriage ceremony in Indian culture. They are common and easily guessable by players.",
+  "accept": true
+ },
+ "i056": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the concept of 'light' in their respective languages and are commonly used in everyday contexts.",
+  "accept": true
+ },
+ "i057": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to 'play' in their respective languages and are commonly used in everyday contexts.",
+  "accept": true
+ },
+ "i058": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of a sour fruit used in cooking, and are spelled correctly in their respective languages.",
+  "accept": true
+ },
+ "i059": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same body part, are common in everyday language, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i060": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point to the same concept of a public transportation vehicle.",
+  "accept": true
+ },
+ "i061": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a cooking vessel used in Indian cuisine, easily guessable and family-friendly.",
+  "accept": true
+ },
+ "i062": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a place of business, easily guessable and universally understood.",
+  "accept": true
+ },
+ "i063": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i064": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms referring to the color white.",
+  "accept": true
+ },
+ "i065": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday fruit, are common and easy to guess, and are family-friendly.",
+  "accept": true
+ },
+ "i066": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a sweetened drink, commonly consumed, and are not divisive or offensive.",
+  "accept": true
+ },
+ "i067": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms for the color red in their respective languages.",
+  "accept": true
+ },
+ "i068": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of a fish, are commonly used, and meet all criteria.",
+  "accept": true
+ },
+ "i069": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a bowl used for eating or serving food, and are commonly known and used in everyday life.",
+  "accept": true
+ },
+ "i070": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a paved surface for vehicles, and are common, everyday terms in their respective languages.",
+  "accept": true
+ },
+ "i071": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of 'childhood' in their respective languages and meet all criteria.",
+  "accept": true
+ },
+ "i072": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a pickled vegetable, commonly used in Indian cuisine. The words are not obscure or divisive.",
+  "accept": true
+ },
+ "i073": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a wooded area with many trees, commonly used in everyday conversation.",
+  "accept": true
+ },
+ "i074": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a common food item, easily guessable and universally understood.",
+  "accept": true
+ },
+ "i075": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are real, correctly spelled, and point at the same everyday concept. The word is not obscure or offensive.",
+  "accept": true
+ },
+ "i076": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "The English word 'stairs' and 'seedi' (a step or stair in Hindi) do point to the same concept, but 'seedi' is not a common or correct romanization of 'stairs' in Hinglish. This pair fails the 'valid_w",
+  "accept": false
+ },
+ "i077": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'friend' and are commonly used in everyday conversation.",
+  "accept": true
+ },
+ "i078": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms for cleaning products, easily guessable and universally understood.",
+  "accept": true
+ },
+ "i079": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a sleeping surface, easily guessable and universally understood.",
+  "accept": true
+ },
+ "i080": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are identical and refer to the same everyday object.",
+  "accept": true
+ },
+ "i081": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms with a single, clear meaning and are family-friendly.",
+  "accept": true
+ },
+ "i082": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms for clothing in their respective languages and cultures.",
+  "accept": true
+ },
+ "i083": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the fruit or color, and are commonly known and used.",
+  "accept": true
+ },
+ "i084": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a rock or stone, are common in everyday use, and are not offensive in any way.",
+  "accept": true
+ },
+ "i085": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms for concern or anxiety, and are family-friendly.",
+  "accept": true
+ },
+ "i086": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i087": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i088": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of 'earrings' in their respective languages and meet all criteria.",
+  "accept": true
+ },
+ "i089": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a coastal area with sand and water, easily guessable and universally understood.",
+  "accept": true
+ },
+ "i090": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point to the same concept.",
+  "accept": true
+ },
+ "i091": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday fruit, are commonly known, and are appropriate.",
+  "accept": true
+ },
+ "i092": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of 'kitchen' in their respective languages and meet all criteria.",
+  "accept": true
+ },
+ "i093": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the mind/consciousness in everyday usage, are spelled correctly, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i094": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to food in their respective languages and are commonly used in everyday conversation.",
+  "accept": true
+ },
+ "i095": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a storage container commonly used in everyday life, easily guessable and free of any offensive connotations.",
+  "accept": true
+ },
+ "i096": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms with a single, clear meaning.",
+  "accept": true
+ },
+ "i097": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday cleaning tool in their respective languages and meet all criteria.",
+  "accept": true
+ },
+ "i098": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and point to the same concept of comfort or ease in everyday life.",
+  "accept": true
+ },
+ "i099": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "thakan refers to sleep, not tiredness, in Hindi.",
+  "accept": false
+ },
+ "i100": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i101": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the color blue in their respective languages and are commonly used.",
+  "accept": true
+ },
+ "i102": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms for a young male in their respective languages and contexts.",
+  "accept": true
+ },
+ "i103": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept. The word is not obscure or offensive.",
+  "accept": true
+ },
+ "i104": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are real, correctly spelled, and point at the same everyday concept. The word is common and not difficult to guess. It is unambiguous and family-friendly.",
+  "accept": true
+ },
+ "i105": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday food item, are commonly known, and meet all criteria.",
+  "accept": true
+ },
+ "i106": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point to the same concept of a food item.",
+  "accept": true
+ },
+ "i107": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a residential area, easily guessable and universally understood in their respective contexts.",
+  "accept": true
+ },
+ "i108": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the absence of light, are commonly used, and have no offensive connotations.",
+  "accept": true
+ },
+ "i109": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday spice in India, are commonly used, and meet all criteria.",
+  "accept": true
+ },
+ "i110": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of a storage furniture piece used for clothes, are common in everyday language, and are not offensive in any way.",
+  "accept": true
+ },
+ "i111": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a common household item used for lighting, easily guessable and universally understood.",
+  "accept": true
+ },
+ "i112": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a type of garment worn by women, easily guessable and universally understood.",
+  "accept": true
+ },
+ "i113": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i114": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms in their respective languages and refer to the same concept of a son or male child. They are not obscure, have a clear and unambiguous meaning, and are family-frie",
+  "accept": true
+ },
+ "i115": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the scent of something, and are commonly used and understood in their respective languages.",
+  "accept": true
+ },
+ "i116": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to teeth in their respective languages and are commonly used in everyday conversation.",
+  "accept": true
+ },
+ "i117": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of a married woman in everyday life, are common and easily guessable, have a single clear meaning, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i118": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms for the concept of dreaming.",
+  "accept": true
+ },
+ "i119": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Taaza means fresh in Hindi, not related to a toothbrush.",
+  "accept": false
+ },
+ "i120": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of 'day' in their respective languages and meet all criteria.",
+  "accept": true
+ },
+ "i121": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the concept of fate or destiny in everyday Indian culture. They are not obscure, have a clear meaning, and are appropriate for all audiences.",
+  "accept": true
+ },
+ "i122": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same body part, are common and easily guessable, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i123": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of fire, are common and correctly spelled, and are family-friendly.",
+  "accept": true
+ },
+ "i124": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of 'flour' in their respective languages, are commonly used, and meet the criteria for difficulty and offensiveness.",
+  "accept": true
+ },
+ "i125": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a boat or vessel, are common, and have no offensive connotations.",
+  "accept": true
+ },
+ "i126": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i127": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday food item, are common and easily guessable, and are free of any offensive or divisive content.",
+  "accept": true
+ },
+ "i128": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to sweet treats commonly associated with celebrations, easily guessable and universally understood.",
+  "accept": true
+ },
+ "i129": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms that refer to the same concept of a food item. They are not obscure or divisive.",
+  "accept": true
+ },
+ "i130": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to darkness, are common in their respective languages, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i131": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and point to the same concept of honor or prestige in their respective languages.",
+  "accept": true
+ },
+ "i132": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the human body and have no alternative meanings that could confuse the guesser.",
+  "accept": true
+ },
+ "i133": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are real, correctly spelled, and point at the same everyday concept. The word is common and not divisive.",
+  "accept": true
+ },
+ "i134": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms and refer to the same concept. They are not obscure or technical, and have a single clear meaning.",
+  "accept": true
+ },
+ "i135": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to an open, flat area used for sports or recreation, and are commonly known and used in everyday Indian contexts.",
+  "accept": true
+ },
+ "i136": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept, are correctly spelled, and are not divisive or offensive.",
+  "accept": true
+ },
+ "i137": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a narrative or tale in their respective languages and are commonly used.",
+  "accept": true
+ },
+ "i138": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to rural areas and are commonly used in their respective languages without ambiguity or offensiveness.",
+  "accept": true
+ },
+ "i139": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of a bird's egg, are common and correctly spelled, and are not offensive in any way.",
+  "accept": true
+ },
+ "i140": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a dry, arid area, and are commonly known and used in their respective languages.",
+  "accept": true
+ },
+ "i141": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are the same and refer to the same everyday concept, are spelled correctly, and are not offensive in any way.",
+  "accept": true
+ },
+ "i142": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms for a young female and male in Indian contexts, respectively, and are not divisive or offensive.",
+  "accept": true
+ },
+ "i143": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday fruit, are commonly known, and are spelled correctly in their respective languages.",
+  "accept": true
+ },
+ "i144": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a watercraft, are common and easily guessable, have a single primary meaning, and are not offensive in any way.",
+  "accept": true
+ },
+ "i145": {
+  "valid_word": false,
+  "fair_difficulty": false,
+  "unambiguous": false,
+  "inoffensive": true,
+  "reason": "Both words are not real or commonly used in their respective languages. 'Suii' is not a recognized word in Hindi or English.",
+  "accept": false
+ },
+ "i146": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms for affection and are widely understood in their respective languages.",
+  "accept": true
+ },
+ "i147": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to currency, are common and easily guessable, have a single primary meaning, and are not offensive.",
+  "accept": true
+ },
+ "i148": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and correctly spelled, point at the same concept of sadness, are not obscure, and are family-friendly.",
+  "accept": true
+ },
+ "i149": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of sunlight, are spelled correctly, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i150": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are real, correctly spelled, and point at the same everyday concept. The word is common and not divisive.",
+  "accept": true
+ },
+ "i151": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a flowing body of water, easily guessable and universally understood.",
+  "accept": true
+ },
+ "i152": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to music in their respective languages and are commonly used in everyday conversation.",
+  "accept": true
+ },
+ "i153": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of a nail in English and Hindi, are commonly used, and have no offensive connotations.",
+  "accept": true
+ },
+ "i154": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same body part and are commonly used in everyday language.",
+  "accept": true
+ },
+ "i155": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of a flying toy, are common and easy to guess, have a single clear meaning, and are not offensive in any way.",
+  "accept": true
+ },
+ "i156": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of a portable communication device.",
+  "accept": true
+ },
+ "i157": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of a place of worship in Islamic culture. They are commonly used and understood in both English and Hinglish contexts.",
+  "accept": true
+ },
+ "i158": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of a natural elevation, are commonly used, and are free of any offensive content.",
+  "accept": true
+ },
+ "i159": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of 'heart' in their respective languages, are common and easily guessable, have a single dominant meaning, and are free of any offensive content.",
+  "accept": true
+ },
+ "i160": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept, are spelled correctly, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i161": {
+  "valid_word": false,
+  "fair_difficulty": false,
+  "unambiguous": false,
+  "inoffensive": true,
+  "reason": "Different everyday concepts; 'toothpaste' is for oral hygiene, 'kheer' is a dessert.",
+  "accept": false
+ },
+ "i162": {
+  "valid_word": false,
+  "fair_difficulty": false,
+  "unambiguous": false,
+  "inoffensive": true,
+  "reason": "Bhanja is not a common term for bird in Hindi, leading to ambiguity and difficulty in guessing.",
+  "accept": false
+ },
+ "i163": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and correctly spelled, point at the same concept, are not obscure, and are family-friendly.",
+  "accept": true
+ },
+ "i164": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same spice, are commonly known, and meet all criteria.",
+  "accept": true
+ },
+ "i165": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a common everyday object, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i166": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and point to the same concept of happiness. They are not obscure or divisive.",
+  "accept": true
+ },
+ "i167": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday food item, are common and easily guessable, have a single dominant meaning, and are family-friendly.",
+  "accept": true
+ },
+ "i168": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and point to the same concept of intense emotion or enthusiasm.",
+  "accept": true
+ },
+ "i169": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms for the same concept, easily guessable and free of any offensive content.",
+  "accept": true
+ },
+ "i170": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept. Yoga is a common and straightforward term with no ambiguous meanings or offensiveness.",
+  "accept": true
+ },
+ "i171": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i172": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the concept of time in everyday usage, are spelled correctly, and are not divisive or offensive.",
+  "accept": true
+ },
+ "i173": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of 'laughter' and are commonly used in their respective languages.",
+  "accept": true
+ },
+ "i174": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Sar is not a commonly used everyday word in Hindi, and it does not clearly point to the same concept as 'head'.",
+  "accept": false
+ },
+ "i175": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to meat in their respective languages and are commonly used in everyday speech.",
+  "accept": true
+ },
+ "i176": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and point to the same concept of physical or emotional suffering.",
+  "accept": true
+ },
+ "i177": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms for a male relative, easily guessable and universally understood.",
+  "accept": true
+ },
+ "i178": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i179": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to an open area of land, with 'field' in English and 'baal' in Hindi, and are commonly used in everyday language without ambiguity or offensiveness.",
+  "accept": true
+ },
+ "i180": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a small body of water, commonly used and understood in both languages.",
+  "accept": true
+ },
+ "i181": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms for a female child in their respective languages and cultures.",
+  "accept": true
+ },
+ "i182": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a serving dish used for food, and are commonly known and used in everyday life.",
+  "accept": true
+ },
+ "i183": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a collection of valuable items, and are commonly used and understood in their respective languages.",
+  "accept": true
+ },
+ "i184": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to difficulties or problems in everyday life, and are commonly used and understood.",
+  "accept": true
+ },
+ "i185": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of 'shadow' in their respective languages and meet all criteria.",
+  "accept": true
+ },
+ "i186": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms with a single, clear meaning and are family-friendly.",
+  "accept": true
+ },
+ "i187": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a place where goods are bought and sold, and are commonly known and used in everyday life.",
+  "accept": true
+ },
+ "i188": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of morning, are common and easily guessable, have a single clear meaning, and are not offensive in any way.",
+  "accept": true
+ },
+ "i189": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a type of eating utensil/dish in their respective languages and are commonly used in everyday life.",
+  "accept": true
+ },
+ "i190": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point to the same concept.",
+  "accept": true
+ },
+ "i191": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of a rural community, are common and easily guessable, have a single dominant meaning, and are free of any offensive content.",
+  "accept": true
+ },
+ "i192": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same fruit, are commonly known, and meet all criteria.",
+  "accept": true
+ },
+ "i193": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday terms for 'question' and are not offensive or divisive.",
+  "accept": true
+ },
+ "i194": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of sugar, are common and correctly spelled, and are family-friendly.",
+  "accept": true
+ },
+ "i195": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms for the color yellow in their respective languages.",
+  "accept": true
+ },
+ "i196": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of 'family' in their respective languages and meet all criteria.",
+  "accept": true
+ },
+ "i197": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and point to the same concept of a promise in everyday life.",
+  "accept": true
+ },
+ "i198": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms with a single, clear meaning and are family-friendly.",
+  "accept": true
+ },
+ "i199": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the nose in their respective languages and are commonly used in everyday conversation.",
+  "accept": true
+ },
+ "i200": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday spice in their respective languages and meet all criteria.",
+  "accept": true
+ },
+ "i201": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to kitchen tools/equipment, are common, and have no offensive connotations.",
+  "accept": true
+ },
+ "i202": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a song in their respective languages and are commonly used terms.",
+  "accept": true
+ },
+ "i203": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of 'painting' in their respective languages and meet all criteria.",
+  "accept": true
+ },
+ "i204": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms in their respective languages and point to the same concept. They are not obscure or offensive.",
+  "accept": true
+ },
+ "i205": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Fritter and pakora are different things (an action vs a food item), hence not valid words.",
+  "accept": false
+ },
+ "i206": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to 'fruit' in their respective languages and are commonly used in everyday conversation.",
+  "accept": true
+ },
+ "i207": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled terms for a medical facility.",
+  "accept": true
+ },
+ "i208": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a precious stone, are commonly known, and are appropriate.",
+  "accept": true
+ },
+ "i209": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to hair in their respective languages and are commonly used in everyday conversation.",
+  "accept": true
+ },
+ "i210": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday vegetable in their respective languages and meet all criteria.",
+  "accept": true
+ },
+ "i211": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms for the sensation of needing to drink water, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i212": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of 'dancing' in their respective languages and meet all criteria.",
+  "accept": true
+ },
+ "i213": {
+  "valid_word": false,
+  "fair_difficulty": false,
+  "unambiguous": false,
+  "inoffensive": true,
+  "reason": "Both words refer to different concepts. 'Stomach' relates to the abdomen, while 'pet' refers to an animal. Additionally, 'stomach' is a valid word but 'pet' is not commonly used in the context of the ",
+  "accept": false
+ },
+ "i214": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms with a single, clear meaning and are family-friendly.",
+  "accept": true
+ },
+ "i215": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a vehicle, are common everyday terms, and are family-friendly.",
+  "accept": true
+ },
+ "i216": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a common everyday object, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i217": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i218": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms for a retail establishment in their respective languages.",
+  "accept": true
+ },
+ "i219": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday concepts, fair difficulty for guessing, unambiguous meanings, and inoffensive in both languages.",
+  "accept": true
+ },
+ "i220": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday spice, are commonly known, and are appropriate for family use.",
+  "accept": true
+ },
+ "i221": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a type of cloth worn around the neck, easily guessable and universally understood in their respective contexts.",
+  "accept": true
+ },
+ "i222": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the sea or ocean, are common in their respective languages, and are appropriate for everyday use.",
+  "accept": true
+ },
+ "i223": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept. The word is not obscure or offensive.",
+  "accept": true
+ },
+ "i224": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Chest and seena do not point at the same everyday concept. Chest is a body part, while seena is a type of lentil.",
+  "accept": false
+ },
+ "i225": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are real, correctly spelled, and point at the same everyday concept. The word is not obscure or offensive.",
+  "accept": true
+ },
+ "i226": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms for a written text or collection of written material, easily guessable and free of any offensive connotations.",
+  "accept": true
+ },
+ "i227": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Cloud and chinta do not point at the same everyday concept. Cloud refers to a visible mass of condensed water vapor, while chinta means worry or concern in Hindi, making them unrelated.",
+  "accept": false
+ },
+ "i228": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the concept of life in everyday usage, are not obscure, have a single clear meaning, and are family-friendly.",
+  "accept": true
+ },
+ "i229": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a state of calm and tranquility, easily guessable and universally understood.",
+  "accept": true
+ },
+ "i230": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i231": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms with a single, clear meaning and are family-friendly.",
+  "accept": true
+ },
+ "i232": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point to the same concept.",
+  "accept": true
+ },
+ "i233": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept (a male relative younger than one's cousin) and are commonly used. They are not obscure or abstract, and have no secondary meanings that could confuse the",
+  "accept": true
+ },
+ "i234": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the color green in their respective languages and are commonly used in everyday contexts.",
+  "accept": true
+ },
+ "i235": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday garment, are spelled correctly, and are family-friendly.",
+  "accept": true
+ },
+ "i236": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the concept of quiet or stillness, are common in everyday use, and are family-friendly.",
+  "accept": true
+ },
+ "i237": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i238": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same body part, are common and easily guessable, and are appropriate.",
+  "accept": true
+ },
+ "i239": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept. The word is not obscure or offensive.",
+  "accept": true
+ },
+ "i240": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday condiment, are correctly spelled, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i241": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of a bed cover, are spelled correctly, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i242": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of a spicy pepper, are common and easily guessable, have a single dominant meaning, and are family-friendly.",
+  "accept": true
+ },
+ "i243": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday terms with the same meaning and are not offensive or divisive.",
+  "accept": true
+ },
+ "i244": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i245": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the body part 'mouth' and are commonly used in everyday language without ambiguity or offensiveness.",
+  "accept": true
+ },
+ "i246": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday fruit, are common and correctly spelled, and are family-friendly.",
+  "accept": true
+ },
+ "i247": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are the same and refer to the same everyday concept, are correctly spelled, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i248": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and correctly spelled, point at the same concept, and are not difficult or ambiguous.",
+  "accept": true
+ },
+ "i249": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms with a single, clear meaning.",
+  "accept": true
+ },
+ "i250": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of 'youth' in their respective languages and meet all criteria.",
+  "accept": true
+ },
+ "i251": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i252": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the concept of fairness or righteousness in legal and social contexts, are commonly used, and have no offensive connotations.",
+  "accept": true
+ },
+ "i253": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i254": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same body part, are common and easily guessable.",
+  "accept": true
+ },
+ "i255": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms for 'job' in English and Hinglish, respectively, and are not divisive or offensive.",
+  "accept": true
+ },
+ "i256": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a shelter from rain, and are commonly known and used.",
+  "accept": true
+ },
+ "i257": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a letter or message, and are commonly used and spelled correctly.",
+  "accept": true
+ },
+ "i258": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept, are spelled correctly, and are not divisive or offensive.",
+  "accept": true
+ },
+ "i259": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the neck in their respective languages and are commonly used in everyday conversation.",
+  "accept": true
+ },
+ "i260": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a young person, are commonly used, and are appropriate.",
+  "accept": true
+ },
+ "i261": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a feeling of melancholy or dejection, commonly understood in their respective languages.",
+  "accept": true
+ },
+ "i262": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a natural elevation, with 'hill' being a smaller version of 'parbat' which is a common term in Hindi.",
+  "accept": true
+ },
+ "i263": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'today' in their respective languages and are commonly used, easy to guess, and free of any offensive content.",
+  "accept": true
+ },
+ "i264": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same legume in their respective languages and are commonly used in everyday speech.",
+  "accept": true
+ },
+ "i265": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to footwear, are common and easily guessable, have a single primary meaning, and are not offensive.",
+  "accept": true
+ },
+ "i266": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the top surface of a building, easily guessable and universally understood.",
+  "accept": true
+ },
+ "i267": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are real, correctly spelled, and point at the same everyday concept. The word is not obscure or offensive.",
+  "accept": true
+ },
+ "i268": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept (chickpea flour) and are spelled correctly. They are not obscure or divisive.",
+  "accept": true
+ },
+ "i269": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms with a single, clear meaning and are family-friendly.",
+  "accept": true
+ },
+ "i270": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a road/path in their respective languages and are commonly used in everyday speech.",
+  "accept": true
+ },
+ "i271": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and correctly spelled in their respective languages, and they refer to the same concept of 'false' or 'lying'.",
+  "accept": true
+ },
+ "i272": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same body part and are commonly used in everyday language.",
+  "accept": true
+ },
+ "i273": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of a local community area, are common and not offensive.",
+  "accept": true
+ },
+ "i274": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a common kitchen tool, easily guessable and universally understood.",
+  "accept": true
+ },
+ "i275": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of a type of squash, are commonly known, and are appropriate for family use.",
+  "accept": true
+ },
+ "i276": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i277": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a circular piece of jewelry worn on the finger. Common and easily guessable.",
+  "accept": true
+ },
+ "i278": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of the time of day when it gets dark, and are commonly used and spelled correctly in their respective languages.",
+  "accept": true
+ },
+ "i279": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Haddi refers to a Hindu religious site, not an everyday concept.",
+  "accept": false
+ },
+ "i280": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are real, correctly spelled, and point at the same everyday concept. The word is not obscure or offensive.",
+  "accept": true
+ },
+ "i281": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of a traditional Indian body art, easily guessable and free of any offensive content.",
+  "accept": true
+ },
+ "i282": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept, are spelled correctly, and are not obscure or offensive.",
+  "accept": true
+ },
+ "i283": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms for a female elder in Indian culture, easily guessable and without any controversial meanings.",
+  "accept": true
+ },
+ "i284": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i285": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a type of jewelry worn on the wrist, commonly used in everyday Indian attire.",
+  "accept": true
+ },
+ "i286": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are real, correctly spelled, and point at the same everyday concept. The word is common and not difficult to guess. It has a single, clear meaning and is family-friendly.",
+  "accept": true
+ },
+ "i287": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept, are common, and are family-friendly.",
+  "accept": true
+ },
+ "i288": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are identical and refer to the same everyday concept, are not obscure, have a single clear meaning, and are family-friendly.",
+  "accept": true
+ },
+ "i289": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are real, correctly spelled, and point at the same everyday concept. The word is not obscure or offensive.",
+  "accept": true
+ },
+ "i290": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the concept of 'law' in their respective languages and are commonly used in everyday contexts.",
+  "accept": true
+ },
+ "i291": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of liquid, are commonly used, and meet all criteria.",
+  "accept": true
+ },
+ "i292": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of knowledge or understanding in their respective languages.",
+  "accept": true
+ },
+ "i293": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to eyewear in their respective languages and are commonly used.",
+  "accept": true
+ },
+ "i294": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday vegetable, are common and easy to guess, and are free of any offensive content.",
+  "accept": true
+ },
+ "i295": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept (star), are common and correctly spelled, and are family-friendly.",
+  "accept": true
+ },
+ "i296": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept. The word is not obscure or offensive.",
+  "accept": true
+ },
+ "i297": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday concepts, fair difficulty, unambiguous, and inoffensive.",
+  "accept": true
+ },
+ "i298": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i299": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to sound in everyday life, are common and not too technical.",
+  "accept": true
+ },
+ "i300": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of a boundary or limit, are common and not too obscure, have a single clear meaning, and are family-friendly.",
+  "accept": true
+ },
+ "i301": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i302": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a grand building or residence, easily guessable and universally understood in their respective contexts.",
+  "accept": true
+ },
+ "i303": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point to the same concept.",
+  "accept": true
+ },
+ "i304": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Dhoop refers to incense, not related to wind.",
+  "accept": false
+ },
+ "i305": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday objects with a single, clear meaning and are family-friendly.",
+  "accept": true
+ },
+ "i306": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms for the same spice, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i307": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a celebration or festival, commonly known and easily guessable.",
+  "accept": true
+ },
+ "i308": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to electricity in everyday contexts, are common and not too obscure.",
+  "accept": true
+ },
+ "i309": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the fruit mango, are common and easily guessable, have a single dominant meaning, and are family-friendly.",
+  "accept": true
+ },
+ "i310": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept. The word is not obscure or offensive.",
+  "accept": true
+ },
+ "i311": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i312": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms for medicine in their respective languages and point to the same concept.",
+  "accept": true
+ },
+ "i313": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms with clear, related meanings and are family-friendly.",
+  "accept": true
+ },
+ "i314": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept, are correctly spelled, and are not divisive or offensive.",
+  "accept": true
+ },
+ "i315": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are the same and refer to the same everyday concept, are spelled correctly, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i316": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms that point to the same concept. They are not obscure or abstract, and have clear, unambiguous meanings.",
+  "accept": true
+ },
+ "i317": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday object, are correctly spelled, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i318": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms that refer to the same concept of 'land' or 'ground'.",
+  "accept": true
+ },
+ "i319": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to memory in everyday contexts, are common and not too obscure.",
+  "accept": true
+ },
+ "i320": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a type of footwear commonly used in everyday life, are spelled correctly, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i321": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms that point to the same concept. They are not obscure or abstract, and their meanings are clear and unambiguous.",
+  "accept": true
+ },
+ "i322": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of a leaf, are common and easily guessable, have a single dominant meaning, and are not offensive in any way.",
+  "accept": true
+ },
+ "i323": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are identical and refer to the same everyday concept of a financial institution.",
+  "accept": true
+ },
+ "i324": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms for a plant with petals, easily guessable and not offensive.",
+  "accept": true
+ },
+ "i325": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point to the same concept.",
+  "accept": true
+ },
+ "i326": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point to the same concept of a vehicle.",
+  "accept": true
+ },
+ "i327": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i328": {
+  "valid_word": false,
+  "fair_difficulty": false,
+  "unambiguous": false,
+  "inoffensive": true,
+  "reason": "Words refer to different concepts, 'twin' is ambiguous, and 'judwaa' is too obscure.",
+  "accept": false
+ },
+ "i329": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept, are correctly spelled, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i330": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and correctly spelled, point at the same concept, and are not obscure or divisive.",
+  "accept": true
+ },
+ "i331": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are the same and refer to the same everyday concept, are spelled correctly, and are not offensive in any way.",
+  "accept": true
+ },
+ "i332": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a body of water, commonly used in everyday language and culture.",
+  "accept": true
+ },
+ "i333": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a type of upper body garment commonly worn, and are not divisive or offensive.",
+  "accept": true
+ },
+ "i334": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms for the emotion of fear in their respective languages.",
+  "accept": true
+ },
+ "i335": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to rain in their respective languages and are commonly used in everyday conversation.",
+  "accept": true
+ },
+ "i336": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": " mez is not a real word in English or Hindi, and does not point to the same concept as 'table'.",
+  "accept": false
+ },
+ "i337": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are the same and refer to the same everyday concept, are spelled correctly, and are not offensive.",
+  "accept": true
+ },
+ "i338": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to silver in everyday contexts, are commonly used, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i339": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of a type of legume, are spelled correctly, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i340": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday vegetable in Indian cuisine.",
+  "accept": true
+ },
+ "i341": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Chashma refers to a water source or fountain, not related to a fork.",
+  "accept": false
+ },
+ "i342": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday vegetable, are commonly used, and meet all criteria.",
+  "accept": true
+ },
+ "i343": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday spice, are commonly known, and are appropriate.",
+  "accept": true
+ },
+ "i344": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to tears in everyday life, are commonly used, and meet all criteria.",
+  "accept": true
+ },
+ "i345": {
+  "valid_word": false,
+  "fair_difficulty": false,
+  "unambiguous": false,
+  "inoffensive": true,
+  "reason": "Both words are not everyday concepts. 'Bridge' in English and 'pul' in Hinglish do not point to the same thing. 'Pul' is not a common or clear romanization and does not have a widely recognized meanin",
+  "accept": false
+ },
+ "i346": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept of the previous day in their respective languages.",
+  "accept": true
+ },
+ "i347": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the act of breathing, are common in everyday language, and are not offensive in any way.",
+  "accept": true
+ },
+ "i348": {
+  "valid_word": false,
+  "fair_difficulty": false,
+  "unambiguous": false,
+  "inoffensive": true,
+  "reason": "Both words do not point at the same everyday concept. 'Sand' is a common everyday word, but 'ret' is not a valid English word and does not have a clear everyday meaning in Hindi.",
+  "accept": false
+ },
+ "i349": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept of 'wheat' in their respective languages and meet all criteria.",
+  "accept": true
+ },
+ "i350": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a time-telling device, are common in everyday use, and have no offensive connotations.",
+  "accept": true
+ },
+ "i351": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a place of worship in their respective languages and are commonly known and used.",
+  "accept": true
+ },
+ "i352": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a trip or voyage, are common and not too obscure.",
+  "accept": true
+ },
+ "i353": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a sweet dessert, easily guessable and universally understood in their respective contexts.",
+  "accept": true
+ },
+ "i354": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are the same and refer to the same everyday concept, are spelled correctly, and are not offensive or divisive.",
+  "accept": true
+ },
+ "i355": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point to the same concept of a mode of transportation.",
+  "accept": true
+ },
+ "i356": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a stone or rock in their respective languages and are commonly used.",
+  "accept": true
+ },
+ "i357": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept.",
+  "accept": true
+ },
+ "i358": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to an image or photograph in their respective languages and are commonly used.",
+  "accept": true
+ },
+ "i359": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms for a female parent in their respective languages and cultures.",
+  "accept": true
+ },
+ "i360": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to sweet treats commonly associated with celebrations and everyday consumption, easily guessable and universally understood.",
+  "accept": true
+ },
+ "i361": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a physical barrier, and are common, unambiguous and family-friendly.",
+  "accept": true
+ },
+ "i362": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a soft object used for resting the head, and are commonly known and used in everyday life.",
+  "accept": true
+ },
+ "i363": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a place where plants are grown, and are commonly known and used in everyday life.",
+  "accept": true
+ },
+ "i364": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are everyday, correctly spelled, and point at the same concept. The word is not obscure or offensive.",
+  "accept": true
+ },
+ "i365": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to meat from cattle, commonly used in everyday cooking and cuisine.",
+  "accept": true
+ }
+}

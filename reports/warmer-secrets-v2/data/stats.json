@@ -1,0 +1,261 @@
+{
+ "items": 366,
+ "by_origin": {
+  "claude": 168,
+  "claude+qwen": 72,
+  "existing": 68,
+  "qwen": 58
+ },
+ "calibration": {
+  "claude": {
+   "rated": 68,
+   "accepted": 63,
+   "rate": 0.9265,
+   "rejected_existing": [
+    "coffee/chai",
+    "music/gaana",
+    "sunrise/subah",
+    "letter/khat",
+    "lightning/bijli"
+   ]
+  },
+  "qwen": {
+   "rated": 68,
+   "accepted": 67,
+   "rate": 0.9853,
+   "rejected_existing": [
+    "bridge/pul"
+   ]
+  }
+ },
+ "calibration_pass": true,
+ "kappa_all_items": {
+  "n": 366,
+  "kappa": 0.2479,
+  "agree": 321
+ },
+ "kappa_existing": {
+  "n": 68,
+  "kappa": -0.0251,
+  "agree": 62
+ },
+ "unparsed": {
+  "claude": 0,
+  "qwen": 0
+ },
+ "difficulty_range_existing": {
+  "en_profile.s10": [
+   0.5043,
+   0.7495
+  ],
+  "en_profile.s1000": [
+   0.2894,
+   0.4024
+  ],
+  "hi_profile.s10": [
+   0.6894,
+   0.9349
+  ],
+  "hi_profile.s1000": [
+   0.4844,
+   0.652
+  ]
+ },
+ "epoch1_days_before_epoch2": 189,
+ "candidates": 298,
+ "consensus_accepted": 249,
+ "consensus_rate": 0.8356,
+ "validator_survivors": 212,
+ "rejects_by_reason": {
+  "not_both_judges_accept": 49,
+  "hi_not_in_vocab": 3,
+  "difficulty_out_of_range": 27,
+  "en_not_in_vocab": 1,
+  "repeat_within_365d": 1,
+  "duplicate_word": 5,
+  "loanword_cap": 22
+ },
+ "rejects_detail": {
+  "not_both_judges_accept": [
+   "carpet/darpan",
+   "sky/sadak",
+   "ship/nauka",
+   "onion/lahsun",
+   "spoon/chamcha",
+   "sun/sun",
+   "television/tele",
+   "oil/tel",
+   "ear/kan",
+   "light/roshni",
+   "office/dukaan",
+   "bowl/katora",
+   "stairs/seedi",
+   "orange/santara",
+   "jewel/jewel",
+   "earrings/baaliya",
+   "beach/taapu",
+   "trunk/sandook",
+   "tiredness/thakan",
+   "settlement/basti",
+   "toothbrush/taaza",
+   "needle/suii",
+   "nail/nakhoon",
+   "toothpaste/kheer",
+   "bird/bhanja",
+   "head/sar",
+   "field/baal",
+   "fritter/pakora",
+   "stomach/pet",
+   "chest/seena",
+   "cloud/chinta",
+   "note/note",
+   "gram/besan",
+   "lie/jhooth",
+   "knife/churi",
+   "bone/haddi",
+   "wood/wood",
+   "dust/dust",
+   "glasses/chashma",
+   "wind/dhoop",
+   "bed/bedroom",
+   "van/van",
+   "twin/judwaa",
+   "table/mez",
+   "fork/chashma",
+   "cucumber/kaddu",
+   "yesterday/kal",
+   "sand/ret",
+   "beef/gosht"
+  ],
+  "hi_not_in_vocab": [
+   "scissors/scissors",
+   "biscuit/biscuit",
+   "violin/violin"
+  ],
+  "difficulty_out_of_range": [
+   "city/shehar",
+   "road/sadak",
+   "cloth/kapda",
+   "food/khana",
+   "ship/jahaaz",
+   "body/sharir",
+   "tomato/tamatar",
+   "story/kahani",
+   "desert/registan",
+   "boat/nauka",
+   "lentils/dal",
+   "passion/junoon",
+   "promise/vaada",
+   "hair/baal",
+   "eggplant/baingan",
+   "sari/saree",
+   "youth/jawaani",
+   "job/naukri",
+   "sadness/udaasi",
+   "path/raasta",
+   "waist/kamar",
+   "henna/mehandi",
+   "water/paani",
+   "land/zameen",
+   "rickshaw/rickshaw",
+   "okra/bhindi",
+   "wheat/gehoon"
+  ],
+  "en_not_in_vocab": [
+   "bedsheet/chadar"
+  ],
+  "repeat_within_365d": [
+   "sugarcane/ganna"
+  ],
+  "duplicate_word": [
+   "dark/andhera",
+   "plate/thali",
+   "medicine/dawai",
+   "sweets/mithai",
+   "wall/deewar"
+  ],
+  "loanword_cap": [
+   "piano/piano",
+   "pizza/pizza",
+   "chocolate/chocolate",
+   "station/station",
+   "pen/pen",
+   "wall/wall",
+   "shampoo/shampoo",
+   "metro/metro",
+   "football/football",
+   "sofa/sofa",
+   "toothpaste/toothpaste",
+   "hotel/hotel",
+   "laptop/laptop",
+   "bank/bank",
+   "bus/bus",
+   "khichdi/khichdi",
+   "computer/computer",
+   "snow/snow",
+   "cake/cake",
+   "airport/airport",
+   "ticket/ticket",
+   "paneer/paneer"
+  ]
+ },
+ "selected": 180,
+ "selected_loanwords": 24,
+ "selected_by_origin": {
+  "claude": 109,
+  "qwen": 21,
+  "claude+qwen": 50
+ },
+ "difficulty_existing": {
+  "en_profile.s10": {
+   "min": 0.5043,
+   "p50": 0.6284,
+   "max": 0.7495,
+   "mean": 0.6225
+  },
+  "en_profile.s1000": {
+   "min": 0.2894,
+   "p50": 0.3691,
+   "max": 0.4024,
+   "mean": 0.3679
+  },
+  "hi_profile.s10": {
+   "min": 0.6894,
+   "p50": 0.7667,
+   "max": 0.9349,
+   "mean": 0.7774
+  },
+  "hi_profile.s1000": {
+   "min": 0.4844,
+   "p50": 0.5814,
+   "max": 0.652,
+   "mean": 0.5787
+  }
+ },
+ "difficulty_selected": {
+  "en_profile.s10": {
+   "min": 0.5048,
+   "p50": 0.6278,
+   "max": 0.746,
+   "mean": 0.6281
+  },
+  "en_profile.s1000": {
+   "min": 0.3084,
+   "p50": 0.3737,
+   "max": 0.4012,
+   "mean": 0.3708
+  },
+  "hi_profile.s10": {
+   "min": 0.6923,
+   "p50": 0.7764,
+   "max": 0.9214,
+   "mean": 0.7823
+  },
+  "hi_profile.s1000": {
+   "min": 0.4924,
+   "p50": 0.5968,
+   "max": 0.6516,
+   "mean": 0.5891
+  }
+ }
+}
