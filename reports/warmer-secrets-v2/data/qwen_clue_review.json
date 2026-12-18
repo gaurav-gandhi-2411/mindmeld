@@ -1,0 +1,2882 @@
+{
+ "en|0": {
+  "secret": "red",
+  "clue": "Stop signs, ripe tomatoes, and every embarrassed cheek",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|1": {
+  "secret": "guitar",
+  "clue": "Six strings, a campfire, and one friend who knows four chords",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|2": {
+  "secret": "mind",
+  "clue": "The invisible room where every thought lives and wanders",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|3": {
+  "secret": "bed",
+  "clue": "Made every morning, unmade every night, missed all afternoon",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|4": {
+  "secret": "lake",
+  "clue": "Still water ringed by shore, perfect for a rowboat afternoon",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|5": {
+  "secret": "bangle",
+  "clue": "Round, bright, and it jingles with every wave of the wrist",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|6": {
+  "secret": "juice",
+  "clue": "What oranges give up when squeezed, poured at breakfast",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|7": {
+  "secret": "breath",
+  "clue": "Taken without thinking, held underwater, and it fogs up a mirror",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|8": {
+  "secret": "hope",
+  "clue": "The thing with feathers that keeps you going through bad days",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|9": {
+  "secret": "blue",
+  "clue": "Cloudless skies, deep oceans, and the mood of a sad song",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|10": {
+  "secret": "aunt",
+  "clue": "Your parent's sister, armed with cheek pinches and secret sweets",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|11": {
+  "secret": "pencil",
+  "clue": "Graphite in wood, sharpened down until it's a stub",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|12": {
+  "secret": "chickpeas",
+  "clue": "Soaked overnight; the heart of hummus and a spicy curry",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|13": {
+  "secret": "college",
+  "clue": "Lectures, hostels, and the years between school and a first job",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|14": {
+  "secret": "cumin",
+  "clue": "Tiny seeds that crackle in hot oil before the curry begins",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|15": {
+  "secret": "nose",
+  "clue": "Sits in the middle of your face and knows when dinner's ready",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|16": {
+  "secret": "chicken",
+  "clue": "Clucks in the yard, crosses roads for reasons nobody knows",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|17": {
+  "secret": "grandfather",
+  "clue": "Dad's dad, keeper of long stories and the TV remote",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|18": {
+  "secret": "pumpkin",
+  "clue": "Carved with a grin every October, then baked into pie",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|19": {
+  "secret": "painting",
+  "clue": "Oil or watercolor on canvas, hung where everyone can admire it",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|20": {
+  "secret": "platter",
+  "clue": "A wide serving dish carrying a feast from kitchen to table",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|21": {
+  "secret": "bag",
+  "clue": "Carries your stuff to school, the shop, and the airport",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|22": {
+  "secret": "camera",
+  "clue": "Says cheese before you do; holds a thousand smiles",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|23": {
+  "secret": "drama",
+  "clue": "Acts, a stage, a curtain call, and plenty of tears",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|24": {
+  "secret": "bicycle",
+  "clue": "Two wheels, two pedals, and a balance you never forget",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|25": {
+  "secret": "grandmother",
+  "clue": "Mom's mom: the one who insists you haven't eaten enough",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|26": {
+  "secret": "basket",
+  "clue": "Woven from wicker, it carries picnic lunches or laundry",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|27": {
+  "secret": "child",
+  "clue": "Asks 'why' forty times a day and outgrows shoes overnight",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|28": {
+  "secret": "vegetable",
+  "clue": "The greens on your plate that parents insist you finish",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|29": {
+  "secret": "pickle",
+  "clue": "Cucumber's tangy second life in a jar of brine",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|30": {
+  "secret": "tears",
+  "clue": "Salty drops that come with onions, sad films and joy",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|31": {
+  "secret": "health",
+  "clue": "Doctors guard it, gyms promise it, and it's worth more than riches",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|32": {
+  "secret": "book",
+  "clue": "Pages bound between covers; better than the film, usually",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|33": {
+  "secret": "white",
+  "clue": "Snow, milk, clouds, and a fresh page before the first word",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|34": {
+  "secret": "fridge",
+  "clue": "The cold cupboard you open hoping something new appeared",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|35": {
+  "secret": "yoga",
+  "clue": "Downward dog, deep breaths, and a mat on the floor at dawn",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|36": {
+  "secret": "toilet",
+  "clue": "Lid, seat, and a flush; every home has at least one",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|37": {
+  "secret": "teeth",
+  "clue": "Brushed twice daily, they chew, bite, and flash a smile",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|38": {
+  "secret": "hand",
+  "clue": "Five fingers, one palm, raised to wave or shake hello",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|39": {
+  "secret": "life",
+  "clue": "From first cry to last breath, the whole story in between",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|40": {
+  "secret": "gym",
+  "clue": "Weights, treadmills, and resolutions made every January",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|41": {
+  "secret": "room",
+  "clue": "Four walls, a door, and a little space to call your own",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|42": {
+  "secret": "evening",
+  "clue": "The hours between the office and bed, as the sky turns orange",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|43": {
+  "secret": "clove",
+  "clue": "A tiny dried flower bud that numbs a toothache",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|44": {
+  "secret": "sister",
+  "clue": "Shares your parents, borrows your clothes without asking",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|45": {
+  "secret": "knee",
+  "clue": "The joint that bends to sit and creaks when you climb stairs",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|46": {
+  "secret": "ice",
+  "clue": "Frozen water that clinks in your glass on a hot afternoon",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|47": {
+  "secret": "skirt",
+  "clue": "Hangs from the waist and twirls when you spin",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|48": {
+  "secret": "wife",
+  "clue": "The bride after the honeymoon, partner for good",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|49": {
+  "secret": "daughter",
+  "clue": "Your little girl, no matter how grown up she gets",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|50": {
+  "secret": "destiny",
+  "clue": "What was always meant to happen, written in the stars",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|51": {
+  "secret": "justice",
+  "clue": "Blindfolded, holding scales, and weighing every case fairly",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|52": {
+  "secret": "finger",
+  "clue": "Five on each hand, pointed, wagged, and crossed for luck",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|53": {
+  "secret": "trouble",
+  "clue": "What you're in when mum uses your full name",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|54": {
+  "secret": "dance",
+  "clue": "Feet move, music plays, and nobody's watching",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|55": {
+  "secret": "medicine",
+  "clue": "Bitter syrup or tiny tablets, taken twice daily after meals",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|56": {
+  "secret": "car",
+  "clue": "Four wheels, a steering wheel, and a fight over the front seat",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|57": {
+  "secret": "border",
+  "clue": "The line on a map where one country ends and another begins",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|58": {
+  "secret": "respect",
+  "clue": "Earned slowly, lost quickly, and owed to your elders",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|59": {
+  "secret": "balcony",
+  "clue": "A small ledge outside the flat for plants, tea, and the view",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|60": {
+  "secret": "mango",
+  "clue": "The king of summer fruit, sticky down to the elbow",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|61": {
+  "secret": "spinach",
+  "clue": "Popeye's secret strength, cooked down to a green puree",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|62": {
+  "secret": "joy",
+  "clue": "Pure delight, the feeling behind a child's laugh",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|63": {
+  "secret": "tamarind",
+  "clue": "Brown, sour pods that give chutney its pucker",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|64": {
+  "secret": "cricket",
+  "clue": "Bat, ball, and a match that can last five days",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|65": {
+  "secret": "scarf",
+  "clue": "Wound twice around the neck when winter winds bite",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|66": {
+  "secret": "carrot",
+  "clue": "Orange, crunchy, and supposedly great for your eyesight",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|67": {
+  "secret": "day",
+  "clue": "Sunrise to sunset; the sun's single shift",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|68": {
+  "secret": "toothbrush",
+  "clue": "Bristles and paste, morning and night, at the bathroom sink",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|69": {
+  "secret": "freedom",
+  "clue": "What a caged bird dreams of, and nations celebrate yearly",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|70": {
+  "secret": "roof",
+  "clue": "Above the top floor, it keeps the rain off everyone's heads",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|71": {
+  "secret": "lips",
+  "clue": "Puckered for a kiss and chapped every winter",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|72": {
+  "secret": "bread",
+  "clue": "Sliced, toasted, buttered; the baker's daily loaf",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|73": {
+  "secret": "radio",
+  "clue": "Frequencies, a dial, and voices crackling from far away",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|74": {
+  "secret": "fruit",
+  "clue": "Grows from a flower, ripe and sweet, nature's own dessert",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|75": {
+  "secret": "song",
+  "clue": "Verses, a chorus, and a tune stuck in your head all day",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|76": {
+  "secret": "mustard",
+  "clue": "Yellow condiment on hot dogs; its seeds pop in hot oil",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|77": {
+  "secret": "lemon",
+  "clue": "Sour yellow citrus, squeezed over fish or into a cold drink",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|78": {
+  "secret": "woman",
+  "clue": "An adult who once was a girl; she's half of humanity",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|79": {
+  "secret": "ginger",
+  "clue": "Knobbly root that warms tea and spices up a stir-fry",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|80": {
+  "secret": "mouth",
+  "clue": "Opens for food, words, and yawns; home of the tongue",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|81": {
+  "secret": "cardamom",
+  "clue": "Green pods that perfume chai and sweet rice pudding",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|82": {
+  "secret": "boy",
+  "clue": "A young lad, all scraped knees and endless energy",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|83": {
+  "secret": "today",
+  "clue": "Yesterday's tomorrow, happening right now",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|84": {
+  "secret": "coriander",
+  "clue": "Leafy herb sprinkled on dal; some say it tastes like soap",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|85": {
+  "secret": "fish",
+  "clue": "Gills, fins, scales; it swims and never blinks",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|86": {
+  "secret": "uncle",
+  "clue": "Parent's brother, quick with a bad joke at the wedding",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|87": {
+  "secret": "belt",
+  "clue": "Leather strap with a buckle, holding up your trousers",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|88": {
+  "secret": "work",
+  "clue": "What fills nine to five, Monday through Friday",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|89": {
+  "secret": "man",
+  "clue": "A grown-up boy, the one addressed as sir",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|90": {
+  "secret": "shoulder",
+  "clue": "Carries your bag, shrugs, and offers a place to cry on",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|91": {
+  "secret": "truck",
+  "clue": "Eighteen wheels hauling cargo on the long highway",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|92": {
+  "secret": "utensil",
+  "clue": "Spoon, fork, ladle; the kitchen's tools for eating and cooking",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|93": {
+  "secret": "hill",
+  "clue": "Smaller than a mountain, perfect for rolling down",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|94": {
+  "secret": "banana",
+  "clue": "Curved yellow fruit, a monkey's favorite, with a slippery peel",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|95": {
+  "secret": "rice",
+  "clue": "White grains steamed in a pot, beside every curry",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|96": {
+  "secret": "taxi",
+  "clue": "Yellow cab with a meter, hailed from the curb",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|97": {
+  "secret": "coat",
+  "clue": "Worn over everything else, buttoned up against the winter cold",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|98": {
+  "secret": "potato",
+  "clue": "Mashed, fried, or baked; it grows underground with many eyes",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|99": {
+  "secret": "bathroom",
+  "clue": "Tiles, a mirror, a towel, and a shower that sings back",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|100": {
+  "secret": "relief",
+  "clue": "The long exhale when the exam ends and the results are fine",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|101": {
+  "secret": "dessert",
+  "clue": "The sweet last course you always make room for",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|102": {
+  "secret": "time",
+  "clue": "It flies when you're having fun and heals all wounds",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|103": {
+  "secret": "pond",
+  "clue": "Small still water where ducks paddle and frogs croak",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|104": {
+  "secret": "neighborhood",
+  "clue": "The streets around your home where everyone knows your dog",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|105": {
+  "secret": "wardrobe",
+  "clue": "Doors open to hanging clothes, and maybe even Narnia",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|106": {
+  "secret": "husband",
+  "clue": "The groom after the honeymoon; still can't find his keys",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|107": {
+  "secret": "restaurant",
+  "clue": "A menu, a waiter, and a bill at the end of dinner",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|108": {
+  "secret": "gold",
+  "clue": "Shines in medals, bangles, and every pirate's chest",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|109": {
+  "secret": "soap",
+  "clue": "Slippery bar that turns to suds under running water",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|110": {
+  "secret": "star",
+  "clue": "Twinkles at night; also what you call a famous actor",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|111": {
+  "secret": "garlic",
+  "clue": "Pungent cloves that keep vampires and close conversations away",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|112": {
+  "secret": "niece",
+  "clue": "Your sibling's daughter, delighted when you visit with gifts",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|113": {
+  "secret": "candy",
+  "clue": "Sugar wrapped in colorful paper, sold at every corner shop",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|114": {
+  "secret": "pasta",
+  "clue": "Boiled noodles from Italy, twirled around a fork",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|115": {
+  "secret": "bottle",
+  "clue": "Glass or plastic, holds water, sometimes a message at sea",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|116": {
+  "secret": "eyes",
+  "clue": "Windows to the soul, blinking thousands of times a day",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|117": {
+  "secret": "heart",
+  "clue": "Beats about seventy times a minute and gets broken in love songs",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|118": {
+  "secret": "paper",
+  "clue": "Made from trees, folded into planes, written on in exams",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|119": {
+  "secret": "shop",
+  "clue": "Open sign on the door, shelves inside, a till at the counter",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|120": {
+  "secret": "silver",
+  "clue": "Second place, grandma's cutlery, the lining on every cloud",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|121": {
+  "secret": "mother",
+  "clue": "The first face you ever saw, and the first word for many",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|122": {
+  "secret": "pillow",
+  "clue": "Fluffed, flipped to the cool side, and hugged all night",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|123": {
+  "secret": "flour",
+  "clue": "Ground wheat that dusts the rolling pin before every roti",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|124": {
+  "secret": "chimney",
+  "clue": "Where the smoke escapes and Santa supposedly sneaks in",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|125": {
+  "secret": "thirst",
+  "clue": "The dry-mouthed need that only water truly fixes",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|126": {
+  "secret": "green",
+  "clue": "Grass, leaves, and the light that says go",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|127": {
+  "secret": "yellow",
+  "clue": "Sunflowers, school buses, and egg yolks",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|128": {
+  "secret": "pudding",
+  "clue": "Wobbly, creamy, served in a bowl at the end of dinner",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|129": {
+  "secret": "apple",
+  "clue": "Keeps the doctor away, and fell on Newton's head",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|130": {
+  "secret": "yogurt",
+  "clue": "Cultured milk, thick and tangy, cooling beside spicy food",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|131": {
+  "secret": "girl",
+  "clue": "A young lass, pigtails optional",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|132": {
+  "secret": "sunlight",
+  "clue": "Warms your face, dries the washing, wakes you through curtains",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|133": {
+  "secret": "question",
+  "clue": "Ends with a curly mark and waits for an answer",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|134": {
+  "secret": "cinnamon",
+  "clue": "Curled bark that smells of sweet rolls and winter baking",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|135": {
+  "secret": "radish",
+  "clue": "Crunchy, peppery root, red outside and white within",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|136": {
+  "secret": "slipper",
+  "clue": "Soft, backless footwear that hides under the bed",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|137": {
+  "secret": "neck",
+  "clue": "Holds up your head and wears the tie",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|138": {
+  "secret": "shoe",
+  "clue": "Laced, buckled, or slipped on, it comes in pairs",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|139": {
+  "secret": "father",
+  "clue": "The man who taught you to ride and claims to know everything",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|140": {
+  "secret": "sorrow",
+  "clue": "Deep sadness that lingers long after the goodbye",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|141": {
+  "secret": "son",
+  "clue": "A parent's boy, the junior in a family business",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|142": {
+  "secret": "nephew",
+  "clue": "Your sibling's boy, who thinks you're the cool relative",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|143": {
+  "secret": "onion",
+  "clue": "Layers upon layers, and it makes you cry when you chop",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|144": {
+  "secret": "phone",
+  "clue": "Rings, buzzes, and never leaves your pocket",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|145": {
+  "secret": "turban",
+  "clue": "Yards of cloth wound around the head, crowning a groom",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|146": {
+  "secret": "peace",
+  "clue": "When the guns go quiet and the dove flies free",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|147": {
+  "secret": "sugar",
+  "clue": "Sweet white crystals stirred into tea",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|148": {
+  "secret": "chair",
+  "clue": "Four legs, a back, and somewhere to sit at the table",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|149": {
+  "secret": "fear",
+  "clue": "What makes your heart race when the lights go out",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|150": {
+  "secret": "egg",
+  "clue": "Laid by a hen, cracked into a pan for breakfast",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|151": {
+  "secret": "love",
+  "clue": "Hearts, roses, and a feeling no poem fully captures",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|152": {
+  "secret": "soil",
+  "clue": "Dark earth where seeds sprout and worms live",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|153": {
+  "secret": "mosque",
+  "clue": "Domes, minarets, and the call to prayer five times a day",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|154": {
+  "secret": "peas",
+  "clue": "Small green spheres that roll off the plate and hide in pods",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|155": {
+  "secret": "field",
+  "clue": "Open land for crops, cows, or a game of football",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|156": {
+  "secret": "leaf",
+  "clue": "Turns orange in autumn and falls without a sound",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|157": {
+  "secret": "truth",
+  "clue": "What the witness swears to tell, the whole of it",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|158": {
+  "secret": "countryside",
+  "clue": "Rolling fields and quiet lanes far from the city's noise",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|159": {
+  "secret": "happiness",
+  "clue": "What everyone chases and money supposedly can't buy",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|160": {
+  "secret": "wok",
+  "clue": "Round-bottomed pan for a sizzling stir-fry",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|161": {
+  "secret": "brain",
+  "clue": "Three pounds of grey matter running the whole show",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|162": {
+  "secret": "turmeric",
+  "clue": "Golden spice that stains fingers and gives curry its colour",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|163": {
+  "secret": "door",
+  "clue": "Knock on it, slam it, or hold it open for others",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|164": {
+  "secret": "worry",
+  "clue": "Running the same bad scenario on loop at 3 AM",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|165": {
+  "secret": "meat",
+  "clue": "What a vegetarian skips at the barbecue",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|166": {
+  "secret": "shirt",
+  "clue": "Collar, buttons, and sleeves, tucked in for the office",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|167": {
+  "secret": "sound",
+  "clue": "Travels through air as vibrations; the ear's only job",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|168": {
+  "secret": "ring",
+  "clue": "A golden circle slipped on at a proposal",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|169": {
+  "secret": "broom",
+  "clue": "Bristles on a stick; sweeps floors or flies a witch",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|170": {
+  "secret": "buddy",
+  "clue": "Your pal, your mate, the one who has your back",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|171": {
+  "secret": "thumb",
+  "clue": "Raised for approval or a ride, and every phone's main typist",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|172": {
+  "secret": "melon",
+  "clue": "Big round fruit with a thick rind and sweet juicy flesh",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|173": {
+  "secret": "stone",
+  "clue": "Skipped across ponds and thrown in glass houses",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|174": {
+  "secret": "relatives",
+  "clue": "The aunts and cousins who show up for every wedding",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|175": {
+  "secret": "key",
+  "clue": "Jingles in your pocket and opens the front door",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|176": {
+  "secret": "salt",
+  "clue": "White crystals from the sea, shaken over chips",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|177": {
+  "secret": "pain",
+  "clue": "What a stubbed toe sends straight up to your brain",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|178": {
+  "secret": "shyness",
+  "clue": "Blushing cheeks and a quiet voice that hides from the crowd",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "en|179": {
+  "secret": "home",
+  "clue": "Where the heart is, and where you kick off your shoes",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|0": {
+  "secret": "lal",
+  "clue": "The colour of a bride's lehenga and a ripe tamatar",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|1": {
+  "secret": "guitar",
+  "clue": "Chanchal, restless, and impossible to read; the heart's inner voice",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|2": {
+  "secret": "mann",
+  "clue": "College canteen's favourite: four chords and a Bollywood song",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|3": {
+  "secret": "bistar",
+  "clue": "Sunday morning's stickiest trap, chaddar and all",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|4": {
+  "secret": "jheel",
+  "clue": "Dal in Srinagar, Naini in the hills; boats glide across it",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|5": {
+  "secret": "kangan",
+  "clue": "Glass circles on a bride's wrist that chime as she walks",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|6": {
+  "secret": "sharbat",
+  "clue": "Rooh Afza in a chilled glass after a long summer afternoon",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|7": {
+  "secret": "saans",
+  "clue": "Pranayam counts it; the doctor's stethoscope listens for it",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|8": {
+  "secret": "ummeed",
+  "clue": "Uparwale pe bharosa; the light at the end of a bad week",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|9": {
+  "secret": "nila",
+  "clue": "Colour of the open sky and the Indian cricket jersey",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|10": {
+  "secret": "chachi",
+  "clue": "Papa's younger brother's wife, ruler of the joint-family kitchen",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|11": {
+  "secret": "pencil",
+  "clue": "Nataraj or Apsara in every school bag, plus a sharpener",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|12": {
+  "secret": "chane",
+  "clue": "Bhature's partner, boiled and spiced on Delhi streets",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|13": {
+  "secret": "college",
+  "clue": "Canteen gossip, attendance shortage, and a fest every winter",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|14": {
+  "secret": "jeera",
+  "clue": "Tadka's first sizzle; also the hero of a summer drink",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|15": {
+  "secret": "naak",
+  "clue": "Kat gayi? Then family honour is gone; also where the nath sits",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|16": {
+  "secret": "murgi",
+  "clue": "Classroom punishment pose, and the bird behind every anda",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|17": {
+  "secret": "dada",
+  "clue": "Papa's papa, with a walking stick and a newspaper ritual",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|18": {
+  "secret": "kaddu",
+  "clue": "The sabzi every kid sulks at; halwa makes it forgivable",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|19": {
+  "secret": "chitra",
+  "clue": "Raja Ravi Varma's specialty; it hangs framed on the wall",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|20": {
+  "secret": "thaali",
+  "clue": "Round steel spread with little katoris; a full meal on one",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|21": {
+  "secret": "thaila",
+  "clue": "Mummy's cloth sabzi-mandi companion, folded into every purse",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|22": {
+  "secret": "camera",
+  "clue": "Shaadi photographer's best friend, flash and all",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|23": {
+  "secret": "natak",
+  "clue": "School annual day's star event: costumes, curtains, dialogues",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|24": {
+  "secret": "cycle",
+  "clue": "Two wheels and a bell; how every kid got to tuition",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|25": {
+  "secret": "dadi",
+  "clue": "Papa's ammi, whose ghee-laden parathas are legendary",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|26": {
+  "secret": "tokri",
+  "clue": "Woven bamboo carried on the head by the sabziwali",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|27": {
+  "secret": "bachcha",
+  "clue": "Chhota sa, shaitan sa; the one who gets everyone's attention",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|28": {
+  "secret": "sabzi",
+  "clue": "What's for lunch? Bhindi, gobhi, or aloo, it's still this",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|29": {
+  "secret": "achaar",
+  "clue": "Nani's sunlit jars of mango and oil",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|30": {
+  "secret": "aansoo",
+  "clue": "Fall at every bidaai, and every onion-chopping session",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|31": {
+  "secret": "sehat",
+  "clue": "Jaan hai toh jahaan hai; what morning walks protect",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|32": {
+  "secret": "kitaab",
+  "clue": "Bound pages, wrapped in brown cover every June",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|33": {
+  "secret": "safed",
+  "clue": "Colour of a kurta-pyjama, doodh, and the Taj Mahal",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|34": {
+  "secret": "fridge",
+  "clue": "Where Mummy saves leftover dal in ice cream boxes",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|35": {
+  "secret": "yoga",
+  "clue": "Surya namaskar on a mat, celebrated every 21st June",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|36": {
+  "secret": "toilet",
+  "clue": "Western or Indian style; the morning queue in a joint family",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|37": {
+  "secret": "daant",
+  "clue": "Colgate-ad smile shows them off; the dentist counts them",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|38": {
+  "secret": "haath",
+  "clue": "Joined for namaste, used for eating with roti",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|39": {
+  "secret": "zindagi",
+  "clue": "Bollywood says you only get it once: na milegi dobara",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|40": {
+  "secret": "gym",
+  "clue": "Protein shakes, mirror selfies, and January resolutions",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|41": {
+  "secret": "kamra",
+  "clue": "Four walls of your own, if your siblings allow it",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|42": {
+  "secret": "shaam",
+  "clue": "Chai, pakode, and the sky turning orange after office",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|43": {
+  "secret": "laung",
+  "clue": "Tiny dried bud for toothache, also tucked inside paan",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|44": {
+  "secret": "behen",
+  "clue": "Ties the rakhi and steals your best kurta",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|45": {
+  "secret": "ghutna",
+  "clue": "Dadaji's complaint every winter, the joint that creaks",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|46": {
+  "secret": "ice",
+  "clue": "Golas and nimbu-paani are nothing without it in May",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|47": {
+  "secret": "lehnga",
+  "clue": "Flared, heavily embroidered, worn by every bride with a dupatta",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|48": {
+  "secret": "patni",
+  "clue": "After seven pheras, she runs the house and the remote",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|49": {
+  "secret": "beti",
+  "clue": "Papa's pari, sent off with tears at the bidaai",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|50": {
+  "secret": "kismat",
+  "clue": "Written on your forehead, astrologers swear they can read it",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|51": {
+  "secret": "insaaf",
+  "clue": "What the hero demands in every courtroom movie climax",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|52": {
+  "secret": "ungli",
+  "clue": "Raised by a strict teacher, licked before turning pages",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|53": {
+  "secret": "takleef",
+  "clue": "Guests always insist you shouldn't have taken any for them",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|54": {
+  "secret": "naach",
+  "clue": "Baraat on the street, everyone shaking a leg to dhol",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|55": {
+  "secret": "dawa",
+  "clue": "Kadwi, but Mummy insists you swallow it after khana",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|56": {
+  "secret": "gaadi",
+  "clue": "Honks at every signal, gets a nimbu-mirchi on its bumper",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|57": {
+  "secret": "sarhad",
+  "clue": "The line between two countries, guarded by jawans in snow",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|58": {
+  "secret": "izzat",
+  "clue": "What the whole mohalla will talk about if you lose it",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|59": {
+  "secret": "balcony",
+  "clue": "Where aunties dry papad and watch the whole street",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|60": {
+  "secret": "aam",
+  "clue": "King of fruits; Alphonso, Langda, Dussehri fight for the crown",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|61": {
+  "secret": "palak",
+  "clue": "Green leaves that turn paneer into a famous dish",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|62": {
+  "secret": "anand",
+  "clue": "Pure bliss, and also the name of a Rajesh Khanna classic",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|63": {
+  "secret": "imli",
+  "clue": "Sour brown pods every schoolkid bought outside the gate",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|64": {
+  "secret": "cricket",
+  "clue": "Bat, ball, and a billion people glued to the TV",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|65": {
+  "secret": "dupatta",
+  "clue": "Draped over a salwar, pinned at the shoulder, flies on a scooter",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|66": {
+  "secret": "gajar",
+  "clue": "Grated slowly into winter's favourite halwa",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|67": {
+  "secret": "din",
+  "clue": "Starts with chai and ends with Hindi serial reruns",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|68": {
+  "secret": "toothbrush",
+  "clue": "Colgate on the bristles, twice a day, says the dentist",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|69": {
+  "secret": "azaadi",
+  "clue": "Fifteenth August celebrates it with kites and tricolour",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|70": {
+  "secret": "chhat",
+  "clue": "Where kites fly on Sankranti and pickles dry in the sun",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|71": {
+  "secret": "honth",
+  "clue": "Lali goes on them; they pout for every selfie",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|72": {
+  "secret": "roti",
+  "clue": "Round, puffed on the tawa, and counted at every meal",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|73": {
+  "secret": "radio",
+  "clue": "Vividh Bharati and cricket commentary crackled from it",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|74": {
+  "secret": "phal",
+  "clue": "Kela, seb, aam, and anaar from the thelewala's cart",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|75": {
+  "secret": "geet",
+  "clue": "Antakshari runs on them; Lata ji recorded thousands",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|76": {
+  "secret": "sarson",
+  "clue": "Punjab's yellow fields and the saag with makki roti",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|77": {
+  "secret": "nimboo",
+  "clue": "Hung with mirchi against nazar; squeezed into shikanji",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|78": {
+  "secret": "aurat",
+  "clue": "Mahila, nari; half of India, in a saree or a suit",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|79": {
+  "secret": "adrak",
+  "clue": "Grated into chai when the throat gets scratchy",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|80": {
+  "secret": "muh",
+  "clue": "Open it wide for the dentist, stuff it with paan",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|81": {
+  "secret": "elaichi",
+  "clue": "Green pod that makes chai and kheer smell royal",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|82": {
+  "secret": "ladka",
+  "clue": "Munda, chhokra; the one aunties keep finding rishtas for",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|83": {
+  "secret": "aaj",
+  "clue": "Kal kare so ... says Kabir; not kal, not parso",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|84": {
+  "secret": "dhania",
+  "clue": "Every sabziwala throws it in free with your shopping",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|85": {
+  "secret": "machli",
+  "clue": "Bengal's favourite, fried in mustard oil, swims in every river",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|86": {
+  "secret": "chacha",
+  "clue": "Papa's younger brother, the fun one at family weddings",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|87": {
+  "secret": "belt",
+  "clue": "Leather strap with a buckle, part of every school uniform",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|88": {
+  "secret": "kaam",
+  "clue": "What the boss piles on before every long weekend",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|89": {
+  "secret": "aadmi",
+  "clue": "Mard, purush; the gents' queue at the counter",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|90": {
+  "secret": "kandha",
+  "clue": "Where Papa carried you at the mela, and where you cry on",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|91": {
+  "secret": "truck",
+  "clue": "Horn OK Please on the back, highway dhabas at night",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|92": {
+  "secret": "bartan",
+  "clue": "Steel stacks clanging in the sink after a big dinner",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|93": {
+  "secret": "parbat",
+  "clue": "Taller than a tila, home to snow and pilgrims",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|94": {
+  "secret": "kela",
+  "clue": "Yellow, sold by the dozen, its peel tripped up many",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|95": {
+  "secret": "chawal",
+  "clue": "Basmati or sona masoori; with dal, it's pure comfort",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|96": {
+  "secret": "taxi",
+  "clue": "Black-and-yellow Premier Padmini, hailed on a Mumbai street",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|97": {
+  "secret": "coat",
+  "clue": "Worn over the kurta at a winter wedding, buttoned up",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|98": {
+  "secret": "aloo",
+  "clue": "Samosa's soul, paratha's filling, every sabzi's best friend",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|99": {
+  "secret": "bathroom",
+  "clue": "Sunday morning queue for the geyser in a joint family",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|100": {
+  "secret": "rahat",
+  "clue": "The sigh when the board results finally say pass",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|101": {
+  "secret": "mithai",
+  "clue": "Ladoo, barfi, jalebi: the box you carry to every visit",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|102": {
+  "secret": "samay",
+  "clue": "What's always short before exams and IST stretches freely",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|103": {
+  "secret": "talab",
+  "clue": "Village water body where buffaloes cool off in summer",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|104": {
+  "secret": "mohalla",
+  "clue": "Gully cricket, nosy aunties, and everyone knows your result",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|105": {
+  "secret": "almirah",
+  "clue": "Godrej steel, locked, holding Mummy's saris and jewellery",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|106": {
+  "secret": "pati",
+  "clue": "Her saathi after the pheras, who still can't find his keys",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|107": {
+  "secret": "restaurant",
+  "clue": "Family dinner out, ending in a fight over the bill",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|108": {
+  "secret": "gold",
+  "clue": "Heirloom jhumkas and the bride's heavy necklace set, all in this",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|109": {
+  "secret": "sabun",
+  "clue": "Lifebuoy, Lux, or Mysore sandal: a bar by every tap",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|110": {
+  "secret": "sitara",
+  "clue": "Twinkles in the night sky; also a film celeb",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|111": {
+  "secret": "lahsun",
+  "clue": "Paired with adrak as a paste, pungent cloves",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|112": {
+  "secret": "bhanji",
+  "clue": "Your sister's daughter, who calls you mausi or mama",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|113": {
+  "secret": "candy",
+  "clue": "Pulse, Kismi, or Mango Bite at the kirana counter",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|114": {
+  "secret": "pasta",
+  "clue": "The Italian dish Indian moms make with masala anyway",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|115": {
+  "secret": "bottle",
+  "clue": "Bisleri or steel, it goes in every school bag",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|116": {
+  "secret": "aankhein",
+  "clue": "Kajal lines them; Bollywood songs swim in them",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|117": {
+  "secret": "dil",
+  "clue": "Bollywood's busiest organ; it goes dhak dhak",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|118": {
+  "secret": "paper",
+  "clue": "Board exam question sheet, or the morning akhbaar",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|119": {
+  "secret": "dukaan",
+  "clue": "The kirana place where uncle gives toffees instead of change",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|120": {
+  "secret": "chandi",
+  "clue": "Anklets, a baby's first glass, all in this shiny metal",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|121": {
+  "secret": "maa",
+  "clue": "The first word, the first school, and the best dal on earth",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|122": {
+  "secret": "takiya",
+  "clue": "Fluffed at night and flung across the room in sibling fights",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|123": {
+  "secret": "aata",
+  "clue": "Kneaded into dough every morning for the day's rotis",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|124": {
+  "secret": "chimni",
+  "clue": "Hums above the gas stove, swallowing tadka smoke",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|125": {
+  "secret": "pyaas",
+  "clue": "What a glass of matke ka paani fixes in May",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|126": {
+  "secret": "hara",
+  "clue": "Colour of the bottom stripe of the tiranga, and fresh mirchi",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|127": {
+  "secret": "peela",
+  "clue": "Haldi's colour, and every mustard field in Punjab",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|128": {
+  "secret": "kheer",
+  "clue": "Rice, milk, and sugar slow-cooked for every festival",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|129": {
+  "secret": "seb",
+  "clue": "Kashmir and Shimla grow it; one a day keeps the doctor away",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|130": {
+  "secret": "dahi",
+  "clue": "Set overnight in a katori; Mummy feeds a spoon before exams",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|131": {
+  "secret": "ladki",
+  "clue": "Kudi, chhokri; pigtails and a school ribbon",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|132": {
+  "secret": "dhoop",
+  "clue": "Winter's luxury: sitting on the chhat with oranges in it",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|133": {
+  "secret": "sawaal",
+  "clue": "Kaun Banega Crorepati asks fifteen of them",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|134": {
+  "secret": "dalchini",
+  "clue": "Bark-like stick that goes into biryani's whole spices",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|135": {
+  "secret": "mooli",
+  "clue": "Stuffed into winter parathas; famously smelly afterwards",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|136": {
+  "secret": "chappal",
+  "clue": "Mummy's flying weapon of choice; Bata or Paragon",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|137": {
+  "secret": "gardan",
+  "clue": "What the boss grabs on deadline day; the mangalsutra rests here",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|138": {
+  "secret": "juta",
+  "clue": "Stolen by the bride's sisters at the wedding for a ransom",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|139": {
+  "secret": "pita",
+  "clue": "Papa, abba, baba; the man of the house",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|140": {
+  "secret": "gham",
+  "clue": "What heartbreak songs on old radios are full of",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|141": {
+  "secret": "beta",
+  "clue": "What every Indian aunty calls every child she meets",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|142": {
+  "secret": "bhanja",
+  "clue": "Your sister's son, who you spoil at every Raksha Bandhan",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|143": {
+  "secret": "pyaaz",
+  "clue": "Its price makes headlines and its peeling makes you cry",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|144": {
+  "secret": "mobile",
+  "clue": "Recharged monthly, never more than an arm's length away",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|145": {
+  "secret": "pagdi",
+  "clue": "Tied for the groom, and a symbol of family honour in Rajasthan",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|146": {
+  "secret": "sukoon",
+  "clue": "Chai in the balcony as the baarish starts",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|147": {
+  "secret": "cheeni",
+  "clue": "Two spoons in chai, and ants find it every time",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|148": {
+  "secret": "kursi",
+  "clue": "Four legs, and Papa's is the one facing the TV",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|149": {
+  "secret": "darr",
+  "clue": "Bhoot stories at night bring it; so did an SRK thriller",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|150": {
+  "secret": "ande",
+  "clue": "Sunday ho ya Monday, the ad says eat these daily",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|151": {
+  "secret": "pyaar",
+  "clue": "Bollywood's favourite subject, from Raj to Rahul",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|152": {
+  "secret": "mitti",
+  "clue": "First-rain smell rises from it; kulhads are made of it",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|153": {
+  "secret": "masjid",
+  "clue": "Domes and minarets where the azaan is called",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|154": {
+  "secret": "matar",
+  "clue": "Paneer's green partner, shelled from pods each winter",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|155": {
+  "secret": "maidan",
+  "clue": "Open ground where Sunday gully cricket matches happen",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|156": {
+  "secret": "patta",
+  "clue": "Peepal or neem, it falls in autumn; tea is one too",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|157": {
+  "secret": "sach",
+  "clue": "Satyamev Jayate says it always wins",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|158": {
+  "secret": "dehat",
+  "clue": "Far from the city: fields, tube-wells and bullock carts",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|159": {
+  "secret": "khushi",
+  "clue": "Kabhi this, kabhie gham: the happy half of the title",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|160": {
+  "secret": "kadhai",
+  "clue": "Deep iron vessel where pakode and jalebi bubble in oil",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|161": {
+  "secret": "dimag",
+  "clue": "Kharab ho gaya? Teachers say use it; it sits inside the head",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|162": {
+  "secret": "haldi",
+  "clue": "The pre-wedding ceremony that turns the groom yellow",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|163": {
+  "secret": "darwaza",
+  "clue": "Knocked on by every relative who drops in unannounced",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|164": {
+  "secret": "chinta",
+  "clue": "Mummy's speciality when you're five minutes late",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|165": {
+  "secret": "gosht",
+  "clue": "Rogan josh and nihari are built on it",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|166": {
+  "secret": "kurta",
+  "clue": "Worn with pyjama on Diwali; long, loose, collarless",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|167": {
+  "secret": "awaaz",
+  "clue": "What Lata ji's was famous for; turn it down, says Papa",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|168": {
+  "secret": "angoothi",
+  "clue": "Exchanged at the sagai, slipped onto the third finger",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|169": {
+  "secret": "jharu",
+  "clue": "Swept every morning, never after sunset, says Dadi",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|170": {
+  "secret": "yaar",
+  "clue": "What every Delhi friend calls you in every sentence",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|171": {
+  "secret": "angutha",
+  "clue": "Eklavya's gift to Dronacharya; also an ink signature",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|172": {
+  "secret": "kharbooze",
+  "clue": "Orange inside, netted outside, sold off carts in summer",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|173": {
+  "secret": "patthar",
+  "clue": "Thrown at mango trees by kids; hard hearts are made of it",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|174": {
+  "secret": "rishtedaar",
+  "clue": "They ask about your marks, salary, and wedding date",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|175": {
+  "secret": "chaabi",
+  "clue": "Dangles from Mummy's saree waist on a big ring",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|176": {
+  "secret": "namak",
+  "clue": "Gandhi marched to Dandi over it; also on every cut fruit",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|177": {
+  "secret": "dard",
+  "clue": "What a sad ghazal is full of; also a Disprin's target",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|178": {
+  "secret": "sharm",
+  "clue": "What makes a new bride lower her eyes",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ },
+ "hi-en|179": {
+  "secret": "ghar",
+  "clue": "Where Mummy waits up and the chai tastes best",
+  "points_to_secret": true,
+  "family_friendly": true,
+  "not_giveaway": true,
+  "ok": true
+ }
+}
