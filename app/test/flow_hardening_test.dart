@@ -110,12 +110,15 @@ void main() {
       await tester.pump();
       await pumpUntil(tester, () => find.text('Learn to play').evaluate().isNotEmpty, 'the onboarding puzzle');
       // The app does not wait for this write, so the test must, or the database closes under it.
-      await tester.runAsync(() async {
-        while (!(await AppPersistence.instance.exportAnalyticsBuffer())
-            .any((e) => e['event_name'] == AnalyticsEvent.onboardingStarted)) {
+      var started = false;
+      for (var i = 0; i < 200 && !started; i++) {
+        started = (await tester.runAsync(() async {
           await Future<void>.delayed(const Duration(milliseconds: 50));
-        }
-      });
+          final events = await AppPersistence.instance.exportAnalyticsBuffer();
+          return events.any((e) => e['event_name'] == AnalyticsEvent.onboardingStarted);
+        }))!;
+      }
+      expect(started, isTrue, reason: 'S1: onboarding_started must be recorded');
       expect(find.text('Welcome to Warmer'), findsNothing,
           reason: 'S1: the OLD static 4-page pager must never show on first run');
       expect(find.text('Learn to play'), findsOneWidget,
@@ -453,6 +456,9 @@ void main() {
       await tester.tap(find.text('Guess'));
       await tester.tap(find.text('Guess')); // rapid second tap
       await _awaitGuessHandled(tester);
+      // Proving that nothing more happens needs a fixed wait: a late second record must show up.
+      await tester.runAsync(() => Future<void>.delayed(const Duration(seconds: 1)));
+      await tester.pump();
 
       final state = await tester.runAsync(
         () => AppPersistence.instance.loadDayState('2026-06-12', 'en'),
