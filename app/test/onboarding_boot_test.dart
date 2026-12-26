@@ -23,6 +23,8 @@ import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'support/pump_until.dart';
+
 class _FakeExporter implements AnalyticsExporter {
   final List<(String, Map<String, dynamic>?)> events = [];
 
@@ -107,14 +109,7 @@ void main() {
         exporter: exporter,
       ));
       await tester.pump();
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 300));
-      });
-      await tester.pump();
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 300));
-      });
-      await tester.pump();
+      await pumpUntilLoaded(tester);
 
       expect(find.text('Learn to play'), findsNothing,
           reason: 'an existing user must never see the onboarding puzzle');
@@ -145,14 +140,7 @@ void main() {
         exporter: exporter,
       ));
       await tester.pump();
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 300));
-      });
-      await tester.pump();
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 300));
-      });
-      await tester.pump();
+      await pumpUntilLoaded(tester);
 
       expect(find.text('Learn to play'), findsOneWidget,
           reason: 'an interrupted onboarding must resume, never strand the player');
@@ -178,10 +166,7 @@ void main() {
       exporter: _FakeExporter(),
     ));
     Future<void> settle() async {
-      for (var i = 0; i < 3; i++) {
-        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
-        await tester.pump();
-      }
+      await pumpUntilLoaded(tester);
     }
 
     await settle();

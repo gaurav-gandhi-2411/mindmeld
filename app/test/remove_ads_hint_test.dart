@@ -100,10 +100,7 @@ class _PreloadedClient extends PayloadClient {
 // ---------------------------------------------------------------------------
 
 Future<void> _pumpUntilLoaded(WidgetTester tester) async {
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 200));
-  });
-  await tester.pump();
+  await pumpUntilLoaded(tester);
 }
 
 // ---------------------------------------------------------------------------

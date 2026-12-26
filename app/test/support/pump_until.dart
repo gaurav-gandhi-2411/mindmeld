@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Alternates real time (database writes) and fake time (the app's timers) until [done] holds.
@@ -14,4 +15,15 @@ Future<void> pumpUntil(WidgetTester tester, bool Function() done, String what) a
     await tester.pump(const Duration(milliseconds: 200));
   }
   fail('timed out waiting for $what');
+}
+
+/// Waits until the visible screen shows no loading spinner on two checks in a row. Hidden tabs are
+/// ignored: without Firebase the Friends tab spins forever.
+Future<void> pumpUntilLoaded(WidgetTester tester) {
+  var idle = 0;
+  return pumpUntil(tester, () {
+    final loading = find.byType(CircularProgressIndicator).evaluate().isNotEmpty;
+    idle = loading ? 0 : idle + 1;
+    return idle >= 2;
+  }, 'loading to finish');
 }

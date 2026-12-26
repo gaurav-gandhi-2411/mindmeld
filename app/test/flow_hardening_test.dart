@@ -50,10 +50,7 @@ Future<void> _awaitGuessHandled(WidgetTester tester) => pumpUntil(
 
 /// Pump the widget tree until the puzzle screen finishes its async _load().
 Future<void> _pumpUntilLoaded(WidgetTester tester) async {
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-  });
-  await tester.pump();
+  await pumpUntilLoaded(tester);
 }
 
 void main() {

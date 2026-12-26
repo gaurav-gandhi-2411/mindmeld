@@ -73,10 +73,7 @@ class _FixedClient extends PayloadClient {
 /// Pumps until the pending chain of real async work (sqflite I/O, the
 /// payload fetch, the resulting setState calls) has drained.
 Future<void> _settle(WidgetTester tester) async {
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 200));
-  });
-  await tester.pump();
+  await pumpUntilLoaded(tester);
 }
 
 /// Finds [text] rendered specifically inside an [AppBar].

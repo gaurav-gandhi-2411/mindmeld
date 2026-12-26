@@ -28,6 +28,8 @@ import 'package:mindmeld/stubs/rewarded_ad_stub.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'support/pump_until.dart';
+
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
@@ -109,10 +111,7 @@ Future<void> _pumpPuzzleScreen(
   );
 
   // Wait for async _load (SQLite + payload decode).
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-  });
-  await tester.pump();
+  await pumpUntilLoaded(tester);
 }
 
 // ---------------------------------------------------------------------------
@@ -257,10 +256,7 @@ void main() {
         warnIfMissed: false,
       );
       await tester.pump(Duration.zero);
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 100));
-      });
-      await tester.pump();
+      await pumpUntilLoaded(tester);
 
       // Reload day state from DB and confirm hint count did not increase.
       final loaded = await tester.runAsync(() async {

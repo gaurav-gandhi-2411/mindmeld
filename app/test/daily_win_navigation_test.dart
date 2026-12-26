@@ -86,10 +86,7 @@ class _FixedClient extends PayloadClient {
 /// flow_hardening_test.dart: sqflite_common_ffi does real OS-thread I/O that
 /// plain `tester.pump()` cannot flush on its own.
 Future<void> _settle(WidgetTester tester) async {
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 200));
-  });
-  await tester.pump();
+  await pumpUntilLoaded(tester);
 }
 
 /// Finds [text] rendered specifically inside an [AppBar] — used to
@@ -112,10 +109,15 @@ Finder _navDestination(String label) => find.descendant(
 /// Column is `_StatBox`'s own layout (private widget, so not addressable by
 /// type from a test file) containing exactly [value, label] as its two
 /// children — rather than a brittle assumption about text-widget ordering.
-void _expectStatValue(String label, String expectedValue) {
+bool _hasStatValue(String label, String value) {
+  if (find.text(label).evaluate().isEmpty) return false;
   final statBox =
       find.ancestor(of: find.text(label), matching: find.byType(Column)).first;
-  expect(find.descendant(of: statBox, matching: find.text(expectedValue)), findsOneWidget,
+  return find.descendant(of: statBox, matching: find.text(value)).evaluate().length == 1;
+}
+
+void _expectStatValue(String label, String expectedValue) {
+  expect(_hasStatValue(label, expectedValue), isTrue,
       reason: 'Stat "$label" must show "$expectedValue"');
 }
 
@@ -599,8 +601,8 @@ void main() {
           reason: 'sanity: the active win must route to the win screen');
 
       await tester.tap(_navDestination('Stats'));
-      await _settle(tester);
-      await _settle(tester);
+      // A refresh keeps the old numbers on screen, so there is no spinner to wait for.
+      await pumpUntil(tester, () => _hasStatValue('Played', '1'), 'the refreshed stats');
 
       _expectStatValue('Played', '1');
       _expectStatValue('Streak', '1');
@@ -633,8 +635,8 @@ void main() {
         await tester.pumpWidget(const MaterialApp(
           home: StatsScreen(lang: 'en', active: true),
         ));
-        await _settle(tester);
-        await _settle(tester);
+        // A refresh keeps the old numbers on screen, so there is no spinner to wait for.
+        await pumpUntil(tester, () => _hasStatValue('Played', '1'), 'the refreshed stats');
 
         _expectStatValue('Played', '1');
         _expectStatValue('Streak', '1');

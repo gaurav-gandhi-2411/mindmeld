@@ -116,10 +116,7 @@ class _PreloadedClient extends PayloadClient {
 /// Uses [tester.runAsync] to allow the SQLite FFI operations on OS threads,
 /// then pumps to flush any resulting [setState] calls.
 Future<void> _pumpUntilLoaded(WidgetTester tester) async {
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 200));
-  });
-  await tester.pump();
+  await pumpUntilLoaded(tester);
 }
 
 /// Build and pump the PuzzleScreen with a synthetic hint payload.

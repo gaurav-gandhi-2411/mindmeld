@@ -105,10 +105,7 @@ class _FailOnceThenSucceedClient extends PayloadClient {
 /// payload fetch, the resulting setState calls) has drained. Mirrors the
 /// `_settle` helper in daily_win_navigation_test.dart.
 Future<void> _settle(WidgetTester tester) async {
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 200));
-  });
-  await tester.pump();
+  await pumpUntilLoaded(tester);
 }
 
 void main() {
