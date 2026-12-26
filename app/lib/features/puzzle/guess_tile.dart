@@ -99,6 +99,38 @@ class HintTile extends StatelessWidget {
   }
 }
 
+/// "Best: #12 · Top 0.1%" line shown under the input while a puzzle is being played.
+class BestGuessRow extends StatelessWidget {
+  const BestGuessRow({super.key, required this.guess, required this.vocabSize});
+
+  final Guess guess;
+  final int vocabSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final labelStyle = Theme.of(context).textTheme.labelSmall;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: WarmerSpacing.lg, vertical: 2),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text('Best: ', style: labelStyle),
+          Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(
+              color: heatForBand(context, guess.band).base,
+              borderRadius: BorderRadius.circular(3),
+            ),
+          ),
+          const SizedBox(width: WarmerSpacing.xs),
+          Text('#${guess.rank} · ${topPercentLabel(guess.rank, vocabSize)}', style: labelStyle),
+        ],
+      ),
+    );
+  }
+}
+
 /// A single row in the guess history list.
 ///
 /// Visual identity: word on the left; rank + temperature pill on the right;
@@ -122,7 +154,6 @@ class GuessTile extends StatelessWidget {
     final heat = heatForBand(context, guess.band);
     final tokens = Theme.of(context).extension<WarmerTokens>() ?? WarmerTokens.light;
     final isWin = guess.band == TemperatureBand.win;
-    final simPct = ((guess.similarity + 1) / 2 * 100).toStringAsFixed(1);
 
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 3),
@@ -171,7 +202,7 @@ class GuessTile extends StatelessWidget {
           ),
           const SizedBox(width: WarmerSpacing.sm),
           Text(
-            '$simPct%',
+            '${closenessPercent(guess.rank, vocabSize)}%',
             style: Theme.of(context)
                 .textTheme
                 .labelSmall

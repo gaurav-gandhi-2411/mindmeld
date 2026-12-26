@@ -7,9 +7,7 @@ import 'package:mindmeld/social/social_service.dart';
 
 /// Deep-link join confirmation screen for `/join/{code}`.
 ///
-/// Shown after onboarding has already been handled by the app shell (so a
-/// first-time user sees onboard -> [JoinFlowScreen]; a returning user goes
-/// straight here). Previews the group name (silent anon sign-in happens
+/// The app shell shows this before anything else, onboarding included. Previews the group name (silent anon sign-in happens
 /// here — this IS the "first social action"), captures a display name if
 /// none is cached yet, then joins on confirm.
 class JoinFlowScreen extends StatefulWidget {
