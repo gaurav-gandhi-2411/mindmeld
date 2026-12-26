@@ -148,13 +148,17 @@ Future<NotificationService> _buildService({
   );
 }
 
-Widget _buildSettings(NotificationService service) {
+Widget _buildSettings(
+  NotificationService service, {
+  bool remindersEnabled = true,
+}) {
   return MaterialApp(
     home: SettingsScreen(
       currentLang: 'en',
       onLangChanged: (_) {},
       onReplayOnboarding: () {},
       notificationService: service,
+      remindersEnabled: remindersEnabled,
     ),
   );
 }
@@ -188,6 +192,19 @@ Future<void> _scrollToNotifToggle(WidgetTester tester) async {
 void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
+  });
+
+  testWidgets('reminder toggle is hidden while reminders are off', (tester) async {
+    // Tall enough that every row is built, so findsNothing is meaningful.
+    tester.view.physicalSize = const Size(800, 4000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_buildSettings(await _buildService(), remindersEnabled: false));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Privacy policy'), findsOneWidget);
+    expect(find.text('Daily puzzle reminder'), findsNothing);
+    expect(find.text('Notifications'), findsNothing);
   });
 
   testWidgets('shows "Off" when never asked', (tester) async {
