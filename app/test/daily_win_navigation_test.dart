@@ -31,6 +31,8 @@ import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'support/pump_until.dart';
+
 // ---------------------------------------------------------------------------
 // Shared helpers
 // ---------------------------------------------------------------------------
@@ -88,38 +90,6 @@ Future<void> _settle(WidgetTester tester) async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
   });
   await tester.pump();
-}
-
-/// Taps "Guess" and drives the win flow (including the 600ms win-flash
-/// delay in PuzzleScreen._submitGuess) to completion. Copied from
-/// pack_isolation_test.dart's `_tapGuessAndAwaitWin` — the winning path does
-/// real sqflite I/O BEFORE scheduling the fake-timer delay, so runAsync and
-/// pump(duration) must be interleaved.
-Future<void> _tapGuessAndAwaitWin(WidgetTester tester) async {
-  await tester.tap(find.text('Guess'));
-  await tester.pump();
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-  });
-  await tester.pump(const Duration(milliseconds: 700)); // fires the win-flash timer
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-  });
-  await tester.pump();
-}
-
-/// Keeps draining real async work and advancing fake time until [done] holds
-/// (at most ~2s of real time). The fixed 300ms waits above assume the sqflite
-/// write finishes in time; on a loaded CI runner it sometimes doesn't, so the
-/// win-flash timer is scheduled after the 700ms pump and onWin never fires
-/// (app-tests on PR #38, 2026-11-03: expected 1 onWin call, got 0).
-Future<void> _pumpUntil(WidgetTester tester, bool Function() done) async {
-  for (var i = 0; i < 20 && !done(); i++) {
-    await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 100));
-    });
-    await tester.pump(const Duration(milliseconds: 700));
-  }
 }
 
 /// Finds [text] rendered specifically inside an [AppBar] — used to
@@ -481,8 +451,9 @@ void main() {
         await _settle(tester);
 
         await tester.enterText(find.byType(TextField), 'ocean');
-        await _tapGuessAndAwaitWin(tester);
-        await _pumpUntil(tester, () => onWinCalls >= 1);
+        await tester.tap(find.text('Guess'));
+        await tester.pump();
+        await pumpUntil(tester, () => onWinCalls >= 1, 'onWin');
 
         expect(onWinCalls, equals(1), reason: 'an active win must call onWin exactly once');
 
@@ -620,8 +591,9 @@ void main() {
       // this is the exact live repro: win, then switch tabs within the
       // session, with no app restart in between.
       await tester.enterText(find.byType(TextField), 'ocean');
-      await _tapGuessAndAwaitWin(tester);
-      await _pumpUntil(tester, () => _appBarTitle('You got it!').evaluate().isNotEmpty);
+      await tester.tap(find.text('Guess'));
+      await tester.pump();
+      await pumpUntil(tester, () => _appBarTitle('You got it!').evaluate().isNotEmpty, 'the win screen');
 
       expect(_appBarTitle('You got it!'), findsOneWidget,
           reason: 'sanity: the active win must route to the win screen');

@@ -5,6 +5,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mindmeld/stubs/analytics_stub.dart';
 import 'package:mindmeld/core/memory_store.dart';
 import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/payload_client.dart';
@@ -15,6 +16,8 @@ import 'package:mindmeld/main.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+import 'support/pump_until.dart';
 
 // ---------------------------------------------------------------------------
 // Shared helpers
@@ -38,6 +41,12 @@ class _FixedClient extends PayloadClient {
   Future<PayloadResult> fetchOnboarding(String lang) =>
       Future.value(PayloadResult(payload: _payload, source: PayloadSource.bundledAsset));
 }
+
+/// Waits until a guess is saved and shown, which is when the app clears the field.
+Future<void> _awaitGuessHandled(WidgetTester tester) => pumpUntil(
+    tester,
+    () => tester.widget<TextField>(find.byType(TextField)).controller!.text.isEmpty,
+    'the guess to be handled');
 
 /// Pump the widget tree until the puzzle screen finishes its async _load().
 Future<void> _pumpUntilLoaded(WidgetTester tester) async {
@@ -102,15 +111,14 @@ void main() {
       // BEFORE any pump that expects that setState to have landed, unlike the
       // pre-wave version of this test (SharedPreferences-only, near-instant).
       await tester.pump();
+      await pumpUntil(tester, () => find.text('Learn to play').evaluate().isNotEmpty, 'the onboarding puzzle');
+      // The app does not wait for this write, so the test must, or the database closes under it.
       await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 300));
+        while (!(await AppPersistence.instance.exportAnalyticsBuffer())
+            .any((e) => e['event_name'] == AnalyticsEvent.onboardingStarted)) {
+          await Future<void>.delayed(const Duration(milliseconds: 50));
+        }
       });
-      await tester.pump();
-      // Settle the onboarding PuzzleScreen's own async _load() (fetchOnboarding).
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 300));
-      });
-      await tester.pump();
       expect(find.text('Welcome to Warmer'), findsNothing,
           reason: 'S1: the OLD static 4-page pager must never show on first run');
       expect(find.text('Learn to play'), findsOneWidget,
@@ -328,11 +336,7 @@ void main() {
 
       await tester.enterText(find.byType(TextField), 'water');
       await tester.tap(find.text('Guess'));
-      await tester.pump(const Duration(seconds: 2));
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 800));
-      });
-      await tester.pump();
+      await _awaitGuessHandled(tester);
 
       final state = await tester.runAsync(
         () => AppPersistence.instance.loadDayState('2026-06-12', 'en'),
@@ -451,11 +455,7 @@ void main() {
       await tester.enterText(find.byType(TextField), 'water');
       await tester.tap(find.text('Guess'));
       await tester.tap(find.text('Guess')); // rapid second tap
-      await tester.pump(const Duration(seconds: 2));
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 800));
-      });
-      await tester.pump();
+      await _awaitGuessHandled(tester);
 
       final state = await tester.runAsync(
         () => AppPersistence.instance.loadDayState('2026-06-12', 'en'),
@@ -504,11 +504,7 @@ void main() {
       // Submit 'WATER' in uppercase — should normalise to 'water' and be accepted.
       await tester.enterText(find.byType(TextField), 'WATER');
       await tester.tap(find.text('Guess'));
-      await tester.pump(const Duration(seconds: 2));
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 800));
-      });
-      await tester.pump();
+      await _awaitGuessHandled(tester);
 
       // 'WATER' should normalise to 'water' and be accepted as a valid guess.
       expect(find.text('Not in word list'), findsNothing,

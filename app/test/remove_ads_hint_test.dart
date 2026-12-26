@@ -23,6 +23,8 @@ import 'package:mindmeld/iap/entitlements.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'support/pump_until.dart';
+
 // ---------------------------------------------------------------------------
 // Fake IAP gateway
 // ---------------------------------------------------------------------------
@@ -167,10 +169,7 @@ void main() {
       );
 
       // Allow async continuation (saveDayState etc.) to complete.
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 500));
-      });
-      await tester.pump();
+      await pumpUntil(tester, () => find.byType(HintTile).evaluate().length == 1, 'hint 1 to be saved and shown');
 
       // Hint tile must appear.
       expect(
@@ -208,18 +207,12 @@ void main() {
       // Tap hint 1.
       await tester.tap(find.widgetWithText(OutlinedButton, 'Hint (2 left)'));
       await tester.pump();
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 500));
-      });
-      await tester.pump();
+      await pumpUntil(tester, () => find.byType(HintTile).evaluate().length == 1, 'hint 1 to be saved and shown');
 
       // Tap hint 2.
       await tester.tap(find.widgetWithText(OutlinedButton, 'Hint (1 left)'));
       await tester.pump();
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 500));
-      });
-      await tester.pump();
+      await pumpUntil(tester, () => find.byType(HintTile).evaluate().length == 2, 'hint 2 to be saved and shown');
 
       // No hints left — button shows "No hints left" and is disabled.
       expect(find.textContaining('No hints left'), findsOneWidget);
