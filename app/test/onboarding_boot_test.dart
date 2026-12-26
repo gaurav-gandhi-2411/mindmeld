@@ -9,6 +9,7 @@ library;
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mindmeld/analytics/firebase_exporter.dart';
 import 'package:mindmeld/core/models.dart';
@@ -163,4 +164,33 @@ void main() {
           reason: 'resuming must not mutate the stored state to done prematurely');
     },
   );
+
+  testWidgets('an invite link shows the invite first, then onboarding', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(WarmerApp(
+      overrides: AppOverrides(
+        fixedDate: '2026-06-12',
+        lang: 'en',
+        dbPath: dbPath,
+        joinCode: 'ABCDEF',
+        payloadClient: _FixedClient(dailyPayload, dailyPayload),
+      ),
+      exporter: _FakeExporter(),
+    ));
+    Future<void> settle() async {
+      for (var i = 0; i < 3; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+        await tester.pump();
+      }
+    }
+
+    await settle();
+    expect(find.text('Join group'), findsOneWidget);
+    expect(find.text('Learn to play'), findsNothing);
+
+    await tester.tap(find.byIcon(Icons.close));
+    await settle();
+    expect(find.text('Join group'), findsNothing);
+    expect(find.text('Learn to play'), findsOneWidget);
+  });
 }

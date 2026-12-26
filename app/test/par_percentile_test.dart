@@ -64,23 +64,4 @@ void main() {
     });
   });
 
-  group('percentile math', () {
-    double percentile(int rank, int n) => (1.0 - rank / n) * 100;
-
-    test('rank 1 in 55000 is ~100%', () {
-      expect(percentile(1, 55000), greaterThan(99.99));
-    });
-
-    test('rank 550 in 55000 is ~99%', () {
-      expect(percentile(550, 55000).toStringAsFixed(0), '99');
-    });
-
-    test('rank 27500 in 55000 is 50%', () {
-      expect(percentile(27500, 55000).toStringAsFixed(0), '50');
-    });
-
-    test('rank equals n gives 0%', () {
-      expect(percentile(55000, 55000), closeTo(0.0, 0.01));
-    });
-  });
 }

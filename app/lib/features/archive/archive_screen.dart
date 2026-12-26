@@ -4,10 +4,25 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/core/models.dart';
+import 'package:mindmeld/core/payload_client.dart';
 import 'package:mindmeld/core/persistence.dart';
 import 'package:mindmeld/features/packs/pack_selector_screen.dart';
 import 'package:mindmeld/features/packs/packs_entry_banner.dart';
 import 'package:mindmeld/features/puzzle/puzzle_screen.dart';
+
+/// Past puzzle dates to list, newest first: the first puzzle day up to the day before [now].
+///
+/// Days missing from [published] never had a puzzle and are left out. Null means the published
+/// list could not be read, so every date is kept rather than hiding playable ones.
+List<String> archiveDates(DateTime now, Set<String>? published) {
+  final start = DateTime.parse('${ArchiveScreen.startDate}T00:00:00Z');
+  return [
+    for (var d = DateTime.utc(now.year, now.month, now.day - 1);
+        !d.isBefore(start);
+        d = d.subtract(const Duration(days: 1)))
+      d.toIso8601String().substring(0, 10),
+  ].where((date) => published?.contains(date) ?? true).toList();
+}
 
 /// Archive screen — lists past daily puzzles for replay ("Practice" tab).
 ///
@@ -17,9 +32,12 @@ import 'package:mindmeld/features/puzzle/puzzle_screen.dart';
 /// `flow_hardening_test.dart`'s "S24: practice mode does not affect daily
 /// stats" for the proof this isolation holds.
 class ArchiveScreen extends StatefulWidget {
-  const ArchiveScreen({super.key, required this.lang, this.active = true});
+  const ArchiveScreen({super.key, required this.lang, this.active = true, this.payloadClient});
 
   final String lang;
+
+  /// Test override; defaults to the live [PayloadClient].
+  final PayloadClient? payloadClient;
 
   /// Whether this tab is the currently-selected destination in the app
   /// shell's `IndexedStack`.
@@ -47,6 +65,8 @@ class ArchiveScreen extends StatefulWidget {
 
 class _ArchiveScreenState extends State<ArchiveScreen> {
   Map<String, DayState?>? _solvedStates;
+  List<String> _dates = const [];
+  late final PayloadClient _client = widget.payloadClient ?? PayloadClient();
 
   @override
   void initState() {
@@ -72,43 +92,28 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
     }
   }
 
-  List<String> _availableDates() {
-    final start = DateTime.parse(ArchiveScreen.startDate);
-    final now = DateTime.now();
-    final yesterday = DateTime(
-      now.year,
-      now.month,
-      now.day,
-    ).subtract(const Duration(days: 1));
-
-    if (yesterday.isBefore(start)) return [];
-
-    final dates = <String>[];
-    var current = yesterday;
-    while (!current.isBefore(start)) {
-      dates.add(DateFormat('yyyy-MM-dd').format(current));
-      current = current.subtract(const Duration(days: 1));
-    }
-    return dates;
-  }
-
   /// Loads each date's saved [DayState] (if any) so the list can show a
   /// solved/gave-up/unplayed indicator per puzzle. Archive plays are saved
   /// via the same `saveDayState` day-state store as the daily puzzle
   /// (keyed by date), just never routed through `recordWin`/`recordLoss` —
   /// see [PuzzleScreen.isPractice].
   Future<void> _loadSolvedStates() async {
-    final dates = _availableDates();
+    final lang = widget.lang;
+    final dates = archiveDates(DateTime.now(), await _client.publishedDates(lang));
     // Parallel, not sequential — the date range only grows over the game's
     // lifetime, and awaiting one query at a time would make this screen's
     // load time scale linearly with how long the game has been live.
     final loaded = await Future.wait(
       dates.map(
-        (date) => AppPersistence.instance.loadDayState(date, widget.lang),
+        (date) => AppPersistence.instance.loadDayState(date, lang),
       ),
     );
-    if (!mounted) return;
-    setState(() => _solvedStates = Map.fromIterables(dates, loaded));
+    // A language switch while loading starts its own load; drop this one.
+    if (!mounted || lang != widget.lang) return;
+    setState(() {
+      _dates = dates;
+      _solvedStates = Map.fromIterables(dates, loaded);
+    });
   }
 
   Future<void> _playDate(BuildContext context, String date) async {
@@ -139,7 +144,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final dates = _availableDates();
+    final dates = _dates;
     final colorScheme = Theme.of(context).colorScheme;
     final tokens =
         Theme.of(context).extension<WarmerTokens>() ?? WarmerTokens.light;
@@ -149,7 +154,9 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
         children: [
           PacksEntryBanner(onTap: () => _openPacks(context)),
           Expanded(
-            child: dates.isEmpty
+            child: _solvedStates == null
+                ? const Center(child: CircularProgressIndicator())
+                : dates.isEmpty
                 ? Center(
                     child: Padding(
                       padding: const EdgeInsets.all(WarmerSpacing.xl),
@@ -171,8 +178,6 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                       ),
                     ),
                   )
-                : _solvedStates == null
-                ? const Center(child: CircularProgressIndicator())
                 : ListView.builder(
                     itemCount: dates.length,
                     itemBuilder: (ctx, i) {
