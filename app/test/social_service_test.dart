@@ -174,7 +174,7 @@ class _FakeSocialClient implements SocialClient {
 
   int deleteOwnProfileCalls = 0;
   int removeSelfFromGroupCalls = 0;
-  int deleteOwnResultsBestEffortCalls = 0;
+  bool failResultDeletion = false;
 
   @override
   Future<void> deleteOwnProfile(String uid) async {
@@ -189,12 +189,10 @@ class _FakeSocialClient implements SocialClient {
   }
 
   @override
-  Future<void> deleteOwnResultsBestEffort(String uid) async {
-    deleteOwnResultsBestEffortCalls++;
-    for (final byDate in results.values) {
-      for (final byUid in byDate.values) {
-        byUid.remove(uid);
-      }
+  Future<void> deleteOwnResults({required String groupId, required String uid}) async {
+    if (failResultDeletion) throw StateError('permission-denied');
+    for (final byUid in [...?results[groupId]?.values]) {
+      byUid.remove(uid);
     }
   }
 }
@@ -445,7 +443,7 @@ void main() {
       expect(users.containsKey('bob'), isTrue); // bob's own profile untouched
     });
 
-    test('best-effort result deletion removes only the deleting user\'s own rows', () async {
+    test('result deletion removes only the deleting user\'s own rows', () async {
       final fake = _FakeSocialClient(uidToAssign: 'alice');
       final service = SocialService(client: fake, firebaseInitializer: () async => true);
       final group = (await service.createGroup(groupName: 'Friends', displayName: 'Alice')).group!;
@@ -455,8 +453,29 @@ void main() {
 
       await service.deleteMyData();
 
-      expect(fake.deleteOwnResultsBestEffortCalls, 1);
       expect(fake.results[group.id]!['2026-07-06']!.containsKey('alice'), isFalse);
+    });
+
+    test('a refused result deletion is not reported as deleted, and can be retried', () async {
+      final fake = _FakeSocialClient(uidToAssign: 'alice')..failResultDeletion = true;
+      final service = SocialService(client: fake, firebaseInitializer: () async => true);
+      final group = (await service.createGroup(groupName: 'Friends', displayName: 'Alice')).group!;
+
+      expect((await service.deleteMyData()).isSuccess, isFalse);
+      expect(fake.groups[group.id]!['memberUids'], contains('alice'));
+      expect(fake.users.containsKey('alice'), isTrue);
+
+      fake.failResultDeletion = false;
+      expect((await service.deleteMyData()).isSuccess, isTrue);
+      expect(fake.users.containsKey('alice'), isFalse);
+    });
+
+    test('resultDates covers the first puzzle day to tomorrow, once each', () {
+      final dates = resultDates(DateTime(2026, 12, 31, 23, 30));
+      expect(dates.first, '2026-06-12');
+      expect(dates.last, '2027-01-01');
+      expect(dates.toSet().length, 204);
+      expect(dates.length, 204);
     });
   });
 }
