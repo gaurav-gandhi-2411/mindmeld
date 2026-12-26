@@ -223,6 +223,10 @@ throughout `known-limitations.md`).
 Walking `SocialService.deleteMyData()` (`app/lib/social/social_service.dart:583-614`) step
 by step against its own doc comment (`social_service.dart:546-565`):
 
+> **Correction, 2026-12-26:** step 1 below never worked. The rules deny that query with or without
+> an index, so "no new gap found" was wrong. Results are now deleted by path and any failure is
+> reported; see `docs/known-limitations.md` entry 12.
+
 1. **Best-effort: delete every past result doc.** `_client.deleteOwnResultsBestEffort(uid)`
    (`social_service.dart:593`) runs a `collectionGroup('results').where('uid', '==', uid)`
    query (`social_client.dart:357`) and deletes each match. Failures here are caught and
