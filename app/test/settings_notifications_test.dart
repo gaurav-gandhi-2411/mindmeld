@@ -149,16 +149,15 @@ Future<NotificationService> _buildService({
 }
 
 Widget _buildSettings(
-  NotificationService service, {
-  bool remindersEnabled = true,
-}) {
+  NotificationService service,
+) {
   return MaterialApp(
     home: SettingsScreen(
       currentLang: 'en',
       onLangChanged: (_) {},
       onReplayOnboarding: () {},
       notificationService: service,
-      remindersEnabled: remindersEnabled,
+      remindersEnabled: true,
     ),
   );
 }
@@ -199,7 +198,15 @@ void main() {
     tester.view.physicalSize = const Size(800, 4000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(_buildSettings(await _buildService(), remindersEnabled: false));
+    // No remindersEnabled argument: this covers the default players get.
+    await tester.pumpWidget(MaterialApp(
+      home: SettingsScreen(
+        currentLang: 'en',
+        onLangChanged: (_) {},
+        onReplayOnboarding: () {},
+        notificationService: await _buildService(),
+      ),
+    ));
     await tester.pumpAndSettle();
 
     expect(find.text('Privacy policy'), findsOneWidget);
