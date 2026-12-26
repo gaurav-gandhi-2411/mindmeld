@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:mindmeld/core/config.dart';
@@ -34,10 +36,10 @@ class PayloadResult {
       servedDate != requestedDate;
 }
 
-/// Maximum number of days [PayloadClient.fetch] steps back when the requested
-/// day's payload is definitively missing. 14 days covers a two-week generator
-/// outage while bounding the worst case to 14 quick 404 round-trips and
-/// keeping the substitute puzzle reasonably recent.
+/// Maximum number of days [PayloadClient.fetch] steps back one day at a time
+/// when the requested day's payload is definitively missing AND the published
+/// manifest could not name a substitute. Bounds that last resort to 14 quick
+/// 404 round-trips; gaps of any length are covered by the manifest lookup.
 const int kMaxPayloadLookbackDays = 14;
 
 /// Returns [date] (yyyy-MM-dd) shifted back by [days], using UTC date-only
@@ -109,8 +111,25 @@ class PayloadClient {
       if (!missing) rethrow;
     }
 
-    // 3. Day definitively missing on network and in assets: step back to the
-    // latest available puzzle (B2).
+    // 3. Day definitively missing on network and in assets: serve the latest
+    // puzzle published before it (B2). The manifest names it directly, so the
+    // length of the gap does not matter (2026-12-01..17 was 17 days).
+    final published = await publishedDates(lang);
+    final earlier = published?.where((d) => d.compareTo(date) < 0);
+    if (earlier != null && earlier.isNotEmpty) {
+      final latest = earlier.reduce((a, b) => a.compareTo(b) > 0 ? a : b);
+      try {
+        final (result, _) = await _fetchNetwork(lang, latest, date);
+        if (result != null) {
+          lastSource = result.source;
+          return result;
+        }
+      } catch (_) {
+        // Fall through to the day-by-day walk.
+      }
+    }
+
+    // 4. Manifest unavailable or stale: walk back day by day.
     for (var i = 1; i <= kMaxPayloadLookbackDays; i++) {
       final prev = shiftDateBack(date, i);
       var prevMissing = false;
@@ -136,6 +155,31 @@ class PayloadClient {
       'No puzzle available for $lang on $date '
       '(looked back $kMaxPayloadLookbackDays days)',
     );
+  }
+
+  /// Dates (yyyy-MM-dd) the published manifest lists for [lang], or null when
+  /// the manifest is unreachable, malformed, or has no entry for [lang].
+  /// Callers must treat null as "unknown", never as "nothing published": a
+  /// publish once dropped a whole language from the manifest while its files
+  /// stayed live (2026-07-25).
+  Future<Set<String>?> publishedDates(String lang) async {
+    try {
+      final response = await _http
+          .get(Uri.parse('$_baseUrl/manifest.json'))
+          .timeout(_timeout);
+      if (response.statusCode != 200) return null;
+      final root =
+          jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+      final langs = root['langs'] as Map<String, dynamic>;
+      final days =
+          (langs[lang] as Map<String, dynamic>)['days'] as List<dynamic>;
+      final dates = {
+        for (final d in days) (d as Map<String, dynamic>)['date'] as String,
+      };
+      return dates.isEmpty ? null : dates;
+    } catch (_) {
+      return null;
+    }
   }
 
   /// GETs the network payload for [date]. Returns a null result (with the

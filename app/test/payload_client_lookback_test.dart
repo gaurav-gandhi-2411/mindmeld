@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -25,10 +26,20 @@ class _EmptyAssetBundle extends AssetBundle {
 
 /// Builds a client whose network serves 200 only for [available] dates and
 /// 404 for everything else; records requested URLs in [requests].
-PayloadClient _client(Set<String> available, List<String> requests) {
+/// [manifest] is the body served for manifest.json (404 when null).
+PayloadClient _client(
+  Set<String> available,
+  List<String> requests, {
+  String? manifest,
+}) {
   final bytes = File('assets/payloads/en/2026-06-12.json.gz').readAsBytesSync();
   final mock = MockClient((req) async {
     requests.add(req.url.path);
+    if (req.url.path.endsWith('/manifest.json')) {
+      return manifest == null
+          ? http.Response('Not Found', 404)
+          : http.Response(manifest, 200);
+    }
     final date = req.url.pathSegments.last.replaceAll('.json.gz', '');
     return available.contains(date)
         ? http.Response.bytes(bytes, 200)
@@ -40,6 +51,18 @@ PayloadClient _client(Set<String> available, List<String> requests) {
     assetBundle: _EmptyAssetBundle(),
   );
 }
+
+/// Published-manifest JSON listing [dates] for [lang].
+String _manifest(List<String> dates, {String lang = 'en'}) => jsonEncode({
+  'v': 1,
+  'langs': {
+    lang: {
+      'days': [
+        for (final d in dates) {'date': d, 'file': '$lang/$d.json.gz'},
+      ],
+    },
+  },
+});
 
 void main() {
   group('shiftDateBack', () {
@@ -72,7 +95,8 @@ void main() {
       final reqs = <String>[];
       final r = await _client({'2099-05-05'}, reqs).fetch('en', '2099-05-10');
       expect(r.servedDate, '2099-05-05');
-      expect(reqs, hasLength(6));
+      // The day itself, the manifest (404 here), then five steps back.
+      expect(reqs, hasLength(7));
     });
 
     test('lookback crosses a year boundary', () async {
@@ -87,9 +111,46 @@ void main() {
         // 15 days back is outside the 14-day window.
         final c = _client({'2099-04-25'}, reqs);
         await expectLater(c.fetch('en', '2099-05-10'), throwsException);
-        expect(reqs, hasLength(1 + kMaxPayloadLookbackDays));
+        expect(reqs, hasLength(2 + kMaxPayloadLookbackDays));
       },
     );
+
+    test('manifest covers a gap longer than the day-by-day window', () async {
+      // The real outage: 2026-12-01..17 unpublished, 17 days after 11-30.
+      final reqs = <String>[];
+      final r = await _client(
+        {'2026-11-30', '2026-12-18'},
+        reqs,
+        manifest: _manifest(['2026-11-29', '2026-11-30', '2026-12-18']),
+      ).fetch('en', '2026-12-17');
+      expect(r.servedDate, '2026-11-30');
+      expect(r.isFallbackDate, isTrue);
+      expect(reqs, hasLength(3));
+    });
+
+    test('never serves a date after the requested one', () async {
+      final c = _client(
+        {'2099-06-01'},
+        [],
+        manifest: _manifest(['2099-06-01']),
+      );
+      await expectLater(c.fetch('en', '2099-05-10'), throwsException);
+    });
+
+    for (final (name, body) in [
+      ('malformed', '<html>'),
+      ('missing this language', _manifest(['2099-05-01'], lang: 'hi-en')),
+      ('stale (names a file that is gone)', _manifest(['2099-05-01'])),
+    ]) {
+      test('manifest $name: falls back to the day-by-day walk', () async {
+        final r = await _client(
+          {'2099-05-08'},
+          [],
+          manifest: body,
+        ).fetch('en', '2099-05-10');
+        expect(r.servedDate, '2099-05-08');
+      });
+    }
 
     test('network error does not step back', () async {
       final reqs = <String>[];
