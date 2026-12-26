@@ -236,7 +236,9 @@ class _LiveSocialClient implements SocialClient {
     final query = await _db
         .collection('groups')
         .where('memberUids', arrayContains: uid)
-        .get();
+        // Offline, a default get() answers from an empty cache, and "Delete my data" would then
+        // skip every group and still report success.
+        .get(const GetOptions(source: Source.server));
     return query.docs
         .map(_groupFromSnap)
         .whereType<SocialGroup>()

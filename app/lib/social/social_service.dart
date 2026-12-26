@@ -36,6 +36,11 @@ export 'package:mindmeld/social/name_sanitizer.dart' show NameRejectionReason, N
 
 const String _kDisplayNamePrefsKey = 'social_display_name';
 
+/// Written by notification_service.dart on opt-in and kept (as false) after opt-out. Its presence
+/// means a `users/{uid}` doc may hold reminder fields, even with no display name.
+const String _kReminderPrefsKey = 'notif_granted';
+const String _kReminderLangPrefsKey = 'notif_lang';
+
 /// Max length for a display name — MUST match firestore.rules'
 /// `isValidDisplayName()` bound (1-40 chars).
 const int kDisplayNameMaxLength = 40;
@@ -549,7 +554,7 @@ class SocialService {
   ///   1. For each group the player is in: their past results, then their membership. Results go
   ///      first because the membership is how a retry finds the group again.
   ///   2. The `users/{uid}` profile doc (display name, notification fields).
-  ///   3. The locally cached display name.
+  ///   3. The locally cached display name and reminder state.
   ///
   /// Returns [DeleteMyDataStatus.notSignedIn] when there is no local identity. Returns
   /// [DeleteMyDataStatus.offline] if any server step fails; every step can be repeated safely.
@@ -571,7 +576,10 @@ class SocialService {
   /// uid was recovered after a full fresh browser-process reload of a
   /// persisted profile) — so this can never orphan the original identity.
   Future<DeleteMyDataResult> deleteMyData() async {
-    if (!hasLocalIdentity && await cachedDisplayName() == null) {
+    final prefs = await SharedPreferences.getInstance();
+    if (!hasLocalIdentity &&
+        await cachedDisplayName() == null &&
+        !prefs.containsKey(_kReminderPrefsKey)) {
       return const DeleteMyDataResult(DeleteMyDataStatus.notSignedIn);
     }
     final uid = await ensureSignedIn();
@@ -591,8 +599,9 @@ class SocialService {
       return const DeleteMyDataResult(DeleteMyDataStatus.offline);
     }
 
-    final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_kDisplayNamePrefsKey);
+    await prefs.remove(_kReminderPrefsKey);
+    await prefs.remove(_kReminderLangPrefsKey);
     return const DeleteMyDataResult(DeleteMyDataStatus.success);
   }
 }

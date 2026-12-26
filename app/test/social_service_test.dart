@@ -470,6 +470,22 @@ void main() {
       expect(fake.users.containsKey('alice'), isFalse);
     });
 
+    test('a player who only turned on reminders still gets their server data deleted', () async {
+      for (final granted in [true, false]) {
+        SharedPreferences.setMockInitialValues({'notif_granted': granted, 'notif_lang': 'en'});
+        final fake = _FakeSocialClient(uidToAssign: 'alice');
+        final service = SocialService(client: fake, firebaseInitializer: () async => true);
+
+        expect((await service.deleteMyData()).status, DeleteMyDataStatus.success);
+        expect(fake.deleteOwnProfileCalls, 1);
+        final prefs = await SharedPreferences.getInstance();
+        expect(prefs.containsKey('notif_granted'), isFalse);
+        // Nothing is left, so a second tap says so.
+        final again = SocialService(client: _FakeSocialClient(), firebaseInitializer: () async => true);
+        expect((await again.deleteMyData()).status, DeleteMyDataStatus.notSignedIn);
+      }
+    });
+
     test('resultDates covers the first puzzle day to tomorrow, once each', () {
       final dates = resultDates(DateTime(2026, 12, 31, 23, 30));
       expect(dates.first, '2026-06-12');
