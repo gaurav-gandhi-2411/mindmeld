@@ -58,7 +58,8 @@ Members of a group see each other's display names and results. Your guesses are 
 Share invite links only with people you trust. The app shows someone with a link the group's name and
 size before they join. A person with technical skills could use the link to read more without joining:
 members' profiles (display name, which groups they are in, and any reminder details listed below) and
-the names and members of those other groups. Results are visible only to members.
+the names and members of those other groups. They could also join those other groups without an
+invite. Results are visible only to members, which would then include them.
 
 The app checks display names and group names for offensive
 words and impersonation, but the check can miss some.
@@ -66,7 +67,8 @@ words and impersonation, but the check can miss some.
 ## Reminders
 
 Warmer does not send reminders at the moment. If you turned them on earlier, Firebase may still hold
-your notification token, chosen language and time zone. "Delete my data" removes them.
+your notification token, chosen language and time zone. If you turned them off again, it may still
+hold your time zone and when you changed the setting. "Delete my data" removes all of these.
 
 ## Deleting your data
 
@@ -74,7 +76,7 @@ your notification token, chosen language and time zone. "Delete my data" removes
   memberships and your past results. Groups you created stay, with their name, join code and your
   anonymous user ID as creator, because other members may still use them. The anonymous user ID
   itself also stays. Email us if you want these removed too.
-- **If you used "Delete my data" in 2026:** a fault may have left past results in your groups. Email
+- **If you used "Delete my data" in 2026 or January 2027:** a fault may have left past results in your groups. Email
   us and we will remove them.
 - **Solo data:** clear the site's data in your browser. If you use Friends, use "Delete my data"
   first: clearing the browser also erases the ID the app needs to find your Friends data.
