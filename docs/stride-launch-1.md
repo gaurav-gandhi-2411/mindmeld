@@ -252,14 +252,8 @@ by step against its own doc comment (`social_service.dart:546-565`):
    collection-group query in step 1 still sees valid membership context before it's
    removed in step 2.
 
-**Confirm/deny complete:** the code path is complete and matches its documentation —
-server-side profile, membership, and (best-effort) result-history removal, plus local
-cache clearing, in a defensibly-correct order, with correctly differentiated
-success/failure semantics for the best-effort vs. must-succeed portions. The ONE gap is
-external to this code: entry 12's one-time production index, which is an infra/console
-step (cannot be fixed by a code or rules change), and is already tracked with an explicit
-manual-action owner. **No new gap found here** — this matches `docs/known-limitations.md`
-entry 12 exactly; not restating it as new.
+**Verdict, corrected 2026-12-26:** this pass called the path complete. It was not: step 1 always
+failed and the player was told the data was deleted. Fixed as described in the correction above.
 
 ---
 
@@ -274,7 +268,7 @@ entry 12 exactly; not restating it as new.
 | Denial of Service | No per-guess write exists (confirmed); result writes self-capped at 1/day/group; **new finding: unbounded group/code creation by a scripted anonymous client** (cost/clutter risk, not data risk) — mitigate via App Check enforcement (#11) once its manual prerequisite lands, not a new mechanism |
 | Elevation of Privilege | No privilege tiers exist in this product; default-deny closes the rest; no gap |
 | Rate/abuse surface | Launch-check's specific worry (guess-level rate limiting) is a non-issue — guesses never touch Firestore. Real residual is bounded group/code creation volume, tracked above |
-| Data-deletion path | Complete and correctly ordered; the one known gap (result-doc index) is already tracked in `known-limitations.md` #12, not new |
+| Data-deletion path | **Was broken:** past results were never deleted and the failure was hidden. Fixed 2026-12-26, see `known-limitations.md` #12 |
 
 **Net new item from this pass:** unbounded `groups/{groupId}` + `codes/{code}` document
 creation by a scripted anonymous-auth client has no Firestore-rules-level cap today. Low
