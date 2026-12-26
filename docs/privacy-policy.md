@@ -10,7 +10,7 @@ page says what happens to your data, in plain words.
 
 ## In short
 
-- **No analytics run today.** Warmer does not measure or record how you play.
+- **No analytics run today.** Nobody is sent a record of how you play.
 - **No ads and no purchases.** The web game has neither.
 - **Your solo games stay in your browser.** Guesses, streaks and stats are never uploaded.
 - **Friends is optional.** Only if you use it are a display name and your daily results stored
@@ -19,8 +19,8 @@ page says what happens to your data, in plain words.
 ## What stays on your device
 
 Your guesses, streaks, stats, pack progress and settings are saved in your browser's storage. Warmer
-also keeps a short local log of game events there (up to 500 entries). Nothing sends that log
-anywhere. Clearing the site's data in your browser deletes all of it.
+also keeps a short local log of game events there (up to 500 entries). Today that log stays on your
+device. Clearing the site's data in your browser deletes all of this.
 
 ## What other companies receive when the page loads
 
@@ -49,8 +49,10 @@ This starts only when you connect in the Friends tab. Warmer then stores, using 
 - the groups you create or join, and their names;
 - your daily result in those groups: win or loss, number of guesses, par, and language.
 
-Members of a group see each other's display names and results. Your guesses are never shared. Display
-names and group names pass an automatic check for offensive words and impersonation.
+Members of a group see each other's display names and results. Your guesses are never shared. Anyone
+with a group's invite link can also see its name and its members' display names without joining, so
+share links only with people you trust. The app checks display names and group names for offensive
+words and impersonation, but the check can miss some.
 
 ## Reminders
 
@@ -60,9 +62,13 @@ your notification token, chosen language and time zone. "Delete my data" removes
 ## Deleting your data
 
 - **Friends and reminder data:** Settings → "Delete my data" removes your profile, your group
-  memberships and your past results. If any past result is left behind, email us and we will delete
-  it.
-- **Solo data:** clear the site's data in your browser.
+  memberships and your past results. Groups you created stay, with their name, join code and your
+  anonymous user ID as creator, because other members may still use them. The anonymous user ID
+  itself also stays. Email us if you want these removed too.
+- **If you used "Delete my data" before 27 December 2026:** a fault left past results in your
+  groups. Email us and we will remove them.
+- **Solo data:** clear the site's data in your browser. If you use Friends, use "Delete my data"
+  first: clearing the browser also erases the ID the app needs to find your Friends data.
 
 Friends data is kept until you delete it or ask us to.
 
