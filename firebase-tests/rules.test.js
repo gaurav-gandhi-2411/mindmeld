@@ -22,6 +22,8 @@ const {
   setDoc,
   updateDoc,
   deleteDoc,
+  writeBatch,
+  collectionGroup,
   getDoc,
   getDocs,
   collection,
@@ -396,6 +398,14 @@ async function main() {
   });
   await check("a user CANNOT delete another member's result doc", async () => {
     await assertFails(deleteDoc(doc(bob, `groups/g1/days/${today}/results/alice`)));
+  });
+  await check('delete-my-data: a batch over many dates works, including dates with no result', async () => {
+    const batch = writeBatch(bob);
+    for (const d of ['2026-06-12', '2026-06-13', today]) batch.delete(doc(bob, `groups/g1/days/${d}/results/bob`));
+    await assertSucceeds(batch.commit());
+  });
+  await check('a collection-group query over results is denied, so the app must delete by path', async () => {
+    await assertFails(getDocs(query(collectionGroup(bob, 'results'), where('uid', '==', 'bob'))));
   });
   await check('the group itself still cannot be deleted (only self-removal from memberUids is allowed)', async () => {
     await assertFails(deleteDoc(doc(alice, 'groups/g1')));

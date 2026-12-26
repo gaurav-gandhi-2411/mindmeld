@@ -545,24 +545,14 @@ class SocialService {
 
   /// "Delete my data": removes the player's server-side social identity.
   ///
-  /// Concretely deletes/removes, in this order (order matters — see
-  /// [SocialClient.deleteOwnResultsBestEffort]'s doc comment):
-  ///   1. Every past result doc (score + displayName) this uid wrote, across
-  ///      every group/day, on a BEST-EFFORT basis (a collection-group query
-  ///      that may need a one-time production index — failures here are
-  ///      logged and non-fatal, never block steps 2-4).
-  ///   2. This uid's own entry in every group's `memberUids` (leave every
-  ///      group).
-  ///   3. The `users/{uid}` profile doc itself (displayName, notification
-  ///      subscription state, etc).
-  ///   4. The locally-cached display name (SharedPreferences).
+  /// Deletes, in this order:
+  ///   1. For each group the player is in: their past results, then their membership. Results go
+  ///      first because the membership is how a retry finds the group again.
+  ///   2. The `users/{uid}` profile doc (display name, notification fields).
+  ///   3. The locally cached display name.
   ///
-  /// Returns [DeleteMyDataStatus.notSignedIn] as a no-op when there is no
-  /// local identity at all — nothing to delete. Returns
-  /// [DeleteMyDataStatus.offline] if the CORE deletion (steps 2-4) fails;
-  /// step 1 failing alone still counts as [DeleteMyDataStatus.success]
-  /// since it's explicitly best-effort (see docs/privacy-policy.md for what
-  /// this does and doesn't cover).
+  /// Returns [DeleteMyDataStatus.notSignedIn] when there is no local identity. Returns
+  /// [DeleteMyDataStatus.offline] if any server step fails; every step can be repeated safely.
   ///
   /// Root-caused live 2026-07-11: this used to gate on [hasLocalIdentity]
   /// alone, which is false on every fresh page load until Firebase is
@@ -590,16 +580,9 @@ class SocialService {
     }
 
     try {
-      await _client.deleteOwnResultsBestEffort(uid).timeout(_kSocialOpTimeout);
-    } catch (e) {
-      // Best-effort by design -- log and continue to the steps that matter
-      // most (profile + membership deletion below).
-      debugPrint('SocialService: deleteOwnResultsBestEffort failed (non-fatal): $e');
-    }
-
-    try {
       final groups = await _client.myGroups(uid).timeout(_kSocialOpTimeout);
       for (final group in groups) {
+        await _client.deleteOwnResults(groupId: group.id, uid: uid).timeout(_kSocialOpTimeout);
         await _client.removeSelfFromGroup(groupId: group.id, uid: uid).timeout(_kSocialOpTimeout);
       }
       await _client.deleteOwnProfile(uid).timeout(_kSocialOpTimeout);
