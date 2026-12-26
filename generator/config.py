@@ -113,7 +113,8 @@ START_DATE = date(2026, 6, 12)
 # (secrets_{lang}.txt / clues-{lang}.txt), indexed from START_DATE; every date before
 # EPOCH2_START keeps exactly that mapping, so already-published payloads never change.
 # From EPOCH2_START the schedule reads secrets_{lang}_v2.txt / clues-{lang}-v2.txt
-# (180 MODEL-GENERATED pairs, LLM-consensus selected, not human-curated -- see
+# (180 MODEL-GENERATED pairs judged by Claude with a permissive qwen2.5:7b second check,
+# not human-curated -- see
 # evals/secrets_v2/README.md), indexed from EPOCH2_START. Epoch 2 cycles after 180 days
 # (EPOCH2_START + 180 = 2027-06-16), which would repeat a secret within 365 days: add an
 # epoch 3 before that date.
