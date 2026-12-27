@@ -305,7 +305,7 @@ button before this fix still has old results in their former groups; those need 
 ### 13. Published privacy page still needs updating
 
 `docs/privacy-policy.md` has the real contact address. The page players open, `privacy.html` in
-mindmeld-payloads, is generated from it and must be republished whenever this file changes.
+mindmeld-payloads, is a separate copy and must be republished whenever this file changes.
 
 ## Performance
 

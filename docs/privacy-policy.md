@@ -1,6 +1,6 @@
 # Warmer Privacy Policy
 
-**Last updated:** 2026-12-26
+**Last updated:** 2026-12-27
 
 <!-- Published copy: privacy.html in gaurav-gandhi-2411/mindmeld-payloads (linked from
 Settings). Change both together. -->
@@ -43,8 +43,8 @@ Each has its own privacy policy: [Vercel](https://vercel.com/legal/privacy-polic
 ## If you play with friends
 
 This starts when you connect in the Friends tab or open a friend's invite link. Opening a link
-creates the anonymous user ID; the rest is stored only if you join or create a group. Warmer stores,
-using Google Firebase:
+creates the anonymous user ID. Your display name is stored when you try to join or create a group, and
+the rest once that succeeds. Warmer stores, using Google Firebase:
 
 - an anonymous user ID, not linked to your name, email or phone number;
 - the display name you choose;
@@ -55,11 +55,8 @@ using Google Firebase:
 
 Members of a group see each other's display names and results. Your guesses are never shared.
 
-Share invite links only with people you trust. The app shows someone with a link the group's name and
-size before they join. A person with technical skills could use the link to read more without joining:
-members' profiles (display name, which groups they are in, and any reminder details listed below) and
-the names and members of those other groups. They could also join those other groups without an
-invite. Results are visible only to members, which would then include them.
+Share invite links only with people you trust: a link can let someone see information about the
+group and its members, and join it.
 
 The app checks display names and group names for offensive
 words and impersonation, but the check can miss some.
