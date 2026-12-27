@@ -180,4 +180,25 @@ void main() {
       expect(reqs, hasLength(1));
     });
   });
+
+  test('days marked archive: false are left out of the archive only', () async {
+    final manifest = jsonEncode({
+      'v': 1,
+      'langs': {
+        'en': {
+          'days': [
+            {'date': '2026-11-01'},
+            {'date': '2026-11-02', 'archive': false},
+            {'date': '2026-11-03', 'archive': true},
+          ],
+        },
+      },
+    });
+    final client = _client({}, [], manifest: manifest);
+    expect(await client.publishedDates('en', forArchive: true), {
+      '2026-11-01',
+      '2026-11-03',
+    });
+    expect(await client.publishedDates('en'), hasLength(3));
+  });
 }
