@@ -222,8 +222,8 @@ def _build_payload_core(
     for rank_minus1, idx in enumerate(order):
         ranks[idx] = rank_minus1 + 1
 
-    # The app shows similarity as a percentage. Only the answer may show 100%: its translation
-    # ("rice" for "chawal") is the ranking vector itself, and would show 100% without winning.
+    # Only the answer may carry full similarity: its translation
+    # ("rice" for "chawal") is the ranking vector itself, and would tie with it.
     if answer_vec is not None:
         sims = np.minimum(sims, 0.99)
         sims[secret_idx] = 1.0
