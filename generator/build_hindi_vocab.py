@@ -7,8 +7,8 @@ Build vocab/hindi_frequency.tsv: everyday and frequent Hindi words, in Hinglish 
 
 Sources: vocab/hindi_everyday.tsv (by topic, with typed spellings), then wordfreq's Hindi list, top
 HINDI_TOP_N by frequency. Output rows are word<TAB>devanagari, in that order. The model embeds the
-Devanagari; players see and
-type the Hinglish form. The file is committed so that builds do not depend on the wordfreq version.
+Devanagari; players see and type the Hinglish form. The file is committed so that builds do not
+depend on the wordfreq version.
 
 Left out:
   - anything not plain Hindi script, or one letter long;
@@ -19,6 +19,7 @@ Left out:
 """
 
 import re
+import unicodedata
 
 from config import VOCAB_DIR
 from normalize import normalize
@@ -81,9 +82,13 @@ def build_rows(
     seen_keys = {same_word_key(w) for w in curated}
     taken = set(_filter_en_for_hien(load_en_profanity()))
     rows: list[tuple[str, str]] = []
+    seen_devanagari: set[str] = set()
     for word, deva in candidates:
         if deva in blocked_words or deva.startswith(blocked_prefixes):
             continue
+        spelled = unicodedata.normalize("NFC", deva)
+        if spelled in seen_devanagari:
+            continue  # the everyday list already has this word under its usual spelling
         if word is None or len(word) < 2 or word in taken:
             continue
         fold = normalize(word)
@@ -92,6 +97,7 @@ def build_rows(
             continue
         taken.add(word)
         seen_keys.add(key)
+        seen_devanagari.add(spelled)
         rows.append((word, deva))
     return rows
 

@@ -63,6 +63,12 @@ def test_animal_and_object_words_are_allowed_but_slurs_are_not() -> None:
     assert {"kutta", "kutte", "ullu", "suar"} <= {normalize(w) for w in load_hindi_frequency()}
 
 
+def test_a_hindi_word_is_listed_once_under_its_everyday_spelling() -> None:
+    assert build_rows(["सूरज"], [("suraj", "सूरज")]) == [("suraj", "सूरज")]
+    words = load_hindi_frequency().values()
+    assert len(set(words)) == len(words)
+
+
 def test_committed_list_is_clean() -> None:
     words = load_hindi_frequency()
     assert len(words) > 4000
@@ -76,7 +82,7 @@ def test_committed_list_is_clean() -> None:
 def test_frequent_words_are_guessable_and_embedded_from_devanagari() -> None:
     vocab = load_hien_vocab()
     embedded = dict(zip(vocab, apply_devanagari_patch(vocab), strict=True))
-    assert embedded["sooraj"] == "सूरज"
+    assert embedded["suraj"] == "सूरज"
     assert embedded["zindagi"] == "zindagi"  # curated words keep their tuned spelling
 
 
