@@ -27,6 +27,8 @@ import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'support/pump_until.dart';
+
 const String _kDate = '2099-03-01';
 
 class _FakeExporter implements AnalyticsExporter {
@@ -97,34 +99,25 @@ Future<void> _pumpPuzzleScreen(
       home: PuzzleScreen(
         lang: 'en',
         date: _kDate,
-        onWin: () {},
-        onLoss: () {},
+        onWin: () => _finished = true,
+        onLoss: () => _finished = true,
         payloadClient: _PreloadedClient(payload),
         exporter: exporter,
       ),
     ),
   );
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-  });
-  await tester.pump();
+  await pumpUntil(tester, () => find.byType(TextField).evaluate().isNotEmpty, 'the puzzle to load');
 }
 
-Future<void> _drainRealAndFakeAsync(WidgetTester tester,
-    {int rounds = 6, int roundMs = 150}) async {
-  for (var i = 0; i < rounds; i++) {
-    await tester.runAsync(() async {
-      await Future<void>.delayed(Duration(milliseconds: roundMs));
-    });
-    await tester.pump(Duration(milliseconds: roundMs));
-  }
-}
+/// Set when PuzzleScreen reports a win or loss, its last step after every write and timer.
+bool _finished = false;
 
 Future<void> _submitGuessAndAwaitOutcome(WidgetTester tester, String word) async {
+  _finished = false;
   await tester.enterText(find.byType(TextField), word);
   await tester.tap(find.text('Guess'));
   await tester.pump();
-  await _drainRealAndFakeAsync(tester);
+  await pumpUntil(tester, () => _finished, 'the puzzle to finish');
 }
 
 void main() {
