@@ -168,6 +168,15 @@ void main() {
       final show = await shouldShowNotificationOptInCard(
         service: _buildService(),
         isWeb: false,
+        enabled: true,
+      );
+      expect(show, isFalse);
+    });
+
+    test('false by default: no reminder is offered while none can be sent', () async {
+      final show = await shouldShowNotificationOptInCard(
+        service: _buildService(permission: NotifPermission.notDetermined),
+        isWeb: true,
       );
       expect(show, isFalse);
     });
@@ -176,6 +185,7 @@ void main() {
       final show = await shouldShowNotificationOptInCard(
         service: _buildService(permission: NotifPermission.notDetermined),
         isWeb: true,
+        enabled: true,
       );
       expect(show, isTrue);
     });
@@ -200,7 +210,7 @@ void main() {
         vapidKey: 'real-vapid-key',
       );
 
-      final show = await shouldShowNotificationOptInCard(service: service, isWeb: true);
+      final show = await shouldShowNotificationOptInCard(service: service, isWeb: true, enabled: true);
       expect(show, isFalse);
     });
 
@@ -215,7 +225,7 @@ void main() {
         vapidKey: 'real-vapid-key',
       );
 
-      final show = await shouldShowNotificationOptInCard(service: service, isWeb: true);
+      final show = await shouldShowNotificationOptInCard(service: service, isWeb: true, enabled: true);
       expect(show, isFalse);
     });
 
@@ -224,6 +234,7 @@ void main() {
       final show = await shouldShowNotificationOptInCard(
         service: _buildService(),
         isWeb: true,
+        enabled: true,
       );
       expect(show, isFalse);
     });
@@ -272,7 +283,7 @@ void main() {
       expect(prefs.getBool('notif_win_card_dismissed'), isTrue);
 
       // Dismissal must suppress future shows (never nag).
-      final show = await shouldShowNotificationOptInCard(service: _buildService(), isWeb: true);
+      final show = await shouldShowNotificationOptInCard(service: _buildService(), isWeb: true, enabled: true);
       expect(show, isFalse);
     });
 

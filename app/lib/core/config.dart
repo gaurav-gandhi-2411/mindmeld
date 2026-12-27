@@ -38,6 +38,13 @@ class AppConfig {
   static const bool analyticsEnabled =
       bool.fromEnvironment('ANALYTICS_ENABLED') ? true : monetized;
 
+  /// Whether the app offers daily reminders (win-screen card and Settings
+  /// toggle). Off because nothing sends them: the sender's credentials were
+  /// for a deleted Firebase project. Turn on only once delivery works
+  /// (docs/spec-phase-c.md section 6).
+  static const bool remindersEnabled =
+      bool.fromEnvironment('REMINDERS_ENABLED');
+
   // ---------------------------------------------------------------------------
   // Effective flags — web guards
   //

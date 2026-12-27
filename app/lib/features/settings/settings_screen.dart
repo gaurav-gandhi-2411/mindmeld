@@ -59,6 +59,7 @@ class SettingsScreen extends StatefulWidget {
     /// Optional social service override for tests (used by the "Delete my
     /// data" action). When null [buildSocialService] is used.
     this.socialService,
+    this.remindersEnabled = AppConfig.remindersEnabled,
   });
 
   final String currentLang;
@@ -73,6 +74,9 @@ class SettingsScreen extends StatefulWidget {
 
   /// Optional social service override; package-private for test injection.
   final SocialService? socialService;
+
+  /// Whether to show the daily-reminder toggle.
+  final bool remindersEnabled;
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -531,21 +535,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // (native push out of scope, see spec-phase6b.md); the toggle
           // itself renders cross-platform since [NotificationService]
           // degrades gracefully everywhere.
-          const Divider(),
-          const ListTile(
-            title: Text('Notifications'),
-            dense: true,
-            enabled: false,
-          ),
-          SwitchListTile(
-            title: const Text('Daily puzzle reminder'),
-            subtitle: Text(
-              _notifStatusText(_notifPermission == NotifPermission.granted &&
-                  _notifSubscribedLocally),
+          if (widget.remindersEnabled) ...[
+            const Divider(),
+            const ListTile(
+              title: Text('Notifications'),
+              dense: true,
+              enabled: false,
             ),
-            value: _notifPermission == NotifPermission.granted && _notifSubscribedLocally,
-            onChanged: _notifBusy ? null : _setNotifEnabled,
-          ),
+            SwitchListTile(
+              title: const Text('Daily puzzle reminder'),
+              subtitle: Text(
+                _notifStatusText(_notifPermission == NotifPermission.granted &&
+                    _notifSubscribedLocally),
+              ),
+              value: _notifPermission == NotifPermission.granted && _notifSubscribedLocally,
+              onChanged: _notifBusy ? null : _setNotifEnabled,
+            ),
+          ],
         ],
       ),
     );
