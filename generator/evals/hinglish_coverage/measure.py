@@ -51,12 +51,14 @@ def read_list(name: str) -> dict[str, list[list[str]]]:
     return sections
 
 
-def measure(payload: dict) -> dict:
+def measure(
+    payload: dict, words: str = "everyday_words.tsv", variants: str = "spelling_variants.tsv"
+) -> dict:
     """Score one payload against both lists."""
     hindi_words = [w for w, _ in parse_hinglish_file()] + list(load_hindi_frequency())
     hinglish = {form for w in hindi_words for form in (w, normalize(w))}
     result: dict = {"date": payload["date"], "words": {}, "variants": {}}
-    for section, rows in read_list("everyday_words.tsv").items():
+    for section, rows in read_list(words).items():
         hits = {r[0]: [s for s in r[0].split("|") if lookup(s, payload)] for r in rows}
         accepted = {k: v for k, v in hits.items() if v}
         result["words"][section] = {
@@ -67,7 +69,7 @@ def measure(payload: dict) -> dict:
             ),
             "missing": [k for k, v in hits.items() if not v],
         }
-    for section, rows in read_list("spelling_variants.tsv").items():
+    for section, rows in read_list(variants).items():
         same, accepted_variants, failures = 0, 0, []
         for standard, variant, kind in rows:
             a, b = lookup(standard, payload), lookup(variant, payload)
@@ -89,8 +91,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("payload", type=Path)
     parser.add_argument("--json", type=Path)
+    parser.add_argument("--heldout", action="store_true", help="score the held-out lists, totals only")
     args = parser.parse_args()
-    result = measure(json.loads(gzip.decompress(args.payload.read_bytes())))
+    if args.heldout and args.json:
+        parser.error("--json lists individual misses, which must stay unseen for held-out lists")
+    lists = ("heldout_words.tsv", "heldout_variants.tsv") if args.heldout else ()
+    result = measure(json.loads(gzip.decompress(args.payload.read_bytes())), *lists)
     for section, r in result["words"].items():
         only_en = len(r["accepted_only_as_english"])
         print(f"words {section}: {r['accepted']}/{r['n']} accepted, {only_en} only as English")

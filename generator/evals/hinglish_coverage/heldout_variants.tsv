@@ -1,0 +1,154 @@
+# Held-out list, written 2026-12-27 by a separate Claude agent that could not see the vocabulary or
+# the earlier lists; not human-reviewed. Score with measure.py --heldout, which prints totals only.
+# Do not look at individual misses or tune against them: that would end its use as evidence.
+# SECTION heldout
+pani	paani	a/aa
+naam	nam	aa/a
+barish	baarish	a/aa
+raasta	rasta	aa/a
+kahani	kahaani	a/aa
+dukaan	dukan	aa/a
+makaan	makan	aa/a
+kitaab	kitab	aa/a
+jawab	jawaab	a/aa
+sawal	sawaal	a/aa
+pyaar	pyar	aa/a
+dimag	dimaag	a/aa
+aasman	asman	aa/a
+aadmi	admi	aa/a
+bazaar	bazar	aa/a
+kisan	kisaan	a/aa
+gaadi	gadi	aa/a
+haathi	hathi	aa/a
+taala	tala	aa/a
+chaand	chand	aa/a
+badal	baadal	a/aa
+saal	sal	aa/a
+gulab	gulaab	a/aa
+aankh	ankh	aa/a
+haath	hath	aa/a
+mahan	mahaan	a/aa
+kagaz	kaagaz	a/aa
+aaram	aram	aa/a
+awaaz	awaz	aa/a
+daal	dal	aa/a
+samaan	saman	aa/a
+taaza	taza	aa/a
+daant	dant	aa/a
+intezaar	intezar	aa/a
+bahar	baahar	a/aa
+mehman	mehmaan	a/aa
+paanch	panch	aa/a
+chandi	chaandi	a/aa
+gyan	gyaan	a/aa
+tamatar	tamaatar	a/aa
+theek	thik	ee/i
+meetha	mitha	ee/i
+gareeb	garib	ee/i
+zameen	zamin	ee/i
+cheeni	chini	ee/i
+kameez	kamiz	ee/i
+tareeka	tarika	ee/i
+neela	nila	ee/i
+jeevan	jivan	ee/i
+pareeksha	pariksha	ee/i
+seekhna	sikhna	ee/i
+bheed	bhid	ee/i
+deewar	diwar	ee/i
+teekha	tikha	ee/i
+kareeb	karib	ee/i
+mahina	maheena	i/ee
+pasina	paseena	i/ee
+cheez	chiz	ee/i
+dheere	dhire	ee/i
+neend	nind	ee/i
+phool	phul	oo/u
+dhoop	dhup	oo/u
+bhookh	bhukh	oo/u
+doodh	dudh	oo/u
+jhooth	jhuth	oo/u
+khoon	khun	oo/u
+kanoon	kanun	oo/u
+khubsurat	khoobsurat	u/oo
+aloo	aalu	a/aa and oo/u
+joota	juta	oo/u
+chooha	chuha	oo/u
+suraj	sooraj	u/oo
+zaroor	zarur	oo/u
+hawa	hava	w/v
+wapas	vapas	w/v
+vishwas	vishvas	w/v
+wajah	vajah	w/v
+savera	sawera	v/w
+jawan	javan	w/v
+savdhan	sawdhan	v/w
+zindagi	jindagi	z/j
+sabzi	sabji	z/j
+zaroorat	jarurat	z/j and oo/u
+roz	roj	z/j
+namaz	namaj	z/j
+zamana	jamana	z/j
+mez	mej	z/j
+zyada	jyada	z/j
+phenkna	fenkna	ph/f
+phal	fal	ph/f
+accha	acha	cch/ch
+bahut	bohot	a/o and u/o
+kuch	kuchh	ch/chh
+chhota	chota	chh/ch
+chhutti	chutti	chh/ch
+pathar	patthar	th/tth
+machhar	machar	chh/ch
+baccha	bachcha	cch/chch
+poochna	puchna	oo/u
+machli	machhli	ch/chh
+chammach	chamach	doubled/single consonant
+chappal	chapal	doubled/single consonant
+gussa	gusa	doubled/single consonant
+hissa	hisa	doubled/single consonant
+mitti	miti	doubled/single consonant
+kachcha	kaccha	chch/cch
+makkhi	makhi	doubled/single consonant
+umeed	ummeed	single/doubled consonant
+chatni	chutney	a/u and i/ey
+mohalla	muhalla	o/u
+behen	bahen	e/a before h
+mehnat	mahnat	e/a before h
+mehnga	mahanga	e/a before h and inserted a
+shehar	shahar	e/a before h
+kaise	kese	ai/e
+gaay	gai	aay/ai
+chai	chay	ai/ay
+kehna	kahna	e/a before h
+rehna	rahna	e/a before h
+pehla	pahla	e/a before h
+subah	subha	ah/ha
+jagah	jagha	ah/ha
+tarah	tarha	ah/ha
+mehndi	mehendi	inserted e
+dopahar	dopeher	a/e around h
+mohabbat	muhabbat	o/u
+bahut	bahot	u/o
+sadak	sarak	d/r
+pahad	pahar	d/r
+ghoda	ghora	d/r
+ladka	larka	d/r
+kapda	kapra	d/r
+thoda	thora	d/r
+chashma	chasma	sh/s
+dushman	dusman	sh/s
+mushkil	muskil	sh/s
+khushi	khusi	sh/s
+garam	garm	inserted a
+dharam	dharm	inserted a
+umar	umr	inserted a
+barf	baraf	inserted a
+fikar	fikr	inserted a
+nahi	nahin	final nasal n
+yahan	yaha	final nasal n
+kyun	kyu	final nasal n
+gaon	gaun	o/u
+waqt	wakt	q/k
+kismat	qismat	k/q
+keemat	kimat	ee/i
+khayal	khyal	dropped a
