@@ -29,6 +29,8 @@ import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'support/pump_until.dart';
+
 // ---------------------------------------------------------------------------
 // Fakes
 // ---------------------------------------------------------------------------
@@ -122,38 +124,30 @@ DailyPayload _buildOnboardingPayload({int maxGuesses = kOnboardingMaxGuesses}) {
 }
 
 // ---------------------------------------------------------------------------
-// Pump helpers (mirror pack_isolation_test.dart / puzzle_completed_analytics_test.dart)
+// Pump helpers
 // ---------------------------------------------------------------------------
 
-Future<void> _settle(WidgetTester tester) async {
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 250));
-  });
-  await tester.pump();
-}
+Future<void> _settle(WidgetTester tester) =>
+    pumpUntil(tester, () => find.byType(TextField).evaluate().isNotEmpty, 'the puzzle to load');
 
 Future<void> _submitAndSettle(WidgetTester tester, String word) async {
   await tester.enterText(find.byType(TextField), word);
   await tester.tap(find.text('Guess'));
   await tester.pump();
-  await _settle(tester);
+  // The field is cleared once the guess is saved and shown.
+  await pumpUntil(
+      tester,
+      () => tester.widget<TextField>(find.byType(TextField)).controller!.text.isEmpty,
+      '"$word" to be handled');
 }
 
-/// Submits [word] (expected to win) and drains both the real I/O and the
-/// 600ms win-flash fake timer, then drains the async graduation-view fetch
-/// that follows `widget.onWin()` in OnboardingFlow.
+/// Submits [word] (expected to win) and waits for OnboardingFlow's graduation view.
 Future<void> _submitWinAndSettle(WidgetTester tester, String word) async {
   await tester.enterText(find.byType(TextField), word);
   await tester.tap(find.text('Guess'));
   await tester.pump();
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-  });
-  await tester.pump(const Duration(milliseconds: 700));
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-  });
-  await tester.pump();
+  await pumpUntil(
+      tester, () => find.text("You've got it!").evaluate().isNotEmpty, 'the graduation view');
 }
 
 void main() {
@@ -351,10 +345,7 @@ void main() {
 
       await tester.tap(find.text("Skip to today's puzzle"));
       await tester.pump();
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 200));
-      });
-      await tester.pump();
+      await pumpUntil(tester, () => doneCalled, 'the skip to finish');
 
       expect(exporter.has(AnalyticsEvent.onboardingSkipped), isTrue);
       expect(exporter.propsFor(AnalyticsEvent.onboardingSkipped)?['lang'], equals('en'));
@@ -410,10 +401,7 @@ void main() {
 
         await tester.tap(find.text("Play today's puzzle"));
         await tester.pump();
-        await tester.runAsync(() async {
-          await Future<void>.delayed(const Duration(milliseconds: 200));
-        });
-        await tester.pump();
+        await pumpUntil(tester, () => doneCalled, 'the daily handoff');
 
         expect(exporter.has(AnalyticsEvent.graduatedToDaily), isTrue);
         expect(exporter.propsFor(AnalyticsEvent.graduatedToDaily)?['from'], equals('win'));
@@ -430,6 +418,7 @@ void main() {
         (tester) async {
       final payload = _buildOnboardingPayload(maxGuesses: 1);
       final exporter = _FakeExporter();
+      var doneCalled = false;
 
       await tester.pumpWidget(MaterialApp(
         home: OnboardingFlow(
@@ -437,7 +426,7 @@ void main() {
           today: '2026-06-12',
           payloadClient: _OnboardingPreloadedClient(payload),
           exporter: exporter,
-          onDone: () {},
+          onDone: () => doneCalled = true,
         ),
       ));
       await _settle(tester);
@@ -446,23 +435,14 @@ void main() {
       await tester.enterText(find.byType(TextField), 'faraway');
       await tester.tap(find.text('Guess'));
       await tester.pump();
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 300));
-      });
-      await tester.pump(const Duration(milliseconds: 500));
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 300));
-      });
-      await tester.pump();
+      final gentle = find.textContaining('no stress, now you know how it works');
+      await pumpUntil(tester, () => gentle.evaluate().isNotEmpty, 'the gentle graduation view');
 
-      expect(find.textContaining('no stress, now you know how it works'), findsOneWidget);
+      expect(gentle, findsOneWidget);
 
       await tester.tap(find.text("Play today's puzzle"));
       await tester.pump();
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 200));
-      });
-      await tester.pump();
+      await pumpUntil(tester, () => doneCalled, 'the daily handoff');
 
       expect(exporter.has(AnalyticsEvent.graduatedToDaily), isTrue);
       expect(exporter.propsFor(AnalyticsEvent.graduatedToDaily)?['from'], equals('loss'));

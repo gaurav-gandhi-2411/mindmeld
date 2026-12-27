@@ -764,48 +764,9 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
 
   Widget _buildProgressRow(DailyPayload payload, DayState state, BuildContext context) {
     if (state.guesses.isEmpty) return const SizedBox.shrink();
-
-    final bestGuess =
-        state.guesses.reduce((a, b) => a.rank < b.rank ? a : b);
-    final percentile = ((1.0 - bestGuess.rank / payload.n) * 100);
-    final pctStr = percentile >= 99.0
-        ? percentile.toStringAsFixed(1)
-        : percentile.toStringAsFixed(0);
-
-    // Par scoring
-    String parStr = '';
-    final par = payload.parGuesses;
-    if (par != null) {
-      final effective = state.guesses.length + state.hintsUsed;
-      final delta = effective - par;
-      if (delta < 0) {
-        parStr = ' · Par $delta 🎯';
-      } else if (delta == 0) {
-        parStr = ' · Par 🎯';
-      } else {
-        parStr = ' · Par +$delta';
-      }
-    }
-
-    final labelStyle = Theme.of(context).textTheme.labelSmall;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: WarmerSpacing.lg, vertical: 2),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text('Best: ', style: labelStyle),
-          Container(
-            width: 10,
-            height: 10,
-            decoration: BoxDecoration(
-              color: heatForBand(context, bestGuess.band).base,
-              borderRadius: BorderRadius.circular(3),
-            ),
-          ),
-          const SizedBox(width: WarmerSpacing.xs),
-          Text('#${bestGuess.rank} · Top $pctStr%$parStr', style: labelStyle),
-        ],
-      ),
+    return BestGuessRow(
+      guess: state.guesses.reduce((a, b) => a.rank < b.rank ? a : b),
+      vocabSize: payload.n,
     );
   }
 

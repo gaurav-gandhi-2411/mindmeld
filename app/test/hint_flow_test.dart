@@ -40,6 +40,8 @@ import 'package:mindmeld/stubs/rewarded_ad_stub.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'support/pump_until.dart';
+
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
@@ -114,10 +116,7 @@ class _PreloadedClient extends PayloadClient {
 /// Uses [tester.runAsync] to allow the SQLite FFI operations on OS threads,
 /// then pumps to flush any resulting [setState] calls.
 Future<void> _pumpUntilLoaded(WidgetTester tester) async {
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 200));
-  });
-  await tester.pump();
+  await pumpUntilLoaded(tester);
 }
 
 /// Build and pump the PuzzleScreen with a synthetic hint payload.
@@ -144,6 +143,8 @@ Future<void> _pumpPuzzleScreen(
 ///
 /// Returns after the pinned tile [setState] has been flushed.
 Future<void> _triggerHint(WidgetTester tester, String buttonLabel) async {
+  final shown = find.byType(HintTile).evaluate().length;
+
   // 1. Tap the hint button.
   await tester.tap(find.widgetWithText(OutlinedButton, buttonLabel));
 
@@ -156,15 +157,8 @@ Future<void> _triggerHint(WidgetTester tester, String buttonLabel) async {
   //    and schedules the async continuation in _useHint.
   await tester.pump(const Duration(seconds: 4));
 
-  // 4. The async continuation (_useHint after `granted`) involves SQLite
-  //    writes (saveDayState, logEvent) which run on OS threads.
-  //    runAsync lets those complete.  Use 800 ms to cover both writes.
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 800));
-  });
-
-  // 5. Pump again to flush any setState() calls from the async continuation.
-  await tester.pump();
+  // 4. The tile appears only after the state and both events are written.
+  await pumpUntil(tester, () => find.byType(HintTile).evaluate().length > shown, 'the hint to be saved and shown');
 }
 
 // ---------------------------------------------------------------------------
@@ -250,10 +244,7 @@ void main() {
       // Drain the pending timer before the test tears down; otherwise the
       // fakeAsync assertion fires.  Also let DB writes finish.
       await tester.pump(const Duration(seconds: 4));
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 300));
-      });
-      await tester.pump();
+      await pumpUntil(tester, () => find.byType(HintTile).evaluate().length == 1, 'hint 1 to be saved and shown');
     },
   );
 

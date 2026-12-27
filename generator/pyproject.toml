@@ -56,6 +56,8 @@ dev = [
     "accelerate>=1.14.0",
     "datasets>=5.0.0",
     "pytest>=9.0.3",
+    # Imported by evals/finetune/fetch_corpus_data.py; used to arrive through huggingface-hub.
+    "requests>=2.34.2",
     "ruff>=0.15.17",
 ]
 

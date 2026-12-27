@@ -62,6 +62,7 @@ class AppOverrides {
     this.lang,
     this.dbPath,
     this.hintGate,
+    this.joinCode,
   });
 
   /// If non-null, [PuzzleScreen] uses this client instead of creating its own.
@@ -92,6 +93,9 @@ class AppOverrides {
   /// Use in integration tests to bypass the ad flow entirely (e.g. inject an
   /// instant-grant gate so hints are revealed with zero delay).
   final HintGate? hintGate;
+
+  /// If non-null, the app boots as if opened from `/join/{joinCode}`.
+  final String? joinCode;
 }
 
 /// Pref keys wiped by the `?reset=1` developer hook (web-only, used to
@@ -229,8 +233,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
 
   /// Join code extracted from a `/join/{code}` deep link on cold boot, or
   /// null. Consumed (cleared) once [JoinFlowScreen] is dismissed. Shown
-  /// AFTER onboarding so a first-time user gets onboard -> name -> join,
-  /// while a returning user goes straight to the join confirm screen.
+  /// BEFORE onboarding, so a new player sees the invite they followed, then learns the game.
   String? _pendingJoinCode;
 
   AnalyticsExporter get _exporter =>
@@ -302,8 +305,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         widget.overrides?.lang ?? await loadSelectedLang();
 
     // Web-only /join/{code} deep link — a no-op stub on native.
-    final joinCode = kIsWeb ? extractJoinCode() : null;
-    if (joinCode != null) clearJoinPath();
+    final urlJoinCode = kIsWeb ? extractJoinCode() : null;
+    if (urlJoinCode != null) clearJoinPath();
+    final joinCode = widget.overrides?.joinCode ?? urlJoinCode;
 
     // ?notif=1: a real click-through from a delivered daily notification
     // (phase 6b). Fire-and-forget so a slow/offline analytics write never
@@ -437,6 +441,16 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       );
     }
 
+    // First, so someone who follows a friend's link sees the invite, not a tutorial.
+    if (_pendingJoinCode != null) {
+      return JoinFlowScreen(
+        code: _pendingJoinCode!,
+        date: _today,
+        lang: _lang,
+        onDone: () => setState(() => _pendingJoinCode = null),
+      );
+    }
+
     if (_showOnboardingPuzzle) {
       return OnboardingFlow(
         lang: _lang,
@@ -456,15 +470,6 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     if (_showOnboarding) {
       return OnboardingScreen(
         onDone: () => setState(() => _showOnboarding = false),
-      );
-    }
-
-    if (_pendingJoinCode != null) {
-      return JoinFlowScreen(
-        code: _pendingJoinCode!,
-        date: _today,
-        lang: _lang,
-        onDone: () => setState(() => _pendingJoinCode = null),
       );
     }
 
@@ -518,7 +523,11 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         index: _navIndex,
         children: [
           puzzleTab,
-          ArchiveScreen(lang: _lang, active: _navIndex == 1),
+          ArchiveScreen(
+            lang: _lang,
+            active: _navIndex == 1,
+            payloadClient: widget.overrides?.payloadClient,
+          ),
           StatsScreen(lang: _lang, active: _navIndex == 2),
           SettingsScreen(
             currentLang: _lang,
