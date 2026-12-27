@@ -134,3 +134,14 @@ def test_guess_only_words_can_be_guessed_but_are_never_hints(en_vocab: list[str]
     payload = build_payload(vocab, matrix, "ocean", "en", date(2026, 11, 1))
     assert len(payload["words"]) == len(vocab)
     assert {w for _rank, w in payload["hints"]} <= {"table", "window"}
+
+
+@pytest.mark.parametrize("lang", ["en", "hi-en"])
+def test_no_blocked_word_in_an_epoch2_clue(lang: str) -> None:
+    import re
+
+    from clues import load_clues, v2_clues_path
+
+    blocked = load_en_profanity() | load_hi_profanity()
+    clues = load_clues(lang, v2_clues_path(lang))
+    assert not [c for c in clues if set(re.findall(r"[a-z]+", c.lower())) & blocked]
