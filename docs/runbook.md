@@ -115,11 +115,10 @@ happens within one page load).
 **Delete throwaway sandbox projects when done** (`npx vercel remove <project> --yes`) —
 don't leave stray experiment projects lying around in the account.
 
-### 3. Firestore collection-group query needs a one-time console index
+### 3. "Delete my data" reports that it could not delete
 
-`SocialService.deleteMyData()`'s results-cleanup step needs a composite index created once
-in the Firebase console on first production use — see `docs/known-limitations.md` entry 12
-for the full detail and manual-action owner. Not a code/rules fix.
+Any failed server step shows that message, and the player can try again. Results are deleted by
+exact path, so no Firestore index is needed. See `docs/known-limitations.md` entry 12.
 
 ### 4. FCM / notifications
 

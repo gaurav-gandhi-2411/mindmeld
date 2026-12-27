@@ -160,11 +160,9 @@ class _FakeSocialClient implements SocialClient {
   }
 
   @override
-  Future<void> deleteOwnResultsBestEffort(String uid) async {
-    for (final byDate in results.values) {
-      for (final byUid in byDate.values) {
-        byUid.remove(uid);
-      }
+  Future<void> deleteOwnResults({required String groupId, required String uid}) async {
+    for (final byUid in [...?results[groupId]?.values]) {
+      byUid.remove(uid);
     }
   }
 

@@ -60,8 +60,9 @@ from?
 **Risk:** could a player alter data they don't own, or rewrite their own past record?
 
 - Non-owner tampering is denied by the same uid-equality rules as Spoofing above.
-- Same-owner tampering (rewriting your own result after seeing the leaderboard) is denied
-  by CREATE-ONLY semantics: `allow update: if false` on `results/{uid}`
+- Same-owner tampering (rewriting your own result after seeing the leaderboard) is only partly
+  prevented. A result cannot be updated, but a player can delete their own and create it again,
+  so a score can be revised. Accepted under the self-reported-score risk. Updates are denied by: `allow update: if false` on `results/{uid}`
   (`firestore.rules:239`), tested at `firebase-tests/rules.test.js:356-363` ("a result is
   CREATE-ONLY — overwriting your own result fails"). Group name/code/createdBy are pinned
   immutable across join/leave updates (`firestore.rules:191-193`).
@@ -132,7 +133,7 @@ attribute an action to its actor?
 **Risk:** could a player degrade the service for others or rack up abusive volume?
 
 - No player-controlled fan-out exists: a result write is one document per group per day,
-  create-only (denied on retry) — there is no loop or bulk-write primitive exposed to a
+  which can be deleted and re-created but never multiplied — there is no loop or bulk-write primitive exposed to a
   malicious client beyond "create your own group" and "create your own result," both
   already bounded to one row per key.
 - No rate limiting exists in `firestore.rules` today (confirmed — no `request.time`-based
@@ -185,11 +186,10 @@ write-path by write-path:
    gameplay/guessing itself is entirely local/client-side with no network round-trip per
    guess. **This means "guess submission rate limiting" is a non-issue as stated in the
    launch-check** — there is no per-guess write to rate-limit in the first place.
-2. **Result writes are self-throttling by design.** `results/{uid}` is CREATE-ONLY per
-   `(groupId, date, uid)` (`firestore.rules:216, 239`) — a script cannot write more than
-   one result per group per day for a given uid; every retry after the first is denied,
-   not merely discouraged. There is no volume to rate-limit beyond "one write succeeds,
-   the rest 403."
+2. **Results do not accumulate.** `results/{uid}` cannot be updated and is unique per
+   `(groupId, date, uid)` (`firestore.rules:216, 239`). A
+   script can delete and re-create its own result, so writes are not capped, but at most one
+   result per group per day exists for a given uid.
 3. **Group/code creation has no cap.** A scripted anonymous-auth client CAN mint unlimited
    uids (each a fresh `signInAnonymously()` call) and unlimited `groups/{groupId}` +
    `codes/{code}` documents, one pair per script iteration — this is the one genuinely
@@ -204,8 +204,7 @@ write-path by write-path:
 
 **Verdict:** the launch-check's "zero rate limiting" observation is factually correct, but
 the practical exposure is narrow: guess-level abuse is a non-issue (no write exists to
-abuse), and result-level abuse is already capped to 1/day/group by the rules' create-only
-constraint. The one real uncapped vector is **unbounded group/code document creation by a
+abuse), and at most one result per player, group and day can exist. The one real uncapped vector is **unbounded group/code document creation by a
 scripted client** (item 3) — a resource-exhaustion/cost-growth risk (Firestore
 read/write billing, junk data), not a confidentiality or integrity risk, since group docs
 carry no sensitive content and rules already prevent cross-group data leakage. Mitigating
@@ -223,39 +222,20 @@ throughout `known-limitations.md`).
 Walking `SocialService.deleteMyData()` (`app/lib/social/social_service.dart:583-614`) step
 by step against its own doc comment (`social_service.dart:546-565`):
 
-1. **Best-effort: delete every past result doc.** `_client.deleteOwnResultsBestEffort(uid)`
-   (`social_service.dart:593`) runs a `collectionGroup('results').where('uid', '==', uid)`
-   query (`social_client.dart:357`) and deletes each match. Failures here are caught and
-   logged, non-fatal (`social_service.dart:594-598`) — by design, since this specific step
-   needs a one-time Firestore collection-group composite index provisioned in production
-   before it can succeed at all, cited from `docs/known-limitations.md` entry 12 ("Data-
-   deletion result-doc cleanup needs a one-time Firestore index"). Firestore rules permit
-   this: `allow delete: if isSignedIn() && uid == request.auth.uid` on `results/{uid}`,
-   deliberately NOT membership-gated so it still works after step 2 removes group
-   membership (`firestore.rules:241-250`).
-2. **Leave every group** (remove own uid from `memberUids`) via
-   `removeSelfFromGroup()` for each group in `myGroups(uid)`
-   (`social_service.dart:601-603`), permitted by `isSelfRemovalUpdate()`
-   (`firestore.rules:182-187`).
-3. **Delete the `users/{uid}` profile doc** (`social_service.dart:605`), permitted by
-   `allow delete: if isSignedIn() && request.auth.uid == uid` (`firestore.rules:115`).
-4. **Clear the locally-cached display name** (SharedPreferences,
-   `social_service.dart:611-612`).
-   Steps 2–3 failing is treated as `DeleteMyDataStatus.offline`
-   (`social_service.dart:606-609`) — i.e. the UI is told deletion did NOT fully succeed,
-   whereas step 1 failing alone still reports `success` (explicitly best-effort, per its
-   own doc comment). This ordering (results → membership → profile) is intentional: the
-   collection-group query in step 1 still sees valid membership context before it's
-   removed in step 2.
+> **Correction, 2026-12-26:** the original first step, a query for all of a player's results, never
+> worked. The rules deny it with or without an index, so "no new gap found" was wrong. Results are now deleted by path and any failure is
+> reported; see `docs/known-limitations.md` entry 12.
 
-**Confirm/deny complete:** the code path is complete and matches its documentation —
-server-side profile, membership, and (best-effort) result-history removal, plus local
-cache clearing, in a defensibly-correct order, with correctly differentiated
-success/failure semantics for the best-effort vs. must-succeed portions. The ONE gap is
-external to this code: entry 12's one-time production index, which is an infra/console
-step (cannot be fixed by a code or rules change), and is already tracked with an explicit
-manual-action owner. **No new gap found here** — this matches `docs/known-limitations.md`
-entry 12 exactly; not restating it as new.
+Current order in `deleteMyData()` (`app/lib/social/social_service.dart`):
+
+1. For each group the player is in: delete their results by path, then remove them from the group.
+2. Delete the `users/{uid}` profile.
+3. Clear the locally cached display name.
+
+If any server step fails, the app reports a failure and the player can retry.
+
+**Verdict, corrected 2026-12-26:** this pass called the path complete. It was not: step 1 always
+failed and the player was told the data was deleted. Fixed as described in the correction above.
 
 ---
 
@@ -264,13 +244,13 @@ entry 12 exactly; not restating it as new.
 | Category | Verdict |
 |---|---|
 | Spoofing | Well-mitigated by uid-equality rules; no gap |
-| Tampering | Well-mitigated by create-only + range bounds; residual is the accepted self-reported-score risk (`known-limitations.md` #5, #6) |
+| Tampering | Range bounds hold, but a player can delete and re-create their own result; residual is the accepted self-reported-score risk (`known-limitations.md` #5, #6) |
 | Repudiation | Low relevance for this product; no gap |
 | Information Disclosure | Well-mitigated; one already-documented, accepted trade-off (`groups/{groupId}` get-by-id exposure, #10 for homoglyphs) |
-| Denial of Service | No per-guess write exists (confirmed); result writes self-capped at 1/day/group; **new finding: unbounded group/code creation by a scripted anonymous client** (cost/clutter risk, not data risk) — mitigate via App Check enforcement (#11) once its manual prerequisite lands, not a new mechanism |
+| Denial of Service | No per-guess write exists (confirmed); at most one result per player, group and day can exist; **new finding: unbounded group/code creation by a scripted anonymous client** (cost/clutter risk, not data risk) — mitigate via App Check enforcement (#11) once its manual prerequisite lands, not a new mechanism |
 | Elevation of Privilege | No privilege tiers exist in this product; default-deny closes the rest; no gap |
 | Rate/abuse surface | Launch-check's specific worry (guess-level rate limiting) is a non-issue — guesses never touch Firestore. Real residual is bounded group/code creation volume, tracked above |
-| Data-deletion path | Complete and correctly ordered; the one known gap (result-doc index) is already tracked in `known-limitations.md` #12, not new |
+| Data-deletion path | **Was broken:** past results were never deleted and the failure was hidden. Fixed 2026-12-26, see `known-limitations.md` #12 |
 
 **Net new item from this pass:** unbounded `groups/{groupId}` + `codes/{code}` document
 creation by a scripted anonymous-auth client has no Firestore-rules-level cap today. Low
