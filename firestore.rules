@@ -174,10 +174,8 @@ service cloud.firestore {
       // yourself twice.
       function isJoinUpdate() {
         return holdsInviteCode()
-          && request.resource.data.memberUids.size() == resource.data.memberUids.size() + 1
-          && request.resource.data.memberUids.hasAll(resource.data.memberUids)
-          && request.auth.uid in request.resource.data.memberUids
-          && !(request.auth.uid in resource.data.memberUids);
+          && !(request.auth.uid in resource.data.memberUids)
+          && request.resource.data.memberUids == resource.data.memberUids.concat([request.auth.uid]);
       }
 
       // Data-deletion (Play/GDPR) / "leave group" flow: the symmetric
@@ -186,17 +184,13 @@ service cloud.firestore {
       // a security concern (the group itself still cannot be deleted --
       // see `allow delete: if false` below).
       function isSelfRemovalUpdate() {
-        return request.resource.data.memberUids.size() == resource.data.memberUids.size() - 1
-          && resource.data.memberUids.hasAll(request.resource.data.memberUids)
-          && request.auth.uid in resource.data.memberUids
-          && !(request.auth.uid in request.resource.data.memberUids);
+        return request.auth.uid in resource.data.memberUids
+          && request.resource.data.memberUids == resource.data.memberUids.removeAll([request.auth.uid]);
       }
 
       allow update: if isSignedIn()
         && (isJoinUpdate() || isSelfRemovalUpdate())
-        && request.resource.data.name == resource.data.name
-        && request.resource.data.code == resource.data.code
-        && request.resource.data.createdBy == resource.data.createdBy;
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberUids']);
 
       allow delete: if false;
 

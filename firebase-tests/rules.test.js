@@ -30,6 +30,8 @@ const {
   query,
   where,
   serverTimestamp,
+  arrayUnion,
+  arrayRemove,
 } = require('firebase/firestore');
 
 let passed = 0;
@@ -355,6 +357,28 @@ async function main() {
       });
     });
     await assertFails(updateDoc(doc(bob, 'groups/g7'), { memberUids: ['bob'] }));
+  });
+  await check('leaving cannot evict others by repeating a uid in the list', async () => {
+    await testEnv.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'groups/gDup'), {
+        name: 'D', code: 'DUP001', createdBy: 'alice', memberUids: ['alice', 'bob', 'carol'], createdAt: new Date(),
+      });
+    });
+    await assertFails(updateDoc(doc(bob, 'groups/gDup'), { memberUids: ['alice', 'alice'] }));
+    await assertSucceeds(updateDoc(doc(bob, 'groups/gDup'), { memberUids: arrayRemove('bob') }));
+  });
+  await check('joining cannot change or add any other field', async () => {
+    await testEnv.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'groups/gField'), {
+        name: 'F', code: 'FLD001', createdBy: 'alice', memberUids: ['alice'], createdAt: new Date(),
+      });
+      await setDoc(doc(ctx.firestore(), 'groups/gField/joins/bob'), { code: 'FLD001' });
+    });
+    const ref = doc(bob, 'groups/gField');
+    await assertFails(updateDoc(ref, { memberUids: ['alice', 'bob'], extra: 'x' }));
+    await assertFails(updateDoc(ref, { memberUids: ['alice', 'bob'], createdAt: new Date(0) }));
+    await assertFails(updateDoc(ref, { memberUids: ['alice', 'alice', 'bob'] }));
+    await assertSucceeds(updateDoc(ref, { memberUids: arrayUnion('bob') }));
   });
   await check('self-removal cannot also change the group name/code/createdBy', async () => {
     await testEnv.withSecurityRulesDisabled(async (ctx) => {
