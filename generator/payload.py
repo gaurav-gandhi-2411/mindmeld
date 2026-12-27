@@ -260,6 +260,18 @@ def _build_payload_core(
         for i, word in enumerate(vocab):
             canonical_to_rv[word] = [int(ranks[i]), quantize(float(sims[i]))]
 
+        # Loose spellings: one entry per loose fold, under a "~" prefix no typed word can have, so
+        # apps that predate this step never see it. Curated words come first in vocab, then frequent
+        # Hindi words by frequency, so the first word to claim a fold is the likeliest meaning.
+        blocked_folds = {loose_fold(b) for b in blocked_variants}
+        frequent = load_hindi_frequency().keys()
+        hinglish = {w for w, _ in parse_hinglish_file()} | frequent
+        loose_owner: dict[str, str] = {}
+        for word in vocab:
+            fold = loose_fold(word)
+            if word in hinglish and fold not in blocked_folds:
+                loose_owner.setdefault(fold, word)
+
         # Gather variants per canonical word
         for _i, word in enumerate(vocab):
             rv = canonical_to_rv[word]
@@ -285,6 +297,8 @@ def _build_payload_core(
             for variant in candidates:
                 if variant in blocked_variants:
                     continue
+                if word in frequent and loose_owner.get(loose_fold(variant)) == word:
+                    continue  # the loose match finds it anyway; a second entry only adds size
                 variant_hash = _word_hash(variant, salt)
                 if variant_hash in seen_hashes:
                     # Canonical entry already exists at this hash — canonical wins
@@ -306,16 +320,8 @@ def _build_payload_core(
                 else:
                     alt_map[variant_hash] = rv
 
-        # Loose spellings: one entry per loose fold, under a "~" prefix no typed word can have, so
-        # apps that predate this step never see it. Curated words come first in vocab, then frequent
-        # Hindi words by frequency, so the first word to claim a fold is the likeliest meaning.
-        blocked_folds = {loose_fold(b) for b in blocked_variants}
-        hinglish = {w for w, _ in parse_hinglish_file()} | load_hindi_frequency().keys()
-        for word in vocab:
-            fold = loose_fold(word)
-            if word not in hinglish or fold in blocked_folds:
-                continue
-            alt_map.setdefault(_word_hash(LOOSE_PREFIX + fold, salt), canonical_to_rv[word])
+        for fold, word in loose_owner.items():
+            alt_map[_word_hash(LOOSE_PREFIX + fold, salt)] = canonical_to_rv[word]
 
     # Hints: plaintext words at specified ranks (never rank 1)
     n = len(vocab)

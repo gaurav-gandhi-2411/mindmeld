@@ -56,6 +56,13 @@ def test_spellings_of_one_word_are_merged_but_real_words_are_not() -> None:
     assert same_word_key("bai") != same_word_key("bhai")
 
 
+def test_animal_and_object_words_are_allowed_but_slurs_are_not() -> None:
+    allowed = {"kutta", "kutte", "ullu", "suar", "suwar", "pataka", "patakha"}
+    assert not allowed & load_hi_profanity()
+    assert {"kutti", "kuttiya", "chamar", "saala", "harami"} <= load_hi_profanity()
+    assert {"kutta", "kutte", "ullu", "suar"} <= {normalize(w) for w in load_hindi_frequency()}
+
+
 def test_committed_list_is_clean() -> None:
     words = load_hindi_frequency()
     assert len(words) > 4000

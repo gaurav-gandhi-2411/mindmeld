@@ -40,8 +40,9 @@ def load_en_profanity() -> frozenset[str]:
 
 
 def load_hi_profanity() -> frozenset[str]:
-    """Return the romanized Hindi/Hinglish blocklist (union of all HI files)."""
-    return frozenset().union(*(_load_blocklist(VOCAB_DIR / f) for f in _HI_BLOCKLIST_FILES))
+    """Return the romanized Hindi/Hinglish blocklist: all HI files, minus the allow list."""
+    blocked = frozenset().union(*(_load_blocklist(VOCAB_DIR / f) for f in _HI_BLOCKLIST_FILES))
+    return blocked - _load_blocklist(VOCAB_DIR / "blocklist_allow_hi.txt")
 
 
 def is_profane(word: str, blocklist: frozenset[str]) -> bool:
