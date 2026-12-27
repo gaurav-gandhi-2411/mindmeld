@@ -35,7 +35,7 @@ from config import (  # noqa: E402
     HIEN_MAX_GZIP_BYTES,
     START_DATE,
 )
-from embeddings import embed_vocab  # noqa: E402
+from embeddings import answer_vectors, embed_vocab  # noqa: E402
 from manifest import build_manifest, write_manifest  # noqa: E402
 from payload import build_payload, write_payload  # noqa: E402
 from schedule import (  # noqa: E402
@@ -147,6 +147,7 @@ def main() -> None:
         # untouched. No-op for lang="en" and when the patch file is empty.
         embed_input = apply_devanagari_patch(vocab) if lang == "hi-en" else vocab
         matrix = embed_vocab(embed_input, lang, show_progress=True)
+        meanings = answer_vectors(lang)
         print(f"[{lang}] Embedding matrix shape: {matrix.shape}")
 
         day_records: list[dict] = []
@@ -158,7 +159,15 @@ def main() -> None:
             # None -> date-keyed epoch dispatch (epoch 1 before EPOCH2_START, unchanged).
             secret = secret_for_date(puzzle_date, lang)
             clue = clue_for_date(puzzle_date, lang)
-            payload = build_payload(vocab, matrix, secret, lang, puzzle_date, clue=clue)
+            payload = build_payload(
+                vocab,
+                matrix,
+                secret,
+                lang,
+                puzzle_date,
+                clue=clue,
+                answer_vec=meanings.get(secret),
+            )
             out_path = write_payload(payload, out_dir, lang, puzzle_date)
             file_bytes = out_path.stat().st_size
             day_sizes.append(file_bytes)

@@ -58,13 +58,18 @@ def same_word_key(word: str, devanagari: str = "") -> str:
     return word
 
 
+def without_nukta(devanagari: str) -> str:
+    """Drop the nukta dot, which writers often omit: ज़हर and जहर are one word."""
+    return unicodedata.normalize("NFD", devanagari).replace("\u093c", "")
+
+
 def load_blocked_devanagari() -> tuple[frozenset[str], tuple[str, ...]]:
-    """Return (exact words, prefixes) from the Devanagari blocklist."""
+    """Return (exact words, prefixes) from the Devanagari blocklist, without nukta dots."""
     path = VOCAB_DIR / "blocklist_devanagari_stems.txt"
     lines = [s.strip() for s in path.read_text(encoding="utf-8").splitlines()]
     entries = [s for s in lines if s and not s.startswith("#")]
-    exact = frozenset(s[1:] for s in entries if s.startswith("="))
-    return exact, tuple(s for s in entries if not s.startswith("="))
+    exact = frozenset(without_nukta(s[1:]) for s in entries if s.startswith("="))
+    return exact, tuple(without_nukta(s) for s in entries if not s.startswith("="))
 
 
 def load_everyday() -> list[tuple[str, str]]:
@@ -82,6 +87,8 @@ def build_rows(
     blocked = load_en_profanity() | load_hi_profanity()
     blocked_folds = {normalize(b) for b in blocked}
     blocked_words, blocked_prefixes = load_blocked_devanagari()
+    # Hindi has several spellings for one nasal sound (तंबाकू / तम्बाकू). Players see one: tambaaku.
+    blocked_spellings = {romanize(b) for b in blocked_words}
     curated = [w for w, _ in parse_hinglish_file()]
     # A frequency word that folds onto a listed word is that word respelled (chaaval / chawal).
     listed = curated + [w for w, _ in everyday or []]
@@ -96,13 +103,14 @@ def build_rows(
     rows: list[tuple[str, str]] = []
     seen_devanagari: set[str] = set()
     for word, deva in candidates:
-        if deva in blocked_words or deva.startswith(blocked_prefixes):
+        bare = without_nukta(deva)
+        if bare in blocked_words or bare.startswith(blocked_prefixes):
             continue
         # Verb endings are written with or without the glide (aaiye: 3 spellings of one word).
         spelled = unicodedata.normalize("NFC", deva).replace("ईये", "इए").replace("इये", "इए")
         if spelled in seen_devanagari:
             continue  # the everyday list already has this word under its usual spelling
-        if word is None or len(word) < 2 or word in taken:
+        if word is None or len(word) < 2 or word in taken or word in blocked_spellings:
             continue
         fold = normalize(word)
         key = same_word_key(word, deva)

@@ -121,6 +121,14 @@ EPOCH2_START = date(2026, 12, 18)
 SECRETS_V2_SUFFIX = "_v2"
 
 # ---------------------------------------------------------------------------
+# Par and guess limit (GG decision 2026-12-27): one value per language, not per puzzle. The old
+# per-puzzle par followed the random rival path and said nothing about the word.
+# ---------------------------------------------------------------------------
+
+MAX_GUESSES = 15
+PAR_GUESSES = {"en": 5, "hi-en": 5}  # PLACEHOLDER until the simulated games are replayed
+
+# ---------------------------------------------------------------------------
 # Anti-cheat salt derivation
 # Salt is deterministic per (date, lang) but not guessable without knowing the scheme.
 # ---------------------------------------------------------------------------

@@ -353,7 +353,6 @@ choodi	चूड़ी
 payal	पायल
 bichhiya	बिछिया
 jhumka	झुमका
-bali	बाली
 kundal	कुंडल
 nath	नथ
 tikka	टीका
@@ -449,7 +448,6 @@ muhasa	मुहाँसा
 massa	मस्सा
 ghaav	घाव
 chot	चोट
-zakhm	ज़ख़्म
 moch	मोच
 soojan	सूजन
 jalan	जलन
@@ -468,7 +466,6 @@ patti	पट्टी
 ilaaj	इलाज
 mareez	मरीज़
 parhez	परहेज़
-khurak	ख़ुराक
 baap	बाप
 mata	माता
 behan	बहन
@@ -615,6 +612,7 @@ sahukar	साहूकार
 dhandha	धंधा
 mazdoori	मज़दूरी
 janwar	जानवर
+gaay	गाय
 bhains	भैंस
 bhainsa	भैंसा
 saand	साँड़
@@ -739,7 +737,6 @@ chonch	चोंच
 panja	पंजा
 khur	खुर
 thoothan	थूथन
-soond	सूँड़
 ayaal	अयाल
 ghonsla	घोंसला
 pinjra	पिंजरा
@@ -779,7 +776,6 @@ palash	पलाश
 amaltas	अमलतास
 gulmohar	गुलमोहर
 ashok	अशोक
-mahua	महुआ
 kaner	कनेर
 gulab	गुलाब
 genda	गेंदा
@@ -1077,7 +1073,6 @@ kaansa	काँसा
 jasta	जस्ता
 seesa	सीसा
 paara	पारा
-zang	ज़ंग
 koyla	कोयला
 gandhak	गंधक
 abhrak	अभ्रक
@@ -1096,7 +1091,6 @@ danda	डंडा
 kabaddi	कबड्डी
 khokho	खोखो
 kushti	कुश्ती
-dangal	दंगल
 shatranj	शतरंज
 pyaada	प्यादा
 vazeer	वज़ीर
@@ -1195,7 +1189,6 @@ chaukor	चौकोर
 tikona	तिकोना
 chauda	चौड़ा
 ooncha	ऊँचा
-neecha	नीचा
 teda	टेढ़ा
 chapta	चपटा
 nukila	नुकीला
@@ -1294,12 +1287,10 @@ janam	जन्म
 janamdin	जन्मदिन
 dukh	दुख
 sukh	सुख
-krodh	क्रोध
 mohabbat	मोहब्बत
 ishq	इश्क़
 prem	प्रेम
 mamta	ममता
-nafrat	नफ़रत
 khauf	ख़ौफ़
 laaj	लाज
 ghabrahat	घबराहट
@@ -1334,7 +1325,6 @@ shauk	शौक़
 aadat	आदत
 swabhav	स्वभाव
 imaandar	ईमानदार
-beimaan	बेईमान
 mehnati	मेहनती
 aalsi	आलसी
 chaalaak	चालाक
@@ -1370,7 +1360,6 @@ khubsurat	ख़ूबसूरत
 badsurat	बदसूरत
 pyaara	प्यारा
 saaf	साफ़
-ganda	गंदा
 maila	मैला
 garam	गरम
 gunguna	गुनगुना
@@ -1399,7 +1388,6 @@ tandurust	तंदुरुस्त
 andha	अंधा
 behra	बहरा
 goonga	गूँगा
-langda	लँगड़ा
 chamkeela	चमकीला
 dhundhla	धुँधला
 sahi	सही
@@ -1684,7 +1672,6 @@ dushmani	दुश्मनी
 jhagda	झगड़ा
 sulah	सुलह
 galti	ग़लती
-saza	सज़ा
 kasam	क़सम
 aadar	आदर
 tameez	तमीज़
@@ -1713,7 +1700,6 @@ safaai	सफ़ाई
 sundarta	सुंदरता
 sachchai	सच्चाई
 bhalaai	भलाई
-buraai	बुराई
 mithaas	मिठास
 imaandari	ईमानदारी
 shanti	शांति
@@ -1825,7 +1811,6 @@ adhik	अधिक
 unki	उनकी
 bhaarteey	भारतीय
 hote	होते
-jaati	जाती
 jaate	जाते
 ise	इसे
 kaaran	कारण
@@ -1923,7 +1908,6 @@ vahi	वही
 kah	कह
 janta	जनता
 tere	तेरे
-bhaajpa	भाजपा
 mila	मिला
 maut	मौत
 shiksha	शिक्षा
@@ -2176,7 +2160,6 @@ teevi	टीवी
 narendra	नरेंद्र
 nirnay	निर्णय
 behtar	बेहतर
-raashtra	राष्ट्र
 sanyukt	संयुक्त
 abhiyaan	अभियान
 jaaenge	जाएंगे
@@ -2216,16 +2199,13 @@ bharti	भर्ती
 saphal	सफल
 kahta	कहता
 khade	खड़े
-jel	जेल
 devi	देवी
-deshon	देशों
 shabdon	शब्दों
 sangathan	संगठन
 utha	उठा
 chalta	चलता
 tumhaari	तुम्हारी
 milti	मिलती
-mrityu	मृत्यु
 modeeji	मोदीजी
 rok	रोक
 lok	लोक
@@ -2313,7 +2293,6 @@ prashikshan	प्रशिक्षण
 maarg	मार्ग
 mujhse	मुझसे
 vyaapaar	व्यापार
-satta	सत्ता
 samaapt	समाप्त
 suna	सुना
 svaami	स्वामी
@@ -2405,7 +2384,6 @@ mool	मूल
 varshon	वर्षों
 sansaar	संसार
 anek	अनेक
-gais	गैस
 darj	दर्ज
 neeti	नीति
 padi	पड़ी
@@ -2431,7 +2409,6 @@ moolya	मूल्य
 raay	राय
 samaachaar	समाचार
 sveekaar	स्वीकार
-apraadh	अपराध
 oorja	ऊर्जा
 kaar	कार
 khaate	खाते
@@ -2449,6 +2426,7 @@ aaega	आएगा
 aao	आओ
 kshetron	क्षेत्रों
 patrakaar	पत्रकार
+maara	मारा
 raajdhaani	राजधानी
 laain	लाइन
 vistaar	विस्तार
@@ -2573,7 +2551,6 @@ taaim	टाइम
 dolar	डॉलर
 tod	तोड़
 navambar	नवंबर
-nidhan	निधन
 nishchit	निश्चित
 pakad	पकड़
 paai	पाई
@@ -2619,7 +2596,6 @@ gir	गिर
 jaanta	जानता
 nigam	निगम
 niyantran	नियंत्रण
-paap	पाप
 pramaan	प्रमाण
 banaaye	बनाये
 baabu	बाबू
@@ -2803,7 +2779,6 @@ aakaar	आकार
 aadarsh	आदर्श
 kabeer	कबीर
 karvaaya	करवाया
-karnaatak	कर्नाटक
 karmachaari	कर्मचारी
 kahe	कहे
 khoobsoorat	खूबसूरत
@@ -2839,7 +2814,6 @@ sthal	स्थल
 haai	हाई
 antarraashtreey	अंतरराष्ट्रीय
 ati	अति
-avaidh	अवैध
 inglaind	इंग्लैंड
 kirdaar	किरदार
 kisne	किसने
@@ -2898,8 +2872,6 @@ jaayenge	जायेंगे
 tippani	टिप्पणी
 tatva	तत्व
 tyaag	त्याग
-dhamki	धमकी
-peedit	पीड़ित
 priyanka	प्रियंका
 prerna	प्रेरणा
 mishan	मिशन
@@ -3034,7 +3006,6 @@ dikhaane	दिखाने
 dekhta	देखता
 nikaala	निकाला
 pahuncha	पहुंचा
-paagal	पागल
 phor	फॉर
 badhte	बढ़ते
 badhne	बढ़ने
@@ -3084,7 +3055,6 @@ jaay	जाय
 taiks	टैक्स
 doonga	दूंगा
 naman	नमन
-ninda	निंदा
 parampara	परंपरा
 pitaaji	पिताजी
 batan	बटन
@@ -3113,7 +3083,6 @@ chaalu	चालू
 jeete	जीते
 tark	तर्क
 daliton	दलितों
-doshi	दोषी
 padha	पढ़ा
 paryaapt	पर्याप्त
 pushti	पुष्टि
@@ -3132,12 +3101,10 @@ udghaatan	उद्घाटन
 khareedne	खरीदने
 khilaadiyon	खिलाड़ियों
 chhavi	छवि
-tantra	तंत्र
 drishya	दृश्य
 dosh	दोष
 nikaalne	निकालने
 nirmaata	निर्माता
-pappu	पप्पू
 parmaanu	परमाणु
 parisar	परिसर
 peene	पीने
@@ -3191,7 +3158,6 @@ paavar	पावर
 pravakta	प्रवक्ता
 baalak	बालक
 blok	ब्लॉक
-mast	मस्त
 maaya	माया
 milaakar	मिलाकर
 raajpoot	राजपूत
@@ -3292,7 +3258,6 @@ kat	कट
 kaho	कहो
 kaanooni	कानूनी
 kraanti	क्रांति
-khatre	खतरे
 khaata	खाता
 janpad	जनपद
 jaaya	जाया
@@ -3399,9 +3364,8 @@ pakde	पकड़े
 pukaar	पुकार
 prashaant	प्रशांत
 bahaane	बहाने
-bhay	भय
-bhrasht	भ्रष्ट
 mahaabhaarat	महाभारत
+maari	मारी
 milenge	मिलेंगे
 mrit	मृत
 maisej	मैसेज
@@ -3463,8 +3427,6 @@ paryatan	पर्यटन
 paatra	पात्र
 pratidin	प्रतिदिन
 praan	प्राण
-premi	प्रेमी
-bakvaas	बकवास
 bachchan	बच्चन
 briten	ब्रिटेन
 bhaavnaaon	भावनाओं
@@ -3546,7 +3508,6 @@ srishti	सृष्टि
 svarna	स्वर्ण
 avaard	अवार्ड
 aakarshit	आकर्षित
-aadityanaath	आदित्यनाथ
 aarya	आर्य
 inhonne	इन्होंने
 isteepha	इस्तीफा
@@ -3554,7 +3515,6 @@ kaaryakramon	कार्यक्रमों
 khul	खुल
 khyaal	ख्याल
 gareebi	गरीबी
-ghor	घोर
 chennai	चेन्नई
 jag	जग
 zamaane	ज़माने
@@ -3595,7 +3555,6 @@ gadhvaal	गढ़वाल
 gulaam	गुलाम
 datt	दत्त
 dalon	दलों
-dhokha	धोखा
 niyantrit	नियंत्रित
 pahunchane	पहुंचने
 poshan	पोषण
@@ -3620,6 +3579,7 @@ olampik	ओलंपिक
 audyogik	औद्योगिक
 kapil	कपिल
 karvaane	करवाने
+kashmeeri	कश्मीरी
 kaayam	कायम
 kaibinet	कैबिनेट
 kshama	क्षमा
@@ -3772,7 +3732,6 @@ phoolon	फूलों
 bandhan	बंधन
 bain	बैन
 maha	महा
-moorkh	मूर्ख
 maujooda	मौजूदा
 ratna	रत्न
 raamaayan	रामायण
@@ -3837,7 +3796,6 @@ saahib	साहिब
 saikdon	सैकड़ों
 skor	स्कोर
 hak	हक
-apmaan	अपमान
 injeeniyar	इंजीनियर
 injeeniyring	इंजीनियरिंग
 intarneshnal	इंटरनेशनल
@@ -3881,7 +3839,6 @@ kaamna	कामना
 kaalej	कालेज
 kushal	कुशल
 kaimre	कैमरे
-charam	चरम
 chaalak	चालक
 tatvon	तत्वों
 dusre	दुसरे
@@ -3911,7 +3868,6 @@ ekad	एकड़
 kile	किले
 kutton	कुत्तों
 kaimra	कैमरा
-garbh	गर्भ
 chun	चुन
 jinko	जिनको
 jnaat	ज्ञात
@@ -4003,7 +3959,6 @@ pahunchi	पहुंची
 paison	पैसों
 pleej	प्लीज
 badhaaya	बढ़ाया
-badnaam	बदनाम
 baadshaah	बादशाह
 buniyaadi	बुनियादी
 bos	बॉस
@@ -4106,7 +4061,6 @@ morcha	मोर्चा
 ravi	रवि
 raajkeey	राजकीय
 rikaard	रिकार्ड
-laathi	लाठी
 leke	लेके
 vaayras	वायरस
 vidhaaykon	विधायकों
@@ -4209,7 +4163,6 @@ vastuon	वस्तुओं
 vaakai	वाकई
 vaarshik	वार्षिक
 vi	वि
-shukl	शुक्ल
 santaan	संतान
 samriddhi	समृद्धि
 sarvis	सर्विस
@@ -4300,7 +4253,6 @@ raag	राग
 laae	लाए
 laat	लात
 lokapriyta	लोकप्रियता
-vinaash	विनाश
 vinod	विनोद
 shatru	शत्रु
 shani	शनि
@@ -4415,7 +4367,6 @@ ghanton	घंटों
 cheeph	चीफ
 chhaap	छाप
 darvaaje	दरवाजे
-dahej	दहेज
 parichit	परिचित
 paande	पांडे
 poochhne	पूछने
@@ -4479,7 +4430,6 @@ raampaal	रामपाल
 rochak	रोचक
 rol	रोल
 laait	लाइट
-vaajpeyi	वाजपेयी
 vaastavikta	वास्तविकता
 vedon	वेदों
 vyarth	व्यर्थ
@@ -4525,7 +4475,6 @@ naakaam	नाकाम
 naamon	नामों
 paaega	पाएगा
 paakar	पाकर
-peedita	पीड़िता
 puraan	पुराण
 pratyaksh	प्रत्यक्ष
 prastaavit	प्रस्तावित
@@ -4592,12 +4541,12 @@ svaraaj	स्वराज
 sveedan	स्वीडन
 aandhra	आंध्र
 ispar	इसपर
+eeraani	ईरानी
 upkarnon	उपकरणों
 kriti	कृति
 kek	केक
 komal	कोमल
 gendabaaj	गेंदबाज
-jabran	जबरन
 jamkar	जमकर
 daans	डांस
 daalkar	डालकर
@@ -4638,7 +4587,6 @@ havaale	हवाले
 anuchhed	अनुच्छेद
 anumaanit	अनुमानित
 aaropon	आरोपों
-aalam	आलम
 ikattha	इकट्ठा
 uthaae	उठाए
 ekaadshi	एकादशी
@@ -4704,7 +4652,6 @@ chaahne	चाहने
 cheekh	चीख
 cheejon	चीजों
 chauthi	चौथी
-chhaapemaari	छापेमारी
 jatil	जटिल
 jaagrookta	जागरूकता
 jodkar	जोड़कर
@@ -4734,7 +4681,6 @@ vardaan	वरदान
 vaampanthi	वामपंथी
 vaahnon	वाहनों
 shaastron	शास्त्रों
-saki	सकी
 sachchi	सच्ची
 sarjari	सर्जरी
 saatven	सातवें
@@ -4759,17 +4705,14 @@ gaaranti	गारंटी
 giri	गिरी
 graaund	ग्राउंड
 ghat	घट
-ghaatak	घातक
 chaatne	चाटने
 chinh	चिन्ह
 chhaatra	छात्रा
-jahar	जहर
 jaagrook	जागरूक
 jaanti	जानती
 jordaar	जोरदार
 jyoti	ज्योति
 taaigar	टाइगर
-thappad	थप्पड़
 darshak	दर्शक
 dikhe	दिखे
 dveep	द्वीप
@@ -4799,7 +4742,6 @@ laanch	लांच
 laahaur	लाहौर
 vish	विष
 vyangya	व्यंग्य
-shaitaan	शैतान
 samarth	समर्थ
 samaapan	समापन
 sarvekshan	सर्वेक्षण
@@ -4823,7 +4765,6 @@ chakravarti	चक्रवर्ती
 chaaha	चाहा
 chheen	छीन
 tapasya	तपस्या
-davaaon	दवाओं
 dikhaae	दिखाए
 dukaanon	दुकानों
 dhoni	धोनी
@@ -4834,12 +4775,9 @@ nyaayik	न्यायिक
 pankti	पंक्ति
 pakshon	पक्षों
 pasandeeda	पसंदीदा
-peet	पीट
 poorti	पूर्ति
 prasang	प्रसंग
-prahaar	प्रहार
 phoot	फूट
-pher	फेर
 baraabri	बराबरी
 bijnes	बिजनेस
 beebi	बीबी
@@ -4948,6 +4886,7 @@ miyaan	मियां
 moolyaankan	मूल्यांकन
 riyo	रियो
 rup	रुप
+roosi	रूसी
 leetar	लीटर
 viphal	विफल
 vyaakhya	व्याख्या
@@ -5037,7 +4976,6 @@ kamyunist	कम्युनिस्ट
 kareebi	करीबी
 kalyug	कलयुग
 kheench	खींच
-gaalib	ग़ालिब
 gaaya	गाया
 gurjar	गुर्जर
 gendabaaji	गेंदबाजी
@@ -5156,6 +5094,7 @@ aayegi	आयेगी
 upvaas	उपवास
 kaartoon	कार्टून
 koloni	कॉलोनी
+ge	गे
 granthon	ग्रंथों
 chalan	चलन
 jarman	जर्मन
@@ -5215,7 +5154,6 @@ daayar	दायर
 nibhaai	निभाई
 pados	पड़ोस
 peediton	पीड़ितों
-pratibandhit	प्रतिबंधित
 prabal	प्रबल
 prashnon	प्रश्नों
 badalti	बदलती
@@ -5376,7 +5314,6 @@ abhyarthiyon	अभ्यर्थियों
 ahinsa	अहिंसा
 aayukt	आयुक्त
 aaraadhna	आराधना
-aaropiyon	आरोपियों
 aavaara	आवारा
 ilektronik	इलेक्ट्रॉनिक
 ukhaad	उखाड़
@@ -5392,7 +5329,6 @@ kisse	किस्से
 keemton	कीमतों
 gahan	गहन
 gaa	गा
-gulaami	गुलामी
 chanda	चंदा
 charchit	चर्चित
 choohe	चूहे
@@ -5471,7 +5407,6 @@ nepaali	नेपाली
 panjeekran	पंजीकरण
 patanjali	पतंजलि
 parat	परत
-pichhda	पिछड़ा
 poo	पू
 prativarsh	प्रतिवर्ष
 prasannata	प्रसन्नता
@@ -5498,14 +5433,12 @@ vest	वेस्ट
 vaikalpik	वैकल्पिक
 vyay	व्यय
 sharmanaak	शर्मनाक
-shaheedon	शहीदों
 shaakaahaari	शाकाहारी
 siddhi	सिद्धि
 stej	स्टेज
 smaarak	स्मारक
 hothon	होठों
 andhakaar	अंधकार
-ataik	अटैक
 anupam	अनुपम
 arbon	अरबों
 alp	अल्प
@@ -5516,7 +5449,6 @@ aah	आह
 aahvaan	आह्वान
 iraade	इरादे
 utarne	उतरने
-ovaisi	ओवैसी
 kailendar	कैलेंडर
 giraaya	गिराया
 grahon	ग्रहों
@@ -5531,13 +5463,11 @@ teevra	तीव्र
 dube	दुबे
 dekhenge	देखेंगे
 namah	नमः
-nasl	नस्ल
 nitya	नित्य
 nishpaksh	निष्पक्ष
 netaaji	नेताजी
 puraanon	पुराणों
 pustaken	पुस्तकें
-peshaab	पेशाब
 pradeep	प्रदीप
 prabhaat	प्रभात
 plen	प्लेन
@@ -5591,7 +5521,6 @@ avord	अवॉर्ड
 aaklan	आकलन
 aakriti	आकृति
 aapatti	आपत्ति
-aahat	आहत
 insteetyoot	इंस्टीट्यूट
 eendhan	ईंधन
 ummeedvaaron	उम्मीदवारों
@@ -5602,7 +5531,6 @@ karaae	कराए
 kaaunsil	काउंसिल
 kaaron	कारों
 ghutne	घुटने
-ghrina	घृणा
 gher	घेर
 chalaana	चलाना
 jadi	जड़ी
@@ -5619,10 +5547,7 @@ doot	दूत
 dvivedi	द्विवेदी
 dhvast	ध्वस्त
 nikalkar	निकलकर
-nikaah	निकाह
-nek	नेक
 nyaaypaalika	न्यायपालिका
-pichhde	पिछड़े
 pest	पेस्ट
 pramoshan	प्रमोशन
 bande	बंदे
@@ -5636,8 +5561,6 @@ mare	मरे
 mahattvapoorna	महत्त्वपूर्ण
 maiya	मैया
 raanchi	रांची
-rishvat	रिश्वत
-ladte	लड़ते
 vain	वैन
 shamsher	शमशेर
 saksena	सक्सेना
@@ -5652,7 +5575,6 @@ anubhooti	अनुभूति
 avdhaarna	अवधारणा
 aaeedi	आईडी
 aake	आके
-aapaatkaal	आपातकाल
 aasheesh	आशीष
 indoneshiya	इंडोनेशिया
 uttarapradesh	उत्तरप्रदेश
@@ -5675,7 +5597,6 @@ chandrashekhar	चंद्रशेखर
 chhaapa	छापा
 jalvaayu	जलवायु
 jaativaad	जातिवाद
-jaanleva	जानलेवा
 jhatke	झटके
 traiphik	ट्रैफिक
 doktaron	डॉक्टरों
@@ -5693,7 +5614,6 @@ pratiyogi	प्रतियोगी
 pratirodh	प्रतिरोध
 preeti	प्रीति
 premika	प्रेमिका
-phaansi	फाँसी
 phors	फोर्स
 bataaie	बताइए
 bilaaspur	बिलासपुर
@@ -5741,7 +5661,6 @@ kaanoonon	कानूनों
 kaabil	काबिल
 kejri	केजरी
 kaidiyon	कैदियों
-kraaim	क्राइम
 khapat	खपत
 khaaton	खातों
 khulne	खुलने
@@ -5794,7 +5713,6 @@ sosaayti	सोसायटी
 angon	अंगों
 adviteey	अद्वितीय
 adhikrit	अधिकृत
-apraadhon	अपराधों
 aakrosh	आक्रोश
 aart	आर्ट
 aalok	आलोक
@@ -5802,7 +5720,6 @@ uthkar	उठकर
 upagrah	उपग्रह
 upaj	उपज
 uma	उमा
-kalank	कलंक
 kalektar	कलेक्टर
 khaae	खाए
 khila	खिला
@@ -5827,8 +5744,6 @@ phokas	फोकस
 baan	बाण
 bundelkhand	बुंदेलखंड
 buland	बुलंद
-blad	ब्लड
-bhaad	भाड़
 bhaavi	भावी
 mahattva	महत्त्व
 mahaaraaja	महाराजा
@@ -5850,7 +5765,6 @@ seeeeo	सीईओ
 spes	स्पेस
 akhand	अखंड
 agrim	अग्रिम
-ambedkar	अम्बेडकर
 aajtak	आजतक
 aayaam	आयाम
 isro	इसरो
@@ -5866,7 +5780,6 @@ ghoomte	घूमते
 ja	ज
 teemen	टीमें
 thekedaar	ठेकेदार
-tabaahi	तबाही
 deepika	दीपिका
 nagarpaalika	नगरपालिका
 panaah	पनाह
@@ -5955,11 +5868,11 @@ poorak	पूरक
 pedon	पेड़ों
 prajaati	प्रजाति
 prayogshaala	प्रयोगशाला
+baanglaadeshi	बांग्लादेशी
 bitiya	बिटिया
 budh	बुध
 bhaage	भागे
 manjoor	मंजूर
-madan	मदन
 maseeh	मसीह
 maanya	मान्य
 mi	मि
@@ -6015,6 +5928,7 @@ chikan	चिकन
 chitrakoot	चित्रकूट
 jalta	जलता
 jyon	ज्यों
+tibbat	तिब्बत
 toda	तोड़ा
 daanv	दांव
 dilchaspi	दिलचस्पी
@@ -6059,7 +5973,6 @@ anuprayog	अनुप्रयोग
 anubandh	अनुबंध
 anushka	अनुष्का
 asankhya	असंख्य
-aakraamak	आक्रामक
 aaghaat	आघात
 aaropit	आरोपित
 aashutosh	आशुतोष
@@ -6086,6 +5999,7 @@ juloos	जुलूस
 tooti	टूटी
 tabeeyat	तबीयत
 tulseedaas	तुलसीदास
+daaood	दाऊद
 dikhi	दिखी
 dhakka	धक्का
 navaab	नवाब
@@ -6146,7 +6060,6 @@ koot	कूट
 kom	कॉम
 kheli	खेली
 gujarne	गुजरने
-ghuspaith	घुसपैठ
 chaturvedi	चतुर्वेदी
 chunne	चुनने
 chuppi	चुप्पी
@@ -6184,15 +6097,12 @@ yudhishthir	युधिष्ठिर
 loonga	लूंगा
 vaanijya	वाणिज्य
 vaastu	वास्तु
-vidroh	विद्रोह
 vyaapt	व्याप्त
 shivji	शिवजी
 sheesh	शीश
-shrringaar	श्रृंगार
 sangrahaalay	संग्रहालय
 santulit	संतुलित
 satat	सतत
-satyaagrah	सत्याग्रह
 sarvar	सर्वर
 seement	सीमेंट
 soche	सोचे
@@ -6229,7 +6139,6 @@ tujhko	तुझको
 todkar	तोड़कर
 tyaagi	त्यागी
 daleel	दलील
-dusht	दुष्ट
 nimantran	निमंत्रण
 nirpeksh	निरपेक्ष
 nivaasiyon	निवासियों
@@ -6317,7 +6226,6 @@ shraddhaaluon	श्रद्धालुओं
 samuchit	समुचित
 samudaayon	समुदायों
 sonu	सोनू
-straaik	स्ट्राइक
 hazrat	हज़रत
 hameerpur	हमीरपुर
 abhyarthi	अभ्यर्थी
@@ -6346,7 +6254,6 @@ tabaah	तबाह
 taral	तरल
 deshvaasiyon	देशवासियों
 najdeeki	नजदीकी
-nark	नर्क
 nikaasi	निकासी
 niraala	निराला
 nirmala	निर्मला
@@ -6415,12 +6322,10 @@ jhel	झेल
 traayal	ट्रायल
 daayrektar	डायरेक्टर
 dreem	ड्रीम
-tanj	तंज
 takreeban	तकरीबन
 tatvadarshi	तत्वदर्शी
 tasveeron	तस्वीरों
 teevrata	तीव्रता
-traasdi	त्रासदी
 dastaavejon	दस्तावेजों
 devriya	देवरिया
 dhanbaad	धनबाद
@@ -6438,7 +6343,6 @@ pratinidhiyon	प्रतिनिधियों
 prasav	प्रसव
 preemiyar	प्रीमियर
 phod	फोड़
-bagaavat	बगावत
 badhat	बढ़त
 bari	बरी
 baadhit	बाधित
@@ -6446,8 +6350,6 @@ bhandaaran	भंडारण
 bhaavnaatmak	भावनात्मक
 madar	मदर
 mani	मनी
-maran	मरण
-maleshiya	मलेशिया
 mitrata	मित्रता
 mimi	मिमी
 milaaya	मिलाया
@@ -6476,7 +6378,6 @@ steshnon	स्टेशनों
 haarne	हारने
 antaraal	अंतराल
 adheekshak	अधीक्षक
-ashishnuta	असहिष्णुता
 udeesa	उड़ीसा
 ul	उल
 aishvarya	ऐश्वर्या
@@ -6485,7 +6386,6 @@ kaviyon	कवियों
 kilograam	किलोग्राम
 kedaarnaath	केदारनाथ
 kophi	कॉफी
-kokh	कोख
 khaamosh	खामोश
 khaasi	खासी
 gretar	ग्रेटर
@@ -6494,13 +6394,10 @@ chidambaram	चिदंबरम
 chook	चूक
 jameeni	जमीनी
 jaaie	जाइए
-jaateey	जातीय
-jurma	जुर्म
 jholi	झोली
 tep	टेप
 taiksi	टैक्सी
 tatasth	तटस्थ
-taantrik	तांत्रिक
 dabe	दबे
 divangat	दिवंगत
 doorsanchaar	दूरसंचार
@@ -6512,6 +6409,7 @@ peekar	पीकर
 peshe	पेशे
 bajaane	बजाने
 bahraaich	बहराइच
+baali	बाली
 bich	बिच
 bedi	बेदी
 bolti	बोलती
@@ -6557,9 +6455,7 @@ kathinaai	कठिनाई
 kaanstebal	कांस्टेबल
 kishan	किशन
 kshatigrast	क्षतिग्रस्त
-gan	गण
 gaddi	गद्दी
-gaaliyaan	गालियाँ
 gitaar	गिटार
 gulzaar	गुलज़ार
 gendon	गेंदों
@@ -6590,7 +6486,6 @@ praaniyon	प्राणियों
 pletphorma	प्लेटफॉर्म
 phaaibar	फाइबर
 phrench	फ्रेंच
-bataaliyan	बटालियन
 baantane	बांटने
 baadlon	बादलों
 maton	मतों
@@ -6631,7 +6526,6 @@ apan	अपन
 aaoge	आओगे
 aadaan	आदान
 itihaaskaar	इतिहासकार
-ugra	उग्र
 entartenment	एंटरटेनमेंट
 entri	एंट्री
 ektar	एक्टर
@@ -6672,7 +6566,6 @@ puliskarmi	पुलिसकर्मी
 poorab	पूरब
 paushtik	पौष्टिक
 prataapgadh	प्रतापगढ़
-premiyon	प्रेमियों
 pheeld	फील्ड
 phursat	फुरसत
 photograaphi	फोटोग्राफी
@@ -6706,7 +6599,6 @@ apekshaakrit	अपेक्षाकृत
 avval	अव्वल
 asur	असुर
 aabhaas	आभास
-aayran	आयरन
 aaliya	आलिया
 indastri	इंडस्ट्री
 utaarne	उतारने
@@ -6726,7 +6618,6 @@ chapet	चपेट
 chuni	चुनी
 jinhone	जिन्होने
 jeevant	जीवंत
-jhadap	झड़प
 deeenae	डीएनए
 daphan	दफन
 deevaane	दीवाने
@@ -6734,7 +6625,6 @@ dronaachaarya	द्रोणाचार्य
 nikaalte	निकालते
 panth	पंथ
 panne	पन्ने
-paaudar	पाउडर
 peeechdi	पीएचडी
 poorvaanchal	पूर्वांचल
 prakop	प्रकोप
@@ -6748,7 +6638,6 @@ banvaane	बनवाने
 basen	बसें
 bahaali	बहाली
 baaraabanki	बाराबंकी
-berahmi	बेरहमी
 bonas	बोनस
 bhramit	भ्रमित
 manmaani	मनमानी
@@ -6757,12 +6646,10 @@ maadhav	माधव
 maalikon	मालिकों
 moortiyon	मूर्तियों
 roket	रॉकेट
-ladaaku	लड़ाकू
 leedar	लीडर
 vikipeediya	विकिपीडिया
 sheyron	शेयरों
 shraavan	श्रावण
-sadme	सदमे
 sarkit	सर्किट
 saamarthya	सामर्थ्य
 seetaapur	सीतापुर
@@ -6788,7 +6675,6 @@ kagaar	कगार
 kaaryaalyon	कार्यालयों
 kvaartar	क्वार्टर
 khaadi	खाड़ी
-khuraak	खुराक
 ghaate	घाटे
 ghusne	घुसने
 jodon	जोड़ों
@@ -6802,7 +6688,6 @@ timaahi	तिमाही
 tomar	तोमर
 daakhil	दाखिल
 deevaani	दीवानी
-dushmanon	दुश्मनों
 dharmanirpeksh	धर्मनिरपेक्ष
 nagreey	नगरीय
 naagaur	नागौर
@@ -6858,7 +6743,6 @@ abbu	अब्बू
 aakasmik	आकस्मिक
 aapreshan	आपरेशन
 aayurvedik	आयुर्वेदिक
-injekshan	इंजेक्शन
 uthti	उठती
 utri	उतरी
 utpaadak	उत्पादक
@@ -6885,7 +6769,6 @@ thande	ठंडे
 dijaainar	डिजाइनर
 dor	डोर
 teej	तीज
-dabang	दबंग
 dayaal	दयाल
 dikhaayi	दिखायी
 dilaai	दिलाई
@@ -6914,7 +6797,6 @@ bor	बोर
 manthan	मंथन
 mahendra	महेंद्र
 maadhuri	माधुरी
-mithun	मिथुन
 misra	मिस्र
 yooes	यूएस
 raajnetaaon	राजनेताओं
@@ -6929,11 +6811,9 @@ sankshipt	संक्षिप्त
 satark	सतर्क
 samarthit	समर्थित
 samaayojit	समायोजित
-sarendar	सरेंडर
 savere	सवेरे
 saaibar	साइबर
 saaeen	साईं
-saavarkar	सावरकर
 sinhaasan	सिंहासन
 sudoor	सुदूर
 sushaant	सुशांत
@@ -6995,7 +6875,6 @@ balvaan	बलवान
 baangla	बांग्ला
 baagi	बागी
 baadhya	बाध्य
-bismil	बिस्मिल
 bulaakar	बुलाकर
 booti	बूटी
 betiyaan	बेटियां
@@ -7114,7 +6993,6 @@ sensar	सेंसर
 saini	सैनी
 sors	सोर्स
 staindard	स्टैंडर्ड
-heen	हीन
 hoy	होय
 adhiveshan	अधिवेशन
 abhiyukt	अभियुक्त
@@ -7173,7 +7051,6 @@ pandaal	पंडाल
 paramparaaon	परंपराओं
 pavitrata	पवित्रता
 paaip	पाइप
-pich	पिच
 peedhiyon	पीढ़ियों
 pusht	पुष्ट
 pote	पोते
@@ -7216,7 +7093,6 @@ hoke	होके
 ankush	अंकुश
 antarim	अंतरिम
 asantosh	असंतोष
-aapattijnak	आपत्तिजनक
 aabaad	आबाद
 aarzu	आरज़ू
 aaryon	आर्यों
@@ -7230,7 +7106,6 @@ ektiv	एक्टिव
 endeeteevi	एनडीटीवी
 karishma	करिश्मा
 kalaaon	कलाओं
-kahar	कहर
 kulapti	कुलपति
 khaal	खाल
 gaj	गज
@@ -7271,7 +7146,6 @@ phailne	फैलने
 balb	बल्ब
 bahaaduri	बहादुरी
 bahin	बहिन
-beeesaeph	बीएसएफ
 braanch	ब्रांच
 bhaa	भा
 bhoj	भोज
@@ -7280,7 +7154,6 @@ masjidon	मस्जिदों
 maansapeshiyon	मांसपेशियों
 mirja	मिर्जा
 mirjaapur	मिर्जापुर
-mauton	मौतों
 rakhie	रखिए
 raaghav	राघव
 lekhika	लेखिका
@@ -7335,7 +7208,6 @@ gaileksi	गैलेक्सी
 glaas	ग्लास
 ghati	घटी
 choorna	चूर्ण
-jakhma	जख्म
 jalti	जलती
 jale	जले
 jaama	जामा
@@ -7344,12 +7216,10 @@ jelon	जेलों
 jhoom	झूम
 dinar	डिनर
 divaais	डिवाइस
-tambaaku	तंबाकू
 tatpar	तत्पर
 thok	थोक
 thri	थ्री
 damdaar	दमदार
-davaaen	दवाएं
 daamodar	दामोदर
 nikaalo	निकालो
 nirvaah	निर्वाह
@@ -7435,7 +7305,7 @@ thukra	ठुकरा
 daalar	डालर
 dhaal	ढाल
 dikhega	दिखेगा
-deshadroh	देशद्रोह
+desho	देशो
 dhanraashi	धनराशि
 dhaage	धागे
 naanak	नानक
@@ -7445,7 +7315,6 @@ pahunchata	पहुंचता
 pilaane	पिलाने
 pukaara	पुकारा
 punarvaas	पुनर्वास
-pey	पेय
 praasangik	प्रासंगिक
 proparti	प्रॉपर्टी
 banaavat	बनावट
@@ -7495,7 +7364,6 @@ kaamkaaj	कामकाज
 kaargar	कारगर
 kaipital	कैपिटल
 koyle	कोयले
-khatron	खतरों
 khelta	खेलता
 girta	गिरता
 girti	गिरती
@@ -7509,7 +7377,7 @@ jok	जोक
 taaun	टाउन
 deesi	डीसी
 tabiyat	तबियत
-taanaashaahi	तानाशाही
+tibbati	तिब्बती
 turk	तुर्क
 daraar	दरार
 dhokhe	धोखे
@@ -7555,7 +7423,6 @@ vaanchhit	वांछित
 vyaakhyaata	व्याख्याता
 shaarda	शारदा
 shikaayten	शिकायतें
-shraap	श्राप
 shvaas	श्वास
 sambhavtah	संभवतः
 sajaavat	सजावट
@@ -7599,14 +7466,12 @@ jogi	जोगी
 teebi	टीबी
 darta	डरता
 taadaad	तादाद
-tihaad	तिहाड़
 tauba	तौबा
 dabi	दबी
 dilaata	दिलाता
 deol	देओल
 dvipaksheey	द्विपक्षीय
 dhakel	धकेल
-dhamaaka	धमाका
 nand	नंद
 neel	नील
 naina	नैना
@@ -7648,7 +7513,6 @@ raathaud	राठौड़
 raashtragaan	राष्ट्रगान
 ritaayar	रिटायर
 rishtedaaron	रिश्तेदारों
-lahu	लहू
 laao	लाओ
 laati	लाती
 lokaarpan	लोकार्पण
@@ -7708,7 +7572,6 @@ gadabdi	गड़बड़ी
 gurmeet	गुरमीत
 gurooji	गुरूजी
 ghabra	घबरा
-ghira	घिरा
 chatarji	चटर्जी
 chhaatravritti	छात्रवृत्ति
 jadon	जड़ों
@@ -7745,7 +7608,6 @@ bechaara	बेचारा
 bevpha	बेवफा
 bobi	बॉबी
 bolega	बोलेगा
-bhayaavah	भयावह
 bharta	भरता
 bheetri	भीतरी
 machaane	मचाने
@@ -7783,9 +7645,7 @@ adhisoochna	अधिसूचना
 andekha	अनदेखा
 abhibhaavak	अभिभावक
 avatran	अवतरण
-ashaanti	अशांति
 ashvin	अश्विन
-aambedkar	आंबेडकर
 aaeeees	आईएएस
 aakhri	आखरी
 aagaaj	आगाज
@@ -7812,7 +7672,6 @@ toli	टोली
 daayal	डायल
 daark	डार्क
 truti	त्रुटि
-dayneey	दयनीय
 darjanon	दर्जनों
 darshaaya	दर्शाया
 dilaana	दिलाना
@@ -7879,7 +7738,6 @@ stithi	स्तिथि
 spashteekran	स्पष्टीकरण
 svaamitva	स्वामित्व
 harakten	हरकतें
-halla	हल्ला
 adaalton	अदालतों
 adyatan	अद्यतन
 aprichit	अपरिचित
@@ -7938,7 +7796,6 @@ purooshon	पुरूषों
 pratishodh	प्रतिशोध
 bakre	बकरे
 bachaae	बचाए
-bigaad	बिगाड़
 bulaane	बुलाने
 bheeshma	भीष्म
 bhejo	भेजो
@@ -7948,7 +7805,6 @@ madarsa	मदरसा
 mahaamhim	महामहिम
 mahoba	महोबा
 maaus	माउस
-maanhaani	मानहानि
 maargadarshak	मार्गदर्शक
 milengi	मिलेंगी
 mukhar	मुखर
@@ -7975,12 +7831,10 @@ sudridh	सुदृढ़
 sudha	सुधा
 soi	सोई
 stadi	स्टडी
-haathras	हाथरस
 haaph	हाफ
 adrishya	अदृश्य
 anhoni	अनहोनी
 anoothi	अनूठी
-anaitik	अनैतिक
 apratyaksh	अप्रत्यक्ष
 arnab	अर्नब
 avivaahit	अविवाहित
@@ -7990,6 +7844,7 @@ aathveen	आठवीं
 aabha	आभा
 aaysha	आयशा
 isteephe	इस्तीफे
+islaamaabaad	इस्लामाबाद
 unmoolan	उन्मूलन
 ekaant	एकांत
 endeee	एनडीए
@@ -8007,7 +7862,6 @@ kaint	कैंट
 koman	कॉमन
 komanvelth	कॉमनवेल्थ
 kaunse	कौनसे
-kroorta	क्रूरता
 khod	खोद
 ganraajya	गणराज्य
 guruji	गुरुजी
@@ -8020,7 +7874,6 @@ jakhmi	जख्मी
 jaau	जाऊ
 jhoot	झूट
 thahra	ठहरा
-dakaiti	डकैती
 diphens	डिफेंस
 draapht	ड्राफ्ट
 triteeya	तृतीया
@@ -8083,7 +7936,6 @@ saugandh	सौगंध
 steev	स्टीव
 svadesh	स्वदेश
 hadees	हदीस
-hanan	हनन
 haaphij	हाफिज
 ajnaanta	अज्ञानता
 aaidiya	आइडिया
@@ -8108,18 +7960,15 @@ garg	गर्ग
 gujarna	गुजरना
 ghanashyaam	घनश्याम
 chaman	चमन
-choom	चूम
 chhipaane	छिपाने
 chhupi	छुपी
 jagaane	जगाने
-jaatigat	जातिगत
 jijnaasa	जिज्ञासा
 jilaadhikaari	जिलाधिकारी
 jodte	जोड़ते
 jhat	झट
 tandan	टंडन
 takneekon	तकनीकों
-durvyavhaar	दुर्व्यवहार
 dekhoon	देखूँ
 dhoomdhaam	धूमधाम
 najren	नजरें
@@ -8150,6 +7999,7 @@ mohtarma	मोहतरमा
 rakharkhaav	रखरखाव
 rakhega	रखेगा
 rokta	रोकता
+rohingya	रोहिंग्या
 likhti	लिखती
 luk	लुक
 vachnon	वचनों
@@ -8325,7 +8175,6 @@ nishedh	निषेध
 pitri	पितृ
 pesha	पेशा
 paudi	पौड़ी
-prajnan	प्रजनन
 pratibhaagiyon	प्रतिभागियों
 prasanskaran	प्रसंस्करण
 prasiddhi	प्रसिद्धि
@@ -8443,7 +8292,6 @@ bahte	बहते
 bahaav	बहाव
 bika	बिका
 beeti	बीती
-bevphaai	बेवफाई
 baikaap	बैकअप
 baichlar	बैचलर
 bo	बो
@@ -8473,7 +8321,6 @@ shuruvaat	शुरुवात
 sanasni	सनसनी
 sannaata	सन्नाटा
 samjhenge	समझेंगे
-sibbal	सिब्बल
 simat	सिमट
 stant	स्टंट
 svaati	स्वाति
@@ -8481,7 +8328,6 @@ huve	हुवे
 hailo	हैलो
 anchal	अंचल
 ajab	अजब
-apmaanajnak	अपमानजनक
 arjenteena	अर्जेंटीना
 aseemit	असीमित
 aaeeji	आईजी
@@ -8578,7 +8424,6 @@ saurabh	सौरभ
 stuti	स्तुति
 svitjarlaind	स्विट्जरलैंड
 harakton	हरकतों
-heeroin	हीरोइन
 hyooman	ह्यूमन
 athak	अथक
 adhoore	अधूरे
@@ -8588,7 +8433,6 @@ abhimaan	अभिमान
 ast	अस्त
 aaeepeees	आईपीएस
 aajeevika	आजीविका
-aaphat	आफत
 aabhaari	आभारी
 indiyans	इंडियंस
 ikaththa	इकठ्ठा
@@ -8610,7 +8454,6 @@ khadaan	खदान
 kharche	खर्चे
 khil	खिल
 khushkhabri	खुशखबरी
-gairkaanooni	गैरकानूनी
 gopneey	गोपनीय
 chadhaane	चढ़ाने
 chaik	चैक
@@ -8656,7 +8499,6 @@ bhaati	भाटी
 bhejta	भेजता
 mardon	मर्दों
 midil	मिडिल
-militri	मिलिट्री
 murda	मुर्दा
 yaksh	यक्ष
 yamraaj	यमराज
@@ -8674,7 +8516,6 @@ vilaas	विलास
 veerendra	वीरेंद्र
 vrindaavan	वृंदावन
 vrikshon	वृक्षों
-vor	वॉर
 sankoch	संकोच
 sadasyeey	सदस्यीय
 sare	सरे
@@ -8695,7 +8536,6 @@ anjana	अंजना
 apnaakar	अपनाकर
 abhivaadan	अभिवादन
 aanch	आंच
-aatmasmarpan	आत्मसमर्पण
 aamjan	आमजन
 aarogya	आरोग्य
 indo	इंडो
@@ -8742,7 +8582,6 @@ trivedi	त्रिवेदी
 durghatnaaon	दुर्घटनाओं
 naal	नाल
 pancham	पंचम
-pardaaphaash	पर्दाफाश
 pahunchaana	पहुंचाना
 paanchaveen	पांचवीं
 paataal	पाताल

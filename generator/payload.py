@@ -30,7 +30,9 @@ from numpy.typing import NDArray
 
 from config import (
     HINT_RANKS,
+    MAX_GUESSES,
     MODELS,
+    PAR_GUESSES,
     PAYLOAD_VERSION,
     QSIM_OFFSET,
     QSIM_SCALE,
@@ -41,8 +43,13 @@ from config import (
 from embeddings import cosine_similarities
 from normalize import LOOSE_PREFIX, load_alias_map, loose_fold, normalize
 from profanity import load_en_profanity, load_hi_profanity, load_hint_blocklist
-from rival import generate_rival_data, max_guesses_for_par, scorching_cutoff
-from vocab import load_commonsense_overrides, load_hindi_frequency, parse_hinglish_file
+from rival import generate_rival_data, scorching_cutoff
+from vocab import (
+    load_answer_forms,
+    load_commonsense_overrides,
+    load_hindi_frequency,
+    parse_hinglish_file,
+)
 
 
 def levenshtein(a: str, b: str) -> int:
@@ -156,6 +163,7 @@ def _build_payload_core(
     salt: str,
     key_str: str,
     clue: str,
+    answer_vec: NDArray[np.float32] | None = None,
 ) -> dict:
     """
     Build the full payload dict shared by daily and pack puzzles.
@@ -179,6 +187,9 @@ def _build_payload_core(
         key for pack puzzles.
     clue:
         Plaintext clue string for this puzzle.
+    answer_vec:
+        L2-normalised vector to rank words against, when it is not the answer's own row
+        (Hinglish days use the answer's English meaning, see embeddings.answer_vectors).
 
     Returns
     -------
@@ -189,8 +200,15 @@ def _build_payload_core(
     if secret_lower not in vocab:
         raise ValueError(f"Secret word {secret_lower!r} is not in vocab")
 
+    # Singular and plural forms of the answer also win. They leave the ranked list, so that no
+    # other word is pushed down by them and they can never be a hint.
+    forms = load_answer_forms(lang).get(secret_lower, [])
+    if any(form in vocab for form in forms):
+        keep = [i for i, w in enumerate(vocab) if w not in forms]
+        vocab, matrix = [vocab[i] for i in keep], matrix[keep]
+
     secret_idx = vocab.index(secret_lower)
-    secret_vec = matrix[secret_idx]
+    secret_vec = matrix[secret_idx] if answer_vec is None else answer_vec
 
     # Cosine similarities: shape (N,)
     sims = cosine_similarities(matrix, secret_vec)
@@ -202,6 +220,12 @@ def _build_payload_core(
     ranks = np.empty(len(vocab), dtype=np.int32)
     for rank_minus1, idx in enumerate(order):
         ranks[idx] = rank_minus1 + 1
+
+    # The app shows similarity as a percentage. Only the answer may show 100%: its translation
+    # ("rice" for "chawal") is the ranking vector itself, and would show 100% without winning.
+    if answer_vec is not None:
+        sims = np.minimum(sims, 0.99)
+        sims[secret_idx] = 1.0
 
     # L5 lever (spec-residual-attack.md): ranking-time knowledge override for
     # the associative-commonsense residual. If this puzzle's secret has a
@@ -245,6 +269,17 @@ def _build_payload_core(
         seen_hashes.add(h)
         words_map[h] = [int(ranks[i]), quantize(float(sims[i]))]
 
+    # In "words", not "alt": the app reads "alt" for hi-en only.
+    win = [1, words_map[_word_hash(secret_lower, salt)][1]]
+    accepted = dict.fromkeys([*forms, *(normalize(f) for f in forms)] if lang == "hi-en" else forms)
+    accepts: list[str] = []
+    for form in accepted:
+        h = _word_hash(form, salt)
+        if h not in seen_hashes:
+            seen_hashes.add(h)
+            words_map[h] = win
+            accepts.append(h)
+
     # Alt map: hi-en only — variant spellings that hash to canonical word's [rank, qsim].
     # For every vocab word w where normalize(w) != w, and for every alias from the alias
     # file, emit hash12(variant+salt) → [rank, qsim] of the canonical word.
@@ -273,6 +308,9 @@ def _build_payload_core(
             fold = loose_fold(word)
             if word in hinglish and fold not in blocked_folds:
                 loose_owner.setdefault(fold, word)
+        for form in forms:
+            if loose_fold(form) not in blocked_folds:
+                loose_owner.setdefault(loose_fold(form), secret_lower)
 
         # Gather variants per canonical word
         for _i, word in enumerate(vocab):
@@ -289,7 +327,7 @@ def _build_payload_core(
 
             # Variant 2+: all aliases from the alias file whose canonical resolves to this word
             for alias_norm, alias_canonical in alias_map.items():
-                if alias_canonical == word:
+                if alias_canonical == word or (word == secret_lower and alias_canonical in forms):
                     candidate_set.add(alias_norm)
             # Sorted, not raw set order: set iteration order follows the per-process
             # string-hash seed, which leaked into alt_map insertion order → JSON key
@@ -363,8 +401,9 @@ def _build_payload_core(
     s_field = _obfuscate_secret(secret_lower, salt)
 
     # Generate rival paths (three tiers) and par guess count.
-    # Paths contain only rank+band integers — no word strings.
-    rival_data, par_guesses = generate_rival_data(n, secret_lower, key_str)
+    # Paths contain only rank+band integers — no word strings. The rival keeps its own pace; par is
+    # one measured value per language (config.PAR_GUESSES), because the old par was only that pace.
+    rival_data, _ = generate_rival_data(n, secret_lower, key_str)
 
     result: dict = {
         "v": PAYLOAD_VERSION,
@@ -375,14 +414,16 @@ def _build_payload_core(
         "salt": salt,
         "words": words_map,
         "hints": hints,
-        "parGuesses": par_guesses,
-        "maxGuesses": max_guesses_for_par(par_guesses),
+        "parGuesses": PAR_GUESSES[lang],
+        "maxGuesses": MAX_GUESSES,
         "clue": clue,
         "rival": rival_data,
         "s": s_field,
     }
     if alt_map:
         result["alt"] = alt_map
+    if accepts:
+        result["accepts"] = accepts
     return result
 
 
@@ -393,6 +434,7 @@ def build_payload(
     lang: str,
     puzzle_date: date,
     clue: str = "",
+    answer_vec: NDArray[np.float32] | None = None,
 ) -> dict:
     """
     Build the full payload dict for one day's puzzle.
@@ -409,6 +451,8 @@ def build_payload(
         Language key ("en" or "hi-en").
     puzzle_date:
         Date of the puzzle (determines salt).
+    answer_vec:
+        Same meaning as in _build_payload_core.
 
     Returns
     -------
@@ -416,7 +460,8 @@ def build_payload(
         Payload ready for json.dumps + gzip.
     """
     salt = derive_salt(puzzle_date, lang)
-    return _build_payload_core(vocab, matrix, secret, lang, salt, puzzle_date.isoformat(), clue)
+    key = puzzle_date.isoformat()
+    return _build_payload_core(vocab, matrix, secret, lang, salt, key, clue, answer_vec)
 
 
 def build_pack_payload(

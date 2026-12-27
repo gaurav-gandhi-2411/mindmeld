@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 
 import payload as payload_module
-from build_hindi_vocab import build_rows, load_blocked_devanagari, same_word_key
+from build_hindi_vocab import build_rows, load_blocked_devanagari, same_word_key, without_nukta
 from normalize import LOOSE_PREFIX, loose_fold, normalize
 from payload import _word_hash, build_pack_payload
 from profanity import load_en_profanity, load_hi_profanity
@@ -45,8 +45,8 @@ def test_build_rows_skips_blocked_curated_and_english_spellings() -> None:
 
 
 def test_build_rows_blocks_by_devanagari() -> None:
-    # The first two match no spelling on the Hinglish blocklists. "dangal" (wrestling) is fine.
-    assert build_rows(["चुदाई", "सेक्स", "दंगा", "दंगल"]) == [("dangal", "दंगल")]
+    # The first two match no spelling on the Hinglish blocklists. "badlaav" (change) is fine.
+    assert build_rows(["चुदाई", "सेक्स", "दंगा", "बदलाव"]) == [("badlaav", "बदलाव")]
 
 
 def test_spellings_of_one_word_are_merged_but_real_words_are_not() -> None:
@@ -84,7 +84,8 @@ def test_committed_list_is_clean() -> None:
     blocked = {normalize(b) for b in load_en_profanity() | load_hi_profanity()}
     assert not {w for w in words if normalize(w) in blocked}
     exact, prefixes = load_blocked_devanagari()
-    assert not [d for d in words.values() if d in exact or d.startswith(prefixes)]
+    bare = [without_nukta(d) for d in words.values()]
+    assert not [d for d in bare if d in exact or d.startswith(prefixes)]
     assert not words.keys() & set(_filter_en_for_hien(load_en_profanity()))
 
 
@@ -145,3 +146,15 @@ def test_scheduled_answers_have_one_entry() -> None:
     answers = {secret_for_date(date(2026, 12, 29) + timedelta(days=i), "hi-en") for i in range(169)}
     doubles = {(a, w) for a in answers for w in vocab if w != a and key(w) == key(a)}
     assert doubles == different_words
+
+
+def test_a_blocked_word_stays_out_with_or_without_the_nukta_dot() -> None:
+    assert without_nukta("ज़हर") == without_nukta("जहर")
+    assert "zahar" not in load_hindi_frequency()
+    assert "jahar" not in load_hindi_frequency()
+
+
+def test_another_spelling_of_a_blocked_word_stays_out() -> None:
+    assert "तम्बाकू" in load_blocked_devanagari()[0]
+    assert build_rows(["तंबाकू", "बदलाव"]) == [("badlaav", "बदलाव")]
+    assert not {"tambaaku", "phaansi", "gaaliyaan"} & set(load_hindi_frequency())

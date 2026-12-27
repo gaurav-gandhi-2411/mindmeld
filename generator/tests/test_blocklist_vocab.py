@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 
 from payload import build_payload
-from profanity import load_en_profanity, load_hi_profanity, load_hint_blocklist
+from profanity import load_en_profanity, load_hi_profanity, load_hint_blocklist, load_identity_words
 from schedule import load_schedule, validate_schedule
 from vocab import load_en_vocab, load_hien_vocab
 
@@ -147,3 +147,19 @@ def test_no_blocked_word_in_an_epoch2_clue(lang: str) -> None:
     blocked = load_en_profanity() | load_hi_profanity()
     clues = load_clues(lang, v2_clues_path(lang))
     assert not [c for c in clues if set(re.findall(r"[a-z]+", c.lower())) & blocked]
+
+
+def test_identity_words_are_guessable_but_never_hints_or_answers(en_vocab: list[str]) -> None:
+    identity = load_identity_words()
+    assert {"lgbt", "queer", "muslim", "hindu", "pakistani", "dalit"} <= identity
+    assert {"lgbt", "queer", "pakistani"} <= set(en_vocab)
+    assert identity <= load_hint_blocklist()
+    assert not identity & (load_en_profanity() | load_hi_profanity())
+    with pytest.raises(ValueError, match="names a group of people"):
+        validate_schedule("en", en_vocab, ["queer"])
+
+
+def test_slurs_are_not_identity_words() -> None:
+    slurs = {"chamar", "bhangi", "hijra", "faggots", "dykes", "negros", "jap", "japs", "whitey"}
+    assert not slurs & load_identity_words()
+    assert slurs <= load_en_profanity() | load_hi_profanity()

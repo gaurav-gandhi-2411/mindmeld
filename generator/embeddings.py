@@ -34,6 +34,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from config import CACHE_DIR, MODEL_REVISIONS, MODELS
+from vocab import load_answer_meanings
 
 logger = logging.getLogger(__name__)
 
@@ -123,6 +124,20 @@ def embed_vocab(
     np.save(str(cache_path), matrix)
     logger.info("saved embedding cache: %s", cache_path.name)
     return matrix
+
+
+def answer_vectors(lang: str) -> dict[str, NDArray[np.float32]]:
+    """
+    {answer: vector of its English meaning}, for answers whose meaning is listed.
+
+    The model reads romanized Hindi partly by spelling ("chawal" lands next to "chashma" and
+    "chadar"), so Hinglish days are ranked against the answer's English meaning instead.
+    """
+    meanings = load_answer_meanings(lang)
+    if not meanings:
+        return {}
+    vectors = embed_vocab(list(meanings.values()), lang, show_progress=False)
+    return dict(zip(meanings, vectors, strict=True))
 
 
 def cosine_similarities(

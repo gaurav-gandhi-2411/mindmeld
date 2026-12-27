@@ -167,6 +167,27 @@ def _filter_en_for_hien(profanity_en: frozenset[str]) -> list[str]:
     return filtered
 
 
+@lru_cache(maxsize=2)
+def load_answer_forms(lang: str) -> dict[str, list[str]]:
+    """{answer: other forms that also win} from vocab/answer-forms-{lang}.tsv."""
+    path = VOCAB_DIR / f"answer-forms-{lang}.tsv"
+    if not path.exists():
+        return {}
+    lines = path.read_text(encoding="utf-8").splitlines()
+    rows = (line.split("\t") for line in lines if line and not line.startswith("#"))
+    return {answer: forms.split() for answer, forms in rows}
+
+
+def load_answer_meanings(lang: str) -> dict[str, str]:
+    """{answer: its English meaning} from vocab/answer-meanings-{lang}.tsv; empty without a file."""
+    path = VOCAB_DIR / f"answer-meanings-{lang}.tsv"
+    if not path.exists():
+        return {}
+    lines = path.read_text(encoding="utf-8").splitlines()
+    rows = (line.split("\t") for line in lines if line and not line.startswith("#"))
+    return dict(rows)
+
+
 def load_alias_spellings() -> list[str]:
     """Return every alternative spelling in vocab/hi-en-aliases.txt."""
     lines = (VOCAB_DIR / "hi-en-aliases.txt").read_text(encoding="utf-8").splitlines()

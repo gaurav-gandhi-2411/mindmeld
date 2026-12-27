@@ -20,7 +20,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from config import EPOCH2_START, SECRETS_V2_SUFFIX, START_DATE, VOCAB_DIR
-from profanity import load_en_profanity, load_hi_profanity
+from profanity import load_en_profanity, load_hi_profanity, load_identity_words
 
 
 def load_schedule(lang: str, path: Path | None = None) -> list[str]:
@@ -100,10 +100,13 @@ def validate_schedule(
     else:
         profanity = load_en_profanity()
 
+    identity = load_identity_words()
     errors: list[str] = []
     for i, word in enumerate(schedule):
         if word in profanity:
             errors.append(f"Line {i + 1}: secret {word!r} is in profanity blocklist")
+        if word in identity:
+            errors.append(f"Line {i + 1}: secret {word!r} names a group of people")
         if word not in vocab_set:
             errors.append(f"Line {i + 1}: secret {word!r} is NOT in {lang} vocab")
 

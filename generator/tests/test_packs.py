@@ -514,10 +514,8 @@ class TestDailyPathUnaffected:
         always compress to the same gzip bytes. This hash was captured against
         the current (post-refactor) code and must never change for this input.
 
-        Updated for the maxGuesses formula change (fixed `par + 6` offset ->
-        `max_guesses_for_par`, see rival.py) — the golden byte string
-        necessarily changes because maxGuesses is baked into the payload,
-        but the guard's INTENT (catch unintended byte drift) is unchanged.
+        The hash changes only when the payload format or config.PAR_GUESSES / MAX_GUESSES
+        changes on purpose.
         """
         p = build_payload(_STUB_VOCAB, _STUB_MATRIX, "ocean", "en", date(2026, 6, 12))
         out_path = write_payload(p, tmp_path, "en", date(2026, 6, 12))
