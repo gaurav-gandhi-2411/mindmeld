@@ -126,7 +126,9 @@ SECRETS_V2_SUFFIX = "_v2"
 # ---------------------------------------------------------------------------
 
 MAX_GUESSES = 15
-PAR_GUESSES = {"en": 5, "hi-en": 5}  # PLACEHOLDER until the simulated games are replayed
+# Median guesses of the two local models on the rewritten clues: 3 in English, 2 to 3.75 in
+# Hinglish. The owner ruled out 3 (2026-12-27), so par is the next value up.
+PAR_GUESSES = {"en": 4, "hi-en": 4}
 
 # ---------------------------------------------------------------------------
 # Anti-cheat salt derivation

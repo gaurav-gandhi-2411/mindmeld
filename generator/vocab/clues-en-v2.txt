@@ -14,35 +14,35 @@ Cloudless skies, deep oceans, and the mood of a sad song
 Your parent's sister, armed with cheek pinches and secret sweets
 You write with it in class
 A kind of bean sold in tins
-A place to study after school
+A place where your timetable matters
 A spice used in most curries
 A part of you that winter is hard on
 A farm animal, and not the largest one
-An elderly relative with old stories
+An older member of the family
 A vegetable that is orange inside
 Something framed on the wall
 A dish that carries food to the table
-Something to carry your books in
+Something added to food for taste
 A gadget most people now own without buying one
 A kind of film, with a lot of feelings
 Something with wheels that you ride
-A woman in the family who spoils the children
+A relative you may visit in the holidays
 Something to carry fruit home in
 A very young person
 A healthy kind of food
-Something from a jar that goes with a sandwich
+A jar on the shelf, opened at lunch
 Water that comes from the body
-People wish you this on your birthday
-Something to read on a train
+More important than money, many people say
+A birthday gift that needs no batteries
 A light colour
-A big machine in the kitchen
-A slow kind of exercise
+A large thing in the kitchen
+Some people do this before breakfast
 Every home has one, and guests ask where it is
 A part of the mouth
 A part of the body that is always busy
 Everyone gets only one
 A place where people sweat
-A part of a house
+A space inside a building
 A part of the day
 A spice a cook uses with care
 A girl in the family
@@ -51,7 +51,7 @@ You see it outside in winter
 An item of clothing that comes in many lengths
 A married person
 A younger member of the family
-What is meant to be
+Some believe in it, others make their own
 An idea that laws should protect
 A part of the arm or hand
 A word for a difficult situation
@@ -59,15 +59,15 @@ An activity with music
 Something from a doctor
 Something with a key and an owner
 A tool for cleaning floors
-A feeling you have for a good teacher
+It is earned slowly and lost quickly
 A part of a home that is outdoors
 A fruit people argue about
 A leaf people eat
 A good feeling
-A sour fruit used in cooking
+A sour thing in a cook's cupboard
 A sport played with a bat
 Something to wear in winter
-A vegetable often in soup
+A vegetable from under the ground
 A unit of time
 Something you use at the bathroom sink
 A white food made from milk
@@ -75,7 +75,7 @@ A part of a house, high up
 A part of the face people notice when you talk
 A food found in nearly every country
 A machine at home that makes sound
-A healthy snack
+A gift for someone in hospital
 It comes every night
 Something you add to a sandwich
 A yellow fruit
@@ -90,17 +90,17 @@ An animal people eat
 A relative with plenty of opinions
 An accessory you notice when it is missing
 A reason people get up early
-A person who could be a father
+A grown person, perhaps in a suit
 A part of the body that gets stiff at a desk
-A noisy vehicle
+A vehicle often seen on the highway
 A kitchen tool
 A fruit that is easy to snack on
 A fruit people take to work
 Sold in small packets and in very big ones
 A vehicle in the city
 An item of clothing with pockets
-A vegetable in many dinners
-A space in every home
+A vegetable nearly every kitchen has
+A part of the home that needs cleaning often
 A good feeling after a hard day
 A part of a meal
 Something you can spend or waste
@@ -114,42 +114,42 @@ Something by the sink
 Something bright in the sky
 A vegetable with a strong taste
 A young relative
-A sweet snack
+A small thing to give a child
 An Italian dish
 Something that holds a drink
 A part of the face
 A part inside the body
-Something found on an office desk
+Something an office always runs out of
 A place to spend money
 A metal used in jewellery
 A member of your family
 Something on the bed
-Something you need to make a cake
-A part of a house, on the very top
+A dry thing in the kitchen
+A tall part of an old house
 What your body feels when it needs something
 A calm colour
 A bright colour
 A soft end to a meal
 A fruit that makes a good juice
 A food made from milk
-A child, not a baby
-It warms a room in the morning
+A young person with a school bag
+House plants need it
 Something a student says in class
-A brown spice
+A smell from a bakery
 A vegetable in a salad
 Something for the feet
 A part of the upper body
-Something you put on before going out
+Something worn nearly every day
 One of the adults at home
 A deep sad feeling
 A young member of the family
-A relative outside your own home
+A relative who is usually younger than you
 A vegetable that keeps well
 A device with a screen
 A musical instrument
-A calm state
-Something people add to coffee
-A piece of furniture in the kitchen
+What parents want after eight in the evening
+Something in a kitchen jar
+The furniture you use most at work
 An unpleasant feeling
 Breakfast for many people
 Something money is said not to buy
@@ -158,20 +158,20 @@ A sport with goals
 A green vegetable sold frozen
 A place to play outdoors
 Something from a tree
-What a judge wants to hear
+A thing people look for in an argument
 A boy in the family
 A strong, unpleasant feeling
 A pan for frying food
 An important organ
 A spice used in Indian cooking
-A part of a house, at the front
+A part of a room
 A feeling that keeps people awake
 A part of dinner, often grilled
 Clothing for the office
 Something loud or soft
 A gift made of gold
 Something used to clean the house
-A flat part of a room
+A part of every building
 A part of the hand
 A big summer fruit
 Something hard on the ground

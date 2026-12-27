@@ -42,7 +42,8 @@ def reasons(payload: dict, blocked: frozenset[str], guess_only: frozenset[str]) 
     salt, accepts = payload["salt"], set(payload.get("accepts") or [])
     ranks = {h: v[0] for h, v in payload["words"].items() if h not in accepts}
     near = {h: rank for h, rank in ranks.items() if rank <= TOP}
-    found = [f"{w} at rank {near[h]}" for w in sorted(blocked) if (h := _word_hash(w, salt)) in near]
+    hashed = {_word_hash(w, salt): w for w in blocked}
+    found = sorted(f"{hashed[h]} at rank {rank}" for h, rank in near.items() if h in hashed)
     hints = [word for _rank, word in payload["hints"]]
     found += [f"blocked hint {w}" for w in hints if w in blocked]
     found += [f"guess-only hint {w}" for w in hints if w in guess_only and w not in blocked]

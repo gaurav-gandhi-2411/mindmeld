@@ -13,8 +13,8 @@ from datetime import date, timedelta
 import numpy as np
 import pytest
 
-from payload import build_payload
 from config import MAX_GUESSES, PAR_GUESSES
+from payload import build_payload
 from rival import _rival_seed, band_for_rank, generate_rival_data
 
 # ---------------------------------------------------------------------------

@@ -51,8 +51,8 @@ import random
 
 import numpy as np
 
-from packs import load_pack_secrets, load_packs_meta
 from config import MAX_GUESSES
+from packs import load_pack_secrets, load_packs_meta
 from rival import generate_rival_data
 from schedule import load_schedule
 from vocab import load_en_vocab, load_hien_vocab

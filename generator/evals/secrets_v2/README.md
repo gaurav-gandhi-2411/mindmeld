@@ -21,6 +21,19 @@ judges had accepted and that sit inside the difficulty range: darkness/andhera, 
 brother/bhai, anger/gussa, wall/deewar. Claude wrote the new clues; no second model or human reviewed them.
 The data files in `reports/warmer-secrets-v2/data/` still show the original selection.
 
+**Changed again 2026-12-27, for unplayed days only:**
+
+- Five more pairs repeated an idea within 365 days and were replaced the same way: mop/pocha,
+  paneer/paneer, piano/piano, football/football, computer/computer. Loanwords are now 28 of 180,
+  above the original cap of 24.
+- bag/thaila became salt/namak: no simulated player found "thaila" with any of three clues.
+- Claude rewrote all 169 unplayed English clues, because simulated players named the answer at once
+  on about three quarters of the old ones. Days that missed the target got a second rewrite, and each day keeps
+  the better of the two. 27 Hinglish clues changed too, five of them for the new pairs.
+- Results, and every English day that still misses the target, are in
+  `../reports/simulated_difficulty_2026-12-27.json` under `after_clue_rewrite`. They describe two
+  local language models, not people. No human reviewed the new clues.
+
 ## Pipeline
 
 | Step | What | Script | Result |
