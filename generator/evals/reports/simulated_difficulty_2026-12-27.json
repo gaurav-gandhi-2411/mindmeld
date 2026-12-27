@@ -595,7 +595,7 @@
     "days": 64,
     "plays": 192,
     "first_guess": 0.276,
-    "solved_within_15": 0.589,
+    "solved_within_15": 0.583,
     "median_guesses": 5.5,
     "guess_counts": {
      "1": 53,
@@ -608,12 +608,12 @@
      "8": 1,
      "9": 1,
      "10": 1,
-     "11": 2,
+     "11": 1,
      "12": 4,
      "13": 1,
      "15": 1,
      "16": 2,
-     "not solved": 77
+     "not solved": 78
     },
     "days_first_guess_ok": 43,
     "days_solve_ok": 29
