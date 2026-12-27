@@ -408,11 +408,14 @@ class SocialService {
       return const JoinCodeResult(status: JoinCodeStatus.offline);
     }
     try {
-      final groupId = await _client.resolveCode(code.trim().toUpperCase()).timeout(_kSocialOpTimeout);
+      final cleanCode = code.trim().toUpperCase();
+      final groupId = await _client.resolveCode(cleanCode).timeout(_kSocialOpTimeout);
       if (groupId == null) {
         return const JoinCodeResult(status: JoinCodeStatus.codeNotFound);
       }
-      final group = await _client.getGroup(groupId).timeout(_kSocialOpTimeout);
+      final group = await _client
+          .previewGroup(groupId: groupId, uid: uid, code: cleanCode)
+          .timeout(_kSocialOpTimeout);
       if (group == null) {
         return const JoinCodeResult(status: JoinCodeStatus.codeNotFound);
       }
@@ -434,7 +437,8 @@ class SocialService {
       return const JoinCodeResult(status: JoinCodeStatus.offline);
     }
     try {
-      final groupId = await _client.resolveCode(code.trim().toUpperCase()).timeout(_kSocialOpTimeout);
+      final cleanCode = code.trim().toUpperCase();
+      final groupId = await _client.resolveCode(cleanCode).timeout(_kSocialOpTimeout);
       if (groupId == null) {
         return const JoinCodeResult(status: JoinCodeStatus.codeNotFound);
       }
@@ -447,7 +451,9 @@ class SocialService {
         case SetDisplayNameStatus.success:
           break;
       }
-      await _client.joinGroup(groupId: groupId, uid: uid).timeout(_kSocialOpTimeout);
+      await _client
+          .joinGroup(groupId: groupId, uid: uid, code: cleanCode)
+          .timeout(_kSocialOpTimeout);
       final group = await _client.getGroup(groupId).timeout(_kSocialOpTimeout);
       return JoinCodeResult(status: JoinCodeStatus.success, group: group);
     } catch (e) {

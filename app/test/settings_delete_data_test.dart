@@ -75,7 +75,18 @@ class _FakeSocialClient implements SocialClient {
   }
 
   @override
-  Future<void> joinGroup({required String groupId, required String uid}) async {}
+  Future<SocialGroup?> previewGroup({
+    required String groupId,
+    required String uid,
+    required String code,
+  }) async => null;
+
+  @override
+  Future<void> joinGroup({
+    required String groupId,
+    required String uid,
+    required String code,
+  }) async {}
 
   @override
   Future<void> writeResult({

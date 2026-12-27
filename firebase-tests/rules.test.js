@@ -237,22 +237,95 @@ async function main() {
   });
 
   // ---- groups/{groupId} get/list ----
-  await check('a non-member CAN get a single group doc by id', async () => {
-    await assertSucceeds(getDoc(doc(bob, 'groups/g1')));
+  await check('a member can get their group', async () => {
+    await assertSucceeds(getDoc(doc(alice, 'groups/g1')));
+  });
+  await check('a non-member without the code cannot get a group, even knowing its id', async () => {
+    await assertFails(getDoc(doc(bob, 'groups/g1')));
   });
   await check("a non-member's arrayContains-self query returns only their own groups (list rule)", async () => {
     await assertSucceeds(getDocs(query(collection(bob, 'groups'), where('memberUids', 'array-contains', 'bob'))));
   });
 
   // ---- join flow ----
-  await check('a user can add ONLY their own uid to memberUids', async () => {
-    await assertSucceeds(updateDoc(doc(bob, 'groups/g1'), { memberUids: ['alice', 'bob'] }));
+  const join = (db, uid, group, members) =>
+    updateDoc(doc(db, `groups/${group}`), { memberUids: [...members, uid] });
+  const prove = (db, uid, group, code) => setDoc(doc(db, `groups/${group}/joins/${uid}`), { code });
+
+  await check('joining without a code fails', async () => {
+    await assertFails(join(bob, 'bob', 'g1', ['alice']));
+  });
+  await check('a code that does not exist is refused, and joining still fails', async () => {
+    await assertFails(prove(bob, 'bob', 'g1', 'WRONG1'));
+    await assertFails(join(bob, 'bob', 'g1', ['alice']));
+  });
+  await check("another group's valid code is refused, and joining still fails", async () => {
+    await assertSucceeds(setDoc(doc(bob, 'codes/GOOD001'), { groupId: 'gGoodName1' }));
+    await assertFails(prove(bob, 'bob', 'g1', 'GOOD001'));
+    await assertFails(join(bob, 'bob', 'g1', ['alice']));
+  });
+  await check('proving and joining in one batch with a wrong code fails', async () => {
+    const batch = writeBatch(bob);
+    batch.set(doc(bob, 'groups/g1/joins/bob'), { code: 'WRONG1' });
+    batch.update(doc(bob, 'groups/g1'), { memberUids: ['alice', 'bob'] });
+    await assertFails(batch.commit());
+  });
+  await check('putting a code on the group document itself does not allow joining', async () => {
+    await assertFails(
+      updateDoc(doc(bob, 'groups/g1'), { memberUids: ['alice', 'bob'], joinCode: 'ABC123' }),
+    );
+  });
+  await check('malformed proofs are refused', async () => {
+    await assertFails(prove(bob, 'bob', 'g1', 42));
+    await assertFails(prove(bob, 'bob', 'g1', ''));
+    await assertFails(prove(bob, 'bob', 'g1', 'ABC123/x/y'));
+    await assertFails(setDoc(doc(bob, 'groups/g1/joins/bob'), {}));
+    await assertFails(setDoc(doc(bob, 'groups/g1/joins/bob'), { code: 'ABC123', extra: 1 }));
+  });
+  await check('signed-out callers cannot prove, read or join', async () => {
+    await assertFails(prove(anon, 'bob', 'g1', 'ABC123'));
+    await assertFails(getDoc(doc(anon, 'groups/g1')));
+    await assertFails(join(anon, 'bob', 'g1', ['alice']));
+  });
+  await check('nobody can write a proof for someone else', async () => {
+    await assertFails(prove(alice, 'bob', 'g1', 'ABC123'));
+  });
+  await check('with the right code a user can preview, and nobody can read the proof', async () => {
+    await assertSucceeds(prove(bob, 'bob', 'g1', 'ABC123'));
+    await assertSucceeds(getDoc(doc(bob, 'groups/g1')));
+    await assertFails(getDoc(doc(bob, 'groups/g1/joins/bob')));
+    await assertFails(getDoc(doc(alice, 'groups/g1/joins/bob')));
+    await assertFails(getDocs(collection(alice, 'groups/g1/joins')));
+  });
+  await check('one person\'s proof does not let another person in', async () => {
+    const erin = testEnv.authenticatedContext('erin').firestore();
+    await assertFails(getDoc(doc(erin, 'groups/g1')));
+    await assertFails(join(erin, 'erin', 'g1', ['alice']));
+  });
+  await check('with the right code a user can add their own uid, clearing the proof', async () => {
+    const batch = writeBatch(bob);
+    batch.update(doc(bob, 'groups/g1'), { memberUids: ['alice', 'bob'] });
+    batch.delete(doc(bob, 'groups/g1/joins/bob'));
+    await assertSucceeds(batch.commit());
+    await assertSucceeds(getDoc(doc(bob, 'groups/g1')));
+  });
+  await check('someone who left cannot read or rejoin without the code', async () => {
+    const fay = testEnv.authenticatedContext('fay').firestore();
+    await testEnv.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'groups/gLeft'), {
+        name: 'L', code: 'LEFT01', createdBy: 'alice', memberUids: ['alice', 'fay'], createdAt: new Date(),
+      });
+    });
+    await assertSucceeds(updateDoc(doc(fay, 'groups/gLeft'), { memberUids: ['alice'] }));
+    await assertFails(getDoc(doc(fay, 'groups/gLeft')));
+    await assertFails(join(fay, 'fay', 'gLeft', ['alice']));
   });
   await check("a user cannot add someone else's uid while joining", async () => {
     await testEnv.withSecurityRulesDisabled(async (ctx) => {
       await setDoc(doc(ctx.firestore(), 'groups/g4'), {
         name: 'G4', code: 'JJJ111', createdBy: 'alice', memberUids: ['alice'], createdAt: new Date(),
       });
+      await setDoc(doc(ctx.firestore(), 'groups/g4/joins/bob'), { code: 'JJJ111' });
     });
     await assertFails(updateDoc(doc(bob, 'groups/g4'), { memberUids: ['alice', 'bob', 'carol'] }));
   });
@@ -261,6 +334,7 @@ async function main() {
       await setDoc(doc(ctx.firestore(), 'groups/g5'), {
         name: 'G5', code: 'KKK222', createdBy: 'alice', memberUids: ['alice'], createdAt: new Date(),
       });
+      await setDoc(doc(ctx.firestore(), 'groups/g5/joins/bob'), { code: 'KKK222' });
     });
     await assertFails(updateDoc(doc(bob, 'groups/g5'), { memberUids: ['bob'] }));
   });
