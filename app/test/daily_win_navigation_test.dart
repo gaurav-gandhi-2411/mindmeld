@@ -31,6 +31,8 @@ import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'support/pump_until.dart';
+
 // ---------------------------------------------------------------------------
 // Shared helpers
 // ---------------------------------------------------------------------------
@@ -84,42 +86,7 @@ class _FixedClient extends PayloadClient {
 /// flow_hardening_test.dart: sqflite_common_ffi does real OS-thread I/O that
 /// plain `tester.pump()` cannot flush on its own.
 Future<void> _settle(WidgetTester tester) async {
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 200));
-  });
-  await tester.pump();
-}
-
-/// Taps "Guess" and drives the win flow (including the 600ms win-flash
-/// delay in PuzzleScreen._submitGuess) to completion. Copied from
-/// pack_isolation_test.dart's `_tapGuessAndAwaitWin` — the winning path does
-/// real sqflite I/O BEFORE scheduling the fake-timer delay, so runAsync and
-/// pump(duration) must be interleaved.
-Future<void> _tapGuessAndAwaitWin(WidgetTester tester) async {
-  await tester.tap(find.text('Guess'));
-  await tester.pump();
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-  });
-  await tester.pump(const Duration(milliseconds: 700)); // fires the win-flash timer
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-  });
-  await tester.pump();
-}
-
-/// Keeps draining real async work and advancing fake time until [done] holds
-/// (at most ~2s of real time). The fixed 300ms waits above assume the sqflite
-/// write finishes in time; on a loaded CI runner it sometimes doesn't, so the
-/// win-flash timer is scheduled after the 700ms pump and onWin never fires
-/// (app-tests on PR #38, 2026-11-03: expected 1 onWin call, got 0).
-Future<void> _pumpUntil(WidgetTester tester, bool Function() done) async {
-  for (var i = 0; i < 20 && !done(); i++) {
-    await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 100));
-    });
-    await tester.pump(const Duration(milliseconds: 700));
-  }
+  await pumpUntilLoaded(tester);
 }
 
 /// Finds [text] rendered specifically inside an [AppBar] — used to
@@ -142,10 +109,15 @@ Finder _navDestination(String label) => find.descendant(
 /// Column is `_StatBox`'s own layout (private widget, so not addressable by
 /// type from a test file) containing exactly [value, label] as its two
 /// children — rather than a brittle assumption about text-widget ordering.
-void _expectStatValue(String label, String expectedValue) {
+bool _hasStatValue(String label, String value) {
+  if (find.text(label).evaluate().isEmpty) return false;
   final statBox =
       find.ancestor(of: find.text(label), matching: find.byType(Column)).first;
-  expect(find.descendant(of: statBox, matching: find.text(expectedValue)), findsOneWidget,
+  return find.descendant(of: statBox, matching: find.text(value)).evaluate().length == 1;
+}
+
+void _expectStatValue(String label, String expectedValue) {
+  expect(_hasStatValue(label, expectedValue), isTrue,
       reason: 'Stat "$label" must show "$expectedValue"');
 }
 
@@ -481,8 +453,9 @@ void main() {
         await _settle(tester);
 
         await tester.enterText(find.byType(TextField), 'ocean');
-        await _tapGuessAndAwaitWin(tester);
-        await _pumpUntil(tester, () => onWinCalls >= 1);
+        await tester.tap(find.text('Guess'));
+        await tester.pump();
+        await pumpUntil(tester, () => onWinCalls >= 1, 'onWin');
 
         expect(onWinCalls, equals(1), reason: 'an active win must call onWin exactly once');
 
@@ -620,15 +593,16 @@ void main() {
       // this is the exact live repro: win, then switch tabs within the
       // session, with no app restart in between.
       await tester.enterText(find.byType(TextField), 'ocean');
-      await _tapGuessAndAwaitWin(tester);
-      await _pumpUntil(tester, () => _appBarTitle('You got it!').evaluate().isNotEmpty);
+      await tester.tap(find.text('Guess'));
+      await tester.pump();
+      await pumpUntil(tester, () => _appBarTitle('You got it!').evaluate().isNotEmpty, 'the win screen');
 
       expect(_appBarTitle('You got it!'), findsOneWidget,
           reason: 'sanity: the active win must route to the win screen');
 
       await tester.tap(_navDestination('Stats'));
-      await _settle(tester);
-      await _settle(tester);
+      // A refresh keeps the old numbers on screen, so there is no spinner to wait for.
+      await pumpUntil(tester, () => _hasStatValue('Played', '1'), 'the refreshed stats');
 
       _expectStatValue('Played', '1');
       _expectStatValue('Streak', '1');
@@ -661,8 +635,8 @@ void main() {
         await tester.pumpWidget(const MaterialApp(
           home: StatsScreen(lang: 'en', active: true),
         ));
-        await _settle(tester);
-        await _settle(tester);
+        // A refresh keeps the old numbers on screen, so there is no spinner to wait for.
+        await pumpUntil(tester, () => _hasStatValue('Played', '1'), 'the refreshed stats');
 
         _expectStatValue('Played', '1');
         _expectStatValue('Streak', '1');

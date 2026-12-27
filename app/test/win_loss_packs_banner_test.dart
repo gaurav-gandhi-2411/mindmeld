@@ -27,6 +27,8 @@ import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'support/pump_until.dart';
+
 // ---------------------------------------------------------------------------
 // Shared helpers — copied from daily_win_navigation_test.dart, which already
 // exercises this exact _FixedClient/_buildOceanPayload/_settle/_appBarTitle
@@ -71,10 +73,7 @@ class _FixedClient extends PayloadClient {
 /// Pumps until the pending chain of real async work (sqflite I/O, the
 /// payload fetch, the resulting setState calls) has drained.
 Future<void> _settle(WidgetTester tester) async {
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 200));
-  });
-  await tester.pump();
+  await pumpUntilLoaded(tester);
 }
 
 /// Finds [text] rendered specifically inside an [AppBar].
@@ -141,7 +140,12 @@ void main() {
 
       await tester.tap(find.byType(PacksEntryBanner));
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
+      await pumpUntil(
+          tester,
+          () =>
+              find.byType(PackSelectorScreen).evaluate().isNotEmpty &&
+              find.byType(CircularProgressIndicator).evaluate().isEmpty,
+          'the pack selector to load');
 
       expect(find.byType(PackSelectorScreen), findsOneWidget,
           reason: 'tapping the banner must navigate to the pack selector');
