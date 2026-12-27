@@ -3,6 +3,7 @@ from __future__ import annotations
 """Frequent Hindi words and the loose spelling match (no model load, no network)."""
 
 import json
+from datetime import date, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -122,9 +123,25 @@ def test_payload_loose_entries_and_hints(monkeypatch: pytest.MonkeyPatch) -> Non
 
 def test_no_alias_spelling_is_also_its_own_word() -> None:
     """An alias that is also a listed word gives one word two ranks, or gives it another word's."""
-    from build_hindi_vocab import load_alias_spellings
+    from vocab import load_alias_spellings
 
     words = load_hindi_frequency().keys()
     listed = {form for w in words for form in (w, normalize(w))}
     clashes = [a for a in load_alias_spellings() if a in listed or normalize(a) in listed]
     assert clashes == []
+
+
+def test_scheduled_answers_have_one_entry() -> None:
+    """Typing another spelling of the answer must win, not rank #2 (thali / thaali)."""
+    from schedule import secret_for_date
+    from vocab import load_alias_spellings
+
+    def key(word: str) -> str:
+        return same_word_key(normalize(word))
+
+    different_words = {("chhat", "chat"), ("kaam", "kam")}  # roof / chat, work / less
+    vocab = load_hien_vocab()
+    assert set(vocab).isdisjoint(load_alias_spellings())
+    answers = {secret_for_date(date(2026, 12, 29) + timedelta(days=i), "hi-en") for i in range(169)}
+    doubles = {(a, w) for a in answers for w in vocab if w != a and key(w) == key(a)}
+    assert doubles == different_words

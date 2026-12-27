@@ -25,7 +25,12 @@ from config import VOCAB_DIR
 from normalize import normalize
 from profanity import load_en_profanity, load_hi_profanity
 from romanize import romanize
-from vocab import HINDI_FREQUENCY_FILE, _filter_en_for_hien, parse_hinglish_file
+from vocab import (
+    HINDI_FREQUENCY_FILE,
+    _filter_en_for_hien,
+    load_alias_spellings,
+    parse_hinglish_file,
+)
 
 HINDI_TOP_N = 10_000
 
@@ -60,13 +65,6 @@ def load_blocked_devanagari() -> tuple[frozenset[str], tuple[str, ...]]:
     entries = [s for s in lines if s and not s.startswith("#")]
     exact = frozenset(s[1:] for s in entries if s.startswith("="))
     return exact, tuple(s for s in entries if not s.startswith("="))
-
-
-def load_alias_spellings() -> list[str]:
-    """Return every alternative spelling in vocab/hi-en-aliases.txt."""
-    lines = (VOCAB_DIR / "hi-en-aliases.txt").read_text(encoding="utf-8").splitlines()
-    rows = [line.partition(":")[2] for line in lines if not line.startswith("#")]
-    return [spelling.strip() for row in rows for spelling in row.split(",") if spelling.strip()]
 
 
 def load_everyday() -> list[tuple[str, str]]:

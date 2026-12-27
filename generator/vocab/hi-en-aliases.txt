@@ -116,7 +116,7 @@ aadmi: admi
 accha: achcha
 achaar: achaara
 airport: aiyarport, ayaraport
-almirah: almirahs
+almirah: almirahs, almari
 alvida: alavida, alawida
 anaar: anaara
 angoothi: angooti, anguthi, anguuthi
@@ -135,7 +135,7 @@ biryani: biriani, biriyani
 bowler: baller, boller
 chutney: chatnee, chutneys
 daraa: darah
-darwaza: daravaaza, darwaaze, darwaje
+darwaza: daravaaza, darwaaze, darwaje, darvaaza
 dehat: dohat
 dheere: deere, dheerein, dheeren
 dudh: dudha
@@ -148,14 +148,14 @@ ghutna: ghutana
 gurudwara: gurdwara, gurudwar, gurudwaras
 haddi: hadee, hady
 hazaar: hezar
-honth: hont
+honth: hont, hoth
 hospital: aspital, asputal
 imli: imali
 jaiphal: jaayphala, jaifal, jaiphala
 judwaa: judva, judwa
 kabhi: kabhie, kahbi
 kadhai: kadaai, kadayi
-kharbooze: kharbooje, kharboojey
+kharbooze: kharbooje, kharboojey, kharbooza, kharbooja
 khichdi: khichadi, khichari, khichidi
 kitne: kitana, kitane
 laung: launga, llong
@@ -186,7 +186,7 @@ seb: seib
 seena: seenaa, seine, senna
 sehat: seht
 shampoo: shampoos
-sharm: sharum, shrm
+sharm: sharum, shrm, sharam
 sharminda: sahrminda, sharaminda
 sunehra: sunahara, sunehara
 tarbooz: tarabooj, tarabooz, tarbooj
@@ -202,3 +202,29 @@ urad: udad
 wafadaar: vafaadaar, vaphaadaar
 waqt: vaqt
 zyada: ziada
+
+# --- Second spellings of scheduled answers (2026-12-27) ---
+# Each was its own vocabulary entry, so typing it ranked #2 or worse instead of winning.
+dhania: dhaniya
+chimni: chimney
+aankhein: aankhen, aankhe
+thaali: thali
+ungli: ungali, oongali
+toilet: toylet
+balcony: baalcony
+cricket: kriket
+radio: rediyo
+truck: trak
+bathroom: baathroom
+coat: kot
+bottle: botal
+paper: pepar
+mobile: mobaail, mobaaeel
+muh: munh
+chawal: chaaval
+dawa: dawai, davaai
+awaaz: aavaaz
+deewar: deevaar
+gham: gam
+darr: dar
+jharu: jhadu, jhaadu

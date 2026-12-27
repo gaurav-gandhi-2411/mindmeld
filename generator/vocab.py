@@ -167,6 +167,13 @@ def _filter_en_for_hien(profanity_en: frozenset[str]) -> list[str]:
     return filtered
 
 
+def load_alias_spellings() -> list[str]:
+    """Return every alternative spelling in vocab/hi-en-aliases.txt."""
+    lines = (VOCAB_DIR / "hi-en-aliases.txt").read_text(encoding="utf-8").splitlines()
+    rows = [line.partition(":")[2] for line in lines if not line.startswith("#")]
+    return [spelling.strip() for row in rows for spelling in row.split(",") if spelling.strip()]
+
+
 def load_hien_vocab() -> list[str]:
     """
     Return the combined hi-en vocabulary (deduplicated, profanity-filtered).
@@ -177,7 +184,9 @@ def load_hien_vocab() -> list[str]:
     """
     profanity_en = load_en_profanity()
     profanity_hi = load_hi_profanity()
-    combined_profanity = profanity_en | profanity_hi
+    # A listed second spelling is found through the alias map. As its own entry it would get its own
+    # rank, so a player typing "thali" for "thaali" would not win.
+    excluded = profanity_en | profanity_hi | frozenset(load_alias_spellings())
 
     hi_pairs = parse_hinglish_file()
     # Deduplicate within Hinglish list (hinglish.txt may have same romanization twice
@@ -185,7 +194,7 @@ def load_hien_vocab() -> list[str]:
     seen_hi: set[str] = set()
     hi_words: list[str] = []
     for w, _ in hi_pairs:
-        if w not in combined_profanity and w not in seen_hi:
+        if w not in excluded and w not in seen_hi:
             hi_words.append(w)
             seen_hi.add(w)
 
@@ -194,7 +203,7 @@ def load_hien_vocab() -> list[str]:
     seen: set[str] = set(hi_words)
     combined = list(hi_words)
     for w in [*load_hindi_frequency(), *en_words]:
-        if w not in seen and w not in combined_profanity:
+        if w not in seen and w not in excluded:
             combined.append(w)
             seen.add(w)
     return combined
