@@ -498,7 +498,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             RadioListTile<String>(
               title: const Text('Chill'),
-              subtitle: const Text('Easier — slower solver (~par +4)'),
+              subtitle: const Text('Easier — slower solver'),
               value: 'chill',
               // ignore: deprecated_member_use
               groupValue: _rivalTier,
@@ -509,7 +509,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             RadioListTile<String>(
               title: const Text('Even'),
-              subtitle: const Text('Matched — similar pace (~par)'),
+              subtitle: const Text('Matched — steady pace'),
               value: 'even',
               // ignore: deprecated_member_use
               groupValue: _rivalTier,
@@ -520,7 +520,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             RadioListTile<String>(
               title: const Text('Sharp'),
-              subtitle: const Text('Harder — fast solver (~par −2)'),
+              subtitle: const Text('Harder — fast solver'),
               value: 'sharp',
               // ignore: deprecated_member_use
               groupValue: _rivalTier,
