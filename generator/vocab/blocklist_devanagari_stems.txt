@@ -1,0 +1,71 @@
+# Hindi words left out of vocab/hindi_frequency.tsv, matched on Devanagari so that no Hinglish
+# respelling slips through. A line blocks every word that starts with it; "=" blocks only that word.
+# Curated 2026-12-27 by Claude from a scan of wordfreq's top 10,000 Hindi words; not human-reviewed.
+# Sexual
+चुद
+चोद
+लंड
+लौड़
+सेक्स
+यौन
+अश्लील
+पोर्न
+=लिंग
+योनि
+वीर्य
+संभोग
+सम्भोग
+कंडोम
+कामुक
+हस्तमैथुन
+स्तन
+नंग
+नग्न
+हवस
+उत्तेज
+समलैंगिक
+वेश्या
+सुहागरात
+# Sexual violence, self-harm
+बलात्कार
+गैंगरेप
+=रेप
+आत्महत्या
+# Abuse and slurs
+=साले
+=साली
+कुतिय
+=कुत्ते
+हराम
+कमीन
+मुल्ल
+रंडी
+चमार
+भंगी
+हिजड़
+# Drugs and alcohol
+शराब
+दारू
+=नशा
+=नशे
+ड्रग
+अफीम
+गांजा
+हेरोइन
+कोकीन
+# Terror, communal violence, current conflicts
+आतंक
+जिहाद
+=दंगा
+=दंगे
+=दंगों
+हिटलर
+तालिबान
+पाकिस्तान
+इजरायल
+इज़राइल
+इजराइल
+हमास
+यूक्रेन
+फिलिस्तीन
+=गाजा

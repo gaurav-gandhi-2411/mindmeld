@@ -1,0 +1,99 @@
+from __future__ import annotations
+
+"""Frequent Hindi words and the loose spelling match (no model load, no network)."""
+
+import json
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+import payload as payload_module
+from build_hindi_vocab import build_rows, load_blocked_devanagari, same_word_key
+from normalize import LOOSE_PREFIX, loose_fold, normalize
+from payload import _word_hash, build_pack_payload
+from profanity import load_en_profanity, load_hi_profanity
+from romanize import romanize
+from vocab import _filter_en_for_hien, apply_devanagari_patch, load_hien_vocab, load_hindi_frequency
+
+_FIXTURE = Path(__file__).parent.parent / "evals" / "fixtures_loose_fold.json"
+_APP_FIXTURE = Path(__file__).parents[2] / "app" / "test" / "fixtures" / "loose_fold_fixture.json"
+
+
+@pytest.mark.parametrize(
+    ("devanagari", "expected"),
+    [
+        ("सूरज", "sooraj"),
+        ("कमरा", "kamra"),
+        ("ज़मीन", "zameen"),
+        ("पेड़", "ped"),
+        ("अच्छा", "achha"),
+        ("मित्र", "mitra"),
+        ("लंबा", "lamba"),
+        ("abc", None),
+    ],
+)
+def test_romanize(devanagari: str, expected: str | None) -> None:
+    assert romanize(devanagari) == expected
+
+
+def test_build_rows_skips_blocked_curated_and_english_spellings() -> None:
+    # Curated "gaana", a blocked word, "man" (also English), a duplicate, not Hindi.
+    rows = build_rows(["सूरज", "गाना", "चूत", "मन", "सूरज", "2024"])
+    assert rows == [("sooraj", "सूरज")]
+
+
+def test_build_rows_blocks_by_devanagari() -> None:
+    # The first two match no spelling on the Hinglish blocklists. "dangal" (wrestling) is fine.
+    assert build_rows(["चुदाई", "सेक्स", "दंगा", "दंगल"]) == [("dangal", "दंगल")]
+
+
+def test_spellings_of_one_word_are_merged_but_real_words_are_not() -> None:
+    # Curated zindagi / accha / nahi / shehar already cover these.
+    assert build_rows(["जिंदगी", "अच्छा", "नहीं", "शहर"]) == []
+    # Less / work, sister-in-law title / brother: different words.
+    assert same_word_key("kam") != same_word_key("kaam")
+    assert same_word_key("bai") != same_word_key("bhai")
+
+
+def test_committed_list_is_clean() -> None:
+    words = load_hindi_frequency()
+    assert len(words) > 4000
+    blocked = {normalize(b) for b in load_en_profanity() | load_hi_profanity()}
+    assert not {w for w in words if normalize(w) in blocked}
+    exact, prefixes = load_blocked_devanagari()
+    assert not [d for d in words.values() if d in exact or d.startswith(prefixes)]
+    assert not words.keys() & set(_filter_en_for_hien(load_en_profanity()))
+
+
+def test_frequent_words_are_guessable_and_embedded_from_devanagari() -> None:
+    vocab = load_hien_vocab()
+    embedded = dict(zip(vocab, apply_devanagari_patch(vocab), strict=True))
+    assert embedded["sooraj"] == "सूरज"
+    assert embedded["zindagi"] == "zindagi"  # curated words keep their tuned spelling
+
+
+def test_loose_fold_matches_the_shared_fixture() -> None:
+    cases = json.loads(_FIXTURE.read_text(encoding="utf-8"))
+    assert {w: loose_fold(w) for w in cases} == cases
+    if _APP_FIXTURE.exists():
+        assert _APP_FIXTURE.read_bytes() == _FIXTURE.read_bytes()
+
+
+def test_payload_loose_entries_and_hints(monkeypatch: pytest.MonkeyPatch) -> None:
+    vocab = ["zindagi", "dost", "sooraj", "life", "friend", *(f"word{c}" for c in "abcdefgh")]
+    monkeypatch.setattr(payload_module, "load_hindi_frequency", lambda: {"sooraj": "सूरज"})
+    # "sooraj" is the nearest word to the secret, so it would be the first hint if it were allowed.
+    angles = np.linspace(0, 1.2, len(vocab))
+    angles[2] = 0.01
+    matrix = np.stack([np.cos(angles), np.sin(angles)], axis=1).astype(np.float32)
+    p = build_pack_payload(vocab, matrix, "zindagi", "hi-en", "test-001", "test", 1, clue="x")
+
+    def loose(word: str) -> list[int] | None:
+        return p["alt"].get(_word_hash(LOOSE_PREFIX + loose_fold(word), p["salt"]))
+
+    assert loose("jindagi") == p["words"][_word_hash("zindagi", p["salt"])]
+    assert loose("dosth") == p["words"][_word_hash("dost", p["salt"])]
+    assert loose("suraj") == p["words"][_word_hash("sooraj", p["salt"])]
+    assert loose("frend") is None  # English words get no loose match
+    assert "sooraj" not in {word for _, word in p["hints"]}

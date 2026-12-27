@@ -39,10 +39,10 @@ from config import (
     derive_salt_for_key,
 )
 from embeddings import cosine_similarities
-from normalize import load_alias_map, normalize
+from normalize import LOOSE_PREFIX, load_alias_map, loose_fold, normalize
 from profanity import load_en_profanity, load_hi_profanity
 from rival import generate_rival_data, max_guesses_for_par, scorching_cutoff
-from vocab import load_commonsense_overrides
+from vocab import load_commonsense_overrides, load_hindi_frequency, parse_hinglish_file
 
 
 def levenshtein(a: str, b: str) -> int:
@@ -306,9 +306,21 @@ def _build_payload_core(
                 else:
                     alt_map[variant_hash] = rv
 
+        # Loose spellings: one entry per loose fold, under a "~" prefix no typed word can have, so
+        # apps that predate this step never see it. Curated words come first in vocab, then frequent
+        # Hindi words by frequency, so the first word to claim a fold is the likeliest meaning.
+        blocked_folds = {loose_fold(b) for b in blocked_variants}
+        hinglish = {w for w, _ in parse_hinglish_file()} | load_hindi_frequency().keys()
+        for word in vocab:
+            fold = loose_fold(word)
+            if word not in hinglish or fold in blocked_folds:
+                continue
+            alt_map.setdefault(_word_hash(LOOSE_PREFIX + fold, salt), canonical_to_rv[word])
+
     # Hints: plaintext words at specified ranks (never rank 1)
     n = len(vocab)
     hints: list[list] = []
+    guess_only = load_hindi_frequency().keys() if lang == "hi-en" else frozenset()
     # Build rank → word mapping for hints
     rank_to_word: dict[int, str] = {}
     for i, word in enumerate(vocab):
@@ -325,7 +337,11 @@ def _build_payload_core(
         search_rank = actual_rank
         while search_rank <= n:
             candidate = rank_to_word.get(search_rank)
-            if candidate is not None and not _is_morphological_variant(candidate, secret_lower):
+            if (
+                candidate is not None
+                and candidate not in guess_only
+                and not _is_morphological_variant(candidate, secret_lower)
+            ):
                 word_at_rank = candidate
                 actual_rank = search_rank
                 break

@@ -23,6 +23,8 @@ from profanity import load_en_profanity, load_hi_profanity
 
 _ASCII_ALPHA_RE = re.compile(r"^[a-z]+$")
 
+HINDI_FREQUENCY_FILE = VOCAB_DIR / "hindi_frequency.tsv"
+
 
 def _is_valid_en_word(word: str, profanity: frozenset[str]) -> bool:
     """
@@ -117,6 +119,20 @@ def parse_hinglish_file(path: Path | None = None) -> list[tuple[str, str]]:
     return result
 
 
+@lru_cache(maxsize=1)
+def load_hindi_frequency() -> dict[str, str]:
+    """{hinglish_word: devanagari} for the frequent Hindi words from build_hindi_vocab.py.
+
+    Players can guess these, but hints never show them: the list includes grammar words and
+    inflected forms ("ke", "unhonne") that would make poor hints.
+    """
+    if not HINDI_FREQUENCY_FILE.exists():
+        return {}
+    lines = HINDI_FREQUENCY_FILE.read_text(encoding="utf-8").splitlines()
+    rows = (line.split("\t") for line in lines if line and not line.startswith("#"))
+    return {word: devanagari for word, devanagari in rows}
+
+
 def _filter_en_for_hien(profanity_en: frozenset[str]) -> list[str]:
     """
     Return top HIEN_EN_TOP_N English words suitable for the hi-en vocab.
@@ -155,7 +171,7 @@ def load_hien_vocab() -> list[str]:
     """
     Return the combined hi-en vocabulary (deduplicated, profanity-filtered).
 
-    Order: Hinglish words first (preserves curated ordering), then English top-N.
+    Order: curated Hinglish words, then frequent Hindi words, then English top-N.
     Deduplication is exact-string (lowercased) — "dost" from hinglish and
     a hypothetical "dost" from English would be merged to one entry.
     """
@@ -177,7 +193,7 @@ def load_hien_vocab() -> list[str]:
 
     seen: set[str] = set(hi_words)
     combined = list(hi_words)
-    for w in en_words:
+    for w in [*load_hindi_frequency(), *en_words]:
         if w not in seen and w not in combined_profanity:
             combined.append(w)
             seen.add(w)
@@ -234,8 +250,11 @@ def apply_devanagari_patch(vocab: list[str]) -> list[str]:
     consumer (word_to_idx, secret matching, hints, display) keeps using the
     romanized spelling; only the embedding input differs at patched
     positions. A no-op copy when the patch file is empty/absent.
+
+    Frequent Hindi words (load_hindi_frequency) are all embedded this way. The model never saw
+    their romanized form in tuning, and places them better from Devanagari.
     """
-    patch = load_devanagari_patch()
+    patch = load_hindi_frequency() | load_devanagari_patch()
     return [patch.get(w, w) for w in vocab]
 
 
