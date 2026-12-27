@@ -1,0 +1,77 @@
+[
+ {
+  "schedule_index": 57,
+  "old": {
+   "en": "border",
+   "hi": "sarhad"
+  },
+  "new": {
+   "en": "night",
+   "hi": "raat"
+  },
+  "reserve_seed_rank": 199,
+  "origin": "claude+qwen",
+  "clue_en": "When owls wake, stars come out and the streetlights flicker on",
+  "clue_hi": "When chand and taare come out and the whole ghar goes to bed"
+ },
+ {
+  "schedule_index": 69,
+  "old": {
+   "en": "freedom",
+   "hi": "azaadi"
+  },
+  "new": {
+   "en": "rock",
+   "hi": "chattan"
+  },
+  "reserve_seed_rank": 200,
+  "origin": "claude+qwen",
+  "clue_en": "Hard and grey; climbers grip it and waves crash against it",
+  "clue_hi": "Huge and hard on the pahad; samundar ki lehrein crash against it"
+ },
+ {
+  "schedule_index": 145,
+  "old": {
+   "en": "turban",
+   "hi": "pagdi"
+  },
+  "new": {
+   "en": "law",
+   "hi": "kanoon"
+  },
+  "reserve_seed_rank": 201,
+  "origin": "claude",
+  "clue_en": "Courts uphold it, police enforce it, and breaking it means trouble",
+  "clue_hi": "What the adalat upholds and the police enforce; tod diya toh jail"
+ },
+ {
+  "schedule_index": 153,
+  "old": {
+   "en": "mosque",
+   "hi": "masjid"
+  },
+  "new": {
+   "en": "sleep",
+   "hi": "neend"
+  },
+  "reserve_seed_rank": 202,
+  "origin": "claude",
+  "clue_en": "Eight hours of it a night; a pillow and a dark room help it come",
+  "clue_hi": "Aankhen band, sapne shuru; too much chai keeps it away"
+ },
+ {
+  "schedule_index": 176,
+  "old": {
+   "en": "salt",
+   "hi": "namak"
+  },
+  "new": {
+   "en": "fun",
+   "hi": "mazaa"
+  },
+  "reserve_seed_rank": 203,
+  "origin": "claude",
+  "clue_en": "What a fair, a water park or a good party is full of",
+  "clue_hi": "What a mela, a jhoola and a good chutkula give you"
+ }
+]
