@@ -40,7 +40,7 @@ from config import (
 )
 from embeddings import cosine_similarities
 from normalize import LOOSE_PREFIX, load_alias_map, loose_fold, normalize
-from profanity import load_en_profanity, load_hi_profanity
+from profanity import load_en_profanity, load_hi_profanity, load_hint_blocklist
 from rival import generate_rival_data, max_guesses_for_par, scorching_cutoff
 from vocab import load_commonsense_overrides, load_hindi_frequency, parse_hinglish_file
 
@@ -328,7 +328,9 @@ def _build_payload_core(
     # Hints: plaintext words at specified ranks (never rank 1)
     n = len(vocab)
     hints: list[list] = []
-    guess_only = load_hindi_frequency().keys() if lang == "hi-en" else frozenset()
+    guess_only = set(load_hint_blocklist())
+    if lang == "hi-en":
+        guess_only |= load_hindi_frequency().keys()
     # Build rank → word mapping for hints
     rank_to_word: dict[int, str] = {}
     for i, word in enumerate(vocab):

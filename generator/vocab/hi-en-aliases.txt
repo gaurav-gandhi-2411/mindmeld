@@ -89,7 +89,7 @@ vaada: waada
 qurbani: kurbani, qurabaani
 
 # Story
-kahani: kahaani, kehani, kehni
+kahani: kahaani, kehani
 
 # Star
 sitara: sitaara
@@ -133,7 +133,6 @@ bhindi: bhendi
 birthday: birthed
 biryani: biriani, biriyani
 bowler: baller, boller
-bura: bhura
 chutney: chatnee, chutneys
 daraa: darah
 darwaza: daravaaza, darwaaze, darwaje
@@ -159,10 +158,9 @@ kadhai: kadaai, kadayi
 kharbooze: kharbooje, kharboojey
 khichdi: khichadi, khichari, khichidi
 kitne: kitana, kitane
-ladoo: laado
 laung: launga, llong
 machli: machalii, machhali
-mazaa: maanaa, maaza, mansa
+mazaa: maaza
 mehandi: mehandii, mehendi, mehndi
 methi: maithi
 mirch: merach, mirach, mirachon

@@ -62,6 +62,13 @@ def load_blocked_devanagari() -> tuple[frozenset[str], tuple[str, ...]]:
     return exact, tuple(s for s in entries if not s.startswith("="))
 
 
+def load_alias_spellings() -> list[str]:
+    """Return every alternative spelling in vocab/hi-en-aliases.txt."""
+    lines = (VOCAB_DIR / "hi-en-aliases.txt").read_text(encoding="utf-8").splitlines()
+    rows = [line.partition(":")[2] for line in lines if not line.startswith("#")]
+    return [spelling.strip() for row in rows for spelling in row.split(",") if spelling.strip()]
+
+
 def load_everyday() -> list[tuple[str, str]]:
     """Return the (hinglish, devanagari) rows of vocab/hindi_everyday.tsv."""
     lines = (VOCAB_DIR / "hindi_everyday.tsv").read_text(encoding="utf-8").splitlines()
@@ -83,7 +90,8 @@ def build_rows(
     # Only when a consonant habit separates them: equal folds may be two words (tak / taak).
     listed_folds = {normalize(w) for w in listed}
     listed_keys = {same_word_key(f) for f in listed_folds}
-    curated_folds = {normalize(w) for w in curated}
+    # Aliases too: they already lead to the curated word (chatni -> chutney).
+    curated_folds = {normalize(w) for w in (*curated, *load_alias_spellings())}
     everyday_devanagari = {d for _, d in everyday or []}
     seen_keys = {same_word_key(w) for w in curated}
     taken = set(_filter_en_for_hien(load_en_profanity()))
@@ -92,7 +100,8 @@ def build_rows(
     for word, deva in candidates:
         if deva in blocked_words or deva.startswith(blocked_prefixes):
             continue
-        spelled = unicodedata.normalize("NFC", deva)
+        # Verb endings are written with or without the glide (aaiye: 3 spellings of one word).
+        spelled = unicodedata.normalize("NFC", deva).replace("ईये", "इए").replace("इये", "इए")
         if spelled in seen_devanagari:
             continue  # the everyday list already has this word under its usual spelling
         if word is None or len(word) < 2 or word in taken:

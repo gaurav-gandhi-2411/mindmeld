@@ -118,3 +118,13 @@ def test_payload_loose_entries_and_hints(monkeypatch: pytest.MonkeyPatch) -> Non
     assert loose("suraj") == p["words"][_word_hash("sooraj", p["salt"])]
     assert loose("frend") is None  # English words get no loose match
     assert "sooraj" not in {word for _, word in p["hints"]}
+
+
+def test_no_alias_spelling_is_also_its_own_word() -> None:
+    """An alias that is also a listed word gives one word two ranks, or gives it another word's."""
+    from build_hindi_vocab import load_alias_spellings
+
+    words = load_hindi_frequency().keys()
+    listed = {form for w in words for form in (w, normalize(w))}
+    clashes = [a for a in load_alias_spellings() if a in listed or normalize(a) in listed]
+    assert clashes == []

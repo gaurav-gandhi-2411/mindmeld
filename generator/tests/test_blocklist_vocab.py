@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 
 from payload import build_payload
-from profanity import load_en_profanity, load_hi_profanity
+from profanity import load_en_profanity, load_hi_profanity, load_hint_blocklist
 from schedule import load_schedule, validate_schedule
 from vocab import load_en_vocab, load_hien_vocab
 
@@ -108,3 +108,29 @@ def test_no_guess_acceptance_key_hashes_a_blocklisted_word(
     blocked = {w: _word_hash(w, salt) for w in load_en_profanity() | load_hi_profanity()}
     leaked = sorted(w for w, h in blocked.items() if h in accepted)
     assert not leaked
+
+
+# Seen as hints or close neighbours on unplayed days in the 2026-12-27 screen.
+_VISIBLE_WORDS = ["cocaine", "marijuana", "slaughter", "stabbed", "gaza", "palestine", "orgasmic"]
+
+
+@pytest.mark.parametrize("word", _VISIBLE_WORDS)
+def test_screened_words_absent_from_both_vocabs(
+    word: str, en_vocab: list[str], hien_vocab: list[str]
+) -> None:
+    assert word not in en_vocab
+    assert word not in hien_vocab
+
+
+def test_guess_only_words_can_be_guessed_but_are_never_hints(en_vocab: list[str]) -> None:
+    from datetime import date
+
+    guess_only = sorted(load_hint_blocklist() & set(en_vocab))
+    assert "sword" in guess_only
+    vocab = ["ocean", *guess_only[:40], "table", "window"]
+    rng = np.random.default_rng(42)
+    matrix = rng.standard_normal((len(vocab), 16)).astype(np.float32)
+    matrix /= np.linalg.norm(matrix, axis=1, keepdims=True)
+    payload = build_payload(vocab, matrix, "ocean", "en", date(2026, 11, 1))
+    assert len(payload["words"]) == len(vocab)
+    assert {w for _rank, w in payload["hints"]} <= {"table", "window"}

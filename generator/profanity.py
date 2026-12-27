@@ -26,6 +26,7 @@ _EN_BLOCKLIST_FILES = (
     "profanity_en.txt",
     "blocklist_ldnoobw_en.txt",  # vendored, CC-BY-4.0 -- see file header
     "blocklist_supplement_en.txt",  # curated hate/abuse terms LDNOOBW misses
+    "blocklist_visible.txt",  # screened from what players can see -- see file header
 )
 _HI_BLOCKLIST_FILES = (
     "profanity_hi.txt",
@@ -43,6 +44,11 @@ def load_hi_profanity() -> frozenset[str]:
     """Return the romanized Hindi/Hinglish blocklist: all HI files, minus the allow list."""
     blocked = frozenset().union(*(_load_blocklist(VOCAB_DIR / f) for f in _HI_BLOCKLIST_FILES))
     return blocked - _load_blocklist(VOCAB_DIR / "blocklist_allow_hi.txt")
+
+
+def load_hint_blocklist() -> frozenset[str]:
+    """Return words that may be guessed but must never be shown as a hint."""
+    return _load_blocklist(VOCAB_DIR / "blocklist_hints.txt")
 
 
 def is_profane(word: str, blocklist: frozenset[str]) -> bool:
