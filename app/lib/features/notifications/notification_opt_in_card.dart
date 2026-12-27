@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:mindmeld/analytics/firebase_exporter.dart';
+import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/notifications/notification_client.dart';
 import 'package:mindmeld/notifications/notification_service.dart';
@@ -26,12 +27,14 @@ const String _kDismissedPrefsKey = 'notif_win_card_dismissed';
 /// The optional [service] override lets tests avoid constructing a real
 /// [NotificationService]. [isWeb] defaults to the real [kIsWeb] constant;
 /// tests override it to exercise the web-only gating logic on the VM, where
-/// `kIsWeb` is always false.
+/// `kIsWeb` is always false. [enabled] defaults to
+/// [AppConfig.remindersEnabled]: never offer a reminder nothing can deliver.
 Future<bool> shouldShowNotificationOptInCard({
   NotificationService? service,
   bool isWeb = kIsWeb,
+  bool enabled = AppConfig.remindersEnabled,
 }) async {
-  if (!isWeb) return false;
+  if (!enabled || !isWeb) return false;
   try {
     final prefs = await SharedPreferences.getInstance();
     if (prefs.getBool(_kDismissedPrefsKey) ?? false) return false;
