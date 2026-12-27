@@ -10,8 +10,11 @@ from pathlib import Path
 import pytest
 
 from archive_check import blocked_words, check, reasons
+from build_hindi_vocab import load_blocked_devanagari
 from payload import _word_hash
 from profanity import load_hint_blocklist
+from romanize import romanize
+from vocab import parse_hinglish_file
 
 _SALT = "0123456789abcdef"
 
@@ -41,6 +44,19 @@ def test_a_blocked_word_counts_only_near_the_answer() -> None:
 def test_guess_only_words_may_be_near_but_not_hints() -> None:
     assert _why(_payload(["mango", "queer", "tree"], ["tree"])) == []
     assert _why(_payload(["mango", "queer", "tree"], ["queer"])) == ["guess-only hint queer"]
+
+
+def test_a_blocked_hint_fails_at_any_rank() -> None:
+    vocab = ["mango", *[f"w{i}" for i in range(60)], "cocaine"]
+    assert _why(_payload(vocab, ["cocaine"])) == ["blocked hint cocaine"]
+
+
+def test_hinglish_spellings_of_devanagari_blocked_words_are_blocked() -> None:
+    exact, _ = load_blocked_devanagari()
+    curated = {word for word, _ in parse_hinglish_file()}
+    spelled = {romanize(d) for d in exact} - curated - {""}
+    assert len(spelled) > 100
+    assert spelled <= blocked_words("hi-en")
 
 
 def test_broken_ranks_fail() -> None:

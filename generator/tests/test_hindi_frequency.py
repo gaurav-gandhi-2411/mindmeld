@@ -8,14 +8,23 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from wordfreq import top_n_list
 
 import payload as payload_module
 from build_hindi_vocab import build_rows, load_blocked_devanagari, same_word_key, without_nukta
-from normalize import LOOSE_PREFIX, loose_fold, normalize
+from normalize import LOOSE_PREFIX, load_alias_map, loose_fold, normalize
 from payload import _word_hash, build_pack_payload
 from profanity import load_en_profanity, load_hi_profanity
 from romanize import romanize
-from vocab import _filter_en_for_hien, apply_devanagari_patch, load_hien_vocab, load_hindi_frequency
+from schedule import load_schedule, v2_schedule_path
+from vocab import (
+    _filter_en_for_hien,
+    apply_devanagari_patch,
+    load_answer_forms,
+    load_en_vocab,
+    load_hien_vocab,
+    load_hindi_frequency,
+)
 
 _FIXTURE = Path(__file__).parent.parent / "evals" / "fixtures_loose_fold.json"
 _APP_FIXTURE = Path(__file__).parents[2] / "app" / "test" / "fixtures" / "loose_fold_fixture.json"
@@ -158,3 +167,37 @@ def test_another_spelling_of_a_blocked_word_stays_out() -> None:
     assert "तम्बाकू" in load_blocked_devanagari()[0]
     assert build_rows(["तंबाकू", "बदलाव"]) == [("badlaav", "बदलाव")]
     assert not {"tambaaku", "phaansi", "gaaliyaan"} & set(load_hindi_frequency())
+
+
+def test_a_spelling_that_folds_to_a_blocked_word_finds_nothing(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    vocab = ["zindagi", "dost", "sooraj", *(f"word{c}" for c in "abcdefgh")]
+    monkeypatch.setattr(payload_module, "load_hindi_frequency", lambda: {"sooraj": "सूरज"})
+    monkeypatch.setattr(payload_module, "load_hi_profanity", lambda: frozenset({"suraz"}))
+    matrix = np.eye(len(vocab), dtype=np.float32)
+    p = build_pack_payload(vocab, matrix, "zindagi", "hi-en", "test-001", "test", 1, clue="x")
+    key = _word_hash(LOOSE_PREFIX + loose_fold("suraz"), p["salt"])
+    assert loose_fold("suraz") == loose_fold("sooraj")
+    assert key not in p["alt"]
+
+
+# English words close enough to an answer to count as a spelling of it.
+_RESPELLINGS = {"allo", "alo", "atta", "az", "baalcony", "dup", "fal", "mu", "mun", "peeta"}
+
+
+def test_no_unrelated_english_word_wins_through_a_loose_spelling() -> None:
+    """If this fails after a new answer, add the word to vocab/hi-en-lookalikes.txt."""
+    known = set(load_hien_vocab()) | set(load_alias_map())
+    blocked = load_en_profanity() | load_hi_profanity()
+    answers: dict[str, set[str]] = {}
+    for answer in load_schedule("hi-en", v2_schedule_path("hi-en")):
+        for form in (answer, *load_answer_forms("hi-en").get(answer, [])):
+            answers.setdefault(loose_fold(form), set()).add(normalize(form))
+    winners = {
+        w
+        for w in {*top_n_list("en", 50_000), *load_en_vocab()}
+        if w.isascii() and w.isalpha() and w not in known | blocked and normalize(w) not in known
+        if loose_fold(w) in answers and normalize(w) not in answers[loose_fold(w)]
+    }
+    assert winners <= _RESPELLINGS

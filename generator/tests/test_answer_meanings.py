@@ -3,11 +3,16 @@ from __future__ import annotations
 """Hinglish days are ranked against the English meaning of the answer."""
 
 from datetime import date
+from pathlib import Path
 
 import numpy as np
+import pytest
 
+import build
+import embeddings
+import publish
 from payload import _word_hash, build_payload, dequantize
-from schedule import load_schedule, v2_schedule_path
+from schedule import load_schedule, secret_for_date, v2_schedule_path
 from vocab import load_answer_meanings
 
 _DAY = date(2027, 1, 1)
@@ -43,3 +48,43 @@ def test_every_scheduled_answer_has_a_meaning() -> None:
     assert set(load_schedule("hi-en", v2_schedule_path("hi-en"))) == set(meanings)
     assert all(m.strip() for m in meanings.values())
     assert load_answer_meanings("en") == {}
+
+
+def test_answer_vectors_embeds_each_meaning(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(embeddings, "load_answer_meanings", lambda lang: {"chawal": "rice"})
+    fake = lambda texts, *a, **k: np.array([[len(texts), 7]])  # noqa: E731
+    monkeypatch.setattr(embeddings, "embed_vocab", fake)
+    assert embeddings.answer_vectors("hi-en")["chawal"].tolist() == [1, 7]
+
+
+@pytest.mark.parametrize("module", ["build", "publish"])
+def test_both_builders_pass_the_meaning(
+    module: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    seen: list[object] = []
+    marker = np.array([0.0, 1.0, 0.0], dtype=np.float32)
+
+    def fake_build(*args: object, answer_vec: object = None, **kwargs: object) -> dict:
+        seen.append(answer_vec)
+        raise KeyboardInterrupt  # stop before any file is written
+
+    day = date(2027, 1, 7)
+    vectors = {secret_for_date(day, "hi-en"): marker}
+    monkeypatch.setitem(build.LANG_LOADERS, "hi-en", lambda: list(_VOCAB))
+    for name, value in {
+        "validate_schedule": lambda *a, **k: None,
+        "embed_vocab": lambda *a, **k: _MATRIX,
+        "answer_vectors": lambda lang: vectors,
+        "build_payload": fake_build,
+    }.items():
+        home = {"validate_schedule": "schedule", "build_payload": "payload"}.get(name, "embeddings")
+        monkeypatch.setattr(f"{home}.{name}", value)
+        monkeypatch.setattr(build, name, value)
+    args = ["--langs", "hi-en", "--start-date", day.isoformat(), "--days", "1"]
+    monkeypatch.setattr("sys.argv", ["build.py", *args, "--out", str(tmp_path)])
+    with pytest.raises(KeyboardInterrupt):
+        if module == "build":
+            build.main()
+        else:
+            publish._run_build(out_dir=tmp_path, langs=["hi-en"], start=day, days=1)
+    assert seen == [marker]

@@ -188,6 +188,16 @@ def load_answer_meanings(lang: str) -> dict[str, str]:
     return dict(rows)
 
 
+@lru_cache(maxsize=1)
+def load_lookalikes() -> list[str]:
+    """Words that share an answer's loose spelling ("tally" for thaali) but mean something else.
+
+    Listed as ordinary guessable words, so they get their own rank instead of winning.
+    """
+    lines = (VOCAB_DIR / "hi-en-lookalikes.txt").read_text(encoding="utf-8").splitlines()
+    return [line.strip() for line in lines if line.strip() and not line.startswith("#")]
+
+
 def load_alias_spellings() -> list[str]:
     """Return every alternative spelling in vocab/hi-en-aliases.txt."""
     lines = (VOCAB_DIR / "hi-en-aliases.txt").read_text(encoding="utf-8").splitlines()
@@ -199,7 +209,7 @@ def load_hien_vocab() -> list[str]:
     """
     Return the combined hi-en vocabulary (deduplicated, profanity-filtered).
 
-    Order: curated Hinglish words, then frequent Hindi words, then English top-N.
+    Order: curated Hinglish words, then frequent Hindi words, then English top-N, then lookalikes.
     Deduplication is exact-string (lowercased) — "dost" from hinglish and
     a hypothetical "dost" from English would be merged to one entry.
     """
@@ -223,7 +233,7 @@ def load_hien_vocab() -> list[str]:
 
     seen: set[str] = set(hi_words)
     combined = list(hi_words)
-    for w in [*load_hindi_frequency(), *en_words]:
+    for w in [*load_hindi_frequency(), *en_words, *load_lookalikes()]:
         if w not in seen and w not in excluded:
             combined.append(w)
             seen.add(w)

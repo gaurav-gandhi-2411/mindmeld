@@ -48,6 +48,7 @@ from vocab import (
     load_answer_forms,
     load_commonsense_overrides,
     load_hindi_frequency,
+    load_lookalikes,
     parse_hinglish_file,
 )
 
@@ -368,7 +369,7 @@ def _build_payload_core(
     hints: list[list] = []
     guess_only = set(load_hint_blocklist())
     if lang == "hi-en":
-        guess_only |= load_hindi_frequency().keys()
+        guess_only |= load_hindi_frequency().keys() | set(load_lookalikes())
     # Build rank → word mapping for hints
     rank_to_word: dict[int, str] = {}
     for i, word in enumerate(vocab):
