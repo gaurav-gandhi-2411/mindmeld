@@ -196,7 +196,9 @@ def _build_payload_core(
     sims = cosine_similarities(matrix, secret_vec)
 
     # Ranks: argsort descending, then map index → rank (1-based, rank 1 = secret)
-    order = np.argsort(-sims)  # descending by similarity
+    # Secret first, then by similarity; exact ties keep vocab order, so every build agrees.
+    not_secret = np.arange(len(vocab)) != secret_idx
+    order = np.lexsort((-sims, not_secret))
     ranks = np.empty(len(vocab), dtype=np.int32)
     for rank_minus1, idx in enumerate(order):
         ranks[idx] = rank_minus1 + 1

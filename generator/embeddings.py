@@ -28,6 +28,7 @@ vectors are L2-normalised, and the matrix is persisted.
 
 import hashlib
 import logging
+from importlib.metadata import version
 
 import numpy as np
 from numpy.typing import NDArray
@@ -35,6 +36,14 @@ from numpy.typing import NDArray
 from config import CACHE_DIR, MODEL_REVISIONS, MODELS
 
 logger = logging.getLogger(__name__)
+
+# CPU only: a GPU returns slightly different vectors, which can swap near-tied words.
+EMBED_DEVICE = "cpu"
+_EMBED_LIBRARIES = ("sentence-transformers", "transformers", "torch")
+
+# Similarities are computed on integers. Float dot products depend on the CPU, the BLAS library and
+# its thread count in the last bits, which is enough to swap close words between two builds.
+_FIXED_POINT_BITS = 20
 
 
 def _cache_key(vocab: list[str], model_name: str, revision: str) -> str:
@@ -46,8 +55,11 @@ def _cache_key(vocab: list[str], model_name: str, revision: str) -> str:
     Order-sensitive by design: the cached matrix's rows are positionally
     tied to `vocab`'s order at embedding time, so the key must change
     whenever that order changes, even if the word SET is identical.
+
+    Device and library versions are included too: either can change the vectors.
     """
-    joined = model_name + "\n" + revision + "\n" + "\n".join(vocab)
+    runtime = " ".join([EMBED_DEVICE, *(f"{lib}={version(lib)}" for lib in _EMBED_LIBRARIES)])
+    joined = "\n".join([model_name, revision, runtime, *vocab])
     return hashlib.sha1(joined.encode()).hexdigest()  # noqa: S324
 
 
@@ -87,7 +99,9 @@ def embed_vocab(
     # Hub repo (the fine-tuned checkpoint) once shipped, and this makes the
     # auth path visible/greppable here instead of magic. token=None for a
     # public repo (the off-the-shelf models) is a no-op, same as before.
-    model = SentenceTransformer(model_name, revision=revision, token=os.environ.get("HF_TOKEN"))
+    model = SentenceTransformer(
+        model_name, revision=revision, token=os.environ.get("HF_TOKEN"), device=EMBED_DEVICE
+    )
 
     logger.info("embedding %d words (batch_size=%d)", len(vocab), batch_size)
     raw: NDArray[np.float32] = model.encode(
@@ -114,14 +128,19 @@ def embed_vocab(
 def cosine_similarities(
     matrix: NDArray[np.float32],
     query_vec: NDArray[np.float32],
-) -> NDArray[np.float32]:
+) -> NDArray[np.float64]:
     """
     Compute cosine similarities between every row in `matrix` and `query_vec`.
 
     Both inputs are assumed to be L2-normalised (unit vectors), so cosine sim
     reduces to the dot product — O(N·D) with no sqrt overhead.
 
-    Returns shape (N,) float32.
+    Exact: components are rounded to integers first, so the same matrix gives the same result on
+    every machine. Unit vectors keep each sum below 2**41, well inside int64 and float64.
+
+    Returns shape (N,) float64.
     """
-    # query_vec shape: (D,) — reshape to (D, 1) for matrix multiplication
-    return matrix @ query_vec.astype(np.float32)
+    scale = 1 << _FIXED_POINT_BITS
+    rows = np.rint(matrix.astype(np.float64) * scale).astype(np.int64)
+    query = np.rint(query_vec.astype(np.float64) * scale).astype(np.int64)
+    return (rows @ query) / float(scale * scale)

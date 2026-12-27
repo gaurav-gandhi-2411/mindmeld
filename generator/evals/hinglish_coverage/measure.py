@@ -91,7 +91,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("payload", type=Path)
     parser.add_argument("--json", type=Path)
-    parser.add_argument("--heldout", action="store_true", help="score the held-out lists, totals only")
+    parser.add_argument("--heldout", action="store_true", help="held-out lists, totals only")
     args = parser.parse_args()
     if args.heldout and args.json:
         parser.error("--json lists individual misses, which must stay unseen for held-out lists")
