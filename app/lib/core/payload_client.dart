@@ -162,7 +162,13 @@ class PayloadClient {
   /// Callers must treat null as "unknown", never as "nothing published": a
   /// publish once dropped a whole language from the manifest while its files
   /// stayed live (2026-07-25).
-  Future<Set<String>?> publishedDates(String lang) async {
+  ///
+  /// With [forArchive], days marked `"archive": false` are left out: they were
+  /// published before the current word checks and do not pass them.
+  Future<Set<String>?> publishedDates(
+    String lang, {
+    bool forArchive = false,
+  }) async {
     try {
       final response = await _http
           .get(Uri.parse('$_baseUrl/manifest.json'))
@@ -174,7 +180,8 @@ class PayloadClient {
       final days =
           (langs[lang] as Map<String, dynamic>)['days'] as List<dynamic>;
       final dates = {
-        for (final d in days) (d as Map<String, dynamic>)['date'] as String,
+        for (final d in days.cast<Map<String, dynamic>>())
+          if (!forArchive || d['archive'] != false) d['date'] as String,
       };
       return dates.isEmpty ? null : dates;
     } catch (_) {
