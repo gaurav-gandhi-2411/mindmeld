@@ -112,6 +112,8 @@ def test_no_guess_acceptance_key_hashes_a_blocklisted_word(
 
 # Seen as hints or close neighbours on unplayed days in the 2026-12-27 screen.
 _VISIBLE_WORDS = ["cocaine", "marijuana", "slaughter", "stabbed", "gaza", "palestine", "orgasmic"]
+# Forms of long-blocked words that were still accepted as guesses.
+_VISIBLE_WORDS += ["assholes", "bastards", "sluts"]
 
 
 @pytest.mark.parametrize("word", _VISIBLE_WORDS)
