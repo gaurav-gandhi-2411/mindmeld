@@ -78,7 +78,13 @@ def build_rows(
     blocked_folds = {normalize(b) for b in blocked}
     blocked_words, blocked_prefixes = load_blocked_devanagari()
     curated = [w for w, _ in parse_hinglish_file()]
+    # A frequency word that folds onto a listed word is that word respelled (chaaval / chawal).
+    listed = curated + [w for w, _ in everyday or []]
+    # Only when a consonant habit separates them: equal folds may be two words (tak / taak).
+    listed_folds = {normalize(w) for w in listed}
+    listed_keys = {same_word_key(f) for f in listed_folds}
     curated_folds = {normalize(w) for w in curated}
+    everyday_devanagari = {d for _, d in everyday or []}
     seen_keys = {same_word_key(w) for w in curated}
     taken = set(_filter_en_for_hien(load_en_profanity()))
     rows: list[tuple[str, str]] = []
@@ -93,6 +99,9 @@ def build_rows(
             continue
         fold = normalize(word)
         key = same_word_key(word, deva)
+        respelled = fold not in listed_folds and same_word_key(fold, deva) in listed_keys
+        if deva not in everyday_devanagari and respelled:
+            continue
         if fold in curated_folds or fold in blocked_folds or key in seen_keys:
             continue
         taken.add(word)

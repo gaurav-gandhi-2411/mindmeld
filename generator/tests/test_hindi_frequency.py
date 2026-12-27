@@ -69,6 +69,14 @@ def test_a_hindi_word_is_listed_once_under_its_everyday_spelling() -> None:
     assert len(set(words)) == len(words)
 
 
+def test_respellings_of_listed_words_are_not_added_again() -> None:
+    # Curated: chawal, zaroor.
+    assert build_rows(["चावल", "जरूर"]) == []
+    # Different words that differ only in vowel length stay.
+    kept = build_rows(["तक"], [("taak", "ताक")])
+    assert kept == [("taak", "ताक"), ("tak", "तक")]
+
+
 def test_committed_list_is_clean() -> None:
     words = load_hindi_frequency()
     assert len(words) > 4000
