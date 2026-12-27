@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:mindmeld/core/config.dart';
 
 /// Temperature band for a guess based on its rank.
@@ -55,6 +57,26 @@ enum TemperatureBand {
         return '🟦';
     }
   }
+}
+
+/// "Top X%" for a guess: the share of the vocabulary at or above [rank], so smaller is better.
+/// Rounded up, with one decimal below 10%, so it never claims a better place than the real one.
+String topPercentLabel(int rank, int n) {
+  final pct = rank / n * 100;
+  if (pct >= 10) return 'Top ${pct.ceil()}%';
+  final tenths = math.max(1, (pct * 10).ceil());
+  return tenths % 10 == 0 ? 'Top ${tenths ~/ 10}%' : 'Top ${tenths / 10}%';
+}
+
+/// How close a guess is, 0 to 100, from its rank on a log scale: 100 is the secret word, and any
+/// word outside the closest quarter of the vocabulary scores 15 or less.
+///
+/// Uses rank, not raw model similarity: unrelated words have a cosine well above zero, more so in
+/// Hinglish, so similarity made far guesses look warm and could disagree with the rank beside it.
+int closenessPercent(int rank, int n) {
+  if (rank <= 1) return 100;
+  if (n <= 1 || rank >= n) return 0;
+  return math.min(99, (100 * (1 - math.log(rank) / math.log(n))).round());
 }
 
 /// Determine the temperature band for [rank] given a vocab of size [n].

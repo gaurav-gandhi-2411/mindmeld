@@ -9,6 +9,7 @@ library;
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mindmeld/analytics/firebase_exporter.dart';
 import 'package:mindmeld/core/models.dart';
@@ -21,6 +22,8 @@ import 'package:mindmeld/stubs/analytics_stub.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+import 'support/pump_until.dart';
 
 class _FakeExporter implements AnalyticsExporter {
   final List<(String, Map<String, dynamic>?)> events = [];
@@ -106,14 +109,7 @@ void main() {
         exporter: exporter,
       ));
       await tester.pump();
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 300));
-      });
-      await tester.pump();
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 300));
-      });
-      await tester.pump();
+      await pumpUntilLoaded(tester);
 
       expect(find.text('Learn to play'), findsNothing,
           reason: 'an existing user must never see the onboarding puzzle');
@@ -144,14 +140,7 @@ void main() {
         exporter: exporter,
       ));
       await tester.pump();
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 300));
-      });
-      await tester.pump();
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 300));
-      });
-      await tester.pump();
+      await pumpUntilLoaded(tester);
 
       expect(find.text('Learn to play'), findsOneWidget,
           reason: 'an interrupted onboarding must resume, never strand the player');
@@ -163,4 +152,30 @@ void main() {
           reason: 'resuming must not mutate the stored state to done prematurely');
     },
   );
+
+  testWidgets('an invite link shows the invite first, then onboarding', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(WarmerApp(
+      overrides: AppOverrides(
+        fixedDate: '2026-06-12',
+        lang: 'en',
+        dbPath: dbPath,
+        joinCode: 'ABCDEF',
+        payloadClient: _FixedClient(dailyPayload, dailyPayload),
+      ),
+      exporter: _FakeExporter(),
+    ));
+    Future<void> settle() async {
+      await pumpUntilLoaded(tester);
+    }
+
+    await settle();
+    expect(find.text('Join group'), findsOneWidget);
+    expect(find.text('Learn to play'), findsNothing);
+
+    await tester.tap(find.byIcon(Icons.close));
+    await settle();
+    expect(find.text('Join group'), findsNothing);
+    expect(find.text('Learn to play'), findsOneWidget);
+  });
 }
