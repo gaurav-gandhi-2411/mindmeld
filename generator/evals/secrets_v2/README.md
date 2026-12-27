@@ -15,6 +15,12 @@ that would repeat a secret within 365 days, so an epoch 3 is needed before then.
 Cost: $0. Claude ran under Claude Max, and qwen2.5:7b ran locally through Ollama on an RTX 3070,
 with thermal pauses (`ollama_common.py`).
 
+**Changed 2026-12-27, before those days were played:** five pairs repeated an idea already used within
+365 days (for example hill/parbat after mountain/pahad). They were replaced with unused pairs that both
+judges had accepted and that sit inside the difficulty range: darkness/andhera, grapes/angoor,
+brother/bhai, anger/gussa, wall/deewar. Claude wrote the new clues; no second model or human reviewed them.
+The data files in `reports/warmer-secrets-v2/data/` still show the original selection.
+
 ## Pipeline
 
 | Step | What | Script | Result |
