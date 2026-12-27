@@ -1,0 +1,148 @@
+# Spelling variants: standard <TAB> variant <TAB> type.
+# Passes when the variant is accepted AND resolves to the same rank as the standard spelling.
+# Written by Claude on 2026-12-26, before any vocabulary or normaliser change. Not reviewed by a human.
+# "rat" and "bai" are also real words of their own (English rat, Hindi bai), kept from the audit list.
+# SECTION audit-30 (unchanged)
+pyaar	pyar	long vowel aa/a
+paani	pani	long vowel aa/a
+baarish	barish	long vowel aa/a
+aasman	asmaan	long vowel position
+raat	rat	long vowel aa/a
+kitaab	kitab	long vowel aa/a
+neend	nind	long vowel ee/i
+phool	phul	long vowel oo/u
+sooraj	suraj	long vowel oo/u
+deewar	diwar	long vowel ee/i
+zindagi	jindagi	z/j
+zameen	jameen	z/j
+darwaza	darwaja	z/j
+aawaz	awaj	z/j plus vowel
+khushi	kushi	aspirate dropped
+ghar	gar	aspirate dropped
+dost	dosth	aspirate added
+bhai	bai	aspirate dropped
+accha	acha	cluster simplified
+accha	achha	cluster variant
+bachcha	bacha	cluster simplified
+billi	bili	double consonant dropped
+nahi	nahin	final nasal
+maa	maan	final nasal
+bahut	bohot	vowel colouring
+pehla	pahla	vowel colouring e/a
+shehar	shahar	vowel colouring e/a
+kya	kia	y/i
+shaadi	shadi	long vowel aa/a
+chaand	chand	long vowel aa/a
+# SECTION extension
+doodh	dudh	long vowel oo/u
+khoon	khun	long vowel oo/u
+joota	juta	long vowel oo/u
+dhoop	dhup	long vowel oo/u
+jhooth	jhuth	long vowel oo/u
+toofan	tufan	long vowel oo/u
+kabootar	kabutar	long vowel oo/u
+aloo	alu	long vowel oo/u
+door	dur	long vowel oo/u
+cheeni	chini	long vowel ee/i
+teen	tin	long vowel ee/i
+neela	nila	long vowel ee/i
+peela	pila	long vowel ee/i
+meetha	mitha	long vowel ee/i
+jheel	jhil	long vowel ee/i
+seedha	sidha	long vowel ee/i
+gareeb	garib	long vowel ee/i
+paneer	panir	long vowel ee/i
+kheera	khira	long vowel ee/i
+haath	hath	long vowel aa/a
+aankh	ankh	long vowel aa/a
+daant	dant	long vowel aa/a
+naam	nam	long vowel aa/a
+kaam	kam	long vowel aa/a
+badaam	badam	long vowel aa/a
+sawaal	sawal	long vowel aa/a
+jawaab	jawab	long vowel aa/a
+haathi	hathi	long vowel aa/a
+aadmi	admi	long vowel aa/a
+raasta	rasta	long vowel aa/a
+kaagaz	kagaz	long vowel aa/a
+gulaab	gulab	long vowel aa/a
+bazaar	bazar	long vowel aa/a
+makaan	makan	long vowel aa/a
+sabzi	sabji	z/j
+bazaar	bajar	z/j
+kaagaz	kagaj	z/j
+roz	roj	z/j
+zaroor	jaroor	z/j
+zyada	jyada	z/j
+mez	mej	z/j
+pyaaz	pyaaj	z/j
+taaza	taja	z/j
+namaaz	namaj	z/j
+phal	fal	ph/f
+phool	fool	ph/f
+safed	saphed	ph/f
+barf	barph	ph/f
+sirf	sirph	ph/f
+hawa	hava	w/v
+diwali	divali	w/v
+sawan	savan	w/v
+chawal	chaval	w/v
+gaon	gaanv	w/v
+wada	vada	w/v
+somwar	somvar	w/v
+chhota	chota	chh/ch
+machhli	machli	chh/ch
+chhat	chat	chh/ch
+kuchh	kuch	chh/ch
+achchha	achha	chh/ch
+bachcha	bachha	cluster variant
+patthar	pathar	cluster simplified
+makkhan	makhan	cluster simplified
+chammach	chamach	double consonant dropped
+gussa	gusa	double consonant dropped
+kutta	kuta	double consonant dropped
+hafta	haftaa	final long vowel
+roti	rotee	final long vowel
+nadi	nadee	final long vowel
+pani	paanee	final long vowel
+khana	khaana	long vowel aa/a
+ladki	ladkee	final long vowel
+beti	betee	final long vowel
+kahan	kahaan	long vowel aa/a
+yahan	yahaan	long vowel aa/a
+kyun	kyon	vowel colouring
+kyun	kyu	final nasal
+haan	haa	final nasal
+main	mai	final nasal
+munh	muh	nasal dropped
+gaanv	gaav	nasal dropped
+saanp	saap	nasal dropped
+behen	bahan	vowel colouring e/a
+behen	behan	vowel colouring e/a
+pehle	pahle	vowel colouring e/a
+mehnat	mahnat	vowel colouring e/a
+mehman	mahman	vowel colouring e/a
+sheher	shehar	vowel colouring e/a
+bahut	bahot	vowel colouring
+subah	subha	letter swap
+subah	suba	final h
+garam	garm	schwa dropped
+sharam	sharm	schwa dropped
+baraf	barf	schwa dropped
+naram	narm	schwa dropped
+gai	gaay	y/i
+chai	chaay	y/i
+gaadi	gadi	long vowel aa/a
+pahaad	pahad	long vowel aa/a
+pahad	pahar	d/r
+bada	bara	d/r
+ghoda	ghora	d/r
+ladka	larka	d/r
+sadak	sarak	d/r
+gur	gud	d/r
+kitaab	kithab	aspirate added
+thanda	tanda	aspirate dropped
+dhanyavaad	dhanyavad	long vowel aa/a
+shukriya	shukria	y/i
+duniya	dunia	y/i
+chidiya	chidia	y/i
