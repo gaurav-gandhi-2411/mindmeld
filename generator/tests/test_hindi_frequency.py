@@ -52,9 +52,10 @@ def test_romanize(devanagari: str, expected: str | None) -> None:
 
 
 def test_build_rows_skips_blocked_curated_and_english_spellings() -> None:
-    # Curated "gaana", a blocked word, "man" (also English), a duplicate, not Hindi.
-    rows = build_rows(["सूरज", "गाना", "चूत", "मन", "सूरज", "2024"])
+    # Curated "gaana", a blocked word, "ran" (also English), a duplicate, not Hindi.
+    rows = build_rows(["सूरज", "गाना", "चूत", "रन", "सूरज", "2024"])
     assert rows == [("sooraj", "सूरज")]
+    assert build_rows(["मन"]) == [("man", "मन")]  # listed: the Hindi word wins
 
 
 def test_build_rows_blocks_by_devanagari() -> None:
