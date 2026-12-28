@@ -13,7 +13,7 @@ from payload import _word_hash, build_payload
 from profanity import load_en_profanity, load_hi_profanity
 from schedule import secret_for_date
 from vocab import (
-    VOCAB_DIR,
+    load_both_languages,
     load_hien_vocab,
     load_hindi_frequency,
     load_lookalikes,
@@ -22,12 +22,6 @@ from vocab import (
 
 COMMON_ENGLISH = 20_000
 _DAY = date(2027, 2, 1)
-
-
-def both_languages() -> set[str]:
-    """English spellings that are also the usual Hinglish spelling of a Hindi word or loanword."""
-    lines = (VOCAB_DIR / "hi-en-both-languages.txt").read_text(encoding="utf-8").splitlines()
-    return {word for line in lines if not line.startswith("#") for word in line.split()}
 
 
 @lru_cache(maxsize=1)
@@ -57,7 +51,8 @@ def lookups() -> dict[str, str]:
 def mistaken() -> dict[str, str]:
     """{English word: Hindi word} for every unlisted word that lands on a Hindi one."""
     hindi = {w for w, _ in parse_hinglish_file()} | load_hindi_frequency().keys()
-    return {w: got for w, got in lookups().items() if got in hindi and w not in both_languages()}
+    listed = load_both_languages()
+    return {w: got for w, got in lookups().items() if got in hindi and w not in listed}
 
 
 def test_common_english_words_are_not_taken_for_hindi_words() -> None:
@@ -67,11 +62,22 @@ def test_common_english_words_are_not_taken_for_hindi_words() -> None:
 
 
 def test_short_english_words_have_their_own_entry() -> None:
-    short = ("my", "we", "go", "of", "up", "he")
+    short = ("my", "we", "go", "of", "up")
     assert [lookups()[w] for w in short] == list(short)
 
 
 def test_the_two_lists_do_not_overlap_and_hold_no_blocked_word() -> None:
     lookalikes = set(load_lookalikes())
-    assert not lookalikes & both_languages()
+    assert not lookalikes & load_both_languages()
     assert not lookalikes & (load_en_profanity() | load_hi_profanity())
+
+
+def test_common_hindi_words_keep_their_meaning_when_spelled_like_english() -> None:
+    expected = {
+        "hum": "hum", "ham": "hum", "gala": "gala", "main": "main", "log": "log", "par": "par",
+        "mat": "mat", "sun": "sun", "the": "the", "jan": "jaan", "kai": "kai", "are": "are",
+        "mile": "milen", "banana": "banaana", "niche": "neeche", "man": "man", "he": "hai",
+    }  # fmt: skip
+    hindi = {w for w, _ in parse_hinglish_file()} | load_hindi_frequency().keys()
+    assert {w: lookups().get(w) for w in expected} == expected
+    assert set(expected.values()) <= hindi

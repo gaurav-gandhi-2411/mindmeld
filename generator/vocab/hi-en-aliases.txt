@@ -167,7 +167,7 @@ mirch: merach, mirach, mirachon
 mohalla: mauhalla, mauhalle
 nakhoon: naakhoon
 nata: natt
-neeche: neechen, niiche
+neeche: neechen, niiche, niche
 nimboo: neemboo, nimbo
 papad: papads, papadum
 peeche: peachey, piche
@@ -228,3 +228,28 @@ deewar: deevaar
 gham: gam
 darr: dar
 jharu: jhadu, jhaadu
+
+# Usual spellings that are also English words: the Hindi word wins
+hum: ham
+milen: mile
+saken: sake
+ho: hon
+hai: he
+saal: sal
+aaye: aye
+aae: ae
+maane: mane
+vaale: vale
+aap: ap
+daan: dan
+jaane: jane
+baare: bare
+poore: pure
+de: den
+haan: han
+aag: ag
+dinon: dino
+logon: logo
+banaana: banana
+yoo: yun
+jaan: jan

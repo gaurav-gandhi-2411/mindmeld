@@ -198,6 +198,12 @@ def load_lookalikes() -> list[str]:
     return [line.strip() for line in lines if line.strip() and not line.startswith("#")]
 
 
+def load_both_languages() -> frozenset[str]:
+    """Return the English spellings that Hinglish players use for a Hindi word or a loanword."""
+    lines = (VOCAB_DIR / "hi-en-both-languages.txt").read_text(encoding="utf-8").splitlines()
+    return frozenset(word for line in lines if not line.startswith("#") for word in line.split())
+
+
 def load_alias_spellings() -> list[str]:
     """Return every alternative spelling in vocab/hi-en-aliases.txt."""
     lines = (VOCAB_DIR / "hi-en-aliases.txt").read_text(encoding="utf-8").splitlines()

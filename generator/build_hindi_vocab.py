@@ -15,20 +15,22 @@ Left out:
   - blocked words: by folded spelling, and by Devanagari (blocklist_devanagari_stems.txt), because
     a generated spelling can differ from every spelling on the Hinglish blocklists;
   - words the curated list or a more frequent row already has, in any spelling;
-  - spellings that are also common English words: those keep their existing English entry.
+  - spellings that are also common English words: those keep their existing English entry, unless
+    hi-en-both-languages.txt says the Hindi word wins (hum, main, log).
 """
 
 import re
 import unicodedata
 
 from config import VOCAB_DIR
-from normalize import normalize
+from normalize import load_alias_map, normalize
 from profanity import load_en_profanity, load_hi_profanity
 from romanize import romanize
 from vocab import (
     HINDI_FREQUENCY_FILE,
     _filter_en_for_hien,
     load_alias_spellings,
+    load_both_languages,
     load_lookalikes,
     parse_hinglish_file,
 )
@@ -96,11 +98,14 @@ def build_rows(
     # Only when a consonant habit separates them: equal folds may be two words (tak / taak).
     listed_folds = {normalize(w) for w in listed}
     listed_keys = {same_word_key(f) for f in listed_folds}
-    # Aliases too: they already lead to the curated word (chatni -> chutney).
-    curated_folds = {normalize(w) for w in (*curated, *load_alias_spellings())}
+    # Aliases of a curated word too: they already lead to it (chatni -> chutney).
+    aliases = {a for a, word in load_alias_map().items() if word in curated}
+    curated_folds = {normalize(w) for w in curated} | aliases
     everyday_devanagari = {d for _, d in everyday or []}
     seen_keys = {same_word_key(w) for w in curated}
-    taken = {*_filter_en_for_hien(load_en_profanity()), *load_lookalikes()}
+    hindi_wins = load_both_languages()
+    taken = {*_filter_en_for_hien(load_en_profanity()), *load_lookalikes()} - hindi_wins
+    taken |= {*curated, *load_alias_spellings()}
     rows: list[tuple[str, str]] = []
     seen_devanagari: set[str] = set()
     for word, deva in candidates:
@@ -118,7 +123,11 @@ def build_rows(
         respelled = fold not in listed_folds and same_word_key(fold, deva) in listed_keys
         if deva not in everyday_devanagari and respelled:
             continue
-        if fold in curated_folds or fold in blocked_folds or key in seen_keys:
+        if fold in blocked_folds:
+            continue
+        # Hand-listed as a word of its own: gala (throat) next to gaala (cheek).
+        own_word = deva in everyday_devanagari and word in hindi_wins
+        if not own_word and (fold in curated_folds or key in seen_keys):
             continue
         taken.add(word)
         seen_keys.add(key)

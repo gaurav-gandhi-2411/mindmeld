@@ -22,6 +22,7 @@ from vocab import (
     _filter_en_for_hien,
     apply_devanagari_patch,
     load_answer_forms,
+    load_both_languages,
     load_en_vocab,
     load_hien_vocab,
     load_hindi_frequency,
@@ -97,7 +98,8 @@ def test_committed_list_is_clean() -> None:
     exact, prefixes = load_blocked_devanagari()
     bare = [without_nukta(d) for d in words.values()]
     assert not [d for d in bare if d in exact or d.startswith(prefixes)]
-    assert not words.keys() & set(_filter_en_for_hien(load_en_profanity()))
+    english = set(_filter_en_for_hien(load_en_profanity())) - load_both_languages()
+    assert not words.keys() & english
 
 
 def test_frequent_words_are_guessable_and_embedded_from_devanagari() -> None:
@@ -135,11 +137,12 @@ def test_payload_loose_entries_and_hints(monkeypatch: pytest.MonkeyPatch) -> Non
 
 def test_no_alias_spelling_is_also_its_own_word() -> None:
     """An alias that is also a listed word gives one word two ranks, or gives it another word's."""
-    from vocab import load_alias_spellings
-
-    words = load_hindi_frequency().keys()
-    listed = {form for w in words for form in (w, normalize(w))}
-    clashes = [a for a in load_alias_spellings() if a in listed or normalize(a) in listed]
+    owners: dict[str, set[str]] = {}
+    for word in load_hindi_frequency():
+        owners.setdefault(normalize(word), set()).add(word)
+    aliases = load_alias_map().items()
+    assert not {a for a, _ in aliases} & load_hindi_frequency().keys()
+    clashes = [a for a, word in aliases if owners.get(a, {word}) != {word}]
     assert clashes == []
 
 
