@@ -234,7 +234,7 @@ hum: ham
 milen: mile
 saken: sake
 ho: hon
-hai: he
+hai: he, hain
 saal: sal
 aaye: aye
 aae: ae
@@ -253,3 +253,19 @@ logon: logo
 banaana: banana
 yoo: yun
 jaan: jan
+nahin: nhi
+mainne: maine
+toone: tune
+hamaara: humara
+hamne: humne
+hamko: humko
+raha: rha
+baaten: baatein
+yaaden: yaadein
+shehar: sheher
+are: arre
+par: per
+gaon: gav
+hansna: hasna
+rupya: rupaya
+pi: pee

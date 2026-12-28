@@ -77,6 +77,7 @@ def test_common_hindi_words_keep_their_meaning_when_spelled_like_english() -> No
         "hum": "hum", "ham": "hum", "gala": "gala", "main": "main", "log": "log", "par": "par",
         "mat": "mat", "sun": "sun", "the": "the", "jan": "jaan", "kai": "kai", "are": "are",
         "mile": "milen", "banana": "banaana", "niche": "neeche", "man": "man", "he": "hai",
+        "maine": "mainne", "tune": "toone", "per": "par",
     }  # fmt: skip
     hindi = {w for w, _ in parse_hinglish_file()} | load_hindi_frequency().keys()
     assert {w: lookups().get(w) for w in expected} == expected

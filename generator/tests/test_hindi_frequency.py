@@ -21,6 +21,7 @@ from vocab import (
     VOCAB_DIR,
     _filter_en_for_hien,
     apply_devanagari_patch,
+    load_alias_spellings,
     load_answer_forms,
     load_both_languages,
     load_en_vocab,
@@ -140,9 +141,8 @@ def test_no_alias_spelling_is_also_its_own_word() -> None:
     owners: dict[str, set[str]] = {}
     for word in load_hindi_frequency():
         owners.setdefault(normalize(word), set()).add(word)
-    aliases = load_alias_map().items()
-    assert not {a for a, _ in aliases} & load_hindi_frequency().keys()
-    clashes = [a for a, word in aliases if owners.get(a, {word}) != {word}]
+    assert not set(load_alias_spellings()) & load_hindi_frequency().keys()
+    clashes = [a for a, word in load_alias_map().items() if owners.get(a, {word}) != {word}]
     assert clashes == []
 
 
