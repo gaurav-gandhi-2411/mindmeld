@@ -51,7 +51,7 @@ def test_every_scheduled_answer_has_a_meaning() -> None:
 
 
 def test_answer_vectors_embeds_each_meaning(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(embeddings, "load_answer_meanings", lambda lang: {"chawal": "rice"})
+    monkeypatch.setattr(embeddings, "load_answer_meanings", lambda *a: {"chawal": "rice"})
     fake = lambda texts, *a, **k: np.array([[len(texts), 7]])  # noqa: E731
     monkeypatch.setattr(embeddings, "embed_vocab", fake)
     assert embeddings.answer_vectors("hi-en")["chawal"].tolist() == [1, 7]

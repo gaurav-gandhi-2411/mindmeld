@@ -424,6 +424,7 @@
   "label": "SIMULATED players, not people",
   "rule": "per clue and model: right on the first guess in at most 30% of plays, solved within 15 in at least 75%; 3 plays",
   "note": "The sections above describe the old clues, limits and Hinglish ranking. Claude wrote every clue and is not counted here. Each English day keeps the better of two rewrites, judged on these same games, which flatters the final numbers a little.",
+  "owner_decision_2026_12_28": "New clues for the three days neither model solved (dance, gold, meat). The other days that miss the per-day rule are left alone: with 3 plays per model, one day's result is mostly noise. The totals (first guess 18 to 19%, solved 82 to 93%) meet the intent.",
   "english_round1": {
    "gemma": {
     "days": 169,
@@ -496,13 +497,13 @@
    "gemma": {
     "days": 169,
     "plays": 507,
-    "first_guess": 0.179,
-    "solved_within_15": 0.919,
+    "first_guess": 0.189,
+    "solved_within_15": 0.937,
     "median_guesses": 3,
     "guess_counts": {
-     "1": 91,
-     "2": 119,
-     "3": 71,
+     "1": 96,
+     "2": 120,
+     "3": 73,
      "4": 42,
      "5": 36,
      "6": 16,
@@ -512,27 +513,27 @@
      "10": 13,
      "11": 8,
      "12": 13,
-     "13": 4,
+     "13": 5,
      "14": 4,
      "15": 1,
      "16": 3,
      "17": 3,
      "19": 1,
      "20": 4,
-     "not solved": 30
+     "not solved": 21
     },
-    "days_first_guess_ok": 137,
-    "days_solve_ok": 150
+    "days_first_guess_ok": 135,
+    "days_solve_ok": 153
    },
    "llama": {
     "days": 169,
     "plays": 507,
-    "first_guess": 0.183,
-    "solved_within_15": 0.821,
+    "first_guess": 0.191,
+    "solved_within_15": 0.838,
     "median_guesses": 3,
     "guess_counts": {
-     "1": 93,
-     "2": 104,
+     "1": 97,
+     "2": 109,
      "3": 73,
      "4": 32,
      "5": 27,
@@ -548,15 +549,15 @@
      "15": 4,
      "16": 3,
      "17": 1,
-     "18": 5,
+     "18": 4,
      "19": 2,
      "20": 1,
-     "not solved": 79
+     "not solved": 71
     },
-    "days_first_guess_ok": 137,
-    "days_solve_ok": 126
+    "days_first_guess_ok": 135,
+    "days_solve_ok": 129
    },
-   "days_meeting_all": 75,
+   "days_meeting_all": 76,
    "pooled_median": 3.0,
    "mean_of_model_medians": 3.0
   },
@@ -853,10 +854,10 @@
    {
     "date": "2027-02-10",
     "answer": "dance",
-    "clue": "An activity with music",
+    "clue": "Couples learn one before their wedding",
     "why": [
-     "gemma solves 0%",
-     "llama solves 0%"
+     "gemma first guess 67%",
+     "llama first guess 100%"
     ]
    },
    {
@@ -1066,15 +1067,6 @@
     "clue": "Something you can spend or waste",
     "why": [
      "gemma first guess 100%"
-    ]
-   },
-   {
-    "date": "2027-04-05",
-    "answer": "gold",
-    "clue": "Something expensive to wear",
-    "why": [
-     "gemma solves 0%",
-     "llama solves 0%"
     ]
    },
    {
@@ -1353,10 +1345,10 @@
    {
     "date": "2027-06-01",
     "answer": "meat",
-    "clue": "A part of dinner, often grilled",
+    "clue": "Comes from animals, kept in the freezer",
     "why": [
-     "gemma solves 0%",
-     "llama solves 0%"
+     "gemma first guess 100%",
+     "llama first guess 33%"
     ]
    },
    {

@@ -1,0 +1,23 @@
+# Common English spellings that are also how Hinglish players write a Hindi word, name or loanword
+# (to = then, door = far, bank = bank). In Hinglish the Hindi word wins. Every other common English
+# word keeps its own meaning: tests/test_english_lookup.py. Chosen by Claude, not human-reviewed.
+aa aap ab abbas abdul abdullah abi ac ache ada ahmad ain airport aj
+akbar allah ami amir anita assam az ba baba bali band bank bazaar bedroom
+bel belt beta birthday blood bo bollywood bombay boring bowler buffet bus camera cha
+chai chain chant char chennai chimney chun church cinnamon college comb computer cream crore
+cupboard cycle dane dar das de debit di din do doctor dolly door doorstep
+ee es etiquette ev fan finalist finalists fir fridge ga gale ge generosity gupta
+guru ha hai hal hall hara hare hassan hath heater hee hen hi hind
+ho hospital hu hue hun ibrahim ik imam in indo is isa islamabad ja
+jab jai jang je jeb jeep ji jo jungle ka kabul kale kan kapoor
+kara karachi karate ke kettle ki kia ko koch kolkata kris krishna ku kumar
+la lag lai le len lena li loo loot ma madras maharashtra mai mali
+malik mama mana mann mantra manu mara mare marta mast mata me mei mein
+metro microwave mil mina mirror mis mit mixer mobile mohammad mona na nam nan
+nana nas nay ne ni nokia ol om oo pair pak pas patel patton
+pe perfume pet petrol pharma pickle pinky police powder pradesh proud pune quran ra
+radio rag rahman rahul railway rainbow raja rajasthan ram rang ravi razor ro ru
+sahara salman sanskrit school se sha sham shampoo sharia sharif sharma shia shiva shri
+sikh skin sofa sonia station stove sultan sur ta taj tara tat tata te
+teen tees tel tha til to toaster toothbrush toothpaste tu turk umpire un us
+var ve vijay wicket wo ya yah ye yeh yoo yu zara

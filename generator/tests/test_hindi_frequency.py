@@ -14,10 +14,11 @@ import payload as payload_module
 from build_hindi_vocab import build_rows, load_blocked_devanagari, same_word_key, without_nukta
 from normalize import LOOSE_PREFIX, load_alias_map, loose_fold, normalize
 from payload import _word_hash, build_pack_payload
-from profanity import load_en_profanity, load_hi_profanity
+from profanity import load_en_profanity, load_hi_profanity, load_hint_blocklist
 from romanize import romanize
 from schedule import load_schedule, v2_schedule_path
 from vocab import (
+    VOCAB_DIR,
     _filter_en_for_hien,
     apply_devanagari_patch,
     load_answer_forms,
@@ -149,7 +150,8 @@ def test_scheduled_answers_have_one_entry() -> None:
     def key(word: str) -> str:
         return same_word_key(normalize(word))
 
-    different_words = {("chhat", "chat"), ("kaam", "kam")}  # roof / chat, work / less
+    # roof / chat, work / less, mango / the English word
+    different_words = {("chhat", "chat"), ("kaam", "kam"), ("aam", "am")}
     vocab = load_hien_vocab()
     assert set(vocab).isdisjoint(load_alias_spellings())
     answers = {secret_for_date(date(2026, 12, 29) + timedelta(days=i), "hi-en") for i in range(169)}
@@ -158,15 +160,15 @@ def test_scheduled_answers_have_one_entry() -> None:
 
 
 def test_a_blocked_word_stays_out_with_or_without_the_nukta_dot() -> None:
-    assert without_nukta("ज़हर") == without_nukta("जहर")
-    assert "zahar" not in load_hindi_frequency()
-    assert "jahar" not in load_hindi_frequency()
+    assert "=उत्पीड़न" in (VOCAB_DIR / "blocklist_devanagari_stems.txt").read_text(encoding="utf-8")
+    assert without_nukta("उत्पीड़न") == without_nukta("उत्पीडन")
+    assert build_rows(["उत्पीडन", "उत्पीड़न", "बदलाव"]) == [("badlaav", "बदलाव")]
 
 
 def test_another_spelling_of_a_blocked_word_stays_out() -> None:
     assert "तम्बाकू" in load_blocked_devanagari()[0]
     assert build_rows(["तंबाकू", "बदलाव"]) == [("badlaav", "बदलाव")]
-    assert not {"tambaaku", "phaansi", "gaaliyaan"} & set(load_hindi_frequency())
+    assert not {"tambaaku", "gaaliyaan"} & set(load_hindi_frequency())
 
 
 def test_a_spelling_that_folds_to_a_blocked_word_finds_nothing(
@@ -201,3 +203,15 @@ def test_no_unrelated_english_word_wins_through_a_loose_spelling() -> None:
         if loose_fold(w) in answers and normalize(w) not in answers[loose_fold(w)]
     }
     assert winners <= _RESPELLINGS
+
+
+def test_returned_words_are_guessable_and_the_rest_stay_out() -> None:
+    """2026-12-28: ordinary words lost to the safety screen came back, for guessing only."""
+    path = Path(__file__).parents[1] / "evals/reports/hinglish_safety_screen_2026-12-27.json"
+    screen = json.loads(path.read_text(encoding="utf-8"))["returned_2026_12_28"]
+    words = load_hindi_frequency().keys()  # never hints: test_payload_loose_entries_and_hints
+    assert "jel" in words
+    assert "khoon" in load_hien_vocab() and "khoon" in load_hint_blocklist()
+    assert len(screen["returned"].keys() & words) >= 200
+    kept_out = {*screen["stay_out_abuse_or_sexual"], *screen["stay_out_english_word_blocked"]}
+    assert kept_out.isdisjoint(words)

@@ -178,9 +178,9 @@ def load_answer_forms(lang: str) -> dict[str, list[str]]:
     return {answer: forms.split() for answer, forms in rows}
 
 
-def load_answer_meanings(lang: str) -> dict[str, str]:
-    """{answer: its English meaning} from vocab/answer-meanings-{lang}.tsv; empty without a file."""
-    path = VOCAB_DIR / f"answer-meanings-{lang}.tsv"
+def load_answer_meanings(lang: str, packs: bool = False) -> dict[str, str]:
+    """{answer: its English meaning} for daily or pack answers; empty without a file."""
+    path = VOCAB_DIR / f"answer-meanings-{'packs-' if packs else ''}{lang}.tsv"
     if not path.exists():
         return {}
     lines = path.read_text(encoding="utf-8").splitlines()

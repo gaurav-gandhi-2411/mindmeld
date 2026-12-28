@@ -91,7 +91,7 @@ HIEN_EN_TOP_N = 10_000  # top English words included in hi-en vocab
 # ---------------------------------------------------------------------------
 
 EN_MAX_GZIP_BYTES = 1_500_000  # 1.5 MB
-HIEN_MAX_GZIP_BYTES = 400_000  # 400 KB
+HIEN_MAX_GZIP_BYTES = 420_000  # 420 KB; 400 until 2026-12-28, when about 550 words were added
 
 # ---------------------------------------------------------------------------
 # Quantization

@@ -29,6 +29,7 @@ from vocab import (
     HINDI_FREQUENCY_FILE,
     _filter_en_for_hien,
     load_alias_spellings,
+    load_lookalikes,
     parse_hinglish_file,
 )
 
@@ -99,7 +100,7 @@ def build_rows(
     curated_folds = {normalize(w) for w in (*curated, *load_alias_spellings())}
     everyday_devanagari = {d for _, d in everyday or []}
     seen_keys = {same_word_key(w) for w in curated}
-    taken = set(_filter_en_for_hien(load_en_profanity()))
+    taken = {*_filter_en_for_hien(load_en_profanity()), *load_lookalikes()}
     rows: list[tuple[str, str]] = []
     seen_devanagari: set[str] = set()
     for word, deva in candidates:
