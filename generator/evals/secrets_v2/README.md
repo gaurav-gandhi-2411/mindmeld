@@ -15,6 +15,25 @@ that would repeat a secret within 365 days, so an epoch 3 is needed before then.
 Cost: $0. Claude ran under Claude Max, and qwen2.5:7b ran locally through Ollama on an RTX 3070,
 with thermal pauses (`ollama_common.py`).
 
+**Changed 2026-12-27, before those days were played:** five pairs repeated an idea already used within
+365 days (for example hill/parbat after mountain/pahad). They were replaced with unused pairs that both
+judges had accepted and that sit inside the difficulty range: darkness/andhera, grapes/angoor,
+brother/bhai, anger/gussa, wall/deewar. Claude wrote the new clues; no second model or human reviewed them.
+The data files in `reports/warmer-secrets-v2/data/` still show the original selection.
+
+**Changed again 2026-12-27, for unplayed days only:**
+
+- Five more pairs repeated an idea within 365 days and were replaced the same way: mop/pocha,
+  paneer/paneer, piano/piano, football/football, computer/computer. Loanwords are now 28 of 180,
+  above the original cap of 24.
+- bag/thaila became salt/namak: no simulated player found "thaila" with any of three clues.
+- Claude rewrote all 169 unplayed English clues, because simulated players named the answer at once
+  on about three quarters of the old ones. Days that missed the target got a second rewrite, and each day keeps
+  the better of the two. 27 Hinglish clues changed too, five of them for the new pairs.
+- Results, and every English day that still misses the target, are in
+  `../reports/simulated_difficulty_2026-12-27.json` under `after_clue_rewrite`. They describe two
+  local language models, not people. No human reviewed the new clues.
+
 ## Pipeline
 
 | Step | What | Script | Result |

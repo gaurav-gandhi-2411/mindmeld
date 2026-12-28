@@ -103,7 +103,7 @@ def _run_build(
     import build_onboarding  # local module inside generator/
 
     from clues import clue_for_date, load_clues, v2_clues_path
-    from embeddings import embed_vocab
+    from embeddings import answer_vectors, embed_vocab
     from manifest import build_manifest, write_manifest
     from payload import build_payload, write_payload
     from schedule import load_schedule, secret_for_date, v2_schedule_path, validate_schedule
@@ -146,13 +146,22 @@ def _run_build(
         # `vocab` stays romanized for word_to_idx / secret matching / hints.
         embed_input = apply_devanagari_patch(vocab) if lang == "hi-en" else vocab
         matrix = embed_vocab(embed_input, lang, show_progress=True)
+        meanings = answer_vectors(lang)
 
         day_records: list[dict] = []
         for puzzle_date in days_list:
             # None -> date-keyed epoch dispatch (epoch 1 before EPOCH2_START, unchanged).
             secret = secret_for_date(puzzle_date, lang)
             clue = clue_for_date(puzzle_date, lang)
-            payload = build_payload(vocab, matrix, secret, lang, puzzle_date, clue=clue)
+            payload = build_payload(
+                vocab,
+                matrix,
+                secret,
+                lang,
+                puzzle_date,
+                clue=clue,
+                answer_vec=meanings.get(secret),
+            )
             out_path = write_payload(payload, out_dir, lang, puzzle_date)
             file_bytes = out_path.stat().st_size
             rel = str(out_path.relative_to(out_dir)).replace("\\", "/")

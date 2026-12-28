@@ -1,0 +1,61 @@
+# Words that name who people are: religion, nationality or ethnicity, sexual orientation, gender.
+# Rule (GG decision, 2026-12-27): players may guess them, but they are never shown as a hint and never
+# used as an answer. This list takes them off the blocklists. Slurs are not listed here and stay
+# blocked, and so do country names tied to a current conflict (they name places, not people).
+# Written by Claude, checked against both vocabularies; not human-reviewed.
+
+# Sexual orientation and gender
+lgbt lgbtq gay gays lesbian lesbians bisexual bisexuals bisexuality queer queers homosexual homosexuals
+homosexuality heterosexual heterosexuals heterosexuality transgender transgendered transsexual
+transsexuals trans asexual pansexual nonbinary intersex cisgender kinnar gey samlaingik
+
+# Religion
+hindu hindus hinduism muslim muslims moslem moslems islam islamic christian christians christianity
+catholic catholics catholicism protestant protestants protestantism evangelical evangelicals baptist
+baptists methodist methodists lutheran lutherans anglican anglicans presbyterian presbyterians mormon
+mormons amish quaker quakers orthodox jew jews jewish judaism hasidic sikh sikhs sikhism buddhist
+buddhists buddhism jain jains jainism parsi parsis zoroastrian sunni sunnis shia shias shiite shiites
+sufi sufis sufism ahmadi pagan pagans paganism wiccan wicca atheist atheists atheism agnostic
+agnostics agnosticism calvinist jesuit jesuits puritan puritans taoist taoism
+musalman musalmaan musalmano isai isaai yahudi baudh sanatani hinduon hinduo muslimon sikhon shiya
+
+# Nationality and ethnicity
+indian indians pakistani pakistanis bangladeshi bangladeshis nepali nepalese lankan lankans tamil
+tamils sinhalese afghan afghans kashmiri kashmiris punjabi punjabis bengali bengalis gujarati
+gujaratis marathi rajasthani bihari biharis telugu malayali kannada assamese sindhi sindhis pashtun
+pashtuns pathan pathans baloch balochi balochis rohingya rohingyas burmese chinese tibetan tibetans
+uighur uighurs uyghur uyghurs japanese korean koreans vietnamese thai thais filipino filipinos
+filipina filipinas indonesian indonesians malaysian malaysians singaporean singaporeans cambodian
+cambodians laotian mongolian mongolians mongol mongols kazakh kazakhs uzbek uzbeks
+iranian iranians persian persians iraqi iraqis kurd kurds kurdish arab arabs arabian syrian syrians
+lebanese jordanian jordanians israeli israelis palestinian palestinians saudi saudis yemeni yemenis
+emirati omani qatari kuwaiti bahraini turk turks turkish armenian armenians azeri azerbaijani
+georgian georgians egyptian egyptians libyan libyans tunisian tunisians algerian algerians moroccan
+moroccans sudanese ethiopian ethiopians eritrean somali somalis kenyan kenyans ugandan ugandans
+tanzanian rwandan rwandans hutu hutus tutsi tutsis congolese nigerian nigerians igbo yoruba hausa
+ghanaian ghanaians senegalese ivorian liberian gambian zimbabwean zambian african africans zulu zulus
+xhosa afrikaner afrikaners
+russian russians ukrainian ukrainians belarusian chechen chechens cossack cossacks tatar tatars polish
+czech czechs slovak slovaks slovenian croatian croatians croat croats serbian serbs serb bosnian
+bosnians bosniak albanian albanians macedonian bulgarian bulgarians romanian romanians hungarian
+hungarians german germans austrian austrians swiss french frenchman italian italians spanish spaniard
+spaniards portuguese basque basques catalan catalans greek greeks cypriot dutch belgian belgians
+flemish danish danes dane swedish swede swedes norwegian norwegians finnish finn finns icelandic
+irish irishman scottish scot scots welsh welshman british briton britons english englishman englishmen
+european europeans estonian latvian lithuanian lithuanians maltese scandinavian scandinavians slavic
+romani roma gypsy
+american americans canadian canadians mexican mexicans cuban cubans haitian haitians jamaican
+jamaicans dominican dominicans rican ricans brazilian brazilians argentine argentinian colombian
+colombians venezuelan venezuelans chilean peruvian bolivian ecuadorian uruguayan paraguayan honduran
+salvadoran guatemalan nicaraguan panamanian caribbean latino latinos latina latinas hispanic hispanics
+chicano latin
+australian australians aussie aussies zealander zealanders maori samoan tongan fijian hawaiian
+hawaiians aboriginal aboriginals indigenous
+asian asians caucasian caucasians blacks whites whiteman navajo apache cherokee sioux
+inuit cree mohawk
+hindustani hindustaaniyon bharatiya bhartiya paakistaani pakistaani baanglaadeshi angrez angrezon
+eeraani roosi tibbati aphgaani afgaani nepaali rohingyaa kashmeeri
+
+# Caste and community names (not the forms used as abuse, which stay blocked)
+dalit dalits brahmin brahmins brahman rajput rajputs kshatriya maratha marathas yadav gurjar jaat jat
+adivasi aadivasi adivasis

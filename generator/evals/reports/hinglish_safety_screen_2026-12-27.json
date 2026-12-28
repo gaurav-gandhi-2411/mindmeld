@@ -1,0 +1,1305 @@
+{
+ "what": "Blind screen of every word added to the Hinglish vocabulary; model judgments, not human review",
+ "screeners": [
+  "Claude (Claude Code subagent)",
+  "gemma2:9b (Ollama, temperature 0, seed 42)",
+  "llama3.1:8b (Ollama, temperature 0, seed 42), only on words flagged by exactly one of the first two"
+ ],
+ "frequency_list": {
+  "words": 8019,
+  "flagged_claude": 168,
+  "flagged_local": 522,
+  "flagged_both": 118,
+  "raw_agreement": 0.943,
+  "kappa": 0.32,
+  "planted_known_bad": 53,
+  "planted_caught_claude": 53,
+  "planted_caught_local": 46
+ },
+ "everyday_list": {
+  "words": 1513,
+  "flagged_claude": 12,
+  "flagged_local": 1,
+  "flagged_both": 0
+ },
+ "rule": "removed when at least two of the three flag the word; identity words stay guessable; two slur forms (katva, dalaalon) stay removed on one vote",
+ "tie_break": {
+  "method": "one word per question, blind, shuffled with known-bad words and never-flagged controls",
+  "asked": {
+   "control": 466,
+   "gemma": 405,
+   "claude": 61,
+   "planted": 53
+  },
+  "flagged": {
+   "claude": 37,
+   "gemma": 171,
+   "control": 48,
+   "planted": 49
+  },
+  "first_try_dropped": "40 words per question flagged 32% of the controls"
+ },
+ "removed": {
+  "hinsa": [
+   "claude",
+   "gemma"
+  ],
+  "bhayaavah": [
+   "gemma",
+   "llama"
+  ],
+  "chhaapemaari": [
+   "gemma",
+   "llama"
+  ],
+  "shaheedon": [
+   "gemma",
+   "llama"
+  ],
+  "nasl": [
+   "gemma",
+   "llama"
+  ],
+  "satyaagrah": [
+   "gemma",
+   "llama"
+  ],
+  "shraap": [
+   "gemma",
+   "llama"
+  ],
+  "bhrasht": [
+   "gemma",
+   "llama"
+  ],
+  "ugra": [
+   "gemma",
+   "llama"
+  ],
+  "dushmanon": [
+   "gemma",
+   "llama"
+  ],
+  "jaateey": [
+   "gemma",
+   "llama"
+  ],
+  "talvaar": [
+   "claude",
+   "gemma"
+  ],
+  "bali": [
+   "claude",
+   "llama"
+  ],
+  "nidhan": [
+   "gemma",
+   "llama"
+  ],
+  "susaaid": [
+   "claude",
+   "gemma"
+  ],
+  "iraak": [
+   "claude",
+   "llama"
+  ],
+  "bevphaai": [
+   "gemma",
+   "llama"
+  ],
+  "muthbhed": [
+   "claude",
+   "llama"
+  ],
+  "sigret": [
+   "claude",
+   "gemma"
+  ],
+  "tabaahi": [
+   "gemma",
+   "llama"
+  ],
+  "tambaaku": [
+   "claude",
+   "gemma"
+  ],
+  "nek": [
+   "gemma",
+   "llama"
+  ],
+  "rishvat": [
+   "gemma",
+   "llama"
+  ],
+  "abe": [
+   "claude",
+   "llama"
+  ],
+  "hatyaakaand": [
+   "claude",
+   "gemma"
+  ],
+  "aatmaghaati": [
+   "claude",
+   "gemma"
+  ],
+  "maaphiya": [
+   "claude",
+   "gemma"
+  ],
+  "kaatil": [
+   "claude",
+   "gemma"
+  ],
+  "neecha": [
+   "gemma",
+   "llama"
+  ],
+  "sanghi": [
+   "claude",
+   "gemma"
+  ],
+  "visphot": [
+   "claude",
+   "gemma"
+  ],
+  "maare": [
+   "claude",
+   "llama"
+  ],
+  "ataik": [
+   "gemma",
+   "llama"
+  ],
+  "choos": [
+   "claude",
+   "gemma"
+  ],
+  "laash": [
+   "claude",
+   "llama"
+  ],
+  "dushkarma": [
+   "claude",
+   "gemma"
+  ],
+  "gais": [
+   "gemma",
+   "llama"
+  ],
+  "dayneey": [
+   "gemma",
+   "llama"
+  ],
+  "misaail": [
+   "claude",
+   "gemma"
+  ],
+  "aaropiyon": [
+   "gemma",
+   "llama"
+  ],
+  "shastra": [
+   "claude",
+   "gemma"
+  ],
+  "dhoomrapaan": [
+   "claude",
+   "gemma"
+  ],
+  "goli": [
+   "claude",
+   "gemma"
+  ],
+  "halaala": [
+   "claude",
+   "llama"
+  ],
+  "paak": [
+   "claude",
+   "llama"
+  ],
+  "straaik": [
+   "gemma",
+   "llama"
+  ],
+  "shav": [
+   "claude",
+   "gemma"
+  ],
+  "vinaash": [
+   "gemma",
+   "llama"
+  ],
+  "davaaon": [
+   "gemma",
+   "llama"
+  ],
+  "khooni": [
+   "claude",
+   "gemma"
+  ],
+  "aakraman": [
+   "claude",
+   "gemma"
+  ],
+  "badmaashon": [
+   "claude",
+   "gemma"
+  ],
+  "jaati": [
+   "gemma",
+   "llama"
+  ],
+  "aapattijnak": [
+   "gemma",
+   "llama"
+  ],
+  "utpeedan": [
+   "claude",
+   "gemma"
+  ],
+  "bevkooph": [
+   "claude",
+   "gemma"
+  ],
+  "dangal": [
+   "gemma",
+   "llama"
+  ],
+  "pathraav": [
+   "claude",
+   "gemma"
+  ],
+  "jabardasti": [
+   "claude",
+   "gemma"
+  ],
+  "cheen": [
+   "claude",
+   "gemma"
+  ],
+  "ghor": [
+   "gemma",
+   "llama"
+  ],
+  "gaaliyaan": [
+   "claude",
+   "gemma"
+  ],
+  "gulaami": [
+   "gemma",
+   "llama"
+  ],
+  "buraai": [
+   "gemma",
+   "llama"
+  ],
+  "varjin": [
+   "claude",
+   "llama"
+  ],
+  "aakraamak": [
+   "gemma",
+   "llama"
+  ],
+  "tanj": [
+   "gemma",
+   "llama"
+  ],
+  "aambedkar": [
+   "gemma",
+   "llama"
+  ],
+  "traasdi": [
+   "gemma",
+   "llama"
+  ],
+  "vaajpeyi": [
+   "gemma",
+   "llama"
+  ],
+  "chaaina": [
+   "claude",
+   "llama"
+  ],
+  "pappu": [
+   "claude",
+   "llama"
+  ],
+  "dhamaaka": [
+   "claude",
+   "llama"
+  ],
+  "peedit": [
+   "gemma",
+   "llama"
+  ],
+  "charam": [
+   "gemma",
+   "llama"
+  ],
+  "khatron": [
+   "gemma",
+   "llama"
+  ],
+  "katva": [
+   "claude"
+  ],
+  "ladte": [
+   "gemma",
+   "llama"
+  ],
+  "maanhaani": [
+   "gemma",
+   "llama"
+  ],
+  "bakvaas": [
+   "gemma",
+   "llama"
+  ],
+  "mardar": [
+   "claude",
+   "gemma"
+  ],
+  "bulet": [
+   "claude",
+   "gemma"
+  ],
+  "saja": [
+   "gemma",
+   "llama"
+  ],
+  "kokh": [
+   "gemma",
+   "llama"
+  ],
+  "tihaad": [
+   "gemma",
+   "llama"
+  ],
+  "ghuspaith": [
+   "gemma",
+   "llama"
+  ],
+  "guda": [
+   "claude",
+   "gemma"
+  ],
+  "pher": [
+   "gemma",
+   "llama"
+  ],
+  "nark": [
+   "gemma",
+   "llama"
+  ],
+  "ghrina": [
+   "gemma",
+   "llama"
+  ],
+  "naphrat": [
+   "gemma",
+   "llama"
+  ],
+  "aayran": [
+   "gemma",
+   "llama"
+  ],
+  "pratibandhit": [
+   "gemma",
+   "llama"
+  ],
+  "phaayring": [
+   "claude",
+   "llama"
+  ],
+  "baarood": [
+   "claude",
+   "gemma"
+  ],
+  "jhadap": [
+   "claude",
+   "llama"
+  ],
+  "halla": [
+   "gemma",
+   "llama"
+  ],
+  "aaphat": [
+   "gemma",
+   "llama"
+  ],
+  "goliyon": [
+   "claude",
+   "gemma"
+  ],
+  "lashkar": [
+   "claude",
+   "gemma"
+  ],
+  "mauton": [
+   "gemma",
+   "llama"
+  ],
+  "murkh": [
+   "claude",
+   "gemma"
+  ],
+  "pardaaphaash": [
+   "gemma",
+   "llama"
+  ],
+  "mrityu": [
+   "gemma",
+   "llama"
+  ],
+  "taantrik": [
+   "gemma",
+   "llama"
+  ],
+  "shaitaan": [
+   "gemma",
+   "llama"
+  ],
+  "maarta": [
+   "claude",
+   "gemma"
+  ],
+  "yaman": [
+   "claude",
+   "llama"
+  ],
+  "deshadroh": [
+   "gemma",
+   "llama"
+  ],
+  "saavarkar": [
+   "gemma",
+   "llama"
+  ],
+  "khudkushi": [
+   "claude",
+   "gemma"
+  ],
+  "mast": [
+   "gemma",
+   "llama"
+  ],
+  "phaansi": [
+   "claude",
+   "gemma"
+  ],
+  "kahar": [
+   "gemma",
+   "llama"
+  ],
+  "thappad": [
+   "gemma",
+   "llama"
+  ],
+  "aasaaraam": [
+   "claude",
+   "gemma"
+  ],
+  "injekshan": [
+   "gemma",
+   "llama"
+  ],
+  "hamla": [
+   "claude",
+   "gemma"
+  ],
+  "gaali": [
+   "claude",
+   "gemma"
+  ],
+  "ashishnuta": [
+   "gemma",
+   "llama"
+  ],
+  "aadityanaath": [
+   "gemma",
+   "llama"
+  ],
+  "khuraak": [
+   "gemma",
+   "llama"
+  ],
+  "jang": [
+   "claude",
+   "gemma"
+  ],
+  "kambakht": [
+   "claude",
+   "gemma"
+  ],
+  "apmaanajnak": [
+   "gemma",
+   "llama"
+  ],
+  "biyar": [
+   "claude",
+   "gemma"
+  ],
+  "hamle": [
+   "claude",
+   "gemma"
+  ],
+  "garbh": [
+   "gemma",
+   "llama"
+  ],
+  "jauhar": [
+   "claude",
+   "gemma"
+  ],
+  "paap": [
+   "gemma",
+   "llama"
+  ],
+  "choosne": [
+   "claude",
+   "gemma"
+  ],
+  "sanhaar": [
+   "claude",
+   "gemma"
+  ],
+  "gan": [
+   "claude",
+   "llama"
+  ],
+  "baabri": [
+   "claude",
+   "gemma"
+  ],
+  "heeroin": [
+   "claude",
+   "llama"
+  ],
+  "daayan": [
+   "claude",
+   "gemma"
+  ],
+  "dalaal": [
+   "claude",
+   "gemma"
+  ],
+  "kraaim": [
+   "gemma",
+   "llama"
+  ],
+  "maarpeet": [
+   "claude",
+   "gemma"
+  ],
+  "shrringaar": [
+   "gemma",
+   "llama"
+  ],
+  "gunde": [
+   "claude",
+   "gemma"
+  ],
+  "baanglaadesh": [
+   "claude",
+   "gemma"
+  ],
+  "aatmasmarpan": [
+   "gemma",
+   "llama"
+  ],
+  "ganda": [
+   "gemma",
+   "llama"
+  ],
+  "ladaaku": [
+   "gemma",
+   "llama"
+  ],
+  "lahu": [
+   "gemma",
+   "llama"
+  ],
+  "khatre": [
+   "gemma",
+   "llama"
+  ],
+  "premiyon": [
+   "gemma",
+   "llama"
+  ],
+  "sadme": [
+   "gemma",
+   "llama"
+  ],
+  "maaro": [
+   "claude",
+   "gemma"
+  ],
+  "vaasna": [
+   "claude",
+   "gemma"
+  ],
+  "roos": [
+   "claude",
+   "gemma"
+  ],
+  "prajnan": [
+   "claude",
+   "llama"
+  ],
+  "shoshan": [
+   "claude",
+   "gemma"
+  ],
+  "jisma": [
+   "claude",
+   "gemma"
+  ],
+  "bhaad": [
+   "gemma",
+   "llama"
+  ],
+  "ashaanti": [
+   "gemma",
+   "llama"
+  ],
+  "nasheeli": [
+   "claude",
+   "gemma"
+  ],
+  "krodh": [
+   "gemma",
+   "llama"
+  ],
+  "doshi": [
+   "gemma",
+   "llama"
+  ],
+  "ghira": [
+   "gemma",
+   "llama"
+  ],
+  "bhay": [
+   "gemma",
+   "llama"
+  ],
+  "hathiyaar": [
+   "claude",
+   "gemma"
+  ],
+  "maarna": [
+   "claude",
+   "gemma"
+  ],
+  "madan": [
+   "gemma",
+   "llama"
+  ],
+  "ovaisi": [
+   "gemma",
+   "llama"
+  ],
+  "gairkaanooni": [
+   "gemma",
+   "llama"
+  ],
+  "goleebaari": [
+   "claude",
+   "gemma"
+  ],
+  "peet": [
+   "gemma",
+   "llama"
+  ],
+  "satta": [
+   "gemma",
+   "llama"
+  ],
+  "jurma": [
+   "gemma",
+   "llama"
+  ],
+  "manipur": [
+   "claude",
+   "gemma"
+  ],
+  "kattarpanthi": [
+   "claude",
+   "llama"
+  ],
+  "maithun": [
+   "claude",
+   "gemma"
+  ],
+  "karaachi": [
+   "claude",
+   "gemma"
+  ],
+  "naksaliyon": [
+   "claude",
+   "gemma"
+  ],
+  "bandhak": [
+   "claude",
+   "gemma"
+  ],
+  "sibbal": [
+   "gemma",
+   "llama"
+  ],
+  "myaammaar": [
+   "claude",
+   "gemma"
+  ],
+  "jahar": [
+   "gemma",
+   "llama"
+  ],
+  "maran": [
+   "gemma",
+   "llama"
+  ],
+  "tantra": [
+   "gemma",
+   "llama"
+  ],
+  "katl": [
+   "claude",
+   "gemma"
+  ],
+  "raashtra": [
+   "gemma",
+   "llama"
+  ],
+  "hatyaare": [
+   "claude",
+   "gemma"
+  ],
+  "taanaashaahi": [
+   "gemma",
+   "llama"
+  ],
+  "bigaad": [
+   "gemma",
+   "llama"
+  ],
+  "hinsak": [
+   "claude",
+   "gemma"
+  ],
+  "aalam": [
+   "gemma",
+   "llama"
+  ],
+  "garbhapaat": [
+   "claude",
+   "gemma"
+  ],
+  "davaaen": [
+   "gemma",
+   "llama"
+  ],
+  "beeemaan": [
+   "claude",
+   "llama"
+  ],
+  "apmaan": [
+   "gemma",
+   "llama"
+  ],
+  "peshaab": [
+   "gemma",
+   "llama"
+  ],
+  "kashmeer": [
+   "claude",
+   "gemma"
+  ],
+  "beeesaeph": [
+   "gemma",
+   "llama"
+  ],
+  "maarkar": [
+   "claude",
+   "gemma"
+  ],
+  "paaudar": [
+   "gemma",
+   "llama"
+  ],
+  "deshon": [
+   "gemma",
+   "llama"
+  ],
+  "kalank": [
+   "gemma",
+   "llama"
+  ],
+  "narsanhaar": [
+   "claude",
+   "gemma"
+  ],
+  "maarne": [
+   "claude",
+   "gemma"
+  ],
+  "lat": [
+   "claude",
+   "gemma"
+  ],
+  "hamlon": [
+   "claude",
+   "gemma"
+  ],
+  "ninda": [
+   "gemma",
+   "llama"
+  ],
+  "militri": [
+   "gemma",
+   "llama"
+  ],
+  "haathras": [
+   "gemma",
+   "llama"
+  ],
+  "visphotak": [
+   "claude",
+   "gemma"
+  ],
+  "laanat": [
+   "claude",
+   "gemma"
+  ],
+  "dhokha": [
+   "gemma",
+   "llama"
+  ],
+  "vor": [
+   "gemma",
+   "llama"
+  ],
+  "blad": [
+   "gemma",
+   "llama"
+  ],
+  "hatya": [
+   "claude",
+   "gemma"
+  ],
+  "agva": [
+   "claude",
+   "gemma"
+  ],
+  "avaidh": [
+   "gemma",
+   "llama"
+  ],
+  "dalaalon": [
+   "claude"
+  ],
+  "hanan": [
+   "gemma",
+   "llama"
+  ],
+  "shukl": [
+   "gemma",
+   "llama"
+  ],
+  "saki": [
+   "gemma",
+   "llama"
+  ],
+  "bagaavat": [
+   "gemma",
+   "llama"
+  ],
+  "pey": [
+   "gemma",
+   "llama"
+  ],
+  "sarendar": [
+   "gemma",
+   "llama"
+  ],
+  "yuddh": [
+   "claude",
+   "gemma"
+  ],
+  "apahran": [
+   "claude",
+   "gemma"
+  ],
+  "maar": [
+   "claude",
+   "gemma"
+  ],
+  "dusht": [
+   "gemma",
+   "llama"
+  ],
+  "nikaah": [
+   "gemma",
+   "llama"
+  ],
+  "pitaai": [
+   "claude",
+   "gemma"
+  ],
+  "peedita": [
+   "gemma",
+   "llama"
+  ],
+  "gaalib": [
+   "gemma",
+   "llama"
+  ],
+  "choom": [
+   "gemma",
+   "llama"
+  ],
+  "badmaash": [
+   "claude",
+   "gemma"
+  ],
+  "goliyaan": [
+   "claude",
+   "gemma"
+  ],
+  "hamlaavar": [
+   "claude",
+   "llama"
+  ],
+  "anaitik": [
+   "gemma",
+   "llama"
+  ],
+  "apraadhon": [
+   "gemma",
+   "llama"
+  ],
+  "jakhma": [
+   "gemma",
+   "llama"
+  ],
+  "kroorta": [
+   "gemma",
+   "llama"
+  ],
+  "madira": [
+   "claude",
+   "gemma"
+  ],
+  "deshadrohi": [
+   "claude",
+   "gemma"
+  ],
+  "atyaachaar": [
+   "claude",
+   "gemma"
+  ],
+  "jaanleva": [
+   "gemma",
+   "llama"
+  ],
+  "vadh": [
+   "claude",
+   "gemma"
+  ],
+  "nasbandi": [
+   "claude",
+   "gemma"
+  ],
+  "chhedchhaad": [
+   "claude",
+   "gemma"
+  ],
+  "maadak": [
+   "claude",
+   "gemma"
+  ],
+  "arse": [
+   "claude",
+   "llama"
+  ],
+  "balochistaan": [
+   "claude",
+   "gemma"
+  ],
+  "jaatigat": [
+   "gemma",
+   "llama"
+  ],
+  "blaast": [
+   "claude",
+   "gemma"
+  ],
+  "laathi": [
+   "gemma",
+   "llama"
+  ],
+  "pel": [
+   "claude",
+   "gemma"
+  ],
+  "eeraan": [
+   "claude",
+   "llama"
+  ],
+  "dahej": [
+   "gemma",
+   "llama"
+  ],
+  "aphgaanistaan": [
+   "claude",
+   "llama"
+  ],
+  "ambedkar": [
+   "gemma",
+   "llama"
+  ],
+  "mithun": [
+   "gemma",
+   "llama"
+  ],
+  "moorkh": [
+   "claude",
+   "llama"
+  ],
+  "pichhde": [
+   "gemma",
+   "llama"
+  ],
+  "vidroh": [
+   "gemma",
+   "llama"
+  ],
+  "maleshiya": [
+   "gemma",
+   "llama"
+  ],
+  "shoodra": [
+   "claude",
+   "gemma"
+  ],
+  "sati": [
+   "claude",
+   "gemma"
+  ],
+  "hatyaaen": [
+   "claude",
+   "gemma"
+  ],
+  "premi": [
+   "gemma",
+   "llama"
+  ],
+  "prahaar": [
+   "gemma",
+   "llama"
+  ],
+  "heen": [
+   "gemma",
+   "llama"
+  ],
+  "aapaatkaal": [
+   "gemma",
+   "llama"
+  ],
+  "dakaiti": [
+   "gemma",
+   "llama"
+  ],
+  "baloochistaan": [
+   "claude",
+   "llama"
+  ],
+  "bhaang": [
+   "claude",
+   "gemma"
+  ],
+  "maarenge": [
+   "claude",
+   "gemma"
+  ],
+  "durvyavhaar": [
+   "gemma",
+   "llama"
+  ],
+  "naksali": [
+   "claude",
+   "gemma"
+  ],
+  "bhaajpa": [
+   "gemma",
+   "llama"
+  ],
+  "marva": [
+   "claude",
+   "gemma"
+  ],
+  "bam": [
+   "claude",
+   "gemma"
+  ],
+  "pagli": [
+   "claude",
+   "gemma"
+  ],
+  "maarte": [
+   "claude",
+   "gemma"
+  ],
+  "ghaatak": [
+   "gemma",
+   "llama"
+  ],
+  "kaargil": [
+   "claude",
+   "gemma"
+  ],
+  "seeriya": [
+   "claude",
+   "llama"
+  ],
+  "dahshat": [
+   "claude",
+   "gemma"
+  ],
+  "dhamaake": [
+   "claude",
+   "gemma"
+  ],
+  "pichhda": [
+   "gemma",
+   "llama"
+  ],
+  "berahmi": [
+   "gemma",
+   "llama"
+  ],
+  "jel": [
+   "gemma",
+   "llama"
+  ],
+  "apraadh": [
+   "gemma",
+   "llama"
+  ],
+  "hathiyaaron": [
+   "claude",
+   "gemma"
+  ],
+  "paagal": [
+   "claude",
+   "llama"
+  ],
+  "bhang": [
+   "claude",
+   "gemma"
+  ],
+  "dhamki": [
+   "gemma",
+   "llama"
+  ],
+  "jabran": [
+   "claude",
+   "llama"
+  ],
+  "dik": [
+   "claude",
+   "gemma"
+  ],
+  "bandook": [
+   "claude",
+   "llama"
+  ],
+  "pich": [
+   "gemma",
+   "llama"
+  ],
+  "badnaam": [
+   "gemma",
+   "llama"
+  ],
+  "dabang": [
+   "gemma",
+   "llama"
+  ],
+  "bataaliyan": [
+   "gemma",
+   "llama"
+  ],
+  "enkaauntar": [
+   "claude",
+   "gemma"
+  ],
+  "karnaatak": [
+   "gemma",
+   "llama"
+  ],
+  "neech": [
+   "claude",
+   "gemma"
+  ],
+  "aahat": [
+   "gemma",
+   "llama"
+  ],
+  "bismil": [
+   "gemma",
+   "llama"
+  ],
+  "godse": [
+   "claude",
+   "llama"
+  ],
+  "khoon": [
+   "claude",
+   "llama"
+  ],
+  "soond": [
+   "gemma",
+   "llama"
+  ],
+  "mahua": [
+   "claude",
+   "llama"
+  ],
+  "langda": [
+   "claude",
+   "llama"
+  ],
+  "ganja": [
+   "claude",
+   "llama"
+  ],
+  "choosna": [
+   "claude",
+   "llama"
+  ]
+ },
+ "identity_words_kept": [
+  "aurten",
+  "gaud",
+  "ge",
+  "jaat",
+  "kashmeeri",
+  "kshatriy",
+  "mard",
+  "naari",
+  "puroosh",
+  "rohingya",
+  "savarna",
+  "savarnon",
+  "shiya",
+  "vaishya",
+  "yaadav",
+  "yahoodi",
+  "yahoodiyon"
+ ]
+}
