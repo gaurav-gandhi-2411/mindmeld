@@ -12,7 +12,7 @@ import 'package:mindmeld/features/puzzle/puzzle_screen.dart';
 
 /// Past puzzle dates to list, newest first: the first puzzle day up to the day before [now].
 ///
-/// Days missing from [published] never had a puzzle and are left out. Null means the published
+/// Days missing from [published] had no puzzle, or are kept out of the archive. Null means the published
 /// list could not be read, so every date is kept rather than hiding playable ones.
 List<String> archiveDates(DateTime now, Set<String>? published) {
   final start = DateTime.parse('${ArchiveScreen.startDate}T00:00:00Z');
@@ -99,7 +99,10 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
   /// see [PuzzleScreen.isPractice].
   Future<void> _loadSolvedStates() async {
     final lang = widget.lang;
-    final dates = archiveDates(DateTime.now(), await _client.publishedDates(lang));
+    final dates = archiveDates(
+      DateTime.now(),
+      await _client.publishedDates(lang, forArchive: true),
+    );
     // Parallel, not sequential — the date range only grows over the game's
     // lifetime, and awaiting one query at a time would make this screen's
     // load time scale linearly with how long the game has been live.

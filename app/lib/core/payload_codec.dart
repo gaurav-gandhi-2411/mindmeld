@@ -85,7 +85,8 @@ class PayloadCodec {
       if (step4 != null) return step4;
     }
 
-    return null;
+    // Step 5: loose fold. Payloads built before 2027 have no such entries, so they skip this.
+    return payload.alt[hashWord(looseFoldPrefix + looseFoldHiEn(lower), payload.salt)];
   }
 
   /// Decode the obfuscated secret field.

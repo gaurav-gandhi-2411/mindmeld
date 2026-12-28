@@ -302,13 +302,10 @@ results stayed while the app reported success. A missing index was wrongly blame
 deletes each result by its path and reports a failure if any step fails. Anyone who used the
 button before this fix still has old results in their former groups; those need an admin delete.
 
-### 13. Privacy policy contact address — still a placeholder
+### 13. Published privacy page still needs updating
 
-`docs/privacy-policy.md` still has `PLACEHOLDER_EMAIL` in the contact/deletion
-sections.
-
-**Action needed (GG, before public launch):** replace with a real, monitored
-contact address.
+`docs/privacy-policy.md` has the real contact address. The page players open, `privacy.html` in
+mindmeld-payloads, is a separate copy and must be republished whenever this file changes.
 
 ## Performance
 

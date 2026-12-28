@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 
 from payload import build_payload
-from profanity import load_en_profanity, load_hi_profanity
+from profanity import load_en_profanity, load_hi_profanity, load_hint_blocklist, load_identity_words
 from schedule import load_schedule, validate_schedule
 from vocab import load_en_vocab, load_hien_vocab
 
@@ -108,3 +108,58 @@ def test_no_guess_acceptance_key_hashes_a_blocklisted_word(
     blocked = {w: _word_hash(w, salt) for w in load_en_profanity() | load_hi_profanity()}
     leaked = sorted(w for w, h in blocked.items() if h in accepted)
     assert not leaked
+
+
+# Seen as hints or close neighbours on unplayed days in the 2026-12-27 screen.
+_VISIBLE_WORDS = ["cocaine", "marijuana", "slaughter", "stabbed", "gaza", "palestine", "orgasmic"]
+# Forms of long-blocked words that were still accepted as guesses.
+_VISIBLE_WORDS += ["assholes", "bastards", "sluts"]
+
+
+@pytest.mark.parametrize("word", _VISIBLE_WORDS)
+def test_screened_words_absent_from_both_vocabs(
+    word: str, en_vocab: list[str], hien_vocab: list[str]
+) -> None:
+    assert word not in en_vocab
+    assert word not in hien_vocab
+
+
+def test_guess_only_words_can_be_guessed_but_are_never_hints(en_vocab: list[str]) -> None:
+    from datetime import date
+
+    guess_only = sorted(load_hint_blocklist() & set(en_vocab))
+    assert "sword" in guess_only
+    vocab = ["ocean", *guess_only[:40], "table", "window"]
+    rng = np.random.default_rng(42)
+    matrix = rng.standard_normal((len(vocab), 16)).astype(np.float32)
+    matrix /= np.linalg.norm(matrix, axis=1, keepdims=True)
+    payload = build_payload(vocab, matrix, "ocean", "en", date(2026, 11, 1))
+    assert len(payload["words"]) == len(vocab)
+    assert {w for _rank, w in payload["hints"]} <= {"table", "window"}
+
+
+@pytest.mark.parametrize("lang", ["en", "hi-en"])
+def test_no_blocked_word_in_an_epoch2_clue(lang: str) -> None:
+    import re
+
+    from clues import load_clues, v2_clues_path
+
+    blocked = load_en_profanity() | load_hi_profanity()
+    clues = load_clues(lang, v2_clues_path(lang))
+    assert not [c for c in clues if set(re.findall(r"[a-z]+", c.lower())) & blocked]
+
+
+def test_identity_words_are_guessable_but_never_hints_or_answers(en_vocab: list[str]) -> None:
+    identity = load_identity_words()
+    assert {"lgbt", "queer", "muslim", "hindu", "pakistani", "dalit"} <= identity
+    assert {"lgbt", "queer", "pakistani"} <= set(en_vocab)
+    assert identity <= load_hint_blocklist()
+    assert not identity & (load_en_profanity() | load_hi_profanity())
+    with pytest.raises(ValueError, match="names a group of people"):
+        validate_schedule("en", en_vocab, ["queer"])
+
+
+def test_slurs_are_not_identity_words() -> None:
+    slurs = {"chamar", "bhangi", "hijra", "faggots", "dykes", "negros", "jap", "japs", "whitey"}
+    assert not slurs & load_identity_words()
+    assert slurs <= load_en_profanity() | load_hi_profanity()
