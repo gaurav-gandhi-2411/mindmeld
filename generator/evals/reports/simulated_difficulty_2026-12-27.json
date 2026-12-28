@@ -424,7 +424,7 @@
   "label": "SIMULATED players, not people",
   "rule": "per clue and model: right on the first guess in at most 30% of plays, solved within 15 in at least 75%; 3 plays",
   "note": "The sections above describe the old clues, limits and Hinglish ranking. Claude wrote every clue and is not counted here. Each English day keeps the better of two rewrites, judged on these same games, which flatters the final numbers a little.",
-  "owner_decision_2026_12_28": "New clues for the three days neither model solved (dance, gold, meat). The other days that miss the per-day rule are left alone: with 3 plays per model, one day's result is mostly noise. The totals (first guess 18 to 19%, solved 82 to 93%) meet the intent.",
+  "owner_decision_2026_12_28": "New clues for the three days neither model solved (dance, gold, meat). The other days that miss the per-day rule are left alone: with 3 plays per model, one day's result is mostly noise. The three final clues were replayed on 2026-12-28 from the finished build: 23 games, all solved within 15. The totals (first guess 19%, solved 84 to 94%) meet the intent.",
   "english_round1": {
    "gemma": {
     "days": 169,

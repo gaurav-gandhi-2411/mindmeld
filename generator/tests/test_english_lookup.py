@@ -45,9 +45,10 @@ def lookups() -> dict[str, str]:
     for word in top_n_list("en", COMMON_ENGLISH):
         if not (word.isascii() and word.isalpha() and len(word) > 1):
             continue
-        spellings = (word, normalize(word), LOOSE_PREFIX + loose_fold(word))
-        entries = [words.get(_word_hash(word, salt))]
-        entries += [alt.get(_word_hash(s, salt)) for s in spellings]
+        typed, folded = _word_hash(word, salt), _word_hash(normalize(word), salt)
+        loose = _word_hash(LOOSE_PREFIX + loose_fold(word), salt)
+        entries = [words.get(typed), alt.get(typed), words.get(folded), alt.get(folded)]
+        entries.append(alt.get(loose))
         if entry := next((e for e in entries if e), None):
             found[word] = by_rank[entry[0]]
     return found

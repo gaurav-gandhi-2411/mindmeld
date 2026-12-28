@@ -50,11 +50,22 @@ def test_every_scheduled_answer_has_a_meaning() -> None:
     assert load_answer_meanings("en") == {}
 
 
-def test_answer_vectors_embeds_each_meaning(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(embeddings, "load_answer_meanings", lambda *a: {"chawal": "rice"})
-    fake = lambda texts, *a, **k: np.array([[len(texts), 7]])  # noqa: E731
-    monkeypatch.setattr(embeddings, "embed_vocab", fake)
-    assert embeddings.answer_vectors("hi-en")["chawal"].tolist() == [1, 7]
+def test_answer_vectors_embeds_the_right_meanings(monkeypatch: pytest.MonkeyPatch) -> None:
+    texts: list[list[str]] = []
+
+    def fake_embed(words: list[str], *args: object, **kwargs: object) -> np.ndarray:
+        texts.append(words)
+        return np.arange(len(words), dtype=np.float32)[:, None]
+
+    monkeypatch.setattr(embeddings, "embed_vocab", fake_embed)
+    daily = embeddings.answer_vectors("hi-en")
+    packs = embeddings.answer_vectors("hi-en", packs=True)
+    assert texts == [
+        list(load_answer_meanings("hi-en").values()),
+        list(load_answer_meanings("hi-en", packs=True).values()),
+    ]
+    assert list(daily) == list(load_answer_meanings("hi-en"))
+    assert "wicket" in packs and "wicket" not in daily
 
 
 @pytest.mark.parametrize("module", ["build", "publish"])

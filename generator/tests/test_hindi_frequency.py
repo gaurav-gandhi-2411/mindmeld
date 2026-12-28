@@ -25,6 +25,7 @@ from vocab import (
     load_en_vocab,
     load_hien_vocab,
     load_hindi_frequency,
+    load_lookalikes,
 )
 
 _FIXTURE = Path(__file__).parent.parent / "evals" / "fixtures_loose_fold.json"
@@ -212,6 +213,21 @@ def test_returned_words_are_guessable_and_the_rest_stay_out() -> None:
     words = load_hindi_frequency().keys()  # never hints: test_payload_loose_entries_and_hints
     assert "jel" in words
     assert "khoon" in load_hien_vocab() and "khoon" in load_hint_blocklist()
-    assert len(screen["returned"].keys() & words) >= 200
+    assert screen["returned"].keys() - words == screen["listed_under_another_spelling"].keys()
+    assert {"saza", "nafrat", "beimaan", "jang"} <= words
     kept_out = {*screen["stay_out_abuse_or_sexual"], *screen["stay_out_english_word_blocked"]}
     assert kept_out.isdisjoint(words)
+
+
+def test_english_lookalikes_are_neither_hindi_rows_nor_hints(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    assert {"go", "tally"} <= set(load_lookalikes())
+    assert build_rows(["गो", "बदलाव"]) == [("badlaav", "बदलाव")]
+    vocab = ["zindagi", "dost", "tally", "life", "friend", *(f"word{c}" for c in "abcdefgh")]
+    angles = np.linspace(0, 1.2, len(vocab))
+    angles[2] = 0.01  # nearest to the secret, so the first hint if it were allowed
+    matrix = np.stack([np.cos(angles), np.sin(angles)], axis=1).astype(np.float32)
+    p = build_pack_payload(vocab, matrix, "zindagi", "hi-en", "test-001", "test", 1, clue="x")
+    assert p["words"][_word_hash("tally", p["salt"])][0] == 2
+    assert "tally" not in {word for _, word in p["hints"]}
