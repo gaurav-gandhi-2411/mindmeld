@@ -1,0 +1,14 @@
+# Words taken back off the Hindi blocklists (GG decision, 2026-12-27).
+# Rule: a word whose primary meaning is an ordinary animal or object is allowed, even if it is also
+# used as an insult. Slurs and sexual terms stay blocked.
+# Dog, dogs
+kutta
+kutte
+# Owl
+ullu
+# Pig
+suar
+suwar
+# Firecracker
+pataka
+patakha

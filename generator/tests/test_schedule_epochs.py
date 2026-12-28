@@ -91,3 +91,37 @@ def test_v2_spoiler_gate(lang: str) -> None:
         if (r := clue_leak_reason(c, s, aliases_for_secret(s, lang))) is not None
     ]
     assert not leaks, "\n".join(leaks)
+
+
+# Different words for one idea. The exact-word check above cannot see these.
+_SAME_CONCEPT = {
+    "en": [
+        {"song", "music", "melody"}, {"hill", "mountain"}, {"buddy", "friend", "pal"},
+        {"countryside", "village"}, {"happiness", "joy", "fun"}, {"rock", "stone"},
+        {"evening", "night"}, {"darkness", "dark"}, {"law", "justice"},
+        {"sleep", "dream"}, {"sorrow", "sadness"},
+        {"road", "path"}, {"home", "house"}, {"plate", "platter"},
+    ],
+    "hi-en": [
+        {"geet", "gaana", "sangeet"}, {"parbat", "pahad"}, {"yaar", "dost"}, {"dehat", "gaon"},
+        {"khushi", "anand", "mazaa"}, {"chattan", "patthar"}, {"shaam", "raat"},
+        {"kanoon", "insaaf"}, {"neend", "sapna"}, {"gham", "udaasi", "dukh"},
+        {"sadak", "raasta"}, {"thaali", "thali", "platter"},
+    ],
+}
+
+
+@pytest.mark.parametrize("lang", ["en", "hi-en"])
+def test_no_concept_repeat_within_365_days(lang: str) -> None:
+    last: dict[int, tuple[date, str]] = {}
+    d = START_DATE
+    repeats = []
+    while d < EPOCH2_START + timedelta(days=V2_DAYS):
+        secret = secret_for_date(d, lang)
+        for i, group in enumerate(_SAME_CONCEPT[lang]):
+            if secret in group:
+                if i in last and (d - last[i][0]).days < 365 and d >= EPOCH2_START:
+                    repeats.append(f"{d} {secret} repeats {last[i][1]} ({last[i][0]})")
+                last[i] = (d, secret)
+        d += timedelta(days=1)
+    assert not repeats, "\n".join(repeats)

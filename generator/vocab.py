@@ -23,6 +23,8 @@ from profanity import load_en_profanity, load_hi_profanity
 
 _ASCII_ALPHA_RE = re.compile(r"^[a-z]+$")
 
+HINDI_FREQUENCY_FILE = VOCAB_DIR / "hindi_frequency.tsv"
+
 
 def _is_valid_en_word(word: str, profanity: frozenset[str]) -> bool:
     """
@@ -117,6 +119,20 @@ def parse_hinglish_file(path: Path | None = None) -> list[tuple[str, str]]:
     return result
 
 
+@lru_cache(maxsize=1)
+def load_hindi_frequency() -> dict[str, str]:
+    """{hinglish_word: devanagari} for the frequent Hindi words from build_hindi_vocab.py.
+
+    Players can guess these, but hints never show them: the list includes grammar words and
+    inflected forms ("ke", "unhonne") that would make poor hints.
+    """
+    if not HINDI_FREQUENCY_FILE.exists():
+        return {}
+    lines = HINDI_FREQUENCY_FILE.read_text(encoding="utf-8").splitlines()
+    rows = (line.split("\t") for line in lines if line and not line.startswith("#"))
+    return {word: devanagari for word, devanagari in rows}
+
+
 def _filter_en_for_hien(profanity_en: frozenset[str]) -> list[str]:
     """
     Return top HIEN_EN_TOP_N English words suitable for the hi-en vocab.
@@ -151,17 +167,57 @@ def _filter_en_for_hien(profanity_en: frozenset[str]) -> list[str]:
     return filtered
 
 
+@lru_cache(maxsize=2)
+def load_answer_forms(lang: str) -> dict[str, list[str]]:
+    """{answer: other forms that also win} from vocab/answer-forms-{lang}.tsv."""
+    path = VOCAB_DIR / f"answer-forms-{lang}.tsv"
+    if not path.exists():
+        return {}
+    lines = path.read_text(encoding="utf-8").splitlines()
+    rows = (line.split("\t") for line in lines if line and not line.startswith("#"))
+    return {answer: forms.split() for answer, forms in rows}
+
+
+def load_answer_meanings(lang: str) -> dict[str, str]:
+    """{answer: its English meaning} from vocab/answer-meanings-{lang}.tsv; empty without a file."""
+    path = VOCAB_DIR / f"answer-meanings-{lang}.tsv"
+    if not path.exists():
+        return {}
+    lines = path.read_text(encoding="utf-8").splitlines()
+    rows = (line.split("\t") for line in lines if line and not line.startswith("#"))
+    return dict(rows)
+
+
+@lru_cache(maxsize=1)
+def load_lookalikes() -> list[str]:
+    """Words that share an answer's loose spelling ("tally" for thaali) but mean something else.
+
+    Listed as ordinary guessable words, so they get their own rank instead of winning.
+    """
+    lines = (VOCAB_DIR / "hi-en-lookalikes.txt").read_text(encoding="utf-8").splitlines()
+    return [line.strip() for line in lines if line.strip() and not line.startswith("#")]
+
+
+def load_alias_spellings() -> list[str]:
+    """Return every alternative spelling in vocab/hi-en-aliases.txt."""
+    lines = (VOCAB_DIR / "hi-en-aliases.txt").read_text(encoding="utf-8").splitlines()
+    rows = [line.partition(":")[2] for line in lines if not line.startswith("#")]
+    return [spelling.strip() for row in rows for spelling in row.split(",") if spelling.strip()]
+
+
 def load_hien_vocab() -> list[str]:
     """
     Return the combined hi-en vocabulary (deduplicated, profanity-filtered).
 
-    Order: Hinglish words first (preserves curated ordering), then English top-N.
+    Order: curated Hinglish words, then frequent Hindi words, then English top-N, then lookalikes.
     Deduplication is exact-string (lowercased) — "dost" from hinglish and
     a hypothetical "dost" from English would be merged to one entry.
     """
     profanity_en = load_en_profanity()
     profanity_hi = load_hi_profanity()
-    combined_profanity = profanity_en | profanity_hi
+    # A listed second spelling is found through the alias map. As its own entry it would get its own
+    # rank, so a player typing "thali" for "thaali" would not win.
+    excluded = profanity_en | profanity_hi | frozenset(load_alias_spellings())
 
     hi_pairs = parse_hinglish_file()
     # Deduplicate within Hinglish list (hinglish.txt may have same romanization twice
@@ -169,7 +225,7 @@ def load_hien_vocab() -> list[str]:
     seen_hi: set[str] = set()
     hi_words: list[str] = []
     for w, _ in hi_pairs:
-        if w not in combined_profanity and w not in seen_hi:
+        if w not in excluded and w not in seen_hi:
             hi_words.append(w)
             seen_hi.add(w)
 
@@ -177,8 +233,8 @@ def load_hien_vocab() -> list[str]:
 
     seen: set[str] = set(hi_words)
     combined = list(hi_words)
-    for w in en_words:
-        if w not in seen and w not in combined_profanity:
+    for w in [*load_hindi_frequency(), *en_words, *load_lookalikes()]:
+        if w not in seen and w not in excluded:
             combined.append(w)
             seen.add(w)
     return combined
@@ -234,8 +290,11 @@ def apply_devanagari_patch(vocab: list[str]) -> list[str]:
     consumer (word_to_idx, secret matching, hints, display) keeps using the
     romanized spelling; only the embedding input differs at patched
     positions. A no-op copy when the patch file is empty/absent.
+
+    Frequent Hindi words (load_hindi_frequency) are all embedded this way. The model never saw
+    their romanized form in tuning, and places them better from Devanagari.
     """
-    patch = load_devanagari_patch()
+    patch = load_hindi_frequency() | load_devanagari_patch()
     return [patch.get(w, w) for w in vocab]
 
 

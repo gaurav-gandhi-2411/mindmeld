@@ -11,6 +11,7 @@ from datetime import date
 import numpy as np
 import pytest
 
+import payload as payload_module
 from payload import build_payload
 from rival import scorching_cutoff
 from vocab import load_commonsense_overrides, load_hien_vocab
@@ -61,3 +62,16 @@ def test_override_keeps_qsim_non_increasing_in_rank(secret: str, hien_vocab: lis
     by_rank = sorted(payload["words"].values())
     qsims = [q for _r, q in by_rank]
     assert all(a >= b for a, b in zip(qsims, qsims[1:], strict=False))
+
+
+def test_exact_ties_keep_vocab_order_and_the_secret_stays_first() -> None:
+    """Identical vectors tie exactly. The secret must still be rank 1, the rest in vocab order."""
+    vocab = ["alpha", "bravo", "secretword", "delta", *(f"filler{c}" for c in "abcdefgh")]
+    matrix = np.zeros((len(vocab), 2), dtype=np.float32)
+    matrix[:4] = [1.0, 0.0]
+    matrix[4:] = [0.0, 1.0]
+    p = payload_module.build_pack_payload(
+        vocab, matrix, "secretword", "en", "tie-001", "tie", 1, clue="x"
+    )
+    ranks = [p["words"][payload_module._word_hash(w, p["salt"])][0] for w in vocab]
+    assert ranks == [2, 3, 1, *range(4, len(vocab) + 1)]

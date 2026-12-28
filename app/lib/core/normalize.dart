@@ -42,3 +42,37 @@ String normalizeHiEn(String word) {
   result = result.replaceAll('oo', 'u');
   return result;
 }
+
+/// Marks loose-fold entries in a payload's alt map.
+const looseFoldPrefix = '~';
+
+final List<(RegExp, String Function(Match))> _looseRules = [
+  (RegExp('c*(?:ch)+'), (_) => 'ch'),
+  (RegExp('ph'), (_) => 'f'),
+  (RegExp('z'), (_) => 'j'),
+  (RegExp('w'), (_) => 'v'),
+  (RegExp('q'), (_) => 'k'),
+  (RegExp('nh'), (_) => 'h'),
+  (RegExp('([kgtdbj])h'), (m) => m[1]!),
+  (RegExp(r'([a-z])\1'), (m) => m[1]!),
+  (RegExp('[eo]h'), (_) => 'ah'),
+  (RegExp('o'), (_) => 'u'),
+  (RegExp('iy'), (_) => 'i'),
+  (RegExp('y'), (_) => 'i'),
+  (RegExp(r'ai$|ae$|e$'), (_) => 'i'),
+  (RegExp(r'(?<=[aeiou])[nh]$'), (_) => ''),
+  (RegExp(r'(?<=[aeiou])([a-z])a([rlmnfs])$'), (m) => '${m[1]}${m[2]}'),
+];
+
+/// Collapses common Hinglish spelling habits (z/j, w/v, dropped "h", doubled letters, final n).
+///
+/// Coarser than [normalizeHiEn]: different words can share a result, so use it only after every
+/// exact and normalized lookup has failed. Mirrors loose_fold in generator/normalize.py; both are
+/// tested against the same fixture.
+String looseFoldHiEn(String word) {
+  var result = normalizeHiEn(word);
+  for (final (pattern, replacement) in _looseRules) {
+    result = result.replaceAllMapped(pattern, replacement);
+  }
+  return result;
+}

@@ -1,0 +1,1412 @@
+{
+ "label": "SIMULATED players, not people",
+ "date": "2026-12-27",
+ "setup": {
+  "puzzles": "unplayed days 2026-12-29..2027-06-15, test build, not yet published; Hinglish at 8cfe136, except as noted",
+  "sample": "60 days per language, stratified by Solver A difficulty, seed 42; 3 games per day per player",
+  "notes": [
+   "Claude wrote the clues it was playing, so its results flatter the clues.",
+   "Solver A skill (SIGMA) was set to match the local models on 20 epoch-1 puzzles per language; its solve rate is not evidence.",
+   "Solver A Hinglish games ran on puzzles from before 8cfe136 (28 of 169 days had a second spelling of the answer).",
+   "The 14 sampled days hit by that bug were replayed for gemma, llama and Claude round 1 after the fix.",
+   "qwen3:8b was dropped on epoch-1 puzzles: stuck in 14 of 20 Hinglish games."
+  ]
+ },
+ "en": {
+  "label": "SIMULATED players, not people",
+  "solvers": {
+   "en A": {
+    "days": 169,
+    "games": 507,
+    "solve_rate_within_limit": 0.941,
+    "ci95": [
+     0.903,
+     0.972
+    ],
+    "solve_rate_within_20": 0.953,
+    "guesses_to_win_p25_50_75": [
+     4.0,
+     5.0,
+     8.0
+    ],
+    "days_below_60pct": [
+     "2027-01-09",
+     "2027-01-14",
+     "2027-02-04",
+     "2027-02-19",
+     "2027-04-26",
+     "2027-05-12",
+     "2027-05-26",
+     "2027-06-07",
+     "2027-06-11"
+    ]
+   },
+   "en claude": {
+    "days": 60,
+    "games": 180,
+    "solve_rate_within_limit": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "solve_rate_within_20": 1.0,
+    "guesses_to_win_p25_50_75": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "days_below_60pct": []
+   },
+   "en gemma2:9b": {
+    "days": 60,
+    "games": 180,
+    "solve_rate_within_limit": 0.928,
+    "ci95": [
+     0.861,
+     0.983
+    ],
+    "solve_rate_within_20": 0.95,
+    "guesses_to_win_p25_50_75": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "days_below_60pct": [
+     "2026-12-31",
+     "2027-02-23",
+     "2027-05-03",
+     "2027-05-04",
+     "2027-06-14"
+    ]
+   },
+   "en llama3.1:8b": {
+    "days": 60,
+    "games": 180,
+    "solve_rate_within_limit": 0.883,
+    "ci95": [
+     0.806,
+     0.95
+    ],
+    "solve_rate_within_20": 0.889,
+    "guesses_to_win_p25_50_75": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "days_below_60pct": [
+     "2027-01-20",
+     "2027-01-28",
+     "2027-02-09",
+     "2027-02-10",
+     "2027-03-30",
+     "2027-05-04"
+    ]
+   }
+  },
+  "agreement": {
+   "en A vs claude": {
+    "days": 60,
+    "spearman": -0.126,
+    "ci95": [
+     -0.309,
+     0.083
+    ]
+   },
+   "en A vs gemma2:9b": {
+    "days": 60,
+    "spearman": -0.089,
+    "ci95": [
+     -0.315,
+     0.132
+    ]
+   },
+   "en A vs llama3.1:8b": {
+    "days": 60,
+    "spearman": 0.044,
+    "ci95": [
+     -0.255,
+     0.332
+    ]
+   },
+   "en claude vs gemma2:9b": {
+    "days": 60,
+    "spearman": 0.471,
+    "ci95": [
+     0.252,
+     0.694
+    ]
+   },
+   "en claude vs llama3.1:8b": {
+    "days": 60,
+    "spearman": 0.119,
+    "ci95": [
+     -0.121,
+     0.349
+    ]
+   },
+   "en gemma2:9b vs llama3.1:8b": {
+    "days": 60,
+    "spearman": 0.485,
+    "ci95": [
+     0.226,
+     0.702
+    ]
+   }
+  }
+ },
+ "hi-en": {
+  "label": "SIMULATED players, not people",
+  "solvers": {
+   "hi-en A": {
+    "days": 169,
+    "games": 507,
+    "solve_rate_within_limit": 0.489,
+    "ci95": [
+     0.426,
+     0.55
+    ],
+    "solve_rate_within_20": 0.905,
+    "guesses_to_win_p25_50_75": [
+     9.0,
+     12.0,
+     16.0
+    ],
+    "days_below_60pct": [
+     "2026-12-30",
+     "2026-12-31",
+     "2027-01-02",
+     "2027-01-03",
+     "2027-01-07",
+     "2027-01-08",
+     "2027-01-11",
+     "2027-01-13",
+     "2027-01-14",
+     "2027-01-16",
+     "2027-01-17",
+     "2027-01-25",
+     "2027-01-26",
+     "2027-01-27",
+     "2027-01-28",
+     "2027-01-30",
+     "2027-01-31",
+     "2027-02-01",
+     "2027-02-02",
+     "2027-02-03",
+     "2027-02-05",
+     "2027-02-07",
+     "2027-02-10",
+     "2027-02-11",
+     "2027-02-12",
+     "2027-02-14",
+     "2027-02-16",
+     "2027-02-17",
+     "2027-02-19",
+     "2027-02-22",
+     "2027-02-23",
+     "2027-02-25",
+     "2027-02-26",
+     "2027-02-27",
+     "2027-03-01",
+     "2027-03-04",
+     "2027-03-07",
+     "2027-03-08",
+     "2027-03-10",
+     "2027-03-12",
+     "2027-03-16",
+     "2027-03-19",
+     "2027-03-22",
+     "2027-03-23",
+     "2027-03-24",
+     "2027-03-25",
+     "2027-03-26",
+     "2027-03-27",
+     "2027-03-28",
+     "2027-03-29",
+     "2027-04-01",
+     "2027-04-02",
+     "2027-04-08",
+     "2027-04-14",
+     "2027-04-16",
+     "2027-04-18",
+     "2027-04-19",
+     "2027-04-20",
+     "2027-04-22",
+     "2027-04-23",
+     "2027-04-26",
+     "2027-04-27",
+     "2027-04-28",
+     "2027-04-30",
+     "2027-05-04",
+     "2027-05-05",
+     "2027-05-07",
+     "2027-05-10",
+     "2027-05-11",
+     "2027-05-13",
+     "2027-05-14",
+     "2027-05-15",
+     "2027-05-16",
+     "2027-05-18",
+     "2027-05-21",
+     "2027-05-23",
+     "2027-05-25",
+     "2027-05-26",
+     "2027-05-27",
+     "2027-05-30",
+     "2027-05-31",
+     "2027-06-02",
+     "2027-06-03",
+     "2027-06-05",
+     "2027-06-06",
+     "2027-06-07",
+     "2027-06-09",
+     "2027-06-11",
+     "2027-06-12",
+     "2027-06-13",
+     "2027-06-14",
+     "2027-06-15"
+    ]
+   },
+   "hi-en claude": {
+    "days": 60,
+    "games": 180,
+    "solve_rate_within_limit": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "solve_rate_within_20": 1.0,
+    "guesses_to_win_p25_50_75": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "days_below_60pct": []
+   },
+   "hi-en gemma2:9b": {
+    "days": 60,
+    "games": 180,
+    "solve_rate_within_limit": 0.661,
+    "ci95": [
+     0.544,
+     0.772
+    ],
+    "solve_rate_within_20": 0.7,
+    "guesses_to_win_p25_50_75": [
+     1.0,
+     1.0,
+     5.0
+    ],
+    "days_below_60pct": [
+     "2027-01-08",
+     "2027-02-06",
+     "2027-02-09",
+     "2027-02-24",
+     "2027-03-08",
+     "2027-03-12",
+     "2027-03-21",
+     "2027-04-04",
+     "2027-04-18",
+     "2027-04-19",
+     "2027-04-22",
+     "2027-04-23",
+     "2027-04-24",
+     "2027-04-26",
+     "2027-04-29",
+     "2027-05-12",
+     "2027-06-01",
+     "2027-06-07",
+     "2027-06-08"
+    ]
+   },
+   "hi-en llama3.1:8b": {
+    "days": 60,
+    "games": 180,
+    "solve_rate_within_limit": 0.433,
+    "ci95": [
+     0.328,
+     0.544
+    ],
+    "solve_rate_within_20": 0.472,
+    "guesses_to_win_p25_50_75": [
+     1.0,
+     1.0,
+     4.0
+    ],
+    "days_below_60pct": [
+     "2027-01-08",
+     "2027-01-19",
+     "2027-01-28",
+     "2027-01-29",
+     "2027-02-06",
+     "2027-02-07",
+     "2027-02-09",
+     "2027-02-24",
+     "2027-03-06",
+     "2027-03-08",
+     "2027-03-11",
+     "2027-03-16",
+     "2027-03-21",
+     "2027-03-26",
+     "2027-04-04",
+     "2027-04-09",
+     "2027-04-13",
+     "2027-04-15",
+     "2027-04-19",
+     "2027-04-21",
+     "2027-04-22",
+     "2027-04-23",
+     "2027-04-24",
+     "2027-04-29",
+     "2027-05-05",
+     "2027-05-12",
+     "2027-05-23",
+     "2027-05-26",
+     "2027-06-01",
+     "2027-06-07",
+     "2027-06-08",
+     "2027-06-09",
+     "2027-06-15"
+    ]
+   }
+  },
+  "agreement": {
+   "hi-en A vs claude": {
+    "days": 60,
+    "spearman": 0.022,
+    "ci95": [
+     -0.241,
+     0.272
+    ]
+   },
+   "hi-en A vs gemma2:9b": {
+    "days": 60,
+    "spearman": 0.134,
+    "ci95": [
+     -0.127,
+     0.372
+    ]
+   },
+   "hi-en A vs llama3.1:8b": {
+    "days": 60,
+    "spearman": 0.012,
+    "ci95": [
+     -0.249,
+     0.278
+    ]
+   },
+   "hi-en claude vs gemma2:9b": {
+    "days": 60,
+    "spearman": 0.036,
+    "ci95": [
+     -0.204,
+     0.268
+    ]
+   },
+   "hi-en claude vs llama3.1:8b": {
+    "days": 60,
+    "spearman": -0.141,
+    "ci95": [
+     -0.363,
+     0.092
+    ]
+   },
+   "hi-en gemma2:9b vs llama3.1:8b": {
+    "days": 60,
+    "spearman": 0.553,
+    "ci95": [
+     0.343,
+     0.728
+    ]
+   }
+  }
+ },
+ "after_clue_rewrite": {
+  "label": "SIMULATED players, not people",
+  "rule": "per clue and model: right on the first guess in at most 30% of plays, solved within 15 in at least 75%; 3 plays",
+  "note": "The sections above describe the old clues, limits and Hinglish ranking. Claude wrote every clue and is not counted here. Each English day keeps the better of two rewrites, judged on these same games, which flatters the final numbers a little.",
+  "english_round1": {
+   "gemma": {
+    "days": 169,
+    "plays": 507,
+    "first_guess": 0.164,
+    "solved_within_15": 0.704,
+    "median_guesses": 5,
+    "guess_counts": {
+     "1": 83,
+     "2": 68,
+     "3": 50,
+     "4": 34,
+     "5": 21,
+     "6": 11,
+     "7": 8,
+     "8": 16,
+     "9": 12,
+     "10": 11,
+     "11": 12,
+     "12": 12,
+     "13": 6,
+     "14": 6,
+     "15": 7,
+     "17": 8,
+     "18": 3,
+     "19": 2,
+     "20": 5,
+     "not solved": 132
+    },
+    "days_first_guess_ok": 140,
+    "days_solve_ok": 108
+   },
+   "llama": {
+    "days": 169,
+    "plays": 507,
+    "first_guess": 0.14,
+    "solved_within_15": 0.582,
+    "median_guesses": 8,
+    "guess_counts": {
+     "1": 71,
+     "2": 54,
+     "3": 39,
+     "4": 23,
+     "5": 23,
+     "6": 18,
+     "7": 12,
+     "8": 15,
+     "9": 7,
+     "10": 3,
+     "11": 7,
+     "12": 6,
+     "13": 11,
+     "14": 3,
+     "15": 3,
+     "16": 4,
+     "17": 2,
+     "18": 4,
+     "19": 3,
+     "20": 3,
+     "not solved": 196
+    },
+    "days_first_guess_ok": 143,
+    "days_solve_ok": 84
+   },
+   "days_meeting_all": 39,
+   "pooled_median": 7.0,
+   "mean_of_model_medians": 6.5
+  },
+  "english_final": {
+   "gemma": {
+    "days": 169,
+    "plays": 507,
+    "first_guess": 0.179,
+    "solved_within_15": 0.919,
+    "median_guesses": 3,
+    "guess_counts": {
+     "1": 91,
+     "2": 119,
+     "3": 71,
+     "4": 42,
+     "5": 36,
+     "6": 16,
+     "7": 16,
+     "8": 20,
+     "9": 12,
+     "10": 13,
+     "11": 8,
+     "12": 13,
+     "13": 4,
+     "14": 4,
+     "15": 1,
+     "16": 3,
+     "17": 3,
+     "19": 1,
+     "20": 4,
+     "not solved": 30
+    },
+    "days_first_guess_ok": 137,
+    "days_solve_ok": 150
+   },
+   "llama": {
+    "days": 169,
+    "plays": 507,
+    "first_guess": 0.183,
+    "solved_within_15": 0.821,
+    "median_guesses": 3,
+    "guess_counts": {
+     "1": 93,
+     "2": 104,
+     "3": 73,
+     "4": 32,
+     "5": 27,
+     "6": 16,
+     "7": 14,
+     "8": 14,
+     "9": 8,
+     "10": 4,
+     "11": 5,
+     "12": 10,
+     "13": 7,
+     "14": 5,
+     "15": 4,
+     "16": 3,
+     "17": 1,
+     "18": 5,
+     "19": 2,
+     "20": 1,
+     "not solved": 79
+    },
+    "days_first_guess_ok": 137,
+    "days_solve_ok": 126
+   },
+   "days_meeting_all": 75,
+   "pooled_median": 3.0,
+   "mean_of_model_medians": 3.0
+  },
+  "hinglish_final_64_days": {
+   "gemma": {
+    "days": 64,
+    "plays": 192,
+    "first_guess": 0.469,
+    "solved_within_15": 0.885,
+    "median_guesses": 2.0,
+    "guess_counts": {
+     "1": 90,
+     "2": 27,
+     "3": 14,
+     "4": 12,
+     "5": 6,
+     "6": 1,
+     "7": 4,
+     "8": 3,
+     "9": 4,
+     "10": 2,
+     "11": 1,
+     "12": 2,
+     "13": 2,
+     "14": 1,
+     "15": 1,
+     "16": 1,
+     "18": 1,
+     "19": 1,
+     "not solved": 19
+    },
+    "days_first_guess_ok": 29,
+    "days_solve_ok": 51
+   },
+   "llama": {
+    "days": 64,
+    "plays": 192,
+    "first_guess": 0.276,
+    "solved_within_15": 0.583,
+    "median_guesses": 5.5,
+    "guess_counts": {
+     "1": 53,
+     "2": 23,
+     "3": 9,
+     "4": 2,
+     "5": 9,
+     "6": 1,
+     "7": 5,
+     "8": 1,
+     "9": 1,
+     "10": 1,
+     "11": 1,
+     "12": 4,
+     "13": 1,
+     "15": 1,
+     "16": 2,
+     "not solved": 78
+    },
+    "days_first_guess_ok": 43,
+    "days_solve_ok": 29
+   },
+   "days_meeting_all": 5,
+   "pooled_median": 2.0,
+   "mean_of_model_medians": 3.75
+  },
+  "english_days_not_meeting_the_rule": [
+   {
+    "date": "2026-12-29",
+    "answer": "pencil",
+    "clue": "You write with it in class",
+    "why": [
+     "gemma first guess 100%",
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2026-12-30",
+    "answer": "chickpeas",
+    "clue": "A kind of bean sold in tins",
+    "why": [
+     "llama solves 33%"
+    ]
+   },
+   {
+    "date": "2026-12-31",
+    "answer": "college",
+    "clue": "A place where your timetable matters",
+    "why": [
+     "llama solves 33%"
+    ]
+   },
+   {
+    "date": "2027-01-01",
+    "answer": "cumin",
+    "clue": "A spice used in most curries",
+    "why": [
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-01-04",
+    "answer": "grandfather",
+    "clue": "An older member of the family",
+    "why": [
+     "gemma first guess 33%",
+     "llama first guess 100%",
+     "gemma solves 67%"
+    ]
+   },
+   {
+    "date": "2027-01-06",
+    "answer": "painting",
+    "clue": "Something framed on the wall",
+    "why": [
+     "gemma first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-01-07",
+    "answer": "platter",
+    "clue": "A dish that carries food to the table",
+    "why": [
+     "gemma first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-01-10",
+    "answer": "drama",
+    "clue": "A kind of film, with a lot of feelings",
+    "why": [
+     "gemma first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-01-11",
+    "answer": "bicycle",
+    "clue": "Something with wheels that you ride",
+    "why": [
+     "gemma first guess 100%",
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-01-12",
+    "answer": "grandmother",
+    "clue": "A relative you may visit in the holidays",
+    "why": [
+     "llama solves 0%"
+    ]
+   },
+   {
+    "date": "2027-01-13",
+    "answer": "basket",
+    "clue": "Something to carry fruit home in",
+    "why": [
+     "gemma first guess 100%",
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-01-15",
+    "answer": "vegetable",
+    "clue": "A healthy kind of food",
+    "why": [
+     "llama solves 33%"
+    ]
+   },
+   {
+    "date": "2027-01-16",
+    "answer": "pickle",
+    "clue": "A jar on the shelf, opened at lunch",
+    "why": [
+     "gemma first guess 33%"
+    ]
+   },
+   {
+    "date": "2027-01-18",
+    "answer": "health",
+    "clue": "More important than money, many people say",
+    "why": [
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-01-19",
+    "answer": "book",
+    "clue": "A birthday gift that needs no batteries",
+    "why": [
+     "gemma first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-01-20",
+    "answer": "white",
+    "clue": "A light colour",
+    "why": [
+     "gemma first guess 100%",
+     "llama solves 33%"
+    ]
+   },
+   {
+    "date": "2027-01-21",
+    "answer": "fridge",
+    "clue": "A large thing in the kitchen",
+    "why": [
+     "llama solves 33%"
+    ]
+   },
+   {
+    "date": "2027-01-22",
+    "answer": "yoga",
+    "clue": "Some people do this before breakfast",
+    "why": [
+     "gemma solves 67%",
+     "llama solves 0%"
+    ]
+   },
+   {
+    "date": "2027-01-26",
+    "answer": "life",
+    "clue": "Everyone gets only one",
+    "why": [
+     "gemma first guess 100%",
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-01-27",
+    "answer": "gym",
+    "clue": "A place where people sweat",
+    "why": [
+     "gemma first guess 100%",
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-01-28",
+    "answer": "room",
+    "clue": "A space inside a building",
+    "why": [
+     "gemma first guess 100%",
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-01-31",
+    "answer": "sister",
+    "clue": "A girl in the family",
+    "why": [
+     "gemma first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-02-01",
+    "answer": "knee",
+    "clue": "A part of the leg",
+    "why": [
+     "gemma first guess 100%",
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-02-02",
+    "answer": "ice",
+    "clue": "You see it outside in winter",
+    "why": [
+     "llama solves 67%"
+    ]
+   },
+   {
+    "date": "2027-02-06",
+    "answer": "destiny",
+    "clue": "Some believe in it, others make their own",
+    "why": [
+     "llama solves 0%"
+    ]
+   },
+   {
+    "date": "2027-02-08",
+    "answer": "finger",
+    "clue": "A part of the arm or hand",
+    "why": [
+     "gemma first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-02-09",
+    "answer": "trouble",
+    "clue": "A word for a difficult situation",
+    "why": [
+     "llama solves 0%"
+    ]
+   },
+   {
+    "date": "2027-02-10",
+    "answer": "dance",
+    "clue": "An activity with music",
+    "why": [
+     "gemma solves 0%",
+     "llama solves 0%"
+    ]
+   },
+   {
+    "date": "2027-02-11",
+    "answer": "medicine",
+    "clue": "Something from a doctor",
+    "why": [
+     "llama solves 0%"
+    ]
+   },
+   {
+    "date": "2027-02-14",
+    "answer": "respect",
+    "clue": "It is earned slowly and lost quickly",
+    "why": [
+     "llama solves 33%"
+    ]
+   },
+   {
+    "date": "2027-02-17",
+    "answer": "spinach",
+    "clue": "A leaf people eat",
+    "why": [
+     "gemma first guess 100%",
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-02-19",
+    "answer": "tamarind",
+    "clue": "A sour thing in a cook's cupboard",
+    "why": [
+     "gemma solves 33%",
+     "llama solves 67%"
+    ]
+   },
+   {
+    "date": "2027-02-20",
+    "answer": "cricket",
+    "clue": "A sport played with a bat",
+    "why": [
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-02-22",
+    "answer": "carrot",
+    "clue": "A vegetable from under the ground",
+    "why": [
+     "gemma first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-02-25",
+    "answer": "paneer",
+    "clue": "A white food made from milk",
+    "why": [
+     "llama solves 67%"
+    ]
+   },
+   {
+    "date": "2027-02-26",
+    "answer": "roof",
+    "clue": "A part of a house, high up",
+    "why": [
+     "llama solves 33%"
+    ]
+   },
+   {
+    "date": "2027-03-01",
+    "answer": "radio",
+    "clue": "A machine at home that makes sound",
+    "why": [
+     "gemma first guess 100%",
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-03-02",
+    "answer": "fruit",
+    "clue": "A gift for someone in hospital",
+    "why": [
+     "gemma solves 33%"
+    ]
+   },
+   {
+    "date": "2027-03-03",
+    "answer": "darkness",
+    "clue": "It comes every night",
+    "why": [
+     "gemma first guess 100%",
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-03-10",
+    "answer": "boy",
+    "clue": "A young person",
+    "why": [
+     "llama solves 0%"
+    ]
+   },
+   {
+    "date": "2027-03-11",
+    "answer": "today",
+    "clue": "A day that is not far away",
+    "why": [
+     "gemma solves 67%"
+    ]
+   },
+   {
+    "date": "2027-03-12",
+    "answer": "coriander",
+    "clue": "A green herb",
+    "why": [
+     "gemma solves 33%",
+     "llama solves 0%"
+    ]
+   },
+   {
+    "date": "2027-03-13",
+    "answer": "fish",
+    "clue": "An animal people eat",
+    "why": [
+     "llama solves 67%"
+    ]
+   },
+   {
+    "date": "2027-03-16",
+    "answer": "work",
+    "clue": "A reason people get up early",
+    "why": [
+     "llama solves 67%"
+    ]
+   },
+   {
+    "date": "2027-03-17",
+    "answer": "man",
+    "clue": "A grown person, perhaps in a suit",
+    "why": [
+     "gemma solves 0%",
+     "llama solves 33%"
+    ]
+   },
+   {
+    "date": "2027-03-19",
+    "answer": "truck",
+    "clue": "A vehicle often seen on the highway",
+    "why": [
+     "gemma first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-03-20",
+    "answer": "utensil",
+    "clue": "A kitchen tool",
+    "why": [
+     "gemma solves 0%",
+     "llama solves 67%"
+    ]
+   },
+   {
+    "date": "2027-03-24",
+    "answer": "taxi",
+    "clue": "A vehicle in the city",
+    "why": [
+     "gemma first guess 100%",
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-03-26",
+    "answer": "potato",
+    "clue": "A vegetable nearly every kitchen has",
+    "why": [
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-03-27",
+    "answer": "bathroom",
+    "clue": "A part of the home that needs cleaning often",
+    "why": [
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-03-28",
+    "answer": "relief",
+    "clue": "A good feeling after a hard day",
+    "why": [
+     "llama first guess 100%",
+     "gemma solves 0%"
+    ]
+   },
+   {
+    "date": "2027-03-29",
+    "answer": "dessert",
+    "clue": "A part of a meal",
+    "why": [
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-03-30",
+    "answer": "time",
+    "clue": "Something you can spend or waste",
+    "why": [
+     "gemma first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-04-05",
+    "answer": "gold",
+    "clue": "Something expensive to wear",
+    "why": [
+     "gemma solves 0%",
+     "llama solves 0%"
+    ]
+   },
+   {
+    "date": "2027-04-06",
+    "answer": "soap",
+    "clue": "Something by the sink",
+    "why": [
+     "gemma first guess 100%",
+     "llama solves 33%"
+    ]
+   },
+   {
+    "date": "2027-04-10",
+    "answer": "candy",
+    "clue": "A small thing to give a child",
+    "why": [
+     "llama solves 67%"
+    ]
+   },
+   {
+    "date": "2027-04-11",
+    "answer": "pasta",
+    "clue": "An Italian dish",
+    "why": [
+     "gemma first guess 100%",
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-04-12",
+    "answer": "bottle",
+    "clue": "Something that holds a drink",
+    "why": [
+     "gemma solves 0%"
+    ]
+   },
+   {
+    "date": "2027-04-13",
+    "answer": "eyes",
+    "clue": "A part of the face",
+    "why": [
+     "llama solves 33%"
+    ]
+   },
+   {
+    "date": "2027-04-14",
+    "answer": "heart",
+    "clue": "A part inside the body",
+    "why": [
+     "llama solves 67%"
+    ]
+   },
+   {
+    "date": "2027-04-15",
+    "answer": "paper",
+    "clue": "Something an office always runs out of",
+    "why": [
+     "gemma first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-04-16",
+    "answer": "shop",
+    "clue": "A place to spend money",
+    "why": [
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-04-18",
+    "answer": "mother",
+    "clue": "A member of your family",
+    "why": [
+     "llama solves 67%"
+    ]
+   },
+   {
+    "date": "2027-04-20",
+    "answer": "flour",
+    "clue": "A dry thing in the kitchen",
+    "why": [
+     "llama solves 0%"
+    ]
+   },
+   {
+    "date": "2027-04-21",
+    "answer": "chimney",
+    "clue": "A tall part of an old house",
+    "why": [
+     "llama solves 33%"
+    ]
+   },
+   {
+    "date": "2027-04-22",
+    "answer": "thirst",
+    "clue": "What your body feels when it needs something",
+    "why": [
+     "llama first guess 67%",
+     "gemma solves 0%"
+    ]
+   },
+   {
+    "date": "2027-04-28",
+    "answer": "girl",
+    "clue": "A young person with a school bag",
+    "why": [
+     "gemma solves 33%",
+     "llama solves 67%"
+    ]
+   },
+   {
+    "date": "2027-04-29",
+    "answer": "sunlight",
+    "clue": "House plants need it",
+    "why": [
+     "gemma first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-04-30",
+    "answer": "question",
+    "clue": "Something a student says in class",
+    "why": [
+     "gemma first guess 100%",
+     "llama solves 33%"
+    ]
+   },
+   {
+    "date": "2027-05-01",
+    "answer": "cinnamon",
+    "clue": "A smell from a bakery",
+    "why": [
+     "llama solves 0%"
+    ]
+   },
+   {
+    "date": "2027-05-04",
+    "answer": "neck",
+    "clue": "A part of the upper body",
+    "why": [
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-05-05",
+    "answer": "shoe",
+    "clue": "Something worn nearly every day",
+    "why": [
+     "llama solves 0%"
+    ]
+   },
+   {
+    "date": "2027-05-07",
+    "answer": "sorrow",
+    "clue": "A deep sad feeling",
+    "why": [
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-05-09",
+    "answer": "nephew",
+    "clue": "A relative who is usually younger than you",
+    "why": [
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-05-12",
+    "answer": "piano",
+    "clue": "A musical instrument",
+    "why": [
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-05-13",
+    "answer": "peace",
+    "clue": "What parents want after eight in the evening",
+    "why": [
+     "llama solves 67%"
+    ]
+   },
+   {
+    "date": "2027-05-14",
+    "answer": "sugar",
+    "clue": "Something in a kitchen jar",
+    "why": [
+     "llama solves 0%"
+    ]
+   },
+   {
+    "date": "2027-05-15",
+    "answer": "chair",
+    "clue": "The furniture you use most at work",
+    "why": [
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-05-16",
+    "answer": "fear",
+    "clue": "An unpleasant feeling",
+    "why": [
+     "gemma solves 0%",
+     "llama solves 67%"
+    ]
+   },
+   {
+    "date": "2027-05-19",
+    "answer": "soil",
+    "clue": "Something you find in a garden",
+    "why": [
+     "llama solves 0%"
+    ]
+   },
+   {
+    "date": "2027-05-21",
+    "answer": "peas",
+    "clue": "A green vegetable sold frozen",
+    "why": [
+     "gemma first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-05-23",
+    "answer": "leaf",
+    "clue": "Something from a tree",
+    "why": [
+     "gemma first guess 100%",
+     "llama first guess 67%"
+    ]
+   },
+   {
+    "date": "2027-05-24",
+    "answer": "truth",
+    "clue": "A thing people look for in an argument",
+    "why": [
+     "llama first guess 67%",
+     "gemma solves 67%"
+    ]
+   },
+   {
+    "date": "2027-05-26",
+    "answer": "anger",
+    "clue": "A strong, unpleasant feeling",
+    "why": [
+     "llama first guess 100%",
+     "gemma solves 67%"
+    ]
+   },
+   {
+    "date": "2027-05-29",
+    "answer": "turmeric",
+    "clue": "A spice used in Indian cooking",
+    "why": [
+     "gemma first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-05-30",
+    "answer": "door",
+    "clue": "A part of a room",
+    "why": [
+     "llama solves 67%"
+    ]
+   },
+   {
+    "date": "2027-05-31",
+    "answer": "worry",
+    "clue": "A feeling that keeps people awake",
+    "why": [
+     "llama solves 0%"
+    ]
+   },
+   {
+    "date": "2027-06-01",
+    "answer": "meat",
+    "clue": "A part of dinner, often grilled",
+    "why": [
+     "gemma solves 0%",
+     "llama solves 0%"
+    ]
+   },
+   {
+    "date": "2027-06-03",
+    "answer": "sound",
+    "clue": "Something loud or soft",
+    "why": [
+     "gemma first guess 67%"
+    ]
+   },
+   {
+    "date": "2027-06-05",
+    "answer": "broom",
+    "clue": "Something used to clean the house",
+    "why": [
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-06-06",
+    "answer": "wall",
+    "clue": "A part of every building",
+    "why": [
+     "llama first guess 100%"
+    ]
+   },
+   {
+    "date": "2027-06-08",
+    "answer": "melon",
+    "clue": "A big summer fruit",
+    "why": [
+     "llama solves 0%"
+    ]
+   },
+   {
+    "date": "2027-06-13",
+    "answer": "pain",
+    "clue": "A reason to take a tablet",
+    "why": [
+     "gemma solves 67%"
+    ]
+   },
+   {
+    "date": "2027-06-15",
+    "answer": "home",
+    "clue": "A place where people live",
+    "why": [
+     "llama solves 0%"
+    ]
+   }
+  ]
+ }
+}
