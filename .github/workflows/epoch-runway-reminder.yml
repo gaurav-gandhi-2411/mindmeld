@@ -1,0 +1,85 @@
+# Opens one reminder issue when the epoch-2 secret schedule is about to run out.
+#
+# WHY: epoch 2 (generator/config.py EPOCH2_START = 2026-12-18) has 180 pairs and cycles on
+# 2027-06-16, which would repeat a secret within 365 days. An epoch 3 has to be generated,
+# reviewed and published before then (GG decision E, 2026-12-19). This is the zero-cost early
+# warning: GITHUB_TOKEN with issues:write, no extra secret, public repo so Actions are free.
+#
+# A cron cannot pin a year, so it runs daily and acts on OPEN_ON or the first run after it
+# (scheduled runs can be skipped under load), and only if no issue with TITLE exists yet in any
+# state. That makes it idempotent: it opens the issue exactly once.
+# Dry run (dispatch, or any PR touching this file): `today` simulates the date and nothing is
+# created. To re-arm for epoch 3's own end, change OPEN_ON and TITLE.
+
+name: Epoch runway reminder
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+    inputs:
+      today:
+        description: "Simulate this date (YYYY-MM-DD); empty = real UTC date"
+        type: string
+        default: ""
+      dry_run:
+        description: "Report what would happen; create nothing"
+        type: boolean
+        default: true
+  pull_request:
+    paths:
+      - .github/workflows/epoch-runway-reminder.yml
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: epoch-runway-reminder
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      OPEN_ON: "2027-05-17"
+      TITLE: "Warmer: third puzzle set needed before 2027-06-16"
+      # A PR run always simulates OPEN_ON in dry-run mode, so the PR proves the "open" path.
+      TODAY_IN: ${{ github.event_name == 'pull_request' && '2027-05-17' || inputs.today }}
+      DRY_RUN: ${{ github.event_name == 'pull_request' && 'true' || (github.event_name == 'schedule' && 'false' || inputs.dry_run) }}
+    steps:
+      - name: Open the epoch-3 reminder issue when due
+        run: |
+          set -euo pipefail
+          today="${TODAY_IN:-$(date -u +%F)}"
+          if ! [[ "$today" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "::error::today must be YYYY-MM-DD, got '$today'"; exit 1
+          fi
+          echo "today=$today open_on=$OPEN_ON dry_run=$DRY_RUN"
+          if [[ "$today" < "$OPEN_ON" ]]; then
+            echo "Not due yet ($today < $OPEN_ON). Nothing to do."; exit 0
+          fi
+          existing=$(gh issue list --repo "$REPO" --state all --search "\"$TITLE\" in:title" \
+            --json number,title --jq "[.[] | select(.title == env.TITLE)] | length")
+          if [[ "$existing" != "0" ]]; then
+            echo "An issue titled '$TITLE' already exists ($existing). Nothing to do."; exit 0
+          fi
+          body=$(printf '%s\n' \
+            "Epoch 2 of the Warmer secret schedule (180 pairs from 2026-12-18) cycles on **2027-06-16**." \
+            "After that date \`secret_for_date\` repeats epoch-2 secrets within 365 days." \
+            "" \
+            "Before 2027-06-16:" \
+            "1. Generate and select epoch-3 pairs and clues (same process and checks as \`generator/evals/secrets_v2/README.md\`)." \
+            "2. Add \`EPOCH3_START\` + \`secrets_{lang}_v3.txt\` / \`clues-{lang}-v3.txt\`; every earlier date must stay byte-identical." \
+            "3. Build and publish payloads from 2027-06-16 to mindmeld-payloads (\`build.py --start-date 2027-06-16 --days N\`)." \
+            "" \
+            "Opened automatically by \`.github/workflows/epoch-runway-reminder.yml\` on $today.")
+          if [[ "$DRY_RUN" == "true" ]]; then
+            echo "DRY RUN: would open issue in $REPO titled: $TITLE"
+            echo "--- body ---"; echo "$body"
+            exit 0
+          fi
+          gh issue create --repo "$REPO" --title "$TITLE" --body "$body"

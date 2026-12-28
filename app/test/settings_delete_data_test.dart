@@ -110,7 +110,7 @@ class _FakeSocialClient implements SocialClient {
   }
 
   @override
-  Future<void> deleteOwnResultsBestEffort(String uid) async {}
+  Future<void> deleteOwnResults({required String groupId, required String uid}) async {}
 }
 
 /// Minimal [NotificationClient] stand-in — the Notifications section is

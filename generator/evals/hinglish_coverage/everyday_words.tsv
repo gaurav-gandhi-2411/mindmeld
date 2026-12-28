@@ -1,0 +1,413 @@
+# Everyday Hinglish words a player may type. One concept per line: spellings (| separated) <TAB> gloss.
+# A concept counts as accepted if ANY listed spelling resolves in the hi-en payload.
+# Written by Claude on 2026-12-26, before any vocabulary change, by category, without consulting
+# vocab/hinglish.txt. Not reviewed by a human. Do not add these words to the vocabulary because they
+# are here: fix the source, then measure with this list.
+# SECTION audit-121 (from the 2026-12-26 audit, unchanged)
+suraj|sooraj	sun
+chand|chaand|chanda	moon
+tara|taara	star
+aasman|asman|aasmaan|asmaan	sky
+paani|pani	water
+aag	fire
+hawa	air
+mitti	soil
+zameen	land
+ped|paed	tree
+phool	flower
+patta|patti	leaf
+ghas|ghaas	grass
+nadi	river
+samundar|samandar	sea
+pahad|pahaad	mountain
+baarish	rain
+badal|baadal	cloud
+billi	cat
+kutta	dog
+gai|gaay	cow
+ghoda	horse
+chidiya	bird
+machli|machhli	fish
+haathi|hathi	elephant
+sher	lion
+bandar	monkey
+chuha	mouse
+maa	mother
+pita|papa	father
+bhai	brother
+behen|bahan	sister
+beta	son
+beti	daughter
+dada	grandfather (father's side)
+dadi	grandmother (father's side)
+nana	grandfather (mother's side)
+nani	grandmother (mother's side)
+chacha	uncle (father's brother)
+mama	uncle (mother's brother)
+dost	friend
+aadmi|admi	man
+aurat	woman
+ladka	boy
+ladki	girl
+bachcha	child
+sir|sar	head
+aankh|ankh	eye
+naak|nak	nose
+kaan	ear
+muh|munh	mouth
+daant	tooth
+haath|hath	hand
+pair	foot
+dil	heart
+khoon	blood
+roti	flatbread
+chawal	rice
+dal|daal	lentils
+sabzi|sabji	vegetable
+doodh	milk
+dahi	curd
+cheeni|chini	sugar
+namak	salt
+tel	oil
+aam	mango
+kela	banana
+seb|saib	apple
+ghar	home
+kamra	room
+darwaza	door
+khidki	window
+kursi	chair
+mez	table
+palang	bed
+bistar	bedding
+kitaab	book
+kalam	pen
+kagaz|kaagaz	paper
+kapda	cloth
+joota|juta	shoe
+laal|lal	red
+neela|nila	blue
+hara	green
+peela|pila	yellow
+kala	black
+safed	white
+accha|acha	good
+bura	bad
+bada|bara	big
+chhota|chota	small
+naya	new
+purana	old
+garam	hot
+thanda|thand	cold
+aaj	today
+kal	tomorrow or yesterday
+subah	morning
+shaam	evening
+raat	night
+din	day
+mahina	month
+saal	year
+nahi|nahin	no
+haan	yes
+kya	what
+kyun	why
+kaise	how
+kahan	where
+kab	when
+kaun	who
+mera	mine
+tera	yours
+hum	we
+tum	you
+aap	you (polite)
+ek	one
+do	two
+teen	three
+char|chaar	four
+paanch|panch	five
+# SECTION extension
+chai	tea
+khana|khaana	food
+nashta|naashta	breakfast
+anda	egg
+murgi|murga	chicken
+gosht|maans	meat
+aloo|aaloo	potato
+pyaaz|pyaz	onion
+tamatar	tomato
+adrak	ginger
+lehsun|lahsun	garlic
+mirch|mirchi	chilli
+haldi	turmeric
+jeera|zeera	cumin
+dhaniya	coriander
+nimbu|neembu	lemon
+gobhi|gobi	cauliflower
+palak	spinach
+matar	peas
+gajar	carrot
+mooli|muli	radish
+baingan	aubergine
+bhindi	okra
+kheera	cucumber
+angoor	grapes
+santra	orange
+anar|anaar	pomegranate
+papita	papaya
+tarbooz|tarbuj	watermelon
+nariyal	coconut
+badam|badaam	almond
+kaju|kaaju	cashew
+makkhan|makhan	butter
+ghee|ghi	clarified butter
+paneer|panir	cottage cheese
+atta|aata	flour
+mithai	sweets
+gur|gud	jaggery
+masala	spice
+achar|achaar|aachar	pickle
+chutney|chatni	chutney
+barf|baraf	ice
+sabun|saabun	soap
+tauliya	towel
+balti	bucket
+chammach	spoon
+thali|thaali	plate
+katori	bowl
+chaku|chaaku	knife
+bartan	utensils
+chulha	stove
+taala|tala	lock
+chabi|chaabi	key
+ghadi	watch
+batti	light
+pankha	fan
+jhadu|jhaadu	broom
+aaina|aina	mirror
+kanghi	comb
+takiya	pillow
+kambal	blanket
+chadar|chaadar	bedsheet
+parda	curtain
+deewar|diwar	wall
+chhat|chat	roof
+seedhi|sidhi	stairs
+rasoi	kitchen
+aangan|angan	courtyard
+bagicha|baagh	garden
+dukan|dukaan	shop
+bazaar|bazar	market
+sadak	road
+gali	lane
+rasta|raasta	path
+gaadi|gadi	car
+nav|naav	boat
+rail	train
+hawai	aerial
+jahaz|jahaaz	ship
+pul	bridge
+gaon|gaanv	village
+shehar|sheher	city
+desh	country
+duniya	world
+mandir	temple
+masjid	mosque
+kapde	clothes
+kameez|kamiz	shirt
+topi	cap
+chashma	spectacles
+angoothi|anguthi	ring
+haar	necklace
+chudi|choodi	bangle
+mochi	cobbler
+darzi|darji	tailor
+kisan|kisaan	farmer
+dhobi	washerman
+raja|raaja	king
+rani|raani	queen
+sipahi	soldier
+chor	thief
+mehman|mehmaan	guest
+padosi	neighbour
+pati	husband
+patni|biwi	wife
+bahu	daughter-in-law
+damaad|damad	son-in-law
+chachi	aunt (father's side)
+mami|maami	aunt (mother's side)
+bua	father's sister
+mausi	mother's sister
+parivar|parivaar	family
+baal	hair
+chehra	face
+gaal	cheek
+hont|honth	lips
+jeebh|zubaan|zuban	tongue
+gala	throat
+kandha	shoulder
+ungli	finger
+nakhun|naakhun	nail
+ghutna	knee
+pet	stomach
+peeth|pith	back
+haddi	bone
+kamar	waist
+bukhar|bukhaar	fever
+dard	pain
+dawa|dawai	medicine
+khansi|khaansi	cough
+bimar|beemar	ill
+khushi	happiness
+gussa	anger
+dar	fear
+pyaar|pyar	love
+nafrat	hate
+sharam|sharm	shame
+himmat	courage
+sapna	dream
+neend	sleep
+yaad	memory
+umeed|ummeed	hope
+dukh	sorrow
+hansi|hasi	laughter
+aansu|ansu	tears
+shaadi|shadi	wedding
+janamdin	birthday
+tyohar|tyohaar	festival
+gana|gaana	song
+naach|nach	dance
+khel	game
+kahani|kahaani	story
+kavita	poem
+tasveer|tasvir	picture
+awaz|awaaz	voice
+shor	noise
+baat	talk
+sach	truth
+jhooth|jhuth	lie
+sawal|sawaal	question
+jawab|jawaab	answer
+naam	name
+kaam	work
+paisa|paise	money
+sona	gold or to sleep
+chandi|chaandi	silver
+loha	iron
+lakdi	wood
+patthar|pathar	stone
+ret	sand
+dhool|dhul	dust
+dhuan|dhua	smoke
+dhoop|dhup	sunshine
+chhaya|chaya	shade
+kohra	fog
+toofan|tufan	storm
+bijli	lightning or electricity
+aandhi|andhi	dust storm
+jheel|jhil	lake
+jungle|jangal	forest
+khet	field
+kuan|kuaan	well
+beej|bij	seed
+jad	root
+kaanta|kanta	thorn
+gulab|gulaab	rose
+kamal	lotus
+bhains	buffalo
+bakri	goat
+bhed	sheep
+suar	pig
+gadha	donkey
+oont|unt	camel
+hiran	deer
+bhalu|bhaalu	bear
+lomdi	fox
+bhediya	wolf
+khargosh	rabbit
+saanp|sanp	snake
+mendhak	frog
+kachhua|kachua	tortoise
+magarmachh	crocodile
+machhar|machchhar	mosquito
+makkhi	housefly
+makdi	spider
+cheenti|chinti	ant
+titli	butterfly
+mor	peacock
+tota	parrot
+kabootar|kabutar	pigeon
+kauwa|kauva|kaua	crow
+ullu	owl
+batakh	duck
+garmi	summer
+sardi	winter
+basant	spring
+mausam	weather
+somvar|somwar	Monday
+itwar|itvaar	Sunday
+hafta	week
+dopahar	noon
+abhi	now
+kabhi	ever
+pehle|pahle	before
+baad	after
+jaldi	quickly
+der	delay
+upar|oopar	above
+neeche|niche	below
+andar	inside
+bahar|baahar	outside
+paas	near
+door	far
+seedha|sidha	straight
+lamba	tall or long
+mota	fat
+patla	thin
+meetha|mitha	sweet
+khatta	sour
+kadwa	bitter
+teekha|tikha	spicy
+saaf	clean
+ganda	dirty
+sundar	beautiful
+gareeb|garib	poor
+ameer|amir	rich
+tez	fast
+aasan|asan	easy
+mushkil	difficult
+naram	soft
+sakht	hard
+bhari|bhaari	heavy
+halka	light in weight
+khali|khaali	empty
+akela	alone
+safar	journey
+chhutti|chutti	holiday
+padhai	study
+likhna	to write
+padhna	to read
+bolna	to speak
+sunna	to listen
+dekhna	to see
+chalna	to walk
+daudna	to run
+baithna	to sit
+peena|pina	to drink
+hansna	to laugh
+rona	to cry
+khelna	to play
+jaana|jana	to go
+aana	to come
+dena	to give
+lena	to take
+milna	to meet
+bhoolna|bhulna	to forget
+kharidna	to buy
+bechna	to sell
+chhah|chhe|cheh	six
+saat	seven
+aath	eight
+nau	nine
+das	ten
+sau	hundred
+hazaar|hazar	thousand

@@ -14,6 +14,8 @@ import 'package:mindmeld/features/packs/pack_selector_screen.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'support/pump_until.dart';
+
 /// A minimal [AssetBundle] that loads files directly from the file system
 /// (relative to app/) — mirrors payload_client_fallback_test.dart's helper.
 ///
@@ -83,10 +85,7 @@ void main() {
   }
 
   Future<void> settle(WidgetTester tester) async {
-    await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 250));
-    });
-    await tester.pump();
+    await pumpUntilLoaded(tester);
   }
 
   testWidgets('renders all 3 pack tiles, all live, no coming-soon chips',
