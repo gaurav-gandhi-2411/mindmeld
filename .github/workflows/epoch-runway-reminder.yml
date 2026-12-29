@@ -10,6 +10,8 @@
 # state. That makes it idempotent: it opens the issue exactly once.
 # Dry run (dispatch, or any PR touching this file): `today` simulates the date and nothing is
 # created. To re-arm for epoch 3's own end, change OPEN_ON and TITLE.
+# Proof with a real issue: dispatch with today=2027-05-17, dry_run=false, scratch=true. Its title
+# starts with "[scratch]", so closing it does not stop the real reminder.
 
 name: Epoch runway reminder
 
@@ -24,6 +26,10 @@ on:
         default: ""
       dry_run:
         description: "Report what would happen; create nothing"
+        type: boolean
+        default: true
+      scratch:
+        description: "Use a [scratch] title, so the real reminder still opens later"
         type: boolean
         default: true
   pull_request:
@@ -46,7 +52,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
       OPEN_ON: "2027-05-17"
-      TITLE: "Warmer: third puzzle set needed before 2027-06-16"
+      TITLE: "${{ inputs.scratch && '[scratch] ' || '' }}Warmer: third puzzle set needed before 2027-06-16"
       # A PR run always simulates OPEN_ON in dry-run mode, so the PR proves the "open" path.
       TODAY_IN: ${{ github.event_name == 'pull_request' && '2027-05-17' || inputs.today }}
       DRY_RUN: ${{ github.event_name == 'pull_request' && 'true' || (github.event_name == 'schedule' && 'false' || inputs.dry_run) }}
@@ -82,4 +88,4 @@ jobs:
             echo "--- body ---"; echo "$body"
             exit 0
           fi
-          gh issue create --repo "$REPO" --title "$TITLE" --body "$body"
+          gh issue create --repo "$REPO" --title "$TITLE" --assignee "$GITHUB_REPOSITORY_OWNER" --body "$body"
