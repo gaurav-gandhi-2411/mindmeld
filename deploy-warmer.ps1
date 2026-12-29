@@ -101,12 +101,11 @@ function Invoke-VercelCommand {
     return Invoke-NativeCommand -FilePath 'npx' -ArgumentList (@('vercel') + $Arguments) -Description $Description
 }
 
-Invoke-Step "flutter build web (--wasm, ANALYTICS_ENABLED=true)" {
+Invoke-Step "flutter build web (--wasm)" {
     Push-Location (Join-Path $repoRoot 'app')
     try {
         Invoke-NativeCommand -FilePath 'flutter' -Description "flutter build web" -ArgumentList @(
-            'build', 'web', '--release', '--no-web-resources-cdn', '--wasm',
-            '--dart-define=ANALYTICS_ENABLED=true'
+            'build', 'web', '--release', '--no-web-resources-cdn', '--wasm'
         ) | Out-Null
     } finally {
         Pop-Location

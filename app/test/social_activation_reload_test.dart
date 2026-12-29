@@ -10,6 +10,8 @@
 /// pop/re-push cycle, matching the real navigation flow.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mindmeld/features/social/group_leaderboard_screen.dart';
@@ -278,6 +280,73 @@ void main() {
         expect(find.text('Connect to play with friends'), findsNothing);
       },
     );
+  });
+
+  group('Firebase loads only when Friends is opened', () {
+    Widget screen(SocialService service, {required bool active}) => MaterialApp(
+          home: SocialHomeScreen(
+            date: '2026-07-10',
+            lang: 'en',
+            socialService: service,
+            active: active,
+          ),
+        );
+
+    testWidgets('a returning group member sees a spinner, then their group', (tester) async {
+      final client = _FakeSocialClient(uidToAssign: 'alice');
+      await SocialService(client: client, firebaseInitializer: () async => true)
+          .createGroup(groupName: 'Office Crew', displayName: 'Alice');
+
+      final loading = Completer<bool>();
+      var loads = 0;
+      final afterReload = SocialService(
+        client: client,
+        firebaseInitializer: () {
+          loads++;
+          return loading.future;
+        },
+      );
+      await tester.pumpWidget(screen(afterReload, active: false));
+      await tester.pumpAndSettle();
+      expect(loads, 0, reason: 'the hidden tab must not load Firebase');
+
+      await tester.pumpWidget(screen(afterReload, active: true));
+      await tester.pump();
+      await tester.pump();
+      expect(loads, 1);
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.text('Connect to play with friends'), findsNothing);
+
+      loading.complete(true);
+      await tester.pumpAndSettle();
+      expect(find.text('Office Crew'), findsOneWidget);
+    });
+
+    testWidgets('a returning member who is offline gets the normal empty screen', (tester) async {
+      final client = _FakeSocialClient(uidToAssign: 'alice');
+      await SocialService(client: client, firebaseInitializer: () async => true)
+          .createGroup(groupName: 'Office Crew', displayName: 'Alice');
+      final offline = SocialService(client: client, firebaseInitializer: () async => false);
+
+      await tester.pumpWidget(screen(offline, active: true));
+      await tester.pumpAndSettle();
+      expect(find.text('Connect to play with friends'), findsOneWidget);
+    });
+
+    testWidgets('a player new to Friends can look at the tab without loading it', (tester) async {
+      var loads = 0;
+      final service = SocialService(
+        client: _FakeSocialClient(),
+        firebaseInitializer: () async {
+          loads++;
+          return true;
+        },
+      );
+      await tester.pumpWidget(screen(service, active: true));
+      await tester.pumpAndSettle();
+      expect(loads, 0);
+      expect(find.text('Connect to play with friends'), findsOneWidget);
+    });
   });
 
   group('GroupLeaderboardScreen freshness across pop/re-push', () {

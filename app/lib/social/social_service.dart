@@ -224,6 +224,16 @@ class SocialService {
     return _firebaseReady;
   }
 
+  /// Starts Firebase for a player who has used Friends before, and says whether they are signed in.
+  ///
+  /// Firebase does not load with the page, so after a reload [hasLocalIdentity] is false even for a
+  /// group member. The saved display name marks such a player; anyone else never triggers a load.
+  Future<bool> resumeIdentity() async {
+    if (hasLocalIdentity) return true;
+    if (await cachedDisplayName() == null) return false;
+    return await ensureFirebaseReady() && hasLocalIdentity;
+  }
+
   /// The signed-in uid, or null if there's no local identity yet. Used by UI
   /// to highlight "your" row in a leaderboard.
   String? get selfUidOrNull => hasLocalIdentity ? _client.currentUid : null;
@@ -492,7 +502,7 @@ class SocialService {
     required int scoreVsPar,
     required String lang,
   }) async {
-    if (!hasLocalIdentity) return; // no social identity — nothing to do.
+    if (!await resumeIdentity()) return; // never used Friends — nothing to do.
     final uid = _client.currentUid!;
     try {
       final displayName = await cachedDisplayName();

@@ -29,11 +29,9 @@ that deliver it. For Warmer those are:
 
 - **Vercel**, which hosts the game.
 - **GitHub Pages**, which hosts the daily puzzles.
-- **Google**, which delivers fonts and the Firebase code that Friends uses. Loading that code also
-  creates a random installation ID for your browser with Google. It is not linked to your name, and
-  Warmer does not use it. Google's analytics script is part of this code, but it is not set up to
-  record anything.
-- **jsDelivr**, which delivers a code library that the web game does not use yet.
+- **Google**, which delivers fonts. If you use Friends, Google also delivers the Firebase code that
+  Friends needs, and loading it creates a random installation ID for your browser with Google. It is
+  not linked to your name, and Warmer does not use it.
 
 Each has its own privacy policy: [Vercel](https://vercel.com/legal/privacy-policy),
 [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement),

@@ -68,8 +68,15 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
 
   Future<void> _refresh() async {
     if (!_service.hasLocalIdentity) {
-      setState(() => _groups = []);
-      return;
+      final returning = widget.active && await _service.cachedDisplayName() != null;
+      if (!mounted) return;
+      // Null shows the spinner while Firebase loads, not "Connect to play with friends".
+      setState(() => _groups = returning ? null : []);
+      if (!returning) return;
+      if (!await _service.resumeIdentity()) {
+        if (mounted) setState(() => _groups = []);
+        return;
+      }
     }
     final groups = await _service.myGroups();
     if (mounted) setState(() => _groups = groups);

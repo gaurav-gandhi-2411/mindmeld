@@ -4,7 +4,7 @@ import 'package:mindmeld/core/packs.dart';
 import 'package:mindmeld/core/persistence.dart';
 import 'package:mindmeld/features/packs/pack_puzzle_list_screen.dart';
 import 'package:mindmeld/iap/entitlements.dart';
-import 'package:mindmeld/iap/revenuecat_gateway.dart';
+import 'package:mindmeld/iap/iap_stub_adapter.dart';
 
 /// Grid of themed-pack tiles (phase 6c) — entry point pushed from the
 /// Practice tab and from the Settings "Themed Packs" row.
