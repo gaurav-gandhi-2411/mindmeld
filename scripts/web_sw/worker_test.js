@@ -49,7 +49,7 @@ function setUp() {
       skipWaiting: async () => { self.skipped = true; },
       addEventListener: (type, f) => { on[type] = f; },
     };
-    vm.runInNewContext(SOURCE.replace('__VERSION__', build), { self, caches, fetch, URL, Response, Promise, Date, Set, Error, console: { log() {} } });
+    vm.runInNewContext(SOURCE.replace('__VERSION__', build).replace('__FILES__', JSON.stringify([...FILES, '/new.png'])), { self, caches, fetch, URL, Response, Promise, Date, Set, Error, decodeURIComponent, console: { log() {} } });
     const send = async (type, event) => { let p; on[type]({ ...event, waitUntil: (x) => { p = x; }, respondWith: (x) => { p = x; } }); return p; };
     return {
       self,
@@ -95,12 +95,11 @@ test('an update takes over once it has every file, and then removes the old one'
   assert.deepEqual(await offline(net, b), B);
 });
 
-for (const [name, fault] of [['a server error', 500], ['a cut download', 'CUT'], ['a missing page file', 404]]) {
+for (const [name, fault] of [['a server error', 500], ['a cut download', 'CUT'], ['a missing file', 404]]) {
   test(`${name} during an update keeps the old offline copy`, async () => {
     const { net, worker } = await withBuildA();
     net.deploy('B');
-    const bad = fault === 404 ? '/index.html' : '/main.dart.wasm';
-    net.files[bad] = fault;
+    net.files['/main.dart.wasm'] = fault;
     const b = worker('B');
     await b.loaded();
     assert.equal(b.self.skipped, false);

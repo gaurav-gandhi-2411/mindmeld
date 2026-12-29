@@ -12,6 +12,7 @@
 //   the network, and the previous version's copy stays for playing offline.
 
 const VERSION = '__VERSION__'; // a hash of the build, so every deploy is a new version
+const BUILD_FILES = new Set(__FILES__); // every file in this build
 const APP_CACHE = 'warmer-app-' + VERSION;
 const PUZZLE_CACHE = 'warmer-payloads';
 const PUZZLE_ORIGIN = 'https://gaurav-gandhi-2411.github.io';
@@ -62,12 +63,11 @@ async function keepApp(urls) {
     for (const old of await cache.keys()) await cache.delete(old); // left by an interrupted save
   }
   const have = new Set((await cache.keys()).map((r) => new URL(r.url).pathname));
-  const wanted = [...paths].filter((p) => !have.has(p));
+  // During an update the list comes from the old build, and may name files this one dropped.
+  const wanted = [...paths].filter((p) => !have.has(p) && BUILD_FILES.has(decodeURIComponent(p)));
   if (!wanted.length) return;
   const files = await Promise.all(wanted.map(async (p) => {
     const resp = await fetch(p, { cache: 'no-cache' }); // ask the server if the copy is current
-    // During an update the list comes from the old build, and may name a file this one dropped.
-    if (resp.status === 404 && !ALWAYS.includes(p)) return null;
     if (!resp.ok) throw new Error(p + ' ' + resp.status);
     await resp.clone().arrayBuffer(); // throws if the download is cut short
     return [p, resp];
@@ -75,7 +75,7 @@ async function keepApp(urls) {
   // Another build may have been deployed since this worker was installed.
   const live = await (await fetch('/flutter_service_worker.js', { cache: 'no-cache' })).text();
   if (!live.includes(VERSION)) throw new Error('the server has another build');
-  await Promise.all(files.filter(Boolean).map(([p, resp]) => cache.put(p, resp)));
+  await Promise.all(files.map(([p, resp]) => cache.put(p, resp)));
   if (complete) return; // and leave other caches alone: a newer version may be filling its own
   await cache.put(COMPLETE, new Response(''));
   await dropOldApps();

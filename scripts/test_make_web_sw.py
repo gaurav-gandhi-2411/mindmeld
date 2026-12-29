@@ -164,6 +164,8 @@ def test_every_build_gets_its_own_worker_version(tmp_path: Path) -> None:
     assert make_web_sw._write_service_worker(build) != first
     sw = (build / "flutter_service_worker.js").read_text(encoding="utf-8")
     assert "__VERSION__" not in sw
+    assert "__FILES__" not in sw
+    assert '"/main.dart.wasm"' in sw
 
 
 def test_no_file_is_cached_for_long() -> None:

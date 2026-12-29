@@ -119,12 +119,17 @@ def _add_registration(build_dir: Path) -> None:
 def _write_service_worker(build_dir: Path) -> str:
     """Write the stamped service worker over Flutter's own; return its version."""
     template = (WEB_SW_DIR / "flutter_service_worker.js").read_text(encoding="utf-8")
-    if template.count("__VERSION__") != 1:
-        print("ERROR: the service worker template needs exactly one __VERSION__.", file=sys.stderr)
-        sys.exit(1)
+    for marker in ("__VERSION__", "__FILES__"):
+        if template.count(marker) != 1:
+            print(f"ERROR: the service worker template needs exactly one {marker}.", file=sys.stderr)
+            sys.exit(1)
     version = _build_version(build_dir)
+    files = sorted(
+        "/" + p.relative_to(build_dir).as_posix() for p in build_dir.rglob("*") if p.is_file()
+    )
     sw_path = build_dir / "flutter_service_worker.js"
-    sw_path.write_text(template.replace("__VERSION__", version), encoding="utf-8")
+    sw = template.replace("__VERSION__", version).replace("__FILES__", json.dumps(files))
+    sw_path.write_text(sw, encoding="utf-8")
     return version
 
 
