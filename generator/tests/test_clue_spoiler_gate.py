@@ -11,11 +11,15 @@ which in turn reuses payload._is_morphological_variant (same logic that
 caught 'oceans' for 'ocean' in the hint filter).
 """
 
+import re
+
 import pytest
 
 from build_packs import aliases_for_secret, clue_leak_reason
-from clues import load_clues
+from clues import clues_path, load_clues
+from config import EPOCH_STARTS
 from packs import load_pack_clues, load_pack_secrets, load_packs_meta
+from profanity import load_en_profanity, load_hi_profanity
 from schedule import load_schedule
 
 
@@ -46,6 +50,19 @@ def test_spoiler_gate_full_window(lang: str) -> None:
     assert not failures, f"Spoiler gate FAILED for {len(failures)} clue(s):\n" + "\n".join(
         failures
     )
+
+
+@pytest.mark.parametrize("lang", ["en", "hi-en"])
+def test_no_clue_holds_a_blocked_word_or_phrase(lang: str) -> None:
+    """The payloads validator also refuses phrases of several words, anywhere in the clue."""
+    blocked = load_en_profanity() | load_hi_profanity()
+    phrases = [b for b in blocked if " " in b]
+    assert phrases
+    for epoch in EPOCH_STARTS:
+        for clue in load_clues(lang, clues_path(lang, epoch)):
+            text = clue.lower()
+            assert not set(re.findall(r"[a-z']+", text)) & blocked, clue
+            assert not [p for p in phrases if p in text], clue
 
 
 def _pack_lang_cases() -> list[tuple[str, str]]:

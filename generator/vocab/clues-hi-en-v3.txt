@@ -71,7 +71,7 @@ Garmi mein raita aur salad, thanda aur paani se bhara
 Darzi aur naai dono ka kaam iske bina nahi chalta
 Dhoop mein tan ho jaati hai, budhape mein jhurriyan aati hain
 Garam roti par dadi do chammach zyada hi lagati hain
-Hal, fasal aur Sholay ka gaon, DDLJ mein sarson wala
+Hal, fasal, aur DDLJ mein sarson wala
 Birthday party ki sajawat, sui se dushmani
 Punjab ka sona, chakki mein piskar aata banta hai
 Hostel, attendance aur exam ki raat jaagne wala
@@ -84,7 +84,7 @@ Shah Rukh, Amitabh, Aamir, sab yahi hain
 Registan ka jahaaz, peeth par kubad
 Sharbat ya chaach isi mein milta hai, steel ka bhi hota hai
 Pahadon ka laal phal, khatta meetha, chutney bhi banti hai
-Gir ke jungle ka maalik, Durga maa ki sawari
+Gir ke jungle ka maalik, Durga ka vaahan
 Baansuri mein kai hote hain, naav mein ek bhi khatarnak
 Jethalal ke dost Taarak Mehta ka ulta wala mashhoor hai
 Barsaat mein tarr tarr karta hai, kuen wala bahut mashhoor
@@ -121,7 +121,7 @@ Salman aur Varun dono ne aisa double role kiya
 CID mein darwaza todne wale ka naam, dil mein honi chahiye
 Iske lote mein raat bhar rakha paani subah peete hain
 Ghodi par baithkar aata hai, saaliyan joote churati hain
-Ladki se nahi poochhte, kehte hain; bas ek number hai
+Har janamdin pe ek badh jaati hai
 Shaadi ke mandap aur puja ki maala, peela narangi phool
 Dada ji ke zamane mein pant ko yahi kehte the
 Restaurant mein bill ke saath mishri aur yeh aati hai
@@ -149,14 +149,13 @@ Lakshmi ji ki sawari, aur bewakoof ko bhi kehte hain
 Jai jawan, jai yeh
 Conductor, khidki wali seat aur aage badho bhai
 Jaala bunti hai, Peter Parker ko isi ne kaata tha
-Haldiram ka packet, shaam ki chai ke saath
 Office se ghar aakar sofa par girne ki wajah
 Panda ka khaana, aur chhat par chadhne ki seedhi bhi
 Tez hawa, bijli gul, aur samundar mein machhuaare wapas
 Shaadi mein lifaafa, birthday par chamkeela kaagaz
 Naya hota hai toh 31 December ko party hoti hai
 Machhli jal ki, school ki stage par sunani padti thi
-Sikh ki shaan, shaadi mein baaraati bhi baandhte hain
+Shaadi mein baaraati bhi sar par baandhte hain
 Iske aansoo jhoothe hote hain
 Kitaabon aur pankhe par jam jaati hai, jhaadu se udti hai
 Oonchi, kai manzil wali, lift kharab
@@ -180,3 +179,4 @@ Mughal badshah ka mor wala mashhoor tha, isi ke liye bhai lade
 Inhe bhagwan maante hain, inke liye achhe wale cup nikalte hain
 Kisi ko batana mat, bolkar sabko bata dete hain
 Maidan mein hari hari, gaay isi ko charti hai
+Thali mein dal aur sabzi isi mein aati hai

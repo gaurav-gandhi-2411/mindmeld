@@ -6,18 +6,19 @@
   "difficulty": 42,
   "gemma2 veto": 1,
   "repeats an idea": 27,
+  "a form of a recent answer": 1,
   "weak or touchy": 11,
   "removed before": 4,
-  "cap or not needed": 46
+  "cap or not needed": 45
  },
  "selected": 180,
  "loanwords": 14,
  "themes": {
   "people": 21,
-  "None": 111,
+  "None": 112,
   "animal": 22,
   "body": 9,
-  "food": 17
+  "food": 16
  },
  "theme_repeats_within_3_days": 0,
  "gemma_rated": 416,

@@ -25,6 +25,7 @@ N, LOAN_CAP, ANIMAL_CAP = 180, 24, 26
 REPEATS_AN_IDEA = """happiness fun law hill countryside rock buddy song night sleep path smell morning birth wealth
 smile monsoon sweets luck procession sun toothpaste pen magician poet earth lie""".split()
 REMOVED_BEFORE = "mosque border freedom bag".split()
+SAME_WORD = ["salty"]  # salt was the answer 308 days earlier
 WEAK_OR_TOUCHY = (
     "wool servant cotton yesterday heap cement surprise shine century alley race".split()
 )
@@ -71,6 +72,8 @@ for it in items:
         if it["en"] in REPEATS_AN_IDEA
         else "removed before"
         if it["en"] in REMOVED_BEFORE
+        else "a form of a recent answer"
+        if it["en"] in SAME_WORD
         else "weak or touchy"
         if it["en"] in WEAK_OR_TOUCHY
         else None

@@ -596,10 +596,6 @@
 "hi": "makdi"
 },
 {
-"en": "salty",
-"hi": "namkeen"
-},
-{
 "en": "tiredness",
 "hi": "thakan"
 },
@@ -718,5 +714,9 @@
 {
 "en": "grass",
 "hi": "ghaas"
+},
+{
+"en": "bowl",
+"hi": "katori"
 }
 ]

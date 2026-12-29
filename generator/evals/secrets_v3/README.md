@@ -17,10 +17,11 @@ Data: `reports/warmer-secrets-v3/data/`. The scripts here rebuild `difficulty.js
 | 3. Judge | A separate Claude session, blind, on the set-2 rubric. `gemma2:9b` as a second check | Claude accepted 375, gemma2 411 |
 | 4. Control | A judge must accept at least 90% of the 68 hand-made pairs | Claude 64 (94%), gemma2 68 (100%) |
 | 5. Difficulty | 10th and 1000th nearest word inside the range of the 68, measured the way the game ranks (Hinglish against the English meaning) | 42 candidates out |
-| 6. By hand (Claude) | Ideas used in the last year, words removed earlier as sensitive, weak words | 42 out |
+| 6. By hand (Claude) | Ideas used in the last year, words removed earlier as sensitive, weak words, another form of a recent answer | 43 out |
 | 7. Pick and order | Order by a hash (seed 42), at most 26 animals and 24 loanwords; no theme twice within three days | 180, of them 22 animals and 14 loanwords |
 
-`wool / oon` was dropped in step 6 because "o", "u" and "oooo" all count as loose spellings of "oon".
+`wool / oon` was dropped in step 6 because "o", "u" and "oooo" all count as loose spellings of "oon". `salty / namkeen` was dropped
+after review, because `salt / namak` is the answer 308 days earlier.
 
 ## Clues
 

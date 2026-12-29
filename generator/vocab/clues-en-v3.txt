@@ -5,7 +5,7 @@ Something used to move things from place to place
 A part of a large old building
 Something you leave behind as you grow up
 A creature that enjoys attention
-A person who makes things for the kitchen
+A person whose work gets muddy
 A material that costs a lot
 Something flat on the floor
 Something you can see but not hold
@@ -149,7 +149,6 @@ A bird that works at night
 A person who watches the weather closely
 A way to travel with strangers
 A small animal that likes corners
-A kind of taste
 What you feel at the end of a long day
 A plant that grows very fast
 A reason to close the windows
@@ -180,3 +179,4 @@ A seat that is not for everyone
 A person you clean the house for
 Something you should not repeat
 Something soft to sit on in a park
+A round thing found in every kitchen
