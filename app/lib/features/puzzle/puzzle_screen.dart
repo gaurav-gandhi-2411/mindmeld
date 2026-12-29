@@ -18,6 +18,8 @@ import 'package:mindmeld/features/packs/pack_selector_screen.dart';
 import 'package:mindmeld/features/packs/packs_entry_banner.dart';
 import 'package:mindmeld/iap/entitlements.dart';
 import 'package:mindmeld/iap/iap_stub_adapter.dart';
+import 'package:mindmeld/social/social_service.dart';
+import 'package:mindmeld/social/unposted_results.dart';
 import 'package:mindmeld/stubs/analytics_stub.dart';
 import 'package:mindmeld/stubs/rewarded_ad_stub.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -216,6 +218,19 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       await AppPersistence.instance.savePackState(_toPackState(state));
     } else {
       await AppPersistence.instance.saveDayState(state);
+    }
+    final par = _payload?.parGuesses;
+    if (state.isFinished && par != null && !_skipStatsWrites && !widget.isOnboarding) {
+      // Here, not on the win/loss screen: that one downloads the puzzle again first, which can fail.
+      final guessesUsed = state.guesses.length + state.hintsUsed;
+      await buildSocialService().keepResult(UnpostedResult(
+        date: widget.date,
+        outcome: state.won ? 'win' : 'loss',
+        guessesUsed: guessesUsed,
+        par: par,
+        scoreVsPar: guessesUsed - par,
+        lang: widget.lang,
+      ));
     }
   }
 

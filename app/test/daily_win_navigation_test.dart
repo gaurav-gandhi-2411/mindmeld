@@ -27,6 +27,7 @@ import 'package:mindmeld/features/branding/heat_rings_mark.dart';
 import 'package:mindmeld/features/puzzle/puzzle_screen.dart';
 import 'package:mindmeld/features/stats/stats_screen.dart';
 import 'package:mindmeld/main.dart';
+import 'package:mindmeld/social/unposted_results.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -43,20 +44,22 @@ import 'support/pump_until.dart';
 /// and pack_isolation_test.dart, so a guess of "ocean" always wins. When
 /// [pack]/[idx] are non-null the payload is pack-shaped (phase 6c); otherwise
 /// it's a plain daily payload.
-DailyPayload _buildOceanPayload({String? pack, int? idx}) {
+DailyPayload _buildOceanPayload({String? pack, int? idx, int? par, int maxGuesses = 10}) {
   const salt = '7ca5996a071e2723';
   final hash = PayloadCodec.hashWord('ocean', salt);
+  final sea = PayloadCodec.hashWord('sea', salt);
   final packFields = pack != null ? '"pack":"$pack","idx":$idx,' : '';
   final date =
       pack != null ? '$pack-${idx.toString().padLeft(3, '0')}' : '2099-01-01';
   final json = '''{
     "v":3,"lang":"en","date":"$date",
-    "model":"test","n":1,"salt":"$salt",
-    "words":{"$hash":[1,65535]},
+    "model":"test","n":10000,"salt":"$salt",
+    "words":{"$hash":[1,65535],"$sea":[2,60000]},
     "hints":[[2,"sea"]],
     "s":"TbCpaqQ=",
     $packFields
-    "maxGuesses":10
+    ${par == null ? '' : '"parGuesses":$par,'}
+    "maxGuesses":$maxGuesses
   }''';
   final bytes = Uint8List.fromList(GZipCodec().encode(utf8.encode(json)));
   return PayloadCodec.decode(bytes);
@@ -78,6 +81,20 @@ class _FixedClient extends PayloadClient {
       Future.value(
         PayloadResult(payload: _payload, source: PayloadSource.bundledAsset),
       );
+}
+
+/// Serves the puzzle once, then fails, as when the connection drops during the game.
+class _OnceClient extends PayloadClient {
+  _OnceClient(this._payload);
+  final DailyPayload _payload;
+  bool _served = false;
+
+  @override
+  Future<PayloadResult> fetch(String lang, String date) async {
+    if (_served) throw StateError('offline');
+    _served = true;
+    return PayloadResult(payload: _payload, source: PayloadSource.network);
+  }
 }
 
 /// Pumps until the pending chain of real async work (sqflite I/O, the
@@ -208,6 +225,35 @@ void main() {
           reason: 'returning to the Puzzle tab must show the win screen again');
     },
   );
+
+  for (final win in [true, false]) {
+    testWidgets(
+        'a ${win ? 'win' : 'loss'} is kept for Friends even if the connection drops before the result screen',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({'social_display_name': 'Alice'});
+      await tester.pumpWidget(WarmerApp(
+        overrides: AppOverrides(
+          fixedDate: '2099-01-01',
+          lang: 'en',
+          dbPath: dbPath,
+          skipOnboarding: true,
+          payloadClient: _OnceClient(_buildOceanPayload(par: 4, maxGuesses: win ? 10 : 1)),
+        ),
+      ));
+      await _settle(tester);
+      await tester.enterText(find.byType(TextField), win ? 'ocean' : 'sea');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      List<UnpostedResult> kept = [];
+      await pumpUntil(tester, () {
+        UnpostedResults.load().then((r) => kept = r);
+        return kept.isNotEmpty && find.textContaining('(LOADING…)').evaluate().isNotEmpty;
+      }, 'the result screen without a puzzle, and a saved result');
+      expect(kept.single.toJson(), {
+        'date': '2099-01-01', 'outcome': win ? 'win' : 'loss', 'guessesUsed': 1,
+        'par': 4, 'scoreVsPar': -3, 'lang': 'en',
+      });
+    });
+  }
 
   // ===========================================================================
   // (b) Back is not a dead end

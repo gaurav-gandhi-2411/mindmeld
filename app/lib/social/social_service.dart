@@ -492,7 +492,7 @@ class SocialService {
     required String lang,
   }) async {
     if (await cachedDisplayName() == null) return; // never used Friends — nothing to do.
-    await UnpostedResults.add(UnpostedResult(
+    await keepResult(UnpostedResult(
       date: date,
       outcome: outcome,
       guessesUsed: guessesUsed,
@@ -508,12 +508,41 @@ class SocialService {
     }
   }
 
+  /// Saves a finished result on the device, for a player who has used Friends. Uses no network.
+  Future<void> keepResult(UnpostedResult result) async {
+    if (await cachedDisplayName() != null) await UnpostedResults.add(result);
+  }
+
+  // Shared by every instance, because screens build their own [SocialService].
+  static bool _deleting = false;
+  static final Set<Future<void>> _posting = {};
+
   /// Posts every saved result to [groups]. A result stays saved until all of them have it.
   Future<void> _postUnposted(List<SocialGroup> groups) async {
+    final post = _postAll(groups);
+    _posting.add(post);
+    try {
+      await post;
+    } finally {
+      _posting.remove(post);
+    }
+  }
+
+  Future<void> _postAll(List<SocialGroup> groups) async {
     final uid = _client.currentUid;
     final displayName = await cachedDisplayName();
     if (uid == null || displayName == null) return;
-    for (final result in await UnpostedResults.load()) {
+    final waiting = await UnpostedResults.load();
+    if (groups.isEmpty) {
+      // Not in a group yet. Keep the latest, so that joining one later today still shows it; older
+      // ones were never meant for a group.
+      for (final old in waiting.take(waiting.length - 1)) {
+        await UnpostedResults.remove(old.date);
+      }
+      return;
+    }
+    for (final result in waiting) {
+      if (_deleting) return;
       final posted = await Future.wait([
         for (final group in groups) _post(result, group.id, uid, displayName),
       ]);
@@ -619,20 +648,25 @@ class SocialService {
       return const DeleteMyDataResult(DeleteMyDataStatus.offline);
     }
 
+    _deleting = true;
     try {
+      // A result still being posted would land after its group was cleaned.
+      await Future.wait([..._posting]);
       final groups = await _client.myGroups(uid).timeout(_kSocialOpTimeout);
       for (final group in groups) {
         await _client.deleteOwnResults(groupId: group.id, uid: uid).timeout(_kSocialOpTimeout);
         await _client.removeSelfFromGroup(groupId: group.id, uid: uid).timeout(_kSocialOpTimeout);
       }
       await _client.deleteOwnProfile(uid).timeout(_kSocialOpTimeout);
+      await prefs.remove(_kDisplayNamePrefsKey);
+      await UnpostedResults.clear();
     } catch (e) {
       debugPrint('SocialService: deleteMyData FAILED: $e');
       return const DeleteMyDataResult(DeleteMyDataStatus.offline);
+    } finally {
+      _deleting = false;
     }
 
-    await prefs.remove(_kDisplayNamePrefsKey);
-    await UnpostedResults.clear();
     await prefs.remove(_kReminderPrefsKey);
     await prefs.remove(_kReminderLangPrefsKey);
     return const DeleteMyDataResult(DeleteMyDataStatus.success);

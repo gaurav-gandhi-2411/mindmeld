@@ -7,6 +7,8 @@ import 'package:mindmeld/social/social_models.dart';
 import 'package:mindmeld/social/social_service.dart';
 import 'package:mindmeld/social/unposted_results.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+// ignore: depend_on_referenced_packages
+import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 
 /// The server: groups Alice belongs to, and `group/date/uid` -> outcome.
 class _Server {
@@ -24,6 +26,9 @@ class _Client implements SocialClient {
   final Set<String> broken = {};
   bool offline = false;
 
+  /// If set, a write waits for it.
+  Completer<void>? slowWrite;
+
   @override
   String? get currentUid => signedIn ? 'alice' : null;
 
@@ -32,6 +37,14 @@ class _Client implements SocialClient {
 
   @override
   Future<void> deleteOwnProfile(String uid) async {}
+
+  @override
+  Future<void> deleteOwnResults({required String groupId, required String uid}) async =>
+      server.results.removeWhere((key, _) => key.startsWith('$groupId/'));
+
+  @override
+  Future<void> removeSelfFromGroup({required String groupId, required String uid}) async =>
+      server.groups.remove(groupId);
 
   @override
   Future<List<SocialGroup>> myGroups(String uid) async {
@@ -54,6 +67,7 @@ class _Client implements SocialClient {
     required int scoreVsPar,
     required String lang,
   }) async {
+    await slowWrite?.future;
     if (offline || broken.contains(groupId)) throw StateError('unavailable');
     if (server.results.containsKey('$groupId/$date/$uid')) throw StateError('permission-denied');
     server.results['$groupId/$date/$uid'] = '$outcome in $guessesUsed ($lang)';
@@ -190,6 +204,50 @@ void main() {
     expect(await waiting(), ['2026-12-30']);
     expect((await service.deleteMyData()).status, DeleteMyDataStatus.success);
     expect(await waiting(), isEmpty);
+  });
+
+  test('Delete my data waits for a result being posted, so none is left behind', () async {
+    final offline = failures['offline']!(server);
+    await finish(offline, date: '2026-12-29');
+    await finish(offline);
+    final client = _Client(server)..slowWrite = Completer<void>();
+    final service = SocialService(client: client, firebaseInitializer: () async => true);
+    await service.myGroups(); // starts posting
+    await pumpEventQueue();
+    final deleted = service.deleteMyData();
+    await pumpEventQueue();
+    client.slowWrite!.complete();
+    expect((await deleted).status, DeleteMyDataStatus.success);
+    await pumpEventQueue();
+    expect(server.results, isEmpty);
+    expect(await waiting(), isEmpty);
+  });
+
+  test('a player with a name but no group yet keeps the latest result for the group they join', () async {
+    server.groups.clear();
+    final offline = failures['offline']!(server);
+    await finish(offline, date: '2026-12-28');
+    await finish(offline, date: '2026-12-29');
+    final service = SocialService(client: _Client(server), firebaseInitializer: () async => true);
+    await finish(service);
+    expect(await waiting(), ['2026-12-30']);
+
+    server.groups.add('g1');
+    await service.myGroups();
+    await pumpEventQueue();
+    expect(server.results.keys, {'g1/2026-12-30/alice'});
+    expect(await waiting(), isEmpty);
+  });
+
+  test('a result saved by another tab is not overwritten', () async {
+    final offline = failures['offline']!(server);
+    await finish(offline, date: '2026-12-28');
+    final store = SharedPreferencesStorePlatform.instance;
+    final saved = (await store.getAll())['flutter.social_unposted_results']! as String;
+    await store.setValue('String', 'flutter.social_unposted_results',
+        saved.replaceFirst('2026-12-28', '2026-12-29')); // the other tab
+    await finish(offline);
+    expect(await waiting(), ['2026-12-29', '2026-12-30']);
   });
 
   test('nothing is saved for a player who never used Friends', () async {
