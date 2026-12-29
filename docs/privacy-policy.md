@@ -18,7 +18,8 @@ page says what happens to your data, in plain words.
 
 ## What stays on your device
 
-Your guesses, streaks, stats, pack progress and settings are saved in your browser's storage. Warmer
+Your guesses, streaks, stats, pack progress and settings are saved in your browser's storage. If you
+use Friends, results that could not be sent yet wait there too (the latest 30). Warmer
 also keeps a short local log of game events there (up to 500 entries). Today that log stays on your
 device. Clearing the site's data in your browser deletes all of this.
 

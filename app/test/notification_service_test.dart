@@ -98,6 +98,14 @@ class _FakeSocialClient implements SocialClient {
   }) async {}
 
   @override
+  Future<bool> hasResult({
+    required String groupId,
+    required String date,
+    required String uid,
+  }) async =>
+      false;
+
+  @override
   Future<Map<String, LeaderboardEntry>> fetchResults({
     required String groupId,
     required String date,
