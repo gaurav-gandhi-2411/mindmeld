@@ -23,7 +23,7 @@ on:
       - firebase-tests/play_check.js
 
 concurrency:
-  group: daily-play-check-${{ github.event_name }}
+  group: daily-play-check-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -33,7 +33,7 @@ permissions:
 jobs:
   play:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     env:
       URL: ${{ inputs.url || 'https://playwarmer.vercel.app/' }}
       TITLE: ${{ inputs.url && '[test] Warmer cannot be played' || 'Warmer cannot be played' }}
@@ -41,15 +41,19 @@ jobs:
       REPO: ${{ github.repository }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
+      # Each step has its own limit, so the job's limit never cancels the alert below.
       - uses: actions/checkout@v7
+        timeout-minutes: 3
 
       # Only the browser driver: `npm ci` here would also install firebase-tools.
       - name: Install the browser driver
+        timeout-minutes: 3
         run: npm install --prefix "$RUNNER_TEMP/driver" --no-audit --no-fund puppeteer-core@25.13.0
 
       - name: Play one guess
         id: play
         continue-on-error: true
+        timeout-minutes: 7
         run: |
           set -o pipefail
           export NODE_PATH="$RUNNER_TEMP/driver/node_modules" CHROME_PATH="$(command -v google-chrome)"
@@ -57,7 +61,8 @@ jobs:
           node firebase-tests/play_check.js "$URL" 2>&1 | tee play.txt
 
       - name: Open, update or close the alert issue
-        if: github.event_name != 'pull_request'
+        # !cancelled(): also when checkout or the install failed, because then nothing was checked.
+        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
         env:
           OUTCOME: ${{ steps.play.outcome }}
         run: |
@@ -82,5 +87,5 @@ jobs:
           fi
 
       - name: Fail the run if the game was not playable
-        if: steps.play.outcome != 'success'
+        if: ${{ !cancelled() && steps.play.outcome != 'success' }}
         run: exit 1
