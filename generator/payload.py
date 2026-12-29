@@ -474,6 +474,7 @@ def build_pack_payload(
     pack_id: str,
     idx: int,
     clue: str = "",
+    answer_vec: NDArray[np.float32] | None = None,
 ) -> dict:
     """
     Build the full payload dict for one themed-pack puzzle.
@@ -486,7 +487,7 @@ def build_pack_payload(
 
     Parameters
     ----------
-    vocab, matrix, secret, lang, clue:
+    vocab, matrix, secret, lang, clue, answer_vec:
         Same meaning as build_payload.
     key:
         Opaque puzzle key, e.g. "{packId}-{NNN}".
@@ -501,7 +502,7 @@ def build_pack_payload(
         Payload ready for json.dumps + gzip.
     """
     salt = derive_salt_for_key(key, lang)
-    result = _build_payload_core(vocab, matrix, secret, lang, salt, key, clue)
+    result = _build_payload_core(vocab, matrix, secret, lang, salt, key, clue, answer_vec)
     result["pack"] = pack_id
     result["idx"] = idx
     return result

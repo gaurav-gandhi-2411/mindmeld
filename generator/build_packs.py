@@ -46,7 +46,7 @@ import numpy as np  # noqa: E402
 from numpy.typing import NDArray  # noqa: E402
 
 from config import EN_MAX_GZIP_BYTES, HIEN_MAX_GZIP_BYTES  # noqa: E402
-from embeddings import embed_vocab  # noqa: E402
+from embeddings import answer_vectors, embed_vocab  # noqa: E402
 from normalize import load_alias_map  # noqa: E402
 from packs import (  # noqa: E402
     PACKS_MANIFEST_PATH,
@@ -194,6 +194,7 @@ def build_one_pack(
         secrets, clues = content[lang]
         matrix = matrix_by_lang[lang]
         vocab = vocab_by_lang[lang]
+        meanings = answer_vectors(lang, packs=True)
 
         for i, (secret, clue) in enumerate(zip(secrets, clues, strict=True)):
             idx = i + 1
@@ -207,7 +208,17 @@ def build_one_pack(
                     f"Clue: {clue!r}"
                 )
 
-            payload = build_pack_payload(vocab, matrix, secret, lang, key, pack.id, idx, clue=clue)
+            payload = build_pack_payload(
+                vocab,
+                matrix,
+                secret,
+                lang,
+                key,
+                pack.id,
+                idx,
+                clue=clue,
+                answer_vec=meanings.get(secret),
+            )
             out_path = write_pack_payload(payload, out_dir, pack.id, lang, idx)
             file_bytes = out_path.stat().st_size
 

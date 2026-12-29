@@ -178,9 +178,9 @@ def load_answer_forms(lang: str) -> dict[str, list[str]]:
     return {answer: forms.split() for answer, forms in rows}
 
 
-def load_answer_meanings(lang: str) -> dict[str, str]:
-    """{answer: its English meaning} from vocab/answer-meanings-{lang}.tsv; empty without a file."""
-    path = VOCAB_DIR / f"answer-meanings-{lang}.tsv"
+def load_answer_meanings(lang: str, packs: bool = False) -> dict[str, str]:
+    """{answer: its English meaning} for daily or pack answers; empty without a file."""
+    path = VOCAB_DIR / f"answer-meanings-{'packs-' if packs else ''}{lang}.tsv"
     if not path.exists():
         return {}
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -196,6 +196,12 @@ def load_lookalikes() -> list[str]:
     """
     lines = (VOCAB_DIR / "hi-en-lookalikes.txt").read_text(encoding="utf-8").splitlines()
     return [line.strip() for line in lines if line.strip() and not line.startswith("#")]
+
+
+def load_both_languages() -> frozenset[str]:
+    """Return the English spellings that Hinglish players use for a Hindi word or a loanword."""
+    lines = (VOCAB_DIR / "hi-en-both-languages.txt").read_text(encoding="utf-8").splitlines()
+    return frozenset(word for line in lines if not line.startswith("#") for word in line.split())
 
 
 def load_alias_spellings() -> list[str]:

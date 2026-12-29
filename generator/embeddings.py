@@ -126,14 +126,14 @@ def embed_vocab(
     return matrix
 
 
-def answer_vectors(lang: str) -> dict[str, NDArray[np.float32]]:
+def answer_vectors(lang: str, packs: bool = False) -> dict[str, NDArray[np.float32]]:
     """
     {answer: vector of its English meaning}, for answers whose meaning is listed.
 
     The model reads romanized Hindi partly by spelling ("chawal" lands next to "chashma" and
     "chadar"), so Hinglish days are ranked against the answer's English meaning instead.
     """
-    meanings = load_answer_meanings(lang)
+    meanings = load_answer_meanings(lang, packs)
     if not meanings:
         return {}
     vectors = embed_vocab(list(meanings.values()), lang, show_progress=False)
