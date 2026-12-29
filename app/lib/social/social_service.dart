@@ -27,6 +27,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:mindmeld/analytics/app_check_init.dart';
 import 'package:mindmeld/analytics/firebase_web_options.dart';
+import 'package:mindmeld/social/firebase_loader.dart';
 import 'package:mindmeld/social/moderation_blocklist.dart' show isBlockedName;
 import 'package:mindmeld/social/name_sanitizer.dart';
 import 'package:mindmeld/social/social_client.dart';
@@ -167,18 +168,21 @@ class DeleteMyDataResult {
 class SocialService {
   SocialService({SocialClient? client, Future<bool> Function()? firebaseInitializer})
       : _client = client ?? defaultSocialClient,
-        _firebaseInitializer = firebaseInitializer ?? _defaultFirebaseInitializer;
+        _firebase = firebaseInitializer == null ? _sharedFirebase : _loader(firebaseInitializer);
 
   final SocialClient _client;
 
-  /// Provisions the Firebase app; overridable so tests can bypass the real
-  /// firebase_core platform channel entirely while still exercising a fake
-  /// [SocialClient] for the actual Firestore/Auth calls.
-  final Future<bool> Function() _firebaseInitializer;
+  /// Shared by every instance, because screens build their own [SocialService]. Tests pass a
+  /// `firebaseInitializer` to avoid the real firebase_core platform channel.
+  final FirebaseLoader _firebase;
 
-  /// Cached result of the first successful [_firebaseInitializer] call —
-  /// avoids re-deriving readiness from a global registry on every check.
-  bool _firebaseReady = false;
+  static final FirebaseLoader _sharedFirebase = _loader(_defaultFirebaseInitializer);
+
+  static FirebaseLoader _loader(Future<bool> Function() start) => FirebaseLoader(
+        start: start,
+        alreadyStarted: () => Firebase.apps.isNotEmpty,
+        timeout: _kSocialOpTimeout,
+      );
 
   // ---------------------------------------------------------------------------
   // Firebase lazy-init + sign-in
@@ -188,24 +192,12 @@ class SocialService {
   /// anonymous identity — checkable with zero network calls. Use this to
   /// decide whether to show the "gentle connect" state vs. live social UI.
   ///
-  /// Re-derives [_firebaseReady] from the real, process-global [Firebase.apps]
-  /// registry when this instance hasn't seen it true yet — NOT just returning
-  /// the cached flag as-is. Found live 2026-07-07: every call site that fires
-  /// a result write or checks identity ad hoc (e.g. `buildSocialService()` in
-  /// main.dart's win/loss handlers, or the "Challenge your group" CTA pushing
-  /// a brand-new [SocialHomeScreen]) constructs a FRESH [SocialService], whose
-  /// own [_firebaseReady] always starts false — even when Firebase was already
-  /// initialised and the player already signed in via a DIFFERENT instance
-  /// earlier in the same session. That silently no-opped every single
-  /// [writeResultToAllGroups] call (zero result docs ever written) and showed
-  /// a false "Connect to play with friends" empty state for players who
-  /// already had groups. [Firebase.apps] is safe to call with zero network
-  /// cost regardless of which app instance touched it (see
-  /// [_defaultFirebaseInitializer]), so this stays a local-only check.
-  bool get hasLocalIdentity {
-    if (!_firebaseReady) _firebaseReady = Firebase.apps.isNotEmpty;
-    return _firebaseReady && _client.currentUid != null;
-  }
+  /// Found live 2026-07-07: many call sites build a FRESH [SocialService] (the win/loss handlers in
+  /// main.dart, the "Challenge your group" button). When readiness was kept per instance, those
+  /// never wrote a result and showed a false "Connect to play with friends". So it comes from the
+  /// shared [FirebaseLoader]. It is false while Firebase is still loading: use [resumeIdentity] to
+  /// wait for that.
+  bool get hasLocalIdentity => _firebase.isReady && _client.currentUid != null;
 
   /// True if Firebase has ALREADY been initialised by some other explicit
   /// action — zero network calls, and critically, never triggers
@@ -219,10 +211,7 @@ class SocialService {
   /// with [ensureFirebaseReady], which DOES trigger initialisation — correct
   /// for [ensureSignedIn] and [NotificationService.optIn], both only ever
   /// called after an explicit user action.
-  bool get isFirebaseReadyLocally {
-    if (!_firebaseReady) _firebaseReady = Firebase.apps.isNotEmpty;
-    return _firebaseReady;
-  }
+  bool get isFirebaseReadyLocally => _firebase.isReady;
 
   /// Starts Firebase for a player who has used Friends before, and says whether they are signed in.
   ///
@@ -276,8 +265,7 @@ class SocialService {
     if (!webConfigReady) return false;
     try {
       debugPrint('SocialService: [1/4] Firebase.initializeApp() starting…');
-      await Firebase.initializeApp(options: kIsWeb ? firebaseWebOptions : null)
-          .timeout(_kSocialOpTimeout);
+      await Firebase.initializeApp(options: kIsWeb ? firebaseWebOptions : null);
       debugPrint('SocialService: [1/4] Firebase.initializeApp() done.');
       _applyFirestoreWebSettings();
       await ensureAppCheckActivated();
@@ -298,18 +286,10 @@ class SocialService {
   /// any explicit social/notification action) silently provision an identity
   /// for every visitor, violating the "Firebase touched only on explicit
   /// action" invariant far more than the bug this fixes. Returns false on any
-  /// failure (offline, misconfigured, timed out) — never throws. Idempotent
-  /// and safe to call from multiple independent [SocialService]/
-  /// [NotificationService] instances (see [hasLocalIdentity]'s doc comment
-  /// for why re-deriving from [Firebase.apps] rather than trusting a
-  /// per-instance cache matters).
-  Future<bool> ensureFirebaseReady() async {
-    if (!_firebaseReady) _firebaseReady = Firebase.apps.isNotEmpty;
-    if (!_firebaseReady) {
-      _firebaseReady = await _firebaseInitializer();
-    }
-    return _firebaseReady;
-  }
+  /// failure (offline, misconfigured, timed out) — never throws. Safe to call
+  /// from several [SocialService]/[NotificationService] instances at once: they
+  /// share one [FirebaseLoader].
+  Future<bool> ensureFirebaseReady() => _firebase.load();
 
   /// Silently provision (or resume) an anonymous identity. Returns null on
   /// any failure (offline, misconfigured, timed out) — never throws.

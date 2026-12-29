@@ -322,6 +322,39 @@ void main() {
       expect(find.text('Office Crew'), findsOneWidget);
     });
 
+    testWidgets('a puzzle finished while Friends is still loading is posted', (tester) async {
+      final client = _FakeSocialClient(uidToAssign: 'alice');
+      final group = (await SocialService(client: client, firebaseInitializer: () async => true)
+              .createGroup(groupName: 'Office Crew', displayName: 'Alice'))
+          .group!;
+      final loading = Completer<bool>();
+      var loads = 0;
+      final afterReload = SocialService(
+        client: client,
+        firebaseInitializer: () {
+          loads++;
+          return loading.future;
+        },
+      );
+      await tester.pumpWidget(screen(afterReload, active: true));
+      await tester.pump();
+      final posted = afterReload.writeResultToAllGroups(
+        date: '2026-07-10',
+        outcome: 'win',
+        guessesUsed: 3,
+        par: 4,
+        scoreVsPar: -1,
+        lang: 'en',
+      );
+      await tester.pump();
+      loading.complete(true);
+      await tester.pumpAndSettle();
+      await posted;
+      expect(loads, 1);
+      expect(client.results[group.id]?['2026-07-10']?['alice']?['outcome'], 'win');
+      expect(find.text('Office Crew'), findsOneWidget);
+    });
+
     testWidgets('a returning member who is offline gets the normal empty screen', (tester) async {
       final client = _FakeSocialClient(uidToAssign: 'alice');
       await SocialService(client: client, firebaseInitializer: () async => true)
