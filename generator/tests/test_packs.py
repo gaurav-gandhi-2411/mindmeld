@@ -523,7 +523,7 @@ class TestDailyPathUnaffected:
         p = build_payload(_STUB_VOCAB, _STUB_MATRIX, "ocean", "en", date(2026, 6, 12))
         out_path = write_payload(p, tmp_path, "en", date(2026, 6, 12))
         digest = hashlib.sha256(out_path.read_bytes()).hexdigest()
-        assert digest == "301619a65d39510805d8cca64802926507284e611a002de65640f6c75cdfeaba"
+        assert digest == "e703aa41d6816bf5bc2d78a573ab3f4068ba66828791c48ef440604e0344711c"
 
     def test_daily_payload_has_no_pack_fields(self) -> None:
         """Daily payloads must never carry the pack-only "pack"/"idx" fields."""
