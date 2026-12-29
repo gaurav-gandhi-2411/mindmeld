@@ -44,7 +44,7 @@ def dirs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Path, P
 def test_new_days_are_added_and_listed(dirs: tuple[Path, Path, Path]) -> None:
     repo, a, b = dirs
     old = (repo / "en" / f"{_PUBLISHED}.json.gz").read_bytes()
-    assert add_set.problems(repo, a, b) == []
+    assert add_set.problems(repo, a, b, 2) == []
     assert add_set.add(repo, a) == 4
     assert (repo / "en" / f"{_PUBLISHED}.json.gz").read_bytes() == old
     for lang, section in json.loads((repo / "manifest.json").read_text())["langs"].items():
@@ -56,24 +56,25 @@ def test_new_days_are_added_and_listed(dirs: tuple[Path, Path, Path]) -> None:
 def test_a_published_day_is_never_replaced(dirs: tuple[Path, Path, Path]) -> None:
     repo, a, b = dirs
     shutil.copytree(a, repo, dirs_exist_ok=True)
-    assert any("already published" in p for p in add_set.problems(repo, a, b))
+    assert any("already published" in p for p in add_set.problems(repo, a, b, 2))
 
 
 def test_builds_that_differ_are_refused(dirs: tuple[Path, Path, Path]) -> None:
     repo, a, b = dirs
     _write(b, "en", _NEW[0], clue="wet")
-    assert add_set.problems(repo, a, b) == [f"en/{_NEW[0]}.json.gz: the two builds differ"]
+    assert add_set.problems(repo, a, b, 2) == [f"en/{_NEW[0]}.json.gz: the two builds differ"]
 
 
 def test_a_gap_or_a_missing_language_is_refused(dirs: tuple[Path, Path, Path]) -> None:
     repo, a, b = dirs
     for root in (a, b):
         (root / "en" / f"{_NEW[0]}.json.gz").unlink()
-    found = add_set.problems(repo, a, b)
+    found = add_set.problems(repo, a, b, 2)
     assert "en: days must follow 2027-06-15 without a gap" in found
+    assert "en: 1 days, expected 2" in found
     assert "the languages do not cover the same days" in found
     shutil.rmtree(a / "hi-en")
-    assert "hi-en: the two builds do not hold the same days" in add_set.problems(repo, a, b)
+    assert "hi-en: the two builds do not hold the same days" in add_set.problems(repo, a, b, 2)
 
 
 def test_a_wrong_answer_or_blocked_hint_is_refused(
@@ -82,6 +83,47 @@ def test_a_wrong_answer_or_blocked_hint_is_refused(
     repo, a, b = dirs
     monkeypatch.setattr(add_set, "secret_for_date", lambda day, lang: "river")
     monkeypatch.setattr(add_set, "blocked_words", lambda lang: frozenset({"sea"}))
-    found = add_set.problems(repo, a, b)
+    found = add_set.problems(repo, a, b, 2)
     assert any("not the scheduled answer" in p for p in found)
     assert any("sea at rank" in p for p in found)
+
+
+def test_builds_with_different_days_or_a_misnamed_file_are_refused(
+    dirs: tuple[Path, Path, Path],
+) -> None:
+    repo, a, b = dirs
+    for root in (a, b):
+        first, second = (root / "en" / f"{d}.json.gz" for d in _NEW)
+        first.write_bytes(second.read_bytes())
+    assert f"en/{_NEW[0]}.json.gz: holds another day or language" in add_set.problems(repo, a, b, 2)
+    (b / "hi-en" / f"{_NEW[1]}.json.gz").unlink()
+    assert "hi-en: the two builds do not hold the same days" in add_set.problems(repo, a, b, 2)
+
+
+@pytest.mark.parametrize(
+    ("clue", "problem"),
+    [(" ", "empty clue"), ("Durga maa ki sawari", "blocked word or phrase in the clue")],
+)
+def test_an_empty_or_blocked_clue_is_refused(
+    dirs: tuple[Path, Path, Path], clue: str, problem: str
+) -> None:
+    repo, a, b = dirs
+    for root in (a, b):
+        _write(root, "hi-en", _NEW[0], clue=clue)
+    assert add_set.problems(repo, a, b, 2) == [f"hi-en/{_NEW[0]}.json.gz: {problem}"]
+
+
+def test_a_guess_only_hint_stops_the_command_and_nothing_is_written(
+    dirs: tuple[Path, Path, Path], monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+) -> None:
+    repo, a, b = dirs
+    before = {p: p.read_bytes() for p in repo.rglob("*") if p.is_file()}
+    monkeypatch.setattr("sys.argv", ["add_set.py", str(repo), str(a), str(b), "2"])
+    real = add_set.load_hint_blocklist
+    monkeypatch.setattr(add_set, "load_hint_blocklist", lambda: frozenset(_WORDS))
+    assert add_set.main() == 1
+    assert "guess-only hint" in capsys.readouterr().out
+    assert {p: p.read_bytes() for p in repo.rglob("*") if p.is_file()} == before
+    monkeypatch.setattr(add_set, "load_hint_blocklist", real)
+    assert add_set.main() == 0
+    assert "added 4 files" in capsys.readouterr().out
