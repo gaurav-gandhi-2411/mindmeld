@@ -28,6 +28,7 @@ class _Client implements SocialClient {
 
   /// If set, a write waits for it.
   Completer<void>? slowWrite;
+  int writes = 0;
 
   @override
   String? get currentUid => signedIn ? 'alice' : null;
@@ -67,6 +68,7 @@ class _Client implements SocialClient {
     required int scoreVsPar,
     required String lang,
   }) async {
+    writes++;
     await slowWrite?.future;
     if (offline || broken.contains(groupId)) throw StateError('unavailable');
     if (server.results.containsKey('$groupId/$date/$uid')) throw StateError('permission-denied');
@@ -212,14 +214,23 @@ void main() {
     await finish(offline);
     final client = _Client(server)..slowWrite = Completer<void>();
     final service = SocialService(client: client, firebaseInitializer: () async => true);
+    await service.resumeIdentity();
     await service.myGroups(); // starts posting
     await pumpEventQueue();
+    expect(client.writes, 1);
     final deleted = service.deleteMyData();
     await pumpEventQueue();
     client.slowWrite!.complete();
     expect((await deleted).status, DeleteMyDataStatus.success);
     await pumpEventQueue();
+    expect(client.writes, 1, reason: 'the second result must not be sent once deletion has started');
     expect(server.results, isEmpty);
+    expect(await waiting(), isEmpty);
+  });
+
+  test('opening Friends with no group and nothing waiting is not an error', () async {
+    server.groups.clear();
+    await openFriendsLater(); // an uncaught error would fail this test
     expect(await waiting(), isEmpty);
   });
 

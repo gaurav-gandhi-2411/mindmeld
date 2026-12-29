@@ -77,6 +77,9 @@ class _FixedClient extends PayloadClient {
       );
 
   @override
+  Future<PayloadResult> fetchOnboarding(String lang) => fetch(lang, '');
+
+  @override
   Future<PayloadResult> fetchPack(String packId, int idx, String lang) =>
       Future.value(
         PayloadResult(payload: _payload, source: PayloadSource.bundledAsset),
@@ -252,6 +255,35 @@ void main() {
         'date': '2099-01-01', 'outcome': win ? 'win' : 'loss', 'guessesUsed': 1,
         'par': 4, 'scoreVsPar': -3, 'lang': 'en',
       });
+    });
+  }
+
+  // Only the daily puzzle is for Friends.
+  for (final mode in ['daily', 'practice', 'pack', 'first visit']) {
+    testWidgets('winning the $mode puzzle saves ${mode == 'daily' ? 'a' : 'no'} result for Friends',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({'social_display_name': 'Alice'});
+      var won = false;
+      await tester.pumpWidget(MaterialApp(
+        home: PuzzleScreen(
+          lang: 'en',
+          date: '2099-01-01',
+          payloadClient: _FixedClient(_buildOceanPayload(par: 4)),
+          onWin: () => won = true,
+          onLoss: () {},
+          isPractice: mode == 'practice',
+          packId: mode == 'pack' ? 'bollywood' : null,
+          packIdx: mode == 'pack' ? 1 : null,
+          isOnboarding: mode == 'first visit',
+          onSkip: () {},
+        ),
+      ));
+      await _settle(tester);
+      await tester.enterText(find.byType(TextField), 'ocean');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await pumpUntil(tester, () => won, 'the win');
+      final saved = await tester.runAsync(UnpostedResults.load);
+      expect(saved, hasLength(mode == 'daily' ? 1 : 0));
     });
   }
 

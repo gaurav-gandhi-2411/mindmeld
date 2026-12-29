@@ -533,6 +533,7 @@ class SocialService {
     final displayName = await cachedDisplayName();
     if (uid == null || displayName == null) return;
     final waiting = await UnpostedResults.load();
+    if (waiting.isEmpty) return;
     if (groups.isEmpty) {
       // Not in a group yet. Keep the latest, so that joining one later today still shows it; older
       // ones were never meant for a group.
