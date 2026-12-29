@@ -1,0 +1,86 @@
+name: Daily play check
+
+# Once a day, open the live site in a real browser and play one guess. A failure opens an issue
+# assigned to the owner; the next success closes it. uptime-check.yml covers the served files
+# every 15 minutes; this covers a page that loads but cannot be played.
+#
+# To test the alert, dispatch with `url` set to a page that is not the game. That uses its own
+# issue title, so it never touches a real alert.
+
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Check this address instead of the live site (tests the alert)"
+        type: string
+        default: ""
+  # A PR that changes the check runs it, but never opens or closes an issue.
+  pull_request:
+    paths:
+      - .github/workflows/daily-play-check.yml
+      - firebase-tests/play_check.js
+
+concurrency:
+  group: daily-play-check-${{ github.event_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      URL: ${{ inputs.url || 'https://playwarmer.vercel.app/' }}
+      TITLE: ${{ inputs.url && '[test] Warmer cannot be played' || 'Warmer cannot be played' }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Only the browser driver: `npm ci` here would also install firebase-tools.
+      - name: Install the browser driver
+        run: npm install --prefix "$RUNNER_TEMP/driver" --no-audit --no-fund puppeteer-core@25.13.0
+
+      - name: Play one guess
+        id: play
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          export NODE_PATH="$RUNNER_TEMP/driver/node_modules" CHROME_PATH="$(command -v google-chrome)"
+          "$CHROME_PATH" --version
+          node firebase-tests/play_check.js "$URL" 2>&1 | tee play.txt
+
+      - name: Open, update or close the alert issue
+        if: github.event_name != 'pull_request'
+        env:
+          OUTCOME: ${{ steps.play.outcome }}
+        run: |
+          set -euo pipefail
+          open=$(gh issue list --repo "$REPO" --label play-alert --state open --json number,title \
+            --jq '[.[] | select(.title == env.TITLE)][0].number // empty')
+          if [ "$OUTCOME" = "success" ]; then
+            if [ -n "$open" ]; then
+              gh issue close "$open" --repo "$REPO" --comment "Playable again: $RUN_URL"
+            fi
+            exit 0
+          fi
+          body=$(printf '%s\n' "The daily browser check could not play a guess on $URL." "" '```' \
+            "$(cat play.txt 2>/dev/null || echo 'The check itself did not run.')" '```' "" "Run: $RUN_URL")
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --repo "$REPO" --body "$body"
+          else
+            gh label create play-alert --repo "$REPO" --color B60205 \
+              --description "Automated: the live game cannot be played" --force
+            gh issue create --repo "$REPO" --title "$TITLE" --label play-alert \
+              --assignee "$GITHUB_REPOSITORY_OWNER" --body "$body"
+          fi
+
+      - name: Fail the run if the game was not playable
+        if: steps.play.outcome != 'success'
+        run: exit 1
