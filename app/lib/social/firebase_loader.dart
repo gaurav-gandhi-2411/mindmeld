@@ -22,22 +22,22 @@ class FirebaseLoader {
 
   bool get isReady => _done || (_running == null && _alreadyStarted());
 
-  /// Returns false on failure or after the timeout; never throws. A start that is merely slow keeps
-  /// going, and the next call waits for it. A failed one is tried again.
+  /// Returns false on failure or after the timeout; never throws. The next call then tries again.
   Future<bool> load() async {
     if (_done) return true;
-    return (_running ??= _run()).timeout(_timeout, onTimeout: () => false);
+    final running = _running ??= _run().timeout(_timeout, onTimeout: () => false);
+    final ok = await running;
+    // Also after a timeout: when a script fails to download, the web plugin never finishes.
+    if (identical(_running, running)) _running = null;
+    return ok || _done;
   }
 
   Future<bool> _run() async {
-    // Let load() store this future before _start can finish.
-    await Future<void>.value();
     try {
-      return _done = await _start();
+      if (await _start()) _done = true; // counts even if it comes after the timeout
+      return _done;
     } catch (_) {
       return false;
-    } finally {
-      _running = null;
     }
   }
 }

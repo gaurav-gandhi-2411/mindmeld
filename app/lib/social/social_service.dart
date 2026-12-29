@@ -22,7 +22,7 @@ library;
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
+import 'package:flutter/foundation.dart' show debugPrint, kIsWeb, visibleForTesting;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:mindmeld/analytics/app_check_init.dart';
@@ -175,6 +175,9 @@ class SocialService {
   /// Shared by every instance, because screens build their own [SocialService]. Tests pass a
   /// `firebaseInitializer` to avoid the real firebase_core platform channel.
   final FirebaseLoader _firebase;
+
+  @visibleForTesting
+  FirebaseLoader get firebaseLoader => _firebase;
 
   static final FirebaseLoader _sharedFirebase = _loader(_defaultFirebaseInitializer);
 

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mindmeld/social/firebase_loader.dart';
+import 'package:mindmeld/social/social_service.dart';
 
 void main() {
   const timeout = Duration(milliseconds: 50);
@@ -46,7 +47,20 @@ void main() {
     expect(await loader.load(), isTrue);
   });
 
-  test('a slow load times out for the caller but is not started twice', () async {
+  test('a load that never finishes times out, and the next call tries again', () async {
+    var starts = 0;
+    final loader = FirebaseLoader(
+      start: () => ++starts == 1 ? Completer<bool>().future : Future.value(true),
+      alreadyStarted: () => false,
+      timeout: timeout,
+    );
+    expect(await Future.wait([loader.load(), loader.load()]), [false, false]);
+    expect(starts, 1);
+    expect(await loader.load(), isTrue);
+    expect(starts, 2);
+  });
+
+  test('a load that finishes after the timeout still counts', () async {
     var starts = 0;
     final slow = Completer<bool>();
     final loader = FirebaseLoader(
@@ -54,15 +68,19 @@ void main() {
         starts++;
         return slow.future;
       },
-      alreadyStarted: () => true,
+      alreadyStarted: () => false,
       timeout: timeout,
     );
     expect(await loader.load(), isFalse);
-    expect(loader.isReady, isFalse);
-    final again = loader.load();
     slow.complete(true);
-    expect(await again, isTrue);
+    await pumpEventQueue();
+    expect(loader.isReady, isTrue);
+    expect(await loader.load(), isTrue);
     expect(starts, 1);
+  });
+
+  test('every SocialService shares one loader', () {
+    expect(SocialService().firebaseLoader, same(SocialService().firebaseLoader));
   });
 
   test('ready without loading when other code has started Firebase', () {
