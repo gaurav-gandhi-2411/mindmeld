@@ -166,6 +166,7 @@ async function main() {
     if (!codeSnap.exists()) throw new Error('bob could not resolve the code');
     const joinedGroupId = codeSnap.data().groupId;
 
+    await setDoc(doc(bob.db, 'groups', joinedGroupId, 'joins', bobUid), { code });
     const groupSnapBefore = await getDoc(doc(bob.db, 'groups', joinedGroupId));
     const membersBefore = groupSnapBefore.data().memberUids;
 

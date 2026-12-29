@@ -102,14 +102,12 @@ attribute an action to its actor?
   target uid (`firestore.rules:90`); `list` is denied entirely (`firestore.rules:91`), so
   the user collection can never be enumerated/browsed. A uid is only ever learned via a
   group's `memberUids` — never independently discoverable.
-- `groups/{groupId}`: `get` is open to any signed-in user holding the groupId (not
-  membership-gated) — the rules file itself flags this explicitly as a documented,
-  accepted consequence: "the member roster (uids) and, transitively... their display
-  names are visible to anyone with a join link/code, whether or not they ever join"
-  (`firestore.rules:142-150`). `list` (queries) IS membership-gated, so groups cannot be
-  enumerated at large (`firestore.rules:152`, tested at `rules.test.js:238-243`).
-  Accepted because groupId is only ever learned via an unguessable code lookup or
-  existing membership, and the doc holds no puzzle/spoiler content.
+- `groups/{groupId}`: `get` is limited to members and to people who hold the group's invite
+  code, so the join screen can show the group's name first. Joining needs the code too. The
+  app proves the code by writing `groups/{groupId}/joins/{uid}`, which nobody can read, and
+  deletes it straight after. `list` (queries) is members-only. Tested in
+  `firebase-tests/rules.test.js` ("join flow"). Accepted: anyone with the code can see who is
+  in the group. (Updated 2026-12-27.)
 - `codes/{code}`: `get` (single-doc resolve) is open to any signed-in user
   (`firestore.rules:125`), but `list` is denied (`firestore.rules:126`) — codes can't be
   enumerated/brute-forced via a query, only resolved one at a time if you already have the

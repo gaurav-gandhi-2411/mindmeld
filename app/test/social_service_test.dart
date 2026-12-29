@@ -103,7 +103,27 @@ class _FakeSocialClient implements SocialClient {
   }
 
   @override
-  Future<void> joinGroup({required String groupId, required String uid}) async {
+  Future<SocialGroup?> previewGroup({
+    required String groupId,
+    required String uid,
+    required String code,
+  }) async {
+    _checkCode(groupId, code);
+    return getGroup(groupId);
+  }
+
+  // Like firestore.rules: the code must belong to this group.
+  void _checkCode(String groupId, String code) {
+    if (groups[groupId]?['code'] != code) throw StateError('permission-denied');
+  }
+
+  @override
+  Future<void> joinGroup({
+    required String groupId,
+    required String uid,
+    required String code,
+  }) async {
+    _checkCode(groupId, code);
     final g = groups[groupId];
     if (g == null) throw StateError('joinGroup: no such group');
     final members = g['memberUids'] as List<String>;

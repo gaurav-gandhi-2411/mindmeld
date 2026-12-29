@@ -75,8 +75,19 @@ abstract class SocialClient {
   /// All groups the caller belongs to.
   Future<List<SocialGroup>> myGroups(String uid);
 
-  /// Add uid to a group's memberUids. No-op if already a member.
-  Future<void> joinGroup({required String groupId, required String uid});
+  /// Fetch a group the caller has not joined, using its invite [code].
+  Future<SocialGroup?> previewGroup({
+    required String groupId,
+    required String uid,
+    required String code,
+  });
+
+  /// Add uid to a group's memberUids, using its invite [code]. No-op if already a member.
+  Future<void> joinGroup({
+    required String groupId,
+    required String uid,
+    required String code,
+  });
 
   /// Write today's result to one group. Create-only: callers must treat a
   /// permission-denied re-write (result already recorded) as a benign no-op.
@@ -246,18 +257,53 @@ class _LiveSocialClient implements SocialClient {
   }
 
   @override
-  Future<void> joinGroup({required String groupId, required String uid}) async {
+  Future<SocialGroup?> previewGroup({
+    required String groupId,
+    required String uid,
+    required String code,
+  }) async {
+    final proof = _inviteProof(groupId, uid);
+    await proof.set({'code': code});
+    try {
+      return await getGroup(groupId);
+    } finally {
+      // Best effort: a leftover proof is harmless and must not fail the preview.
+      try {
+        await proof.delete();
+      } catch (e) {
+        debugPrint('SocialClient: could not remove the invite proof: $e');
+      }
+    }
+  }
+
+  @override
+  Future<void> joinGroup({
+    required String groupId,
+    required String uid,
+    required String code,
+  }) async {
     final groupRef = _db.collection('groups').doc(groupId);
+    final proof = _inviteProof(groupId, uid);
+    // firestore.rules only accepts this write when [code] belongs to the group, and only lets
+    // someone who made it read or join the group.
+    await proof.set({'code': code});
     final snap = await groupRef.get();
     if (!snap.exists) {
       throw StateError('joinGroup: group $groupId does not exist');
     }
     final members = List<String>.from(snap.data()!['memberUids'] as List? ?? []);
-    if (members.contains(uid)) return; // already a member — idempotent no-op.
+    if (members.contains(uid)) {
+      await proof.delete();
+      return; // already a member — idempotent no-op.
+    }
 
-    await groupRef.update({
-      'memberUids': FieldValue.arrayUnion([uid]),
-    });
+    // One batch, so joining always clears the proof too.
+    final batch = _db.batch()
+      ..update(groupRef, {
+        'memberUids': FieldValue.arrayUnion([uid]),
+      })
+      ..delete(proof);
+    await batch.commit();
     // Best-effort convenience index on the user's own profile; not the
     // source of truth for membership (that's groups/{id}.memberUids).
     await _db.collection('users').doc(uid).set(
@@ -356,6 +402,9 @@ class _LiveSocialClient implements SocialClient {
       await batch.commit();
     }
   }
+
+  DocumentReference<Map<String, dynamic>> _inviteProof(String groupId, String uid) =>
+      _db.collection('groups').doc(groupId).collection('joins').doc(uid);
 
   SocialGroup? _groupFromSnap(DocumentSnapshot<Map<String, dynamic>> snap) {
     if (!snap.exists) return null;
