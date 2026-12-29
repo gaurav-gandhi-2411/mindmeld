@@ -58,5 +58,13 @@
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
   <script src="flutter_bootstrap.js" async></script>
+  <script>
+    // planted: speed check test. About 1 MB of random bytes, fetched 1 s after the guess box exists.
+    var probe = setInterval(function () {
+      if (!document.querySelector("flt-semantics input, flt-semantics-host input, input[aria-label]")) return;
+      clearInterval(probe);
+      setTimeout(function () { fetch("speed_probe.bin").then(function (r) { return r.arrayBuffer(); }); }, 1000);
+    }, 100);
+  </script>
 </body>
 </html>
