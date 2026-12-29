@@ -105,7 +105,7 @@ uv run python scripts\check_web_plugin_registrant.py --project-dir app
 # domains — see scripts/check_authorized_domains.py docstring and the
 # "Authorized domains" section in docs/firebase-setup.md.
 uv run python scripts\check_authorized_domains.py --project-id warmer-prod-260813 --domain playwarmer.vercel.app
-# Flutter ≥ 3.35 no longer ships a caching SW; generate one and patch the bootstrap.
+# Adds offline support: a service worker that keeps the files the page loaded and today's puzzle.
 # This also copies the tracked app/web/vercel.json (rewrites + Cache-Control
 # headers) into the build dir — web-dist/ is gitignored deploy staging only,
 # never the source of truth for vercel.json. It also copies+templates the

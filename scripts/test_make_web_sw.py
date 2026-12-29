@@ -13,6 +13,7 @@ Run with:
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 from pathlib import Path
 from types import ModuleType
@@ -138,9 +139,38 @@ def test_copy_firebase_messaging_sw_missing_placeholder_exits(tmp_path: Path) ->
     assert exc_info.value.code == 1
 
 
-def test_firebase_messaging_sw_excluded_from_precache() -> None:
-    """firebase-messaging-sw.js must never be listed as an app-shell asset."""
-    assert "firebase-messaging-sw.js" in make_web_sw.EXCLUDE_NAMES
+def _fake_build(tmp_path: Path, wasm: bytes = b"app") -> Path:
+    build = tmp_path / "web"
+    build.mkdir(exist_ok=True)
+    (build / "index.html").write_text("<body>\n</body>\n", encoding="utf-8")
+    (build / "main.dart.wasm").write_bytes(wasm)
+    return build
+
+
+def test_registration_is_added_once(tmp_path: Path) -> None:
+    build = _fake_build(tmp_path)
+    make_web_sw._add_registration(build)
+    once = (build / "index.html").read_text(encoding="utf-8")
+    make_web_sw._add_registration(build)
+    assert (build / "index.html").read_text(encoding="utf-8") == once
+    assert once.count("flutter-first-frame") == 1
+
+
+def test_every_build_gets_its_own_worker_version(tmp_path: Path) -> None:
+    build = _fake_build(tmp_path)
+    first = make_web_sw._write_service_worker(build)
+    assert make_web_sw._write_service_worker(build) == first  # same files, same version
+    (build / "main.dart.wasm").write_bytes(b"apq")  # one byte changed, same size
+    assert make_web_sw._write_service_worker(build) != first
+    sw = (build / "flutter_service_worker.js").read_text(encoding="utf-8")
+    assert "__VERSION__" not in sw
+
+
+def test_no_file_is_cached_for_long() -> None:
+    """File names carry no hash, so a long lifetime would mix files from two builds."""
+    config = json.loads(make_web_sw.VERCEL_CONFIG_SOURCE.read_text(encoding="utf-8"))
+    values = [h["value"] for rule in config["headers"] for h in rule["headers"]]
+    assert values == ["public, max-age=0, must-revalidate"]
 
 
 if __name__ == "__main__":
