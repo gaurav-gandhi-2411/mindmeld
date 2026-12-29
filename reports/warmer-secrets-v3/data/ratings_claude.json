@@ -1,0 +1,2955 @@
+{
+ "k000": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "bail also reads as court bail, common in Hinglish news"
+ },
+ "k001": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k002": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k003": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k004": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k005": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k006": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k007": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k008": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "budhapa means old age, not the adjective old"
+ },
+ "k009": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k010": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k011": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k012": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k013": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "ginti means counting, not number"
+ },
+ "k014": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k015": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k016": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k017": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k018": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k019": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k020": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k021": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "makka equally reads as Mecca"
+ },
+ "k022": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "chai is tea, a different drink"
+ },
+ "k023": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k024": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k025": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k026": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k027": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k028": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k029": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k030": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k031": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k032": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "khana means food or any meal, not lunch"
+ },
+ "k033": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "back as return/behind is as common as body part"
+ },
+ "k034": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k035": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k036": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k037": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k038": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k039": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k040": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k041": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k042": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k043": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k044": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k045": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "baasi means stale, not leftovers"
+ },
+ "k046": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "post also means social media post, job, pole"
+ },
+ "k047": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k048": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k049": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k050": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k051": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k052": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k053": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k054": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k055": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k056": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k057": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k058": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k059": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k060": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k061": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k062": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k063": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k064": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k065": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k066": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k067": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k068": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k069": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k070": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k071": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k072": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k073": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "til equally means a skin mole"
+ },
+ "k074": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k075": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "date mostly means calendar day or romantic outing"
+ },
+ "k076": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k077": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k078": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k079": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k080": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k081": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "diya is also the very common verb gave"
+ },
+ "k082": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k083": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k084": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k085": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k086": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k087": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k088": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k089": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k090": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k091": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k092": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k093": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k094": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k095": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k096": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k097": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k098": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k099": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k100": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k101": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "thodi mostly reads as a little"
+ },
+ "k102": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k103": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k104": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k105": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k106": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k107": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k108": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k109": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k110": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k111": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k112": {
+  "valid_word": true,
+  "fair_difficulty": false,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "thatch is too niche for most players"
+ },
+ "k113": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k114": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k115": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k116": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k117": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k118": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k119": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k120": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k121": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k122": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "tail is poonch; punch reads as a hit"
+ },
+ "k123": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k124": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k125": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k126": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k127": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k128": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k129": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k130": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k131": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k132": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k133": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k134": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k135": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k136": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k137": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k138": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k139": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "moti equally reads as fat (feminine)"
+ },
+ "k140": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k141": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k142": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k143": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k144": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k145": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k146": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k147": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "spring equally means metal coil or water source"
+ },
+ "k148": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "chikni means smooth or slang for attractive; clay is mitti"
+ },
+ "k149": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k150": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k151": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k152": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k153": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "uttar equally means answer"
+ },
+ "k154": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k155": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "fast mostly means quick, not religious fasting"
+ },
+ "k156": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k157": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k158": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k159": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k160": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k161": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k162": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k163": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k164": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k165": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k166": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k167": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k168": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k169": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k170": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k171": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k172": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k173": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k174": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k175": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k176": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k177": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k178": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "kaali alone means black or the goddess, not pepper"
+ },
+ "k179": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k180": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "seedhi equally reads as straight"
+ },
+ "k181": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k182": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k183": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k184": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k185": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "pair reads as the English word for two"
+ },
+ "k186": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k187": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k188": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k189": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k190": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k191": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "ticket mostly means travel or movie ticket"
+ },
+ "k192": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k193": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k194": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k195": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k196": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k197": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k198": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k199": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k200": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k201": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k202": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k203": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k204": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k205": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k206": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k207": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k208": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k209": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k210": {
+  "valid_word": true,
+  "fair_difficulty": false,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "stable mostly means steady; horse sense is niche"
+ },
+ "k211": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k212": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k213": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "gola mostly means ball or ice treat, not circle"
+ },
+ "k214": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k215": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k216": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k217": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k218": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k219": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k220": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k221": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k222": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k223": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k224": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k225": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k226": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k227": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k228": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "os reads as operating system; short and hard to recognise"
+ },
+ "k229": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k230": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k231": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k232": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k233": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k234": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k235": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k236": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k237": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k238": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k239": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k240": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "subah means morning, not sunrise"
+ },
+ "k241": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k242": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k243": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k244": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k245": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k246": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "fan equally means admirer or supporter"
+ },
+ "k247": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "ear is spelled kaan; kan is a different word"
+ },
+ "k248": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "pet reads as a pet animal"
+ },
+ "k249": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k250": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k251": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k252": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k253": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k254": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k255": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k256": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k257": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k258": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k259": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k260": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k261": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k262": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k263": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k264": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k265": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k266": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k267": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k268": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k269": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k270": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k271": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k272": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k273": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k274": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k275": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k276": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k277": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k278": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k279": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k280": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k281": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k282": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k283": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k284": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k285": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k286": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k287": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k288": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k289": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k290": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k291": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k292": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k293": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k294": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k295": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k296": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k297": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k298": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k299": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "buttermilk is chaas; lassi is a different drink"
+ },
+ "k300": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k301": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k302": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k303": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k304": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k305": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k306": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k307": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "nail equally means fingernail"
+ },
+ "k308": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k309": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k310": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k311": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k312": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k313": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "well mostly means good or healthy"
+ },
+ "k314": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k315": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k316": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k317": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k318": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k319": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k320": {
+  "valid_word": false,
+  "fair_difficulty": false,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "kaanch is glass material; glassware is a niche category"
+ },
+ "k321": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k322": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k323": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k324": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k325": {
+  "valid_word": false,
+  "fair_difficulty": false,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "shanti means peace, not peacekeeper; peacekeeper is niche"
+ },
+ "k326": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k327": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k328": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k329": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k330": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k331": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k332": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k333": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k334": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k335": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k336": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k337": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k338": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k339": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k340": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k341": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k342": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k343": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k344": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k345": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k346": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k347": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k348": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "god reads as the deity"
+ },
+ "k349": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k350": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k351": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k352": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k353": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "haar equally means defeat"
+ },
+ "k354": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k355": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k356": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "badhai equally reads as congratulations"
+ },
+ "k357": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k358": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k359": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k360": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k361": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k362": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k363": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k364": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k365": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k366": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k367": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k368": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k369": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k370": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k371": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k372": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k373": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k374": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k375": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k376": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k377": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k378": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k379": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k380": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k381": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k382": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k383": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k384": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k385": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k386": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k387": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k388": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k389": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k390": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k391": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k392": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k393": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "yatri means traveller or passenger generally"
+ },
+ "k394": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k395": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k396": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k397": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k398": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k399": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k400": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": false,
+  "inoffensive": true,
+  "accept": false,
+  "reason": "palm equally means the tree"
+ },
+ "k401": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k402": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k403": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k404": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k405": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k406": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k407": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k408": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k409": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k410": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k411": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k412": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k413": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k414": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ },
+ "k415": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "accept": true
+ }
+}

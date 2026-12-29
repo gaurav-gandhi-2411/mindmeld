@@ -10,7 +10,7 @@ import pytest
 from normalize import normalize
 from payload import _word_hash, build_payload
 from profanity import load_en_profanity, load_hi_profanity
-from schedule import load_schedule, v2_schedule_path
+from schedule import load_schedule, schedule_path
 from vocab import load_answer_forms, load_en_vocab, load_hien_vocab
 
 _DAY = date(2027, 1, 5)
@@ -49,7 +49,7 @@ def test_forms_leave_the_other_ranks_a_permutation(lang: str) -> None:
 @pytest.mark.parametrize("lang", ["en", "hi-en"])
 def test_forms_files_are_consistent(lang: str) -> None:
     forms = load_answer_forms(lang)
-    answers = set(load_schedule(lang, v2_schedule_path(lang)))
+    answers = {a for epoch in (2, 3) for a in load_schedule(lang, schedule_path(lang, epoch))}
     vocab = set(load_en_vocab() if lang == "en" else load_hien_vocab())
     blocked = load_en_profanity() | load_hi_profanity()
     assert set(forms) <= answers <= vocab

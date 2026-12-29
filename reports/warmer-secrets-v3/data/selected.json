@@ -1,0 +1,722 @@
+[
+{
+"en": "gardener",
+"hi": "maali"
+},
+{
+"en": "cart",
+"hi": "thela"
+},
+{
+"en": "pillar",
+"hi": "khamba"
+},
+{
+"en": "toy",
+"hi": "khilona"
+},
+{
+"en": "peacock",
+"hi": "mor"
+},
+{
+"en": "potter",
+"hi": "kumhar"
+},
+{
+"en": "silk",
+"hi": "resham"
+},
+{
+"en": "mat",
+"hi": "chatai"
+},
+{
+"en": "cloud",
+"hi": "badal"
+},
+{
+"en": "dog",
+"hi": "kutta"
+},
+{
+"en": "bride",
+"hi": "dulhan"
+},
+{
+"en": "station",
+"hi": "station"
+},
+{
+"en": "bee",
+"hi": "madhumakkhi"
+},
+{
+"en": "jealousy",
+"hi": "jalan"
+},
+{
+"en": "seed",
+"hi": "beej"
+},
+{
+"en": "lesson",
+"hi": "sabak"
+},
+{
+"en": "pocket",
+"hi": "jeb"
+},
+{
+"en": "tongue",
+"hi": "jeebh"
+},
+{
+"en": "water",
+"hi": "paani"
+},
+{
+"en": "cradle",
+"hi": "palna"
+},
+{
+"en": "leg",
+"hi": "taang"
+},
+{
+"en": "mud",
+"hi": "keechad"
+},
+{
+"en": "crow",
+"hi": "kauwa"
+},
+{
+"en": "needle",
+"hi": "sui"
+},
+{
+"en": "judge",
+"hi": "judge"
+},
+{
+"en": "firecracker",
+"hi": "pataakha"
+},
+{
+"en": "holiday",
+"hi": "chhutti"
+},
+{
+"en": "barber",
+"hi": "naai"
+},
+{
+"en": "guava",
+"hi": "amrood"
+},
+{
+"en": "swing",
+"hi": "jhoola"
+},
+{
+"en": "wind",
+"hi": "hawa"
+},
+{
+"en": "cake",
+"hi": "cake"
+},
+{
+"en": "hammer",
+"hi": "hathauda"
+},
+{
+"en": "courtyard",
+"hi": "aangan"
+},
+{
+"en": "lock",
+"hi": "taala"
+},
+{
+"en": "feast",
+"hi": "daawat"
+},
+{
+"en": "page",
+"hi": "panna"
+},
+{
+"en": "cold",
+"hi": "thand"
+},
+{
+"en": "elephant",
+"hi": "haathi"
+},
+{
+"en": "iron",
+"hi": "loha"
+},
+{
+"en": "mistake",
+"hi": "galti"
+},
+{
+"en": "bubble",
+"hi": "bulbula"
+},
+{
+"en": "writer",
+"hi": "lekhak"
+},
+{
+"en": "month",
+"hi": "mahina"
+},
+{
+"en": "bucket",
+"hi": "balti"
+},
+{
+"en": "thief",
+"hi": "chor"
+},
+{
+"en": "pigeon",
+"hi": "kabootar"
+},
+{
+"en": "luggage",
+"hi": "saamaan"
+},
+{
+"en": "zoo",
+"hi": "chidiyaghar"
+},
+{
+"en": "parrot",
+"hi": "tota"
+},
+{
+"en": "language",
+"hi": "bhasha"
+},
+{
+"en": "shore",
+"hi": "kinara"
+},
+{
+"en": "wing",
+"hi": "pankh"
+},
+{
+"en": "noon",
+"hi": "dopahar"
+},
+{
+"en": "debt",
+"hi": "karz"
+},
+{
+"en": "sofa",
+"hi": "sofa"
+},
+{
+"en": "postman",
+"hi": "dakiya"
+},
+{
+"en": "sack",
+"hi": "bori"
+},
+{
+"en": "beard",
+"hi": "daadhi"
+},
+{
+"en": "word",
+"hi": "shabd"
+},
+{
+"en": "metro",
+"hi": "metro"
+},
+{
+"en": "cauliflower",
+"hi": "gobhi"
+},
+{
+"en": "prayer",
+"hi": "dua"
+},
+{
+"en": "hotel",
+"hi": "hotel"
+},
+{
+"en": "cream",
+"hi": "malai"
+},
+{
+"en": "curtain",
+"hi": "parda"
+},
+{
+"en": "price",
+"hi": "daam"
+},
+{
+"en": "cucumber",
+"hi": "kheera"
+},
+{
+"en": "scissors",
+"hi": "kainchi"
+},
+{
+"en": "skin",
+"hi": "chamdi"
+},
+{
+"en": "ghee",
+"hi": "ghee"
+},
+{
+"en": "farm",
+"hi": "khet"
+},
+{
+"en": "balloon",
+"hi": "gubbara"
+},
+{
+"en": "wheat",
+"hi": "gehoon"
+},
+{
+"en": "student",
+"hi": "chhaatra"
+},
+{
+"en": "cat",
+"hi": "billi"
+},
+{
+"en": "fort",
+"hi": "qila"
+},
+{
+"en": "enemy",
+"hi": "dushman"
+},
+{
+"en": "cage",
+"hi": "pinjra"
+},
+{
+"en": "wound",
+"hi": "zakhm"
+},
+{
+"en": "actor",
+"hi": "abhineta"
+},
+{
+"en": "camel",
+"hi": "oont"
+},
+{
+"en": "glass",
+"hi": "glass"
+},
+{
+"en": "plum",
+"hi": "aloobukhara"
+},
+{
+"en": "lion",
+"hi": "sher"
+},
+{
+"en": "hole",
+"hi": "chhed"
+},
+{
+"en": "spectacles",
+"hi": "chashma"
+},
+{
+"en": "frog",
+"hi": "mendhak"
+},
+{
+"en": "joke",
+"hi": "chutkula"
+},
+{
+"en": "pizza",
+"hi": "pizza"
+},
+{
+"en": "direction",
+"hi": "disha"
+},
+{
+"en": "tailor",
+"hi": "darzi"
+},
+{
+"en": "factory",
+"hi": "karkhana"
+},
+{
+"en": "cough",
+"hi": "khaansi"
+},
+{
+"en": "brick",
+"hi": "eent"
+},
+{
+"en": "ship",
+"hi": "jahaaz"
+},
+{
+"en": "sweat",
+"hi": "paseena"
+},
+{
+"en": "table",
+"hi": "mez"
+},
+{
+"en": "bitter",
+"hi": "kadwa"
+},
+{
+"en": "nest",
+"hi": "ghonsla"
+},
+{
+"en": "thread",
+"hi": "dhaga"
+},
+{
+"en": "duck",
+"hi": "battakh"
+},
+{
+"en": "map",
+"hi": "naksha"
+},
+{
+"en": "corner",
+"hi": "kona"
+},
+{
+"en": "sheep",
+"hi": "bhed"
+},
+{
+"en": "branch",
+"hi": "daali"
+},
+{
+"en": "root",
+"hi": "jad"
+},
+{
+"en": "coal",
+"hi": "koyla"
+},
+{
+"en": "spoon",
+"hi": "chammach"
+},
+{
+"en": "almond",
+"hi": "badam"
+},
+{
+"en": "box",
+"hi": "dibba"
+},
+{
+"en": "newspaper",
+"hi": "akhbaar"
+},
+{
+"en": "fever",
+"hi": "bukhar"
+},
+{
+"en": "ash",
+"hi": "raakh"
+},
+{
+"en": "king",
+"hi": "raja"
+},
+{
+"en": "bell",
+"hi": "ghanti"
+},
+{
+"en": "button",
+"hi": "button"
+},
+{
+"en": "twins",
+"hi": "judwaa"
+},
+{
+"en": "kindness",
+"hi": "daya"
+},
+{
+"en": "copper",
+"hi": "taamba"
+},
+{
+"en": "groom",
+"hi": "dulha"
+},
+{
+"en": "age",
+"hi": "umar"
+},
+{
+"en": "marigold",
+"hi": "genda"
+},
+{
+"en": "trousers",
+"hi": "patloon"
+},
+{
+"en": "fennel",
+"hi": "saunf"
+},
+{
+"en": "bank",
+"hi": "bank"
+},
+{
+"en": "ball",
+"hi": "gend"
+},
+{
+"en": "fox",
+"hi": "lomdi"
+},
+{
+"en": "laptop",
+"hi": "laptop"
+},
+{
+"en": "cap",
+"hi": "topi"
+},
+{
+"en": "cow",
+"hi": "gaay"
+},
+{
+"en": "doll",
+"hi": "gudiya"
+},
+{
+"en": "crown",
+"hi": "taaj"
+},
+{
+"en": "brass",
+"hi": "peetal"
+},
+{
+"en": "queen",
+"hi": "rani"
+},
+{
+"en": "purse",
+"hi": "batua"
+},
+{
+"en": "ink",
+"hi": "syaahi"
+},
+{
+"en": "fog",
+"hi": "kohra"
+},
+{
+"en": "tree",
+"hi": "ped"
+},
+{
+"en": "bear",
+"hi": "bhaalu"
+},
+{
+"en": "cook",
+"hi": "rasoiya"
+},
+{
+"en": "handkerchief",
+"hi": "rumal"
+},
+{
+"en": "rabbit",
+"hi": "khargosh"
+},
+{
+"en": "neighbor",
+"hi": "padosi"
+},
+{
+"en": "flood",
+"hi": "baadh"
+},
+{
+"en": "owl",
+"hi": "ullu"
+},
+{
+"en": "farmer",
+"hi": "kisan"
+},
+{
+"en": "bus",
+"hi": "bus"
+},
+{
+"en": "spider",
+"hi": "makdi"
+},
+{
+"en": "salty",
+"hi": "namkeen"
+},
+{
+"en": "tiredness",
+"hi": "thakan"
+},
+{
+"en": "bamboo",
+"hi": "baans"
+},
+{
+"en": "storm",
+"hi": "toofan"
+},
+{
+"en": "gift",
+"hi": "tohfa"
+},
+{
+"en": "year",
+"hi": "saal"
+},
+{
+"en": "poem",
+"hi": "kavita"
+},
+{
+"en": "turban",
+"hi": "pagdi"
+},
+{
+"en": "crocodile",
+"hi": "magarmachh"
+},
+{
+"en": "dust",
+"hi": "dhool"
+},
+{
+"en": "building",
+"hi": "imaarat"
+},
+{
+"en": "cabbage",
+"hi": "pattagobhi"
+},
+{
+"en": "winter",
+"hi": "sardi"
+},
+{
+"en": "mosquito",
+"hi": "machhar"
+},
+{
+"en": "snow",
+"hi": "snow"
+},
+{
+"en": "tomato",
+"hi": "tamatar"
+},
+{
+"en": "sparrow",
+"hi": "gauraiya"
+},
+{
+"en": "singer",
+"hi": "gayak"
+},
+{
+"en": "honey",
+"hi": "shahad"
+},
+{
+"en": "coin",
+"hi": "sikka"
+},
+{
+"en": "thorn",
+"hi": "kaanta"
+},
+{
+"en": "stove",
+"hi": "chulha"
+},
+{
+"en": "raisin",
+"hi": "kishmish"
+},
+{
+"en": "magic",
+"hi": "jaadu"
+},
+{
+"en": "wheel",
+"hi": "pahiya"
+},
+{
+"en": "flute",
+"hi": "baansuri"
+},
+{
+"en": "bone",
+"hi": "haddi"
+},
+{
+"en": "throne",
+"hi": "takht"
+},
+{
+"en": "guest",
+"hi": "mehman"
+},
+{
+"en": "secret",
+"hi": "raaz"
+},
+{
+"en": "grass",
+"hi": "ghaas"
+}
+]

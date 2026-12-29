@@ -1,0 +1,3330 @@
+{
+ "k000": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a draft animal in common usage.",
+  "accept": true
+ },
+ "k001": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common everyday words for the same vegetable.",
+  "accept": true
+ },
+ "k002": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'enemy' and are common.",
+  "accept": true
+ },
+ "k003": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a common cooking appliance.",
+  "accept": true
+ },
+ "k004": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept.",
+  "accept": true
+ },
+ "k005": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and inoffensive.",
+  "accept": true
+ },
+ "k006": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'rope' and are common.",
+  "accept": true
+ },
+ "k007": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and refer to the same concept.",
+  "accept": true
+ },
+ "k008": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'old age'",
+  "accept": true
+ },
+ "k009": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a hair stylist.",
+  "accept": true
+ },
+ "k010": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and refer to the same everyday object.",
+  "accept": true
+ },
+ "k011": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean age in English and Hindi respectively.",
+  "accept": true
+ },
+ "k012": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'ashes' in their respective languages.",
+  "accept": true
+ },
+ "k013": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'number' in their respective languages.",
+  "accept": true
+ },
+ "k014": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday object.",
+  "accept": true
+ },
+ "k015": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'wind' and are common.",
+  "accept": true
+ },
+ "k016": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and inoffensive.",
+  "accept": true
+ },
+ "k017": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Peach refers to a fruit, while aadu is Hindi for goat.",
+  "accept": false
+ },
+ "k018": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'thorn' and are common.",
+  "accept": true
+ },
+ "k019": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same fruit, commonly known in India.",
+  "accept": true
+ },
+ "k020": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a soldier, a common concept.",
+  "accept": true
+ },
+ "k021": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to corn, a common food.",
+  "accept": true
+ },
+ "k022": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms for a beverage.",
+  "accept": true
+ },
+ "k023": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and refer to the same concept.",
+  "accept": true
+ },
+ "k024": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a hammer, a common tool.",
+  "accept": true
+ },
+ "k025": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday object.",
+  "accept": true
+ },
+ "k026": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'fort' in their respective languages.",
+  "accept": true
+ },
+ "k027": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to fragrance and are common.",
+  "accept": true
+ },
+ "k028": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same animal and are common in both languages.",
+  "accept": true
+ },
+ "k029": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'guest' in their respective languages.",
+  "accept": true
+ },
+ "k030": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a boat, a common concept.",
+  "accept": true
+ },
+ "k031": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'king' and are common.",
+  "accept": true
+ },
+ "k032": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the everyday concept of a meal.",
+  "accept": true
+ },
+ "k033": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'back' in their respective languages.",
+  "accept": true
+ },
+ "k034": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same vegetable.",
+  "accept": true
+ },
+ "k035": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a person who gardens.",
+  "accept": true
+ },
+ "k036": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'error' and are common in everyday use.",
+  "accept": true
+ },
+ "k037": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, refer to the same utensil, and are inoffensive.",
+  "accept": true
+ },
+ "k038": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'writer' in their respective languages.",
+  "accept": true
+ },
+ "k039": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean the same thing, are common, and are inoffensive.",
+  "accept": true
+ },
+ "k040": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same vegetable.",
+  "accept": true
+ },
+ "k041": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and refer to the same animal.",
+  "accept": true
+ },
+ "k042": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and refer to the same concept.",
+  "accept": true
+ },
+ "k043": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to an open space within a building or house.",
+  "accept": true
+ },
+ "k044": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean fatigue and are commonly used.",
+  "accept": true
+ },
+ "k045": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to leftover food.",
+  "accept": true
+ },
+ "k046": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'mail' or 'post' in everyday use.",
+  "accept": true
+ },
+ "k047": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common terms for a lawyer in English and Hinglish respectively.",
+  "accept": true
+ },
+ "k048": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a handbag commonly used by women.",
+  "accept": true
+ },
+ "k049": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a string used for sewing.",
+  "accept": true
+ },
+ "k050": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a potter/clay artisan.",
+  "accept": true
+ },
+ "k051": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the act of harvesting crops.",
+  "accept": true
+ },
+ "k052": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'page' in their respective languages.",
+  "accept": true
+ },
+ "k053": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'lesson' in their respective languages.",
+  "accept": true
+ },
+ "k054": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a goldsmith, common and unambiguous.",
+  "accept": true
+ },
+ "k055": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and refer to the same concept.",
+  "accept": true
+ },
+ "k056": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean silence and are common.",
+  "accept": true
+ },
+ "k057": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'sun' and are common.",
+  "accept": true
+ },
+ "k058": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'box' in common usage.",
+  "accept": true
+ },
+ "k059": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same bird species.",
+  "accept": true
+ },
+ "k060": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'queen' and are common.",
+  "accept": true
+ },
+ "k061": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and refer to the same concept.",
+  "accept": true
+ },
+ "k062": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'salty' in everyday use.",
+  "accept": true
+ },
+ "k063": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to fog, a common weather phenomenon.",
+  "accept": true
+ },
+ "k064": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept.",
+  "accept": true
+ },
+ "k065": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Century and sadi both mean 100 years.",
+  "accept": true
+ },
+ "k066": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, refer to the same gemstone, and are family-friendly.",
+  "accept": true
+ },
+ "k067": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and refer to the same everyday object.",
+  "accept": true
+ },
+ "k068": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to bees and are common.",
+  "accept": true
+ },
+ "k069": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the common bird.",
+  "accept": true
+ },
+ "k070": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a blanket, commonly used in India.",
+  "accept": true
+ },
+ "k071": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to wheat, a common grain.",
+  "accept": true
+ },
+ "k072": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a flat cooking surface.",
+  "accept": true
+ },
+ "k073": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to sesame seeds, a common ingredient.",
+  "accept": true
+ },
+ "k074": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a floor mat commonly used in India.",
+  "accept": true
+ },
+ "k075": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to dates, a common fruit.",
+  "accept": true
+ },
+ "k076": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean the same thing: feeling of wanting to eat.",
+  "accept": true
+ },
+ "k077": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to hair and are common in everyday use.",
+  "accept": true
+ },
+ "k078": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'secret' and are commonly used.",
+  "accept": true
+ },
+ "k079": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'rent' in their respective languages.",
+  "accept": true
+ },
+ "k080": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'pillar' in their respective languages.",
+  "accept": true
+ },
+ "k081": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a light source used in homes.",
+  "accept": true
+ },
+ "k082": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common words for cow in English and Hinglish.",
+  "accept": true
+ },
+ "k083": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common words for water in English and Hinglish.",
+  "accept": true
+ },
+ "k084": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the wrist and are common.",
+  "accept": true
+ },
+ "k085": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a common intersection.",
+  "accept": true
+ },
+ "k086": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same animal.",
+  "accept": true
+ },
+ "k087": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common words for snake in both languages.",
+  "accept": true
+ },
+ "k088": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean eyeglasses.",
+  "accept": true
+ },
+ "k089": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'road' or 'path' in common usage.",
+  "accept": true
+ },
+ "k090": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common words for 'friend' in English and Hinglish.",
+  "accept": true
+ },
+ "k091": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a waterfall, a common natural feature.",
+  "accept": true
+ },
+ "k092": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same bird.",
+  "accept": true
+ },
+ "k093": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to cooking oil, a common concept.",
+  "accept": true
+ },
+ "k094": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common terms for a traditional Indian garment.",
+  "accept": true
+ },
+ "k095": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to chili peppers, common in Indian cuisine.",
+  "accept": true
+ },
+ "k096": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a common food serving dish.",
+  "accept": true
+ },
+ "k097": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same profession.",
+  "accept": true
+ },
+ "k098": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean fire, a common concept.",
+  "accept": true
+ },
+ "k099": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same body art practice.",
+  "accept": true
+ },
+ "k100": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'bitter' and are common.",
+  "accept": true
+ },
+ "k101": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept - a small amount.",
+  "accept": true
+ },
+ "k102": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'seed' in their respective languages.",
+  "accept": true
+ },
+ "k103": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common words for elephant in English and Hinglish.",
+  "accept": true
+ },
+ "k104": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same animal.",
+  "accept": true
+ },
+ "k105": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same bird.",
+  "accept": true
+ },
+ "k106": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'dream' and are common.",
+  "accept": true
+ },
+ "k107": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and inoffensive.",
+  "accept": true
+ },
+ "k108": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to childhood and are common in their respective languages.",
+  "accept": true
+ },
+ "k109": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same metal alloy.",
+  "accept": true
+ },
+ "k110": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms for a knife.",
+  "accept": true
+ },
+ "k111": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and refer to the same everyday concept.",
+  "accept": true
+ },
+ "k112": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a type of roof covering, common in India.",
+  "accept": true
+ },
+ "k113": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'leg' in their respective languages.",
+  "accept": true
+ },
+ "k114": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common, unambiguous word for lodging.",
+  "accept": true
+ },
+ "k115": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept - a bubble.",
+  "accept": true
+ },
+ "k116": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same animal.",
+  "accept": true
+ },
+ "k117": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same animal.",
+  "accept": true
+ },
+ "k118": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same body part.",
+  "accept": true
+ },
+ "k119": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a common place for transportation.",
+  "accept": true
+ },
+ "k120": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean surprise and are common in everyday use.",
+  "accept": true
+ },
+ "k121": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'storm' in their respective languages.",
+  "accept": true
+ },
+ "k122": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Two unrelated concepts",
+  "accept": false
+ },
+ "k123": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday object.",
+  "accept": true
+ },
+ "k124": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'game' in their respective languages.",
+  "accept": true
+ },
+ "k125": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to clarified butter, a common food item.",
+  "accept": true
+ },
+ "k126": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same metal.",
+  "accept": true
+ },
+ "k127": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same legume, commonly used in Indian cuisine.",
+  "accept": true
+ },
+ "k128": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same animal.",
+  "accept": true
+ },
+ "k129": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to cotton, a common material.",
+  "accept": true
+ },
+ "k130": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common everyday terms for a person living nearby.",
+  "accept": true
+ },
+ "k131": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a cooking vessel.",
+  "accept": true
+ },
+ "k132": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'puzzle' and are common in their respective languages.",
+  "accept": true
+ },
+ "k133": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a flood, a common natural phenomenon.",
+  "accept": true
+ },
+ "k134": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a bride in their respective languages.",
+  "accept": true
+ },
+ "k135": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a bell, a common object.",
+  "accept": true
+ },
+ "k136": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common for their languages and refer to the same garment.",
+  "accept": true
+ },
+ "k137": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean a celebratory meal.",
+  "accept": true
+ },
+ "k138": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'to sparkle' or 'shine' in everyday use.",
+  "accept": true
+ },
+ "k139": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same gemstone.",
+  "accept": true
+ },
+ "k140": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'run' in their respective languages.",
+  "accept": true
+ },
+ "k141": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean happiness and are common.",
+  "accept": true
+ },
+ "k142": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and refer to the same concept.",
+  "accept": true
+ },
+ "k143": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean the same thing, are common, and are inoffensive.",
+  "accept": true
+ },
+ "k144": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same flower, commonly known.",
+  "accept": true
+ },
+ "k145": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and refer to similar natural environments.",
+  "accept": true
+ },
+ "k146": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to law enforcement.",
+  "accept": true
+ },
+ "k147": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the spring season.",
+  "accept": true
+ },
+ "k148": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to clay, a common material.",
+  "accept": true
+ },
+ "k149": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to everyday belongings carried during travel.",
+  "accept": true
+ },
+ "k150": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the act of prayer.",
+  "accept": true
+ },
+ "k151": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'exam' and are common in their respective languages.",
+  "accept": true
+ },
+ "k152": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'law' in their respective languages.",
+  "accept": true
+ },
+ "k153": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'north' in their respective languages.",
+  "accept": true
+ },
+ "k154": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'player' in their respective contexts.",
+  "accept": true
+ },
+ "k155": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a period of fasting.",
+  "accept": true
+ },
+ "k156": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the spice saffron.",
+  "accept": true
+ },
+ "k157": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'victory' in their respective languages.",
+  "accept": true
+ },
+ "k158": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'promise' and are common in everyday use.",
+  "accept": true
+ },
+ "k159": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a cage, a common concept.",
+  "accept": true
+ },
+ "k160": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a national flag, commonly understood.",
+  "accept": true
+ },
+ "k161": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean mirror, common and unambiguous.",
+  "accept": true
+ },
+ "k162": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common everyday item, unambiguous meaning",
+  "accept": true
+ },
+ "k163": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common words for 'sweet' in English and Hinglish.",
+  "accept": true
+ },
+ "k164": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept: the root of a plant.",
+  "accept": true
+ },
+ "k165": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'fever' in their respective languages.",
+  "accept": true
+ },
+ "k166": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to sheep and are common in everyday use.",
+  "accept": true
+ },
+ "k167": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'hole' in their respective languages.",
+  "accept": true
+ },
+ "k168": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same profession.",
+  "accept": true
+ },
+ "k169": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same vegetable.",
+  "accept": true
+ },
+ "k170": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words clearly refer to the same concept.",
+  "accept": true
+ },
+ "k171": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept, are commonly used, and are appropriate.",
+  "accept": true
+ },
+ "k172": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same legume, commonly consumed.",
+  "accept": true
+ },
+ "k173": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same fruit and are common.",
+  "accept": true
+ },
+ "k174": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and refer to the same object.",
+  "accept": true
+ },
+ "k175": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a farmer and are common.",
+  "accept": true
+ },
+ "k176": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'country' in common usage.",
+  "accept": true
+ },
+ "k177": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'direction' in their respective languages.",
+  "accept": true
+ },
+ "k178": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to black pepper, a common spice.",
+  "accept": true
+ },
+ "k179": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept - bone - and are commonly used.",
+  "accept": true
+ },
+ "k180": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a ladder, a common object.",
+  "accept": true
+ },
+ "k181": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to facial hair.",
+  "accept": true
+ },
+ "k182": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'song' in common usage.",
+  "accept": true
+ },
+ "k183": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common for their languages and refer to the same fruit.",
+  "accept": true
+ },
+ "k184": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and refer to the same thing.",
+  "accept": true
+ },
+ "k185": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Two different concepts: body part vs. a set of two",
+  "accept": false
+ },
+ "k186": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to honey, a common food item.",
+  "accept": true
+ },
+ "k187": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common words for currency in English and Hinglish.",
+  "accept": true
+ },
+ "k188": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and refer to the same concept.",
+  "accept": true
+ },
+ "k189": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, refer to the same fruit, and are inoffensive.",
+  "accept": true
+ },
+ "k190": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the countryside and are commonly understood.",
+  "accept": true
+ },
+ "k191": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and refer to a similar concept.",
+  "accept": true
+ },
+ "k192": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'smile' and are common.",
+  "accept": true
+ },
+ "k193": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'river' in their respective languages.",
+  "accept": true
+ },
+ "k194": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same type of maize.",
+  "accept": true
+ },
+ "k195": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common everyday words for the same fruit.",
+  "accept": true
+ },
+ "k196": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'joke' and are common in their respective languages.",
+  "accept": true
+ },
+ "k197": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same nut.",
+  "accept": true
+ },
+ "k198": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday object.",
+  "accept": true
+ },
+ "k199": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same dairy product.",
+  "accept": true
+ },
+ "k200": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same nut.",
+  "accept": true
+ },
+ "k201": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common words for mosquito in both languages.",
+  "accept": true
+ },
+ "k202": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to ink, a common writing material.",
+  "accept": true
+ },
+ "k203": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and refer to the same thing.",
+  "accept": true
+ },
+ "k204": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a zoo, a common concept.",
+  "accept": true
+ },
+ "k205": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean courage in everyday use.",
+  "accept": true
+ },
+ "k206": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same flower, commonly known.",
+  "accept": true
+ },
+ "k207": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean dust, a common concept.",
+  "accept": true
+ },
+ "k208": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to mint, a common herb.",
+  "accept": true
+ },
+ "k209": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same bird, commonly found and understood.",
+  "accept": true
+ },
+ "k210": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a stable, a place for keeping animals.",
+  "accept": true
+ },
+ "k211": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common everyday words for a student.",
+  "accept": true
+ },
+ "k212": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a bird's home.",
+  "accept": true
+ },
+ "k213": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a circle shape, commonly understood.",
+  "accept": true
+ },
+ "k214": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to twins and are commonly understood.",
+  "accept": true
+ },
+ "k215": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'cold' and are common.",
+  "accept": true
+ },
+ "k216": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean sleep in their respective languages.",
+  "accept": true
+ },
+ "k217": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'smell' and are common in everyday use.",
+  "accept": true
+ },
+ "k218": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common words for a sculpture.",
+  "accept": true
+ },
+ "k219": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'debt' and are common in everyday use.",
+  "accept": true
+ },
+ "k220": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and refer to the same thing.",
+  "accept": true
+ },
+ "k221": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common terms for friend in English and Hinglish.",
+  "accept": true
+ },
+ "k222": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'thief' and are common in their respective languages.",
+  "accept": true
+ },
+ "k223": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean bodily perspiration.",
+  "accept": true
+ },
+ "k224": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean the same thing: a period of seven days.",
+  "accept": true
+ },
+ "k225": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and refer to the same everyday concept.",
+  "accept": true
+ },
+ "k226": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and unambiguous.",
+  "accept": true
+ },
+ "k227": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'enjoyment' in their respective languages.",
+  "accept": true
+ },
+ "k228": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to morning moisture.",
+  "accept": true
+ },
+ "k229": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a singer in everyday use.",
+  "accept": true
+ },
+ "k230": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, everyday terms for fabric.",
+  "accept": true
+ },
+ "k231": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and refer to the same fruit.",
+  "accept": true
+ },
+ "k232": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'news' in their respective languages.",
+  "accept": true
+ },
+ "k233": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean midday in English and Hindi respectively.",
+  "accept": true
+ },
+ "k234": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'gift' and are common in their respective languages.",
+  "accept": true
+ },
+ "k235": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept, are common, and are inoffensive.",
+  "accept": true
+ },
+ "k236": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same body part.",
+  "accept": true
+ },
+ "k237": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept: a cloud.",
+  "accept": true
+ },
+ "k238": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a crown, a common object.",
+  "accept": true
+ },
+ "k239": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a marketplace, common and easily guessed.",
+  "accept": true
+ },
+ "k240": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'sunrise' and are common.",
+  "accept": true
+ },
+ "k241": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and refer to the same concept.",
+  "accept": true
+ },
+ "k242": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a common container.",
+  "accept": true
+ },
+ "k243": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'lid' in everyday use.",
+  "accept": true
+ },
+ "k244": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common everyday words for the same concept.",
+  "accept": true
+ },
+ "k245": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same fruit.",
+  "accept": true
+ },
+ "k246": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a common fan used for cooling.",
+  "accept": true
+ },
+ "k247": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'ear' and are common.",
+  "accept": true
+ },
+ "k248": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Two different concepts: internal organ vs. animal companion",
+  "accept": false
+ },
+ "k249": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'wound' in their respective languages.",
+  "accept": true
+ },
+ "k250": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the animal bear.",
+  "accept": true
+ },
+ "k251": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday object.",
+  "accept": true
+ },
+ "k252": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a farm and are common in their respective languages.",
+  "accept": true
+ },
+ "k253": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and refer to the same concept.",
+  "accept": true
+ },
+ "k254": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'price' in their respective languages.",
+  "accept": true
+ },
+ "k255": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'magic' and are common.",
+  "accept": true
+ },
+ "k256": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the ocean and are commonly understood.",
+  "accept": true
+ },
+ "k257": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'ant' in their respective languages.",
+  "accept": true
+ },
+ "k258": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same musical instrument.",
+  "accept": true
+ },
+ "k259": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'yesterday' in their respective languages.",
+  "accept": true
+ },
+ "k260": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean freedom and are commonly used.",
+  "accept": true
+ },
+ "k261": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a temporary shelter.",
+  "accept": true
+ },
+ "k262": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a person who cooks.",
+  "accept": true
+ },
+ "k263": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean laughter and are common.",
+  "accept": true
+ },
+ "k264": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a common piece of furniture.",
+  "accept": true
+ },
+ "k265": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same animal.",
+  "accept": true
+ },
+ "k266": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to scissors, a common tool.",
+  "accept": true
+ },
+ "k267": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'morning' and are common.",
+  "accept": true
+ },
+ "k268": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to music, common and easily guessed.",
+  "accept": true
+ },
+ "k269": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'youth' and are common.",
+  "accept": true
+ },
+ "k270": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common words for 'dog' in both languages.",
+  "accept": true
+ },
+ "k271": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the act of coughing.",
+  "accept": true
+ },
+ "k272": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common everyday words for 'word'",
+  "accept": true
+ },
+ "k273": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'rock' in common usage.",
+  "accept": true
+ },
+ "k274": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a line or mark.",
+  "accept": true
+ },
+ "k275": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common words for friendship in both languages.",
+  "accept": true
+ },
+ "k276": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common synonyms for the same concept.",
+  "accept": true
+ },
+ "k277": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same toy, common in India.",
+  "accept": true
+ },
+ "k278": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to mountains, common and easily guessed.",
+  "accept": true
+ },
+ "k279": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the sky and are common in their respective languages.",
+  "accept": true
+ },
+ "k280": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same type of grain commonly consumed in India.",
+  "accept": true
+ },
+ "k281": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday object.",
+  "accept": true
+ },
+ "k282": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'story' in common usage.",
+  "accept": true
+ },
+ "k283": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'language' in common usage.",
+  "accept": true
+ },
+ "k284": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'treasure' in their respective languages.",
+  "accept": true
+ },
+ "k285": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'hill' in their respective languages.",
+  "accept": true
+ },
+ "k286": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'night' and are common.",
+  "accept": true
+ },
+ "k287": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same animal and are common.",
+  "accept": true
+ },
+ "k288": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday object.",
+  "accept": true
+ },
+ "k289": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a letter of the alphabet.",
+  "accept": true
+ },
+ "k290": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the moon, a common celestial body.",
+  "accept": true
+ },
+ "k291": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a common everyday object.",
+  "accept": true
+ },
+ "k292": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a baby's bed.",
+  "accept": true
+ },
+ "k293": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and refer to the same animal.",
+  "accept": true
+ },
+ "k294": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a factory, a common concept.",
+  "accept": true
+ },
+ "k295": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common everyday terms for a writing instrument.",
+  "accept": true
+ },
+ "k296": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean fortune or destiny.",
+  "accept": true
+ },
+ "k297": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to skin and are common in everyday use.",
+  "accept": true
+ },
+ "k298": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common for their languages and refer to the same thing.",
+  "accept": true
+ },
+ "k299": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a yogurt-based drink.",
+  "accept": true
+ },
+ "k300": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and inoffensive.",
+  "accept": true
+ },
+ "k301": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'world' in their respective languages.",
+  "accept": true
+ },
+ "k302": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept: urban rail transit.",
+  "accept": true
+ },
+ "k303": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a mail carrier.",
+  "accept": true
+ },
+ "k304": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same bird, common in India.",
+  "accept": true
+ },
+ "k305": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to silk, a common material.",
+  "accept": true
+ },
+ "k306": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'lie' and are common.",
+  "accept": true
+ },
+ "k307": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a part of a structure.",
+  "accept": true
+ },
+ "k308": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and refer to the same concept.",
+  "accept": true
+ },
+ "k309": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean a narrow street or passage.",
+  "accept": true
+ },
+ "k310": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same vegetable.",
+  "accept": true
+ },
+ "k311": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to grass, a common concept.",
+  "accept": true
+ },
+ "k312": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and refer to the same concept.",
+  "accept": true
+ },
+ "k313": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'well' in their respective contexts.",
+  "accept": true
+ },
+ "k314": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'habit' in everyday use.",
+  "accept": true
+ },
+ "k315": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'servant' in common usage.",
+  "accept": true
+ },
+ "k316": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a mosque, a common place.",
+  "accept": true
+ },
+ "k317": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'winter' in their respective languages.",
+  "accept": true
+ },
+ "k318": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common words for the same insect.",
+  "accept": true
+ },
+ "k319": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'poet' in their respective languages.",
+  "accept": true
+ },
+ "k320": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to glass objects, common and easily guessed.",
+  "accept": true
+ },
+ "k321": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same fruit.",
+  "accept": true
+ },
+ "k322": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the edge of a body of water.",
+  "accept": true
+ },
+ "k323": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to birth and are commonly understood.",
+  "accept": true
+ },
+ "k324": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'hat' in common usage.",
+  "accept": true
+ },
+ "k325": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'peacekeeper' in their respective languages.",
+  "accept": true
+ },
+ "k326": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'border' in their respective languages.",
+  "accept": true
+ },
+ "k327": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a dairy product, commonly used in Indian cuisine.",
+  "accept": true
+ },
+ "k328": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same animal.",
+  "accept": true
+ },
+ "k329": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'strength' in their respective languages.",
+  "accept": true
+ },
+ "k330": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common for their languages and refer to the same concept.",
+  "accept": true
+ },
+ "k331": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean knowledge or understanding.",
+  "accept": true
+ },
+ "k332": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'pride' in their respective languages.",
+  "accept": true
+ },
+ "k333": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'cave' in their respective languages.",
+  "accept": true
+ },
+ "k334": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a tree branch.",
+  "accept": true
+ },
+ "k335": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same concept - the husband at a wedding.",
+  "accept": true
+ },
+ "k336": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a throne, a common concept.",
+  "accept": true
+ },
+ "k337": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common words for spider in both languages.",
+  "accept": true
+ },
+ "k338": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to ornaments and are common.",
+  "accept": true
+ },
+ "k339": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'salary' in their respective languages.",
+  "accept": true
+ },
+ "k340": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to wool, a common material.",
+  "accept": true
+ },
+ "k341": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean a pile or mound.",
+  "accept": true
+ },
+ "k342": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the morning meal.",
+  "accept": true
+ },
+ "k343": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a grand building, typically a residence for royalty.",
+  "accept": true
+ },
+ "k344": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and refer to the same object.",
+  "accept": true
+ },
+ "k345": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept.",
+  "accept": true
+ },
+ "k346": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a person who makes or alters clothes.",
+  "accept": true
+ },
+ "k347": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'summer' in their respective languages.",
+  "accept": true
+ },
+ "k348": {
+  "valid_word": false,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Two different concepts",
+  "accept": false
+ },
+ "k349": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to festivals, common and easily guessed.",
+  "accept": true
+ },
+ "k350": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common words for lightning in English and Hinglish.",
+  "accept": true
+ },
+ "k351": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same bird.",
+  "accept": true
+ },
+ "k352": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same plant, commonly used in Indian cuisine.",
+  "accept": true
+ },
+ "k353": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a necklace, a common everyday item.",
+  "accept": true
+ },
+ "k354": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a structure used for living or working.",
+  "accept": true
+ },
+ "k355": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'wealth' and are common.",
+  "accept": true
+ },
+ "k356": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and refer to the same concept.",
+  "accept": true
+ },
+ "k357": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common for papaya in English and Hinglish.",
+  "accept": true
+ },
+ "k358": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'window' in their respective languages.",
+  "accept": true
+ },
+ "k359": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday object.",
+  "accept": true
+ },
+ "k360": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, point to the same concept, and are inoffensive.",
+  "accept": true
+ },
+ "k361": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a common sweet treat.",
+  "accept": true
+ },
+ "k362": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a traditional headwear in India.",
+  "accept": true
+ },
+ "k363": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'memory' and are common in their respective languages.",
+  "accept": true
+ },
+ "k364": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean mud, a common concept.",
+  "accept": true
+ },
+ "k365": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'traveler' and are common.",
+  "accept": true
+ },
+ "k366": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a playground swing, a common concept.",
+  "accept": true
+ },
+ "k367": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a wedding procession.",
+  "accept": true
+ },
+ "k368": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and refer to the same concept.",
+  "accept": true
+ },
+ "k369": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'color' in common usage.",
+  "accept": true
+ },
+ "k370": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and inoffensive.",
+  "accept": true
+ },
+ "k371": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Khichdi is a common dish in India.",
+  "accept": true
+ },
+ "k372": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a common toy, suitable for all ages.",
+  "accept": true
+ },
+ "k373": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'wood' in common usage.",
+  "accept": true
+ },
+ "k374": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common animals, widely understood.",
+  "accept": true
+ },
+ "k375": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean iron, a common metal.",
+  "accept": true
+ },
+ "k376": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a ball, a common object.",
+  "accept": true
+ },
+ "k377": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and refer to the same everyday object.",
+  "accept": true
+ },
+ "k378": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'holiday' in their respective languages.",
+  "accept": true
+ },
+ "k379": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common words for cat in English and Hinglish.",
+  "accept": true
+ },
+ "k380": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean rain, common and easily guessed.",
+  "accept": true
+ },
+ "k381": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'road' in their respective languages.",
+  "accept": true
+ },
+ "k382": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean the same thing and are common.",
+  "accept": true
+ },
+ "k383": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a sewing needle, common and easily guessed.",
+  "accept": true
+ },
+ "k384": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common and refer to the same flower.",
+  "accept": true
+ },
+ "k385": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same body part.",
+  "accept": true
+ },
+ "k386": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and inoffensive.",
+  "accept": true
+ },
+ "k387": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same everyday concept.",
+  "accept": true
+ },
+ "k388": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean kindness and are commonly used.",
+  "accept": true
+ },
+ "k389": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common, unambiguous word for public transportation",
+  "accept": true
+ },
+ "k390": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'wing' in their respective languages.",
+  "accept": true
+ },
+ "k391": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same fruit (plum)",
+  "accept": true
+ },
+ "k392": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a bridge, a common everyday object.",
+  "accept": true
+ },
+ "k393": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a traveler, especially one on a religious journey.",
+  "accept": true
+ },
+ "k394": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a common household covering.",
+  "accept": true
+ },
+ "k395": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the monsoon season in India.",
+  "accept": true
+ },
+ "k396": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same plant.",
+  "accept": true
+ },
+ "k397": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'clock' and are common.",
+  "accept": true
+ },
+ "k398": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a place of worship, common in India.",
+  "accept": true
+ },
+ "k399": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'journey' and are common.",
+  "accept": true
+ },
+ "k400": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the palm of the hand.",
+  "accept": true
+ },
+ "k401": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'year' in their respective languages.",
+  "accept": true
+ },
+ "k402": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same mode of transportation.",
+  "accept": true
+ },
+ "k403": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to the same dried grape.",
+  "accept": true
+ },
+ "k404": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a financial institution.",
+  "accept": true
+ },
+ "k405": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'sour' and are common in everyday use.",
+  "accept": true
+ },
+ "k406": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'picture' and are common.",
+  "accept": true
+ },
+ "k407": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a bag, commonly used in everyday life.",
+  "accept": true
+ },
+ "k408": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Common words for horse in English and Hinglish.",
+  "accept": true
+ },
+ "k409": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common names for the same flower.",
+  "accept": true
+ },
+ "k410": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'earth' and are common.",
+  "accept": true
+ },
+ "k411": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'ship' and are common in their respective languages.",
+  "accept": true
+ },
+ "k412": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words refer to a common wheeled vehicle for transport.",
+  "accept": true
+ },
+ "k413": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words mean 'garden' in their respective languages.",
+  "accept": true
+ },
+ "k414": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, unambiguous, and refer to the same concept.",
+  "accept": true
+ },
+ "k415": {
+  "valid_word": true,
+  "fair_difficulty": true,
+  "unambiguous": true,
+  "inoffensive": true,
+  "reason": "Both words are common, refer to the same concept, and are inoffensive.",
+  "accept": true
+ }
+}

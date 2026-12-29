@@ -12,10 +12,11 @@ no network).
 import numpy as np
 import pytest
 
+from archive_check import blocked_words
 from payload import build_payload
 from profanity import load_en_profanity, load_hi_profanity, load_hint_blocklist, load_identity_words
 from schedule import load_schedule, validate_schedule
-from vocab import load_en_vocab, load_hien_vocab
+from vocab import load_en_vocab, load_hien_vocab, load_lookalikes
 
 # Words a prior audit found in en.txt that the original blocklist missed.
 _AUDIT_WORDS = ["nazi", "nazis", "hitler", "negro", "negroes", "pedophile", "molester", "fetish"]
@@ -139,13 +140,14 @@ def test_guess_only_words_can_be_guessed_but_are_never_hints(en_vocab: list[str]
 
 
 @pytest.mark.parametrize("lang", ["en", "hi-en"])
-def test_no_blocked_word_in_an_epoch2_clue(lang: str) -> None:
+@pytest.mark.parametrize("epoch", [2, 3])
+def test_no_blocked_word_in_a_clue(lang: str, epoch: int) -> None:
     import re
 
-    from clues import load_clues, v2_clues_path
+    from clues import clues_path, load_clues
 
     blocked = load_en_profanity() | load_hi_profanity()
-    clues = load_clues(lang, v2_clues_path(lang))
+    clues = load_clues(lang, clues_path(lang, epoch))
     assert not [c for c in clues if set(re.findall(r"[a-z]+", c.lower())) & blocked]
 
 
@@ -157,6 +159,13 @@ def test_identity_words_are_guessable_but_never_hints_or_answers(en_vocab: list[
     assert not identity & (load_en_profanity() | load_hi_profanity())
     with pytest.raises(ValueError, match="names a group of people"):
         validate_schedule("en", en_vocab, ["queer"])
+
+
+def test_a_blocked_hindi_word_in_english_letters_is_never_a_hint() -> None:
+    """2027-08-02 would have shown "rep", which is also how a blocked Hindi word is written."""
+    guess_only = load_hint_blocklist() | set(load_lookalikes())
+    assert "rep" in guess_only
+    assert blocked_words("hi-en") & set(load_hien_vocab()) <= guess_only
 
 
 def test_slurs_are_not_identity_words() -> None:

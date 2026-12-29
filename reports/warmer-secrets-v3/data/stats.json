@@ -1,0 +1,46 @@
+{
+ "items": 416,
+ "candidates": 348,
+ "not_chosen": {
+  "blind Claude judge": 37,
+  "difficulty": 42,
+  "gemma2 veto": 1,
+  "repeats an idea": 27,
+  "weak or touchy": 11,
+  "removed before": 4,
+  "cap or not needed": 46
+ },
+ "selected": 180,
+ "loanwords": 14,
+ "themes": {
+  "people": 21,
+  "None": 111,
+  "animal": 22,
+  "body": 9,
+  "food": 17
+ },
+ "theme_repeats_within_3_days": 0,
+ "gemma_rated": 416,
+ "control_accepted": {
+  "claude": 64,
+  "gemma2": 68
+ },
+ "difficulty_range": {
+  "en.s10": [
+   0.5039,
+   0.7495
+  ],
+  "en.s1000": [
+   0.2889,
+   0.4017
+  ],
+  "hi.s10": [
+   0.7082,
+   0.9275
+  ],
+  "hi.s1000": [
+   0.4957,
+   0.6685
+  ]
+ }
+}
