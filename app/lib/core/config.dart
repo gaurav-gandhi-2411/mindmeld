@@ -28,7 +28,7 @@ class AppConfig {
   static const bool adsEnabled =
       bool.fromEnvironment('ADS_ENABLED') ? true : monetized;
 
-  /// IAP integration. When true the real RevenueCat SDK would be invoked.
+  /// Purchase UI. No purchase SDK is installed; see iap_stub_adapter.dart.
   // ignore: avoid_bool_literals_in_conditional_expressions
   static const bool iapEnabled =
       bool.fromEnvironment('IAP_ENABLED') ? true : monetized;
@@ -48,7 +48,7 @@ class AppConfig {
   // ---------------------------------------------------------------------------
   // Effective flags — web guards
   //
-  // Native-only plugins (google_mobile_ads, purchases_flutter) must never be
+  // Native-only plugins (google_mobile_ads) must never be
   // invoked on web. These getters short-circuit to false when kIsWeb is true
   // so that factory methods and consumption sites always get a safe value
   // without needing to check kIsWeb themselves.
@@ -72,7 +72,7 @@ class AppConfig {
 
   /// Effective IAP flag: false on web regardless of [iapEnabled].
   ///
-  /// purchases_flutter is a native-only plugin; web builds always use the stub.
+  /// No purchase plugin is installed: every build uses the stub gateway.
   static bool get iapEnabledEffective {
     // See adsEnabledEffective above: must be false on BOTH web compile
     // targets, so this keys on dart.library.js_interop, not dart.library.html.
@@ -124,17 +124,6 @@ class AppConfig {
   /// real AdMob modes. When [DayState.revealedHints.length] reaches this
   /// value the hint button is disabled with a "No more hints today" label.
   static const int maxHintsPerDay = 5;
-
-  // ---------------------------------------------------------------------------
-  // RevenueCat
-  // ---------------------------------------------------------------------------
-
-  /// RevenueCat public API key.
-  ///
-  /// Empty default keeps the app in stub mode so plain `flutter run` / `flutter
-  /// test` never touches RevenueCat infrastructure. Production builds must
-  /// supply the real key via `--dart-define=REVENUECAT_API_KEY=<key>`.
-  static const String revenueCatApiKey = String.fromEnvironment('REVENUECAT_API_KEY');
 
   // ---------------------------------------------------------------------------
   // Base URL

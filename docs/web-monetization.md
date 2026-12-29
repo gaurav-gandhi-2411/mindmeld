@@ -3,10 +3,10 @@
 ## Current state (Phase 3)
 
 On web, `AppConfig.adsEnabledEffective` and `AppConfig.iapEnabledEffective` are
-always `false` regardless of dart-defines. `google_mobile_ads` and
-`purchases_flutter` are native-only plugins; they are excluded from web
-compilation via the effective-flag guards in `buildHintGate` and
-`buildIapGateway`. Web users always receive the `RewardedAdStub` (free hint with
+always `false` regardless of dart-defines. `google_mobile_ads` is a native-only
+plugin, excluded on web by the effective-flag guard in `buildHintGate`. The
+purchase plugin was removed on 2026-12-29 because it loaded a script on every web
+visit even when unused. Web users always receive the `RewardedAdStub` (free hint with
 a 3-second simulated delay).
 
 ## Phase 4: AdsGateway for rewarded web ads

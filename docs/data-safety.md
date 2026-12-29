@@ -24,7 +24,7 @@
 - AdMob/UMP: Google's ad network infrastructure (HTTPS enforced by SDK).
 - Firebase Analytics: `https://firebase.googleapis.com` endpoints.
 - Firebase Crashlytics: `https://firebase.googleapis.com` endpoints.
-- RevenueCat: `https://api.revenuecat.com` (verified in purchases_flutter SDK source).
+- RevenueCat: removed 2026-12-29; the RevenueCat answers below apply only if purchases return.
 
 ### Do you provide a way for users to request that their data is deleted?
 

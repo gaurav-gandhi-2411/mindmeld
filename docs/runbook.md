@@ -7,8 +7,7 @@ session-by-session history) rather than duplicating them.
 
 ## Deploy
 
-Canonical flow: `./deploy-warmer.ps1` (repo root) — build (`--wasm`,
-`--dart-define=ANALYTICS_ENABLED=true`) → guard scripts (web-plugin registrant, Firebase
+Canonical flow: `./deploy-warmer.ps1` (repo root) — build (`--wasm`) → guard scripts (web-plugin registrant, Firebase
 Auth authorized domains) → generate service worker → **guard: verify `web-dist/` is linked
 to the real `playwarmer` Vercel project, not a stray one (see Gotcha 1 below)** → stage into
 `web-dist/` → `vercel deploy --prod` → post-deploy smoke check (`firebase-tests/smoke_check.js`).
@@ -142,21 +141,15 @@ steps; running only `--packs <one-pack>` instead of `--packs all` silently drops
 pack from the published manifest. Always verify the full manifest after any partial pack
 publish.
 
-### 6. Analytics: the code is on in production, but nothing is recorded
+### 6. Analytics: off
 
-**Checked 2026-12-27:** Google Analytics is not linked to the Firebase web app (its config has no
-measurement ID), so events go nowhere and there are no reports to read. The privacy policy says no
-analytics run; update it before linking Analytics. The rest of this section is about the build flag.
+The web build does not pass `ANALYTICS_ENABLED`, so no analytics code loads and nothing is recorded.
+Until 2026-12-29 the flag was on, but Google Analytics was never linked (no measurement ID), so no
+data was ever collected. It only made every visit load Firebase and the Google tag. GoatCounter
+replaces it: `docs/spec-phase-c.md`, W5. Update the privacy policy before any analytics goes live.
 
-`AppConfig.analyticsEnabled` gates ALL Firebase Analytics (custom events + Firebase's own
-automatic session/retention events) — every previous production deploy omitted
-`--dart-define=ANALYTICS_ENABLED=true`, so **zero analytics data was ever collected before
-this wave**, despite the app being fully wired for it (see `docs/known-limitations.md` and
-PLAN.md's launch-1 entry for the full story). `deploy-warmer.ps1`/README now always pass
-this flag — if a future manual deploy omits it, analytics silently goes dark again with no
-error anywhere. If D1-retention/completion-rate numbers ever look suspiciously flat or
-absent in the Firebase console, check this flag was actually set on the deployed build
-before assuming a data or instrumentation bug.
+Firebase now loads only for Friends: when a player opens it, creates or joins a group, or finishes a
+puzzle after having used Friends before.
 
 ### 7. Firebase console checks (where to look)
 

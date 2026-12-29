@@ -17,7 +17,7 @@ import 'package:mindmeld/features/onboarding/onboarding_config.dart';
 import 'package:mindmeld/features/packs/pack_selector_screen.dart';
 import 'package:mindmeld/features/packs/packs_entry_banner.dart';
 import 'package:mindmeld/iap/entitlements.dart';
-import 'package:mindmeld/iap/revenuecat_gateway.dart';
+import 'package:mindmeld/iap/iap_stub_adapter.dart';
 import 'package:mindmeld/stubs/analytics_stub.dart';
 import 'package:mindmeld/stubs/rewarded_ad_stub.dart';
 import 'package:shared_preferences/shared_preferences.dart';

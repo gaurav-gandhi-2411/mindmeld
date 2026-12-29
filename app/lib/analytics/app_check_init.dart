@@ -37,8 +37,7 @@ import 'package:flutter/foundation.dart' show debugPrint, kIsWeb, visibleForTest
 
 /// Build-time reCAPTCHA v3 site key.
 ///
-/// Empty default (mirrors [AppConfig.revenueCatApiKey]'s pattern for a
-/// build-time-injected secret, see core/config.dart) keeps App Check
+/// Empty default keeps App Check
 /// inactive until a production web deploy supplies the real key via
 /// `--dart-define=APP_CHECK_RECAPTCHA_SITE_KEY=<key>`. The key must first be
 /// created manually in the reCAPTCHA admin console and registered in the

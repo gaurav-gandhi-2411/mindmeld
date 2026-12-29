@@ -4,7 +4,7 @@ import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/features/packs/pack_selector_screen.dart';
 import 'package:mindmeld/iap/entitlements.dart';
-import 'package:mindmeld/iap/revenuecat_gateway.dart';
+import 'package:mindmeld/iap/iap_stub_adapter.dart';
 import 'package:mindmeld/notifications/notification_client.dart';
 import 'package:mindmeld/notifications/notification_service.dart';
 import 'package:mindmeld/social/social_service.dart';
@@ -422,7 +422,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
 
           // Restore purchases (only visible when iap is wired up on native).
-          // iapEnabledEffective is false on web (purchases_flutter is native-only).
+          // iapEnabledEffective is false on web (there is no web store).
           if (AppConfig.iapEnabledEffective)
             ListTile(
               leading: const Icon(Icons.restore),

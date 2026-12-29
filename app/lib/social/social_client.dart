@@ -3,8 +3,7 @@
 ///
 /// ## Architecture — thin client injection
 ///
-/// Mirrors [AnalyticsClient] (firebase_exporter.dart) and [RcClient]
-/// (revenuecat_gateway.dart): [SocialClient] is the abstract interface the
+/// Mirrors [AnalyticsClient] (firebase_exporter.dart): [SocialClient] is the abstract interface the
 /// rest of the app depends on; [_LiveSocialClient] is the ONLY place
 /// firebase_auth / cloud_firestore SDK calls live; tests inject a fake that
 /// never touches a platform channel.

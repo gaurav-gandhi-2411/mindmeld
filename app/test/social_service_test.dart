@@ -346,6 +346,47 @@ void main() {
       }
     });
 
+    // Firebase no longer loads with the page, so a group member's win must load it.
+    test('a group member who has not opened Friends since a reload still has the win posted', () async {
+      final fake = _FakeSocialClient(uidToAssign: 'alice');
+      final before = SocialService(client: fake, firebaseInitializer: () async => true);
+      await before.createGroup(groupName: 'Group One', displayName: 'Alice');
+
+      var loads = 0;
+      final afterReload = SocialService(
+        client: fake,
+        firebaseInitializer: () async {
+          loads++;
+          return true;
+        },
+      );
+      expect(afterReload.hasLocalIdentity, isFalse);
+      await afterReload.writeResultToAllGroups(
+        date: '2026-07-06', outcome: 'win', guessesUsed: 4, par: 6, scoreVsPar: -2, lang: 'en',
+      );
+
+      expect(loads, 1);
+      expect(fake.results.values.single['2026-07-06']!['alice']!['outcome'], 'win');
+    });
+
+    test('finishing a puzzle never loads Firebase for a player who has not used Friends', () async {
+      var loads = 0;
+      final fake = _FakeSocialClient(uidToAssign: 'alice');
+      final service = SocialService(
+        client: fake,
+        firebaseInitializer: () async {
+          loads++;
+          return true;
+        },
+      );
+      await service.writeResultToAllGroups(
+        date: '2026-07-06', outcome: 'win', guessesUsed: 4, par: 6, scoreVsPar: -2, lang: 'en',
+      );
+
+      expect(loads, 0);
+      expect(fake.writeResultCalls, 0);
+    });
+
     test('a duplicate write for the same day is swallowed, not thrown (create-only)', () async {
       final fake = _FakeSocialClient(uidToAssign: 'alice');
       final service = SocialService(client: fake, firebaseInitializer: () async => true);
