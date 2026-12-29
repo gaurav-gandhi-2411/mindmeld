@@ -6,13 +6,16 @@
 // list of files it loaded, and this worker keeps those: the one engine variant this browser uses,
 // and today's puzzle. The files come from the browser's HTTP cache, so this costs almost nothing.
 //
-// A new version waits until the page has started before it takes over. Otherwise a page could get
-// half of its files from one build and half from the next.
+// A page must never run half of one build and half of the next, so:
+// - A new version takes over only after it has saved all its files.
+// - A cache is used only once it is complete (COMPLETE is written last). Until then files come from
+//   the network, and the previous version's copy stays for playing offline.
 
 const VERSION = '__VERSION__'; // a hash of the build, so every deploy is a new version
 const APP_CACHE = 'warmer-app-' + VERSION;
 const PUZZLE_CACHE = 'warmer-payloads';
 const PUZZLE_ORIGIN = 'https://gaurav-gandhi-2411.github.io';
+const COMPLETE = '/__complete';
 
 // Needed offline but not in the page's own list: the page itself, and the files loaded by the
 // database worker.
@@ -23,20 +26,17 @@ self.addEventListener('install', () => {
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil((async () => {
-    for (const name of await caches.keys()) {
-      if (name !== APP_CACHE && name !== PUZZLE_CACHE) await caches.delete(name);
-    }
-    await self.clients.claim();
-  })());
+  event.waitUntil(dropOldApps().then(() => self.clients.claim()));
 });
+
+let saving = Promise.resolve(); // one save at a time, even with two tabs open
 
 self.addEventListener('message', (event) => {
   if (!event.data || event.data.type !== 'loaded') return;
-  event.waitUntil((async () => {
-    await Promise.allSettled([keepApp(event.data.urls), keepPuzzles(event.data.urls)]);
-    await self.skipWaiting();
-  })());
+  const { urls } = event.data;
+  const app = saving.then(() => keepApp(urls)).then(() => self.skipWaiting());
+  saving = app.catch((err) => console.log('Offline copy not saved, will retry next visit:', err.message));
+  event.waitUntil(Promise.allSettled([saving, keepPuzzles(urls)]));
 });
 
 self.addEventListener('fetch', (event) => {
@@ -50,20 +50,58 @@ self.addEventListener('fetch', (event) => {
   }
 });
 
-/** Keep the app files in [urls]. All or nothing, so the cache never mixes two builds. */
+/** Keep the app files in [urls]. Throws, and changes nothing, unless every file arrives whole. */
 async function keepApp(urls) {
   const paths = new Set(ALWAYS);
   for (const u of urls.map((x) => new URL(x))) {
     if (u.origin === self.location.origin && !u.pathname.endsWith('service_worker.js')) paths.add(u.pathname);
   }
   const cache = await caches.open(APP_CACHE);
+  const complete = await isComplete(APP_CACHE);
+  if (!complete) {
+    for (const old of await cache.keys()) await cache.delete(old); // left by an interrupted save
+  }
   const have = new Set((await cache.keys()).map((r) => new URL(r.url).pathname));
-  const files = await Promise.all([...paths].filter((p) => !have.has(p)).map(async (p) => {
+  const wanted = [...paths].filter((p) => !have.has(p));
+  if (!wanted.length) return;
+  const files = await Promise.all(wanted.map(async (p) => {
     const resp = await fetch(p, { cache: 'no-cache' }); // ask the server if the copy is current
+    // During an update the list comes from the old build, and may name a file this one dropped.
+    if (resp.status === 404 && !ALWAYS.includes(p)) return null;
     if (!resp.ok) throw new Error(p + ' ' + resp.status);
+    await resp.clone().arrayBuffer(); // throws if the download is cut short
     return [p, resp];
   }));
-  await Promise.all(files.map(([p, resp]) => cache.put(p, resp)));
+  // Another build may have been deployed since this worker was installed.
+  const live = await (await fetch('/flutter_service_worker.js', { cache: 'no-cache' })).text();
+  if (!live.includes(VERSION)) throw new Error('the server has another build');
+  await Promise.all(files.filter(Boolean).map(([p, resp]) => cache.put(p, resp)));
+  if (complete) return; // and leave other caches alone: a newer version may be filling its own
+  await cache.put(COMPLETE, new Response(''));
+  await dropOldApps();
+}
+
+/** Older workers used other names, and took over only after saving every file. */
+async function isComplete(name) {
+  if (!name.startsWith('warmer-app-')) return true;
+  return (await (await caches.open(name)).match(COMPLETE)) !== undefined;
+}
+
+/** Delete other versions' files, once this version can work offline without them. */
+async function dropOldApps() {
+  if (!await isComplete(APP_CACHE)) return;
+  for (const name of await caches.keys()) {
+    if (name !== APP_CACHE && name !== PUZZLE_CACHE) await caches.delete(name);
+  }
+}
+
+/** The file from the first complete copy of the app: this version's, or else the previous one's. */
+async function savedAnyVersion(req) {
+  for (const name of [APP_CACHE, ...await caches.keys()]) {
+    if (name === PUZZLE_CACHE || !await isComplete(name)) continue;
+    return (await caches.open(name)).match(req, { ignoreSearch: true });
+  }
+  return undefined;
 }
 
 /** The daily puzzle for a date that is "today" somewhere in the world. */
@@ -91,17 +129,23 @@ async function dropOldPuzzles(cache) {
 
 /** Saved copy first; anything not saved comes from the network. */
 async function appFile(req) {
-  const cache = await caches.open(APP_CACHE);
-  return (await cache.match(req, { ignoreSearch: true })) || fetch(req);
+  if (await isComplete(APP_CACHE)) {
+    const saved = await (await caches.open(APP_CACHE)).match(req, { ignoreSearch: true });
+    if (saved) return saved;
+  }
+  return networkFirst(req, req);
 }
 
 /** Network first, so a deploy is seen on the next visit. Offline, every page is index.html. */
-async function page(req) {
+function page(req) {
+  return networkFirst(req, '/index.html');
+}
+
+async function networkFirst(req, savedAs) {
   try {
     return await fetch(req);
   } catch (err) {
-    const cache = await caches.open(APP_CACHE);
-    const saved = await cache.match('/index.html');
+    const saved = await savedAnyVersion(savedAs);
     if (saved) return saved;
     throw err;
   }
