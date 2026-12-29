@@ -134,6 +134,7 @@ void main() async {
   // regardless (see firebase_exporter.dart's own flush-semantics doc), so
   // deferring this costs nothing functionally, only delays when the FIRST
   // flush/AdMob-load/Crashlytics-wiring happens by a few hundred ms.
+  await Future<void>.delayed(const Duration(seconds: 6)); // planted: speed check test
   runApp(WarmerApp(exporter: exporter));
 
   // On web, FirebaseOptions must be supplied explicitly (no google-services.json).
