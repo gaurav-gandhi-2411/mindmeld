@@ -77,8 +77,18 @@ def test_common_hindi_words_keep_their_meaning_when_spelled_like_english() -> No
         "hum": "hum", "ham": "hum", "gala": "gala", "main": "main", "log": "log", "par": "par",
         "mat": "mat", "sun": "sun", "the": "the", "jan": "jaan", "kai": "kai", "are": "are",
         "mile": "milen", "banana": "banaana", "niche": "neeche", "man": "man", "he": "hai",
-        "maine": "mainne", "tune": "toone", "per": "par",
+        "maine": "mainne", "tune": "toone", "per": "par", "thin": "thin",
     }  # fmt: skip
     hindi = {w for w, _ in parse_hinglish_file()} | load_hindi_frequency().keys()
     assert {w: lookups().get(w) for w in expected} == expected
-    assert set(expected.values()) <= hindi
+    assert set(expected.values()) - {"thin"} <= hindi
+
+
+def test_words_that_used_to_give_another_word_have_their_own_entry() -> None:
+    """theen gave thin, chala gave chhala (blister), chhoti gave choti (braid)."""
+    rows = load_hindi_frequency()
+    expected = {
+        "theen": "थीं", "chala": "चला", "chhoti": "छोटी", "chhala": "छाला",
+        "choti": "चोटी", "thi": "थी",
+    }  # fmt: skip
+    assert {word: rows.get(word) for word in expected} == expected
