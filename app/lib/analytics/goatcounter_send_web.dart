@@ -5,6 +5,7 @@ import 'package:web/web.dart' as web;
 /// Fire and forget: no cookies, no referrer, and a failure (offline, blocked) goes nowhere.
 void sendGoatCounterHit(Uri url) {
   try {
+    if (url.scheme == 'https' && _isOurOwn()) return;
     web.window
         .fetch(
           url.toString().toJS,
@@ -21,3 +22,8 @@ void sendGoatCounterHit(Uri url) {
         .ignore();
   } catch (_) {}
 }
+
+/// Our scripted checks of the live site, and local builds, are not players.
+bool _isOurOwn() =>
+    web.window.navigator.webdriver ||
+    const {'localhost', '127.0.0.1'}.contains(web.window.location.hostname);

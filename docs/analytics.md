@@ -14,7 +14,7 @@ One `GET https://CODE.goatcounter.com/count` per event. `LANG` is `en` or `hi-en
 | `tutorial-finished/LANG` | the player leaves a won or lost tutorial for today's puzzle (not on skip) |
 | `daily-started/LANG` | the first counted guess of today's puzzle |
 | `daily-finished/LANG/win/N`, `.../loss/N` | today's puzzle ends; `N` is guesses plus hints |
-| `share/LANG` | every tap on "Copy & Share" (the "Image" button is not counted) |
+| `share/LANG` | every tap on "Copy & Share" or "Image" |
 | `nudge/LANG` | every time Hinglish asks for the Hindi word |
 | `not-in-list/LANG` | every "Not in word list" |
 
@@ -46,9 +46,8 @@ any server does. Its documentation says they are not stored:
    String.fromEnvironment('GOATCOUNTER_CODE', defaultValue: 'CODE');
    ```
 
-After that every web build counts, including local ones and those CI makes; build with
-`--dart-define=GOATCOUNTER_CODE=` to keep one quiet. Automated visits to the live site
-(`daily-play-check`, `web-speed`) would be counted unless they block `goatcounter.com`.
+Builds opened on `localhost`, and browsers driven by a script (`navigator.webdriver`, such as our
+`daily-play-check` and `web-speed` runs on the live site), are not counted.
 
 ## Testing
 

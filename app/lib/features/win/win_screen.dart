@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -284,6 +285,12 @@ class _WinScreenState extends State<WinScreen> {
   }
 
   Future<void> _sharePng(BuildContext context) async {
+    // Not awaited: the browser only opens its share sheet soon after the tap.
+    unawaited((widget.exporter ?? buildAnalyticsExporter()).logEvent(AnalyticsEvent.shareTapped, {
+      'lang': widget.lang,
+      'day': widget.date,
+      'outcome': 'win',
+    }));
     try {
       final boundary = _shareCardKey.currentContext?.findRenderObject();
       if (boundary is! RenderRepaintBoundary) return;
@@ -692,6 +699,12 @@ class _LossScreenState extends State<LossScreen> {
   }
 
   Future<void> _sharePng(BuildContext context) async {
+    // Not awaited: the browser only opens its share sheet soon after the tap.
+    unawaited((widget.exporter ?? buildAnalyticsExporter()).logEvent(AnalyticsEvent.shareTapped, {
+      'lang': widget.lang,
+      'day': widget.date,
+      'outcome': 'loss',
+    }));
     try {
       final boundary = _shareCardKey.currentContext?.findRenderObject();
       if (boundary is! RenderRepaintBoundary) return;

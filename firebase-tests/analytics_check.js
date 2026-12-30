@@ -123,6 +123,7 @@ async function session(page) {
   await guess(page, 'kitten');
   await tap(page, /Copy & Share/);
   await tap(page, /^Close/);
+  await tap(page, /^Image/);
   // Today's Hinglish puzzle: the nudge, then given up.
   await tap(page, /^Settings/);
   await tap(page, /^Hinglish/);
@@ -133,6 +134,7 @@ async function session(page) {
   await tap(page, /^Give up$/); // the confirmation
   await tap(page, /Copy & Share/);
   await tap(page, /^Close/);
+  await tap(page, /^Image/);
   // A reload is a new visit; nothing finished is reported again.
   await page.reload({ waitUntil: 'domcontentloaded' });
   await ready(page);
@@ -142,8 +144,8 @@ async function session(page) {
 
 const EXPECTED = [
   'visit/en', 'first-guess/en', 'tutorial-finished/en', 'not-in-list/en', 'daily-started/en',
-  'daily-finished/en/win/2', 'share/en', 'nudge/hi-en', 'daily-started/hi-en',
-  'daily-finished/hi-en/loss/1', 'share/hi-en', 'visit/hi-en',
+  'daily-finished/en/win/2', 'share/en', 'share/en', 'nudge/hi-en', 'daily-started/hi-en',
+  'daily-finished/hi-en/loss/1', 'share/hi-en', 'share/hi-en', 'visit/hi-en',
 ];
 
 // --- run --------------------------------------------------------------------
