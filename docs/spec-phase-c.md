@@ -112,3 +112,38 @@ Server-ranked mode and global leaderboard; per-puzzle preview images; reminders 
 ## 7. Reporting
 
 Per stage, in full: what was done, evidence (commands, URLs, SHAs, numbers, screenshots), before and after, verification method and verdict, deviations, what remains. Mark each claim verified or believed. End with a PR table, GG actions with click-by-click steps, and a disk report.
+
+## Addendum, 2026-12-30
+
+Ordered by GG as one autonomous run, items 0 to 8 in order. The rules in §3, the hand-off rule in
+CLAUDE.md and the deploy exception (production deploys from the owner's machine with
+`deploy-warmer.ps1` until W4 is live, each with a preview check and a recorded rollback) still apply.
+At most two production deploys in the run: after item 3, and at the end if needed. Nothing is created
+at Cloudflare, GoatCounter or any other outside service.
+
+0. **Live check of payloads #28**, reported first.
+1. **Loading screen.** Inline HTML/CSS in index.html, no extra requests: logo, one line on how to
+   play, a progress indication, same visual identity, replaced cleanly when the game is ready. Works
+   in both languages' entry paths, offline, and with reduced motion. Target: first paint under 3 s on
+   the slow profile, time to playable not worse. First paint joins the speed check's regression rule.
+2. **Analytics, off by default.** GoatCounter client with the site code as a build-time value; empty
+   means nothing loads and nothing is sent. Eight events, each tagged by language: visit, first
+   guess, onboarding finished, daily started, daily finished (win or loss, guess count), share
+   tapped, nudge shown, not in word list. No cookies, typed words or identifiers. Tested against a
+   local stand-in. The privacy-page change is a separate PR, not merged until analytics is on.
+3. **Private-test polish.** Tutorial nudge; keyboard stays open after a nudge and a second English
+   name gives clear feedback; share text (one link, no leaks, link previews); "Send feedback" link;
+   page language, pinch zoom, screen-reader path. Then deploy.
+4. **Nudge list.** A third model family judges the English names blind; a name stays only if two of
+   three accept it. "mann = heart" and "sharbat = squash" are dropped. Affected unplayed days rebuilt.
+5. **Cloudflare, ready to switch on (W4)**, without an account: workflow, `_headers`, `_redirects`,
+   payload hosting plan, smoke test, rollback, and a cutover checklist for GG.
+6. **Search basics.** robots.txt, sitemap.xml, canonical link, a short description in the page
+   source. Nothing that reveals answers.
+7. **Group limits.** Rule-level limits on group creation and membership per account, with emulator
+   tests; existing groups unaffected. GG merges; rules are not deployed in this run.
+8. **Write-ups.** `docs/difficulty-report.md`, a README refresh with a source for every number, and
+   `docs/drafts/how-warmer-works.md` (draft, not published).
+
+Out of scope: the plain-HTML daily page, the compact file format, #132, any outside account, any
+public post.
