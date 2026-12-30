@@ -1154,7 +1154,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                                 child: Text(
                                   'Right idea! Now say it in Hindi.',
                                   style: TextStyle(
-                                    color: Theme.of(context).colorScheme.primary,
+                                    // Not the accent: that is close to the error colour below the field.
+                                    color: Theme.of(context).colorScheme.onSurface,
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
