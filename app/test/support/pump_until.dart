@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mindmeld/core/persistence.dart';
 
 /// Alternates real time (database writes) and fake time (the app's timers) until [done] holds.
 ///
@@ -26,4 +27,22 @@ Future<void> pumpUntilLoaded(WidgetTester tester) {
     idle = loading ? 0 : idle + 1;
     return idle >= 2;
   }, 'loading to finish');
+}
+
+/// Waits until the event [name] is stored. The app shows its message first and stores the event
+/// after; a test that ends in between closes the database under that write.
+Future<void> waitForEvent(WidgetTester tester, String name) async {
+  for (var i = 0; i < 200; i++) {
+    final stored = await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      final events = await AppPersistence.instance.exportAnalyticsBuffer();
+      if (!events.any((e) => e['event_name'] == name)) return false;
+      // Storing an event ends with a clean-up query. This one queues behind it.
+      await AppPersistence.instance.exportAnalyticsBuffer();
+      return true;
+    });
+    await tester.pump();
+    if (stored!) return;
+  }
+  fail('the event $name was never stored');
 }
