@@ -1,0 +1,5459 @@
+{
+ "label": "SIMULATED players (two local language models), not people",
+ "date": "2026-12-30",
+ "models": {
+  "gemma": "gemma2:9b",
+  "llama": "llama3.1:8b"
+ },
+ "rule": "right on the first guess in at most 30% of plays, solved within 15 in at least 75% (as for set 2)",
+ "note": "Claude wrote every clue. Each English day keeps the best of up to four clues, judged on these same games, which flatters the final numbers. Round 1 of English was also played once by gemma2 on all 180 days; the 63 days it did not solve went straight to round 2 and that game is not in the counts below. The ranks come from the build of 2026-12-30; only the clue text changed between rounds.",
+ "english_final": {
+  "gemma": {
+   "days": 180,
+   "plays": 540,
+   "first_guess": 0.298,
+   "solved_within_15": 0.939,
+   "median_guesses": 2.0
+  },
+  "llama": {
+   "days": 180,
+   "plays": 540,
+   "first_guess": 0.244,
+   "solved_within_15": 0.783,
+   "median_guesses": 2.0
+  }
+ },
+ "english_days": [
+  {
+   "date": "2027-06-16",
+   "answer": "gardener",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Someone who works outdoors with their hands",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-06-17",
+   "answer": "cart",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something used to move things from place to place",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-06-18",
+   "answer": "pillar",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A tall part of a building that holds up the roof",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-06-19",
+   "answer": "toy",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A thing children play with",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "An object a child will not share",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-06-20",
+   "answer": "peacock",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A big colourful bird that seems to dance",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 1,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 2,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A proud bird",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-06-21",
+   "answer": "potter",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A person who shapes wet clay",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "An old craft done with the hands and a wheel",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-06-22",
+   "answer": "silk",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A material that costs a lot",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-06-23",
+   "answer": "mat",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something flat on the floor",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-06-24",
+   "answer": "cloud",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something you can see but not hold",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-06-25",
+   "answer": "dog",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "An animal many people live with",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-06-26",
+   "answer": "bride",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "The woman everyone looks at in a wedding",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A woman on her big day",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-06-27",
+   "answer": "station",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A place where people wait",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-06-28",
+   "answer": "bee",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A very small worker",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-06-29",
+   "answer": "jealousy",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "The feeling when somebody else has what you want",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-06-30",
+   "answer": "seed",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A small thing with a big future",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 1,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "Something a gardener buys",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-01",
+   "answer": "lesson",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something you take home from school",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A part of the school day",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-02",
+   "answer": "pocket",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A part of your clothes that holds things",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A useful part of a coat",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 1,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A part of your clothes",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-03",
+   "answer": "tongue",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A soft part of the mouth",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A part of the body that helps you talk",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-04",
+   "answer": "water",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something every living thing needs",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "Something on the dinner table",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-05",
+   "answer": "cradle",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A piece of furniture for a short time in life",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-06",
+   "answer": "leg",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A part of the body used for getting around",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A part of the body used in sport",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-07",
+   "answer": "mud",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something you try not to bring into the house",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-08",
+   "answer": "crow",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A bird people do not keep as a pet",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 2,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-09",
+   "answer": "needle",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A thin sharp tool for mending clothes",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A sharp thing a nurse or a grandmother uses",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-10",
+   "answer": "judge",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A person whose opinion decides things",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A person with an important job",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-11",
+   "answer": "firecracker",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A small noisy thing lit at festivals",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 1,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-12",
+   "answer": "holiday",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something people count down to",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 1,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-13",
+   "answer": "barber",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A person you visit about once a month",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-14",
+   "answer": "guava",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A green tropical fruit with many small seeds",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A tropical fruit, pink or white inside",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-15",
+   "answer": "swing",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something in a park that is rarely free",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-16",
+   "answer": "wind",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "Weather that moves the leaves",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "Weather that is good for sailing",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 1,
+      "within_15": 2
+     }
+    },
+    {
+     "round": 4,
+     "clue": "Something in the weather report",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-17",
+   "answer": "cake",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A sweet baked food for a birthday",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A dessert for a special day",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "Something from the bakery",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-18",
+   "answer": "hammer",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A tool that makes noise",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-19",
+   "answer": "courtyard",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "An open space in the middle of an old house",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-20",
+   "answer": "lock",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something that keeps other people out",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-21",
+   "answer": "feast",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A very large meal for many people",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A meal nobody wants to miss",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-22",
+   "answer": "page",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A sheet inside a book",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A thin part of something you read",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     }
+    },
+    {
+     "round": 4,
+     "clue": "Something in a book",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-23",
+   "answer": "cold",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A reason to stay under the blanket",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A word for the weather",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-24",
+   "answer": "elephant",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "An animal nobody forgets seeing",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "An animal in a children's story",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 1,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-25",
+   "answer": "iron",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A heavy metal that rusts",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A metal used in bridges and frying pans",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-26",
+   "answer": "mistake",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A wrong thing done without meaning to",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "Something you try not to do twice",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-27",
+   "answer": "bubble",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A small ball of soap and air",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A round thing that pops",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-28",
+   "answer": "writer",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A person who works with words",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A job done at a desk with imagination",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-29",
+   "answer": "month",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "Twelve of them fill a calendar",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A piece of the calendar",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-30",
+   "answer": "bucket",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something kept in the bathroom or the garage",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-07-31",
+   "answer": "thief",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A person who takes what is not theirs",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A person the police look for",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A bad person in a film",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-01",
+   "answer": "pigeon",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A bird that likes cities",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A bird you see every day",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-02",
+   "answer": "luggage",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "The things you pack and carry on a trip",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "Something heavy at the airport",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "Something you see at a station",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-03",
+   "answer": "zoo",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A place children visit with their school",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-04",
+   "answer": "parrot",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A bird with something to say",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A colourful bird",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-05",
+   "answer": "language",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "People in another country may speak a different one",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A thing you study to talk to more people",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-06",
+   "answer": "shore",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "The land beside the water",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "The place the waves reach",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-07",
+   "answer": "wing",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A part of a bird",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A part that helps with flying",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A part of an animal",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-08",
+   "answer": "noon",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A moment in the day",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-09",
+   "answer": "debt",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something people want to be free of",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-10",
+   "answer": "sofa",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A place to rest at home",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-11",
+   "answer": "postman",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A person who knows many addresses",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A person who comes to your door",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-12",
+   "answer": "sack",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something you fill and carry",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-13",
+   "answer": "beard",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something some people grow and others remove",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-14",
+   "answer": "word",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A few letters that mean something",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    },
+    {
+     "round": 3,
+     "clue": "You find this in a dictionary",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 2,
+      "within_15": 2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-15",
+   "answer": "metro",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A city train, often underground",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-16",
+   "answer": "cauliflower",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A pale vegetable",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-17",
+   "answer": "prayer",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "Quiet words said in a temple or a church",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "Words said with closed eyes",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A part of many people's morning",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-18",
+   "answer": "hotel",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A place where somebody else makes the bed",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A building for visitors",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-19",
+   "answer": "cream",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something thick and white",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-20",
+   "answer": "curtain",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something that hangs in many rooms",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-21",
+   "answer": "price",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "The number on the tag in a shop",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A number that shoppers compare",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "Something printed on a packet",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-22",
+   "answer": "cucumber",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A vegetable people eat raw",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-23",
+   "answer": "scissors",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A tool in the kitchen drawer or the desk",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-24",
+   "answer": "skin",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something you have worn all your life",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A part of the body that needs care",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-25",
+   "answer": "ghee",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A golden cooking fat made from milk",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-26",
+   "answer": "farm",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A place where the day starts early",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-27",
+   "answer": "balloon",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something light that children like",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-28",
+   "answer": "wheat",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something that grows in large fields",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-29",
+   "answer": "student",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A person who goes to classes",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A young person with homework",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A person in a classroom",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-30",
+   "answer": "cat",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "An animal that does as it likes",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "An animal in many homes",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-08-31",
+   "answer": "fort",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A place built to keep people safe",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-01",
+   "answer": "enemy",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A person you would rather not meet",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-02",
+   "answer": "cage",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A box with bars for a bird",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A place an animal would like to leave",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-03",
+   "answer": "wound",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "An injury that needs a bandage",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-04",
+   "answer": "actor",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A person who pretends for a living",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A person who is often in the news",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-05",
+   "answer": "camel",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "An animal that suits hot places",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "An animal people ride",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-06",
+   "answer": "glass",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something you should not drop",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-07",
+   "answer": "plum",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A small fruit with a stone inside",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-08",
+   "answer": "lion",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "An animal with a loud voice",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-09",
+   "answer": "hole",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "An empty gap you can dig or fall into",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-10",
+   "answer": "spectacles",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "Two lenses worn on the nose",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-11",
+   "answer": "frog",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A small animal that likes wet places",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A small animal near a pond",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-12",
+   "answer": "joke",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A short story told to make people laugh",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A few words for a laugh",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    },
+    {
+     "round": 4,
+     "clue": "Something friends share",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-13",
+   "answer": "pizza",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A food people order for a group",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-14",
+   "answer": "direction",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something you ask a stranger for",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "Something a traveller needs",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-15",
+   "answer": "tailor",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A person who knows your size",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A person with a small shop",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-16",
+   "answer": "factory",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A place where people work in shifts",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-17",
+   "answer": "cough",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something that is embarrassing in a quiet room",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A sign of a cold",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-18",
+   "answer": "brick",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A builder stacks many of these to make a wall",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A hard building material from a kiln",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A building material",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-19",
+   "answer": "ship",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A slow way to travel far",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-20",
+   "answer": "sweat",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something your body does in summer",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "Something that comes with hard work",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-21",
+   "answer": "table",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A piece of furniture people meet around",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A piece of furniture",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-22",
+   "answer": "bitter",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A taste children do not enjoy",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-23",
+   "answer": "nest",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A home made of twigs",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-24",
+   "answer": "thread",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something thin that holds things together",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "Something in a sewing box",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-25",
+   "answer": "duck",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A bird that swims in a pond",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A water bird",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-26",
+   "answer": "map",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A drawing that shows you the way",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A traveller's paper guide",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-27",
+   "answer": "corner",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A place where two things meet",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-28",
+   "answer": "sheep",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A farm animal that likes company",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "An animal on a farm",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-29",
+   "answer": "branch",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A part of something tall",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-09-30",
+   "answer": "root",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "The part of a plant under the ground",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A part of a plant",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-01",
+   "answer": "coal",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something dark that people dig for",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "Something from under the ground",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-02",
+   "answer": "spoon",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something on the table at every meal",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-03",
+   "answer": "almond",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A brown nut, often soaked overnight",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A kind of nut",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-04",
+   "answer": "box",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something you open to find out",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-05",
+   "answer": "newspaper",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "Printed pages that come to the door every morning",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "Something to read with the morning tea",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "Something many people read",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-06",
+   "answer": "fever",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "When your body is too hot and you need a doctor",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A sign that you are ill",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-07",
+   "answer": "ash",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something that is left at the end",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-08",
+   "answer": "king",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "The man who rules from a palace",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A man with a lot of power",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-09",
+   "answer": "bell",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A metal thing that rings",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "Something heard at a school or a temple",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-10",
+   "answer": "button",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something small that you press or fasten",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A small part of a shirt",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-11",
+   "answer": "twins",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "Two children born together",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "Brothers or sisters who look alike",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "Two people in the same family",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-12",
+   "answer": "kindness",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something that costs nothing",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A good quality in a friend",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-13",
+   "answer": "copper",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A metal that changes colour with time",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A metal with many uses",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-14",
+   "answer": "groom",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "The man getting married",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A man in his best clothes on a big day",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A person at a wedding",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-15",
+   "answer": "age",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "How many years you have lived",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A number that goes up on your birthday",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A fact about a person",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-16",
+   "answer": "marigold",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "An orange flower used in garlands",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A bright flower for festivals",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 2,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A flower with a strong colour",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-17",
+   "answer": "trousers",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something worn below the waist",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-18",
+   "answer": "fennel",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "Small green seeds chewed after a meal",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-19",
+   "answer": "bank",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A place with a queue and a counter",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-20",
+   "answer": "ball",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something used in many games",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-21",
+   "answer": "fox",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A wild animal with a clever reputation",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A wild animal in old stories",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-22",
+   "answer": "laptop",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something people carry to work",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-23",
+   "answer": "cap",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something worn on a sunny day",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-24",
+   "answer": "cow",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "An animal that eats most of the day",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A large animal on a village road",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-25",
+   "answer": "doll",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something kept on a child's shelf",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-26",
+   "answer": "crown",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something very few people get to wear",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "Something made of gold",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-27",
+   "answer": "brass",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A yellow metal",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-28",
+   "answer": "queen",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A royal woman",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A powerful woman in old stories",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A person in a fairy tale",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-29",
+   "answer": "purse",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something people check before leaving home",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    },
+    {
+     "round": 4,
+     "clue": "An accessory for going out",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-30",
+   "answer": "ink",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something that can ruin a shirt",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-10-31",
+   "answer": "fog",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A reason to drive slowly",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-01",
+   "answer": "tree",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something often older than the people who sit under it",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "Something in a park",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-02",
+   "answer": "bear",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A large animal that sleeps a lot",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A wild animal that children draw",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-03",
+   "answer": "cook",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A person who works in a kitchen",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-04",
+   "answer": "handkerchief",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A small square cloth for your nose",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A small piece of cloth",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 2,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-05",
+   "answer": "rabbit",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A small animal with soft fur",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-06",
+   "answer": "neighbor",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A person who lives next door",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A person who lives close to you",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A person you see often",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-07",
+   "answer": "flood",
+   "chosen_round": 3,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "Too much water after heavy rain",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A natural disaster",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-08",
+   "answer": "owl",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A bird that works at night",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A bird in many stories",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-09",
+   "answer": "farmer",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A person who grows crops",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A person who works on the land",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A person who starts work early",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-10",
+   "answer": "bus",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A way to travel with strangers",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A thing you wait for",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-11",
+   "answer": "spider",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A small animal that likes corners",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-12",
+   "answer": "tiredness",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "The feeling when you need rest after hard work",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-13",
+   "answer": "bamboo",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A plant that grows very fast",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-14",
+   "answer": "storm",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A reason to close the windows",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-15",
+   "answer": "gift",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something people hide until the right day",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-16",
+   "answer": "year",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A length of time with four seasons",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A long time, counted from January",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A measure of time",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-17",
+   "answer": "poem",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A short thing to read",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-18",
+   "answer": "turban",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something worn on the head",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-19",
+   "answer": "crocodile",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "An animal to keep away from",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-20",
+   "answer": "dust",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something that comes back after you clean",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-21",
+   "answer": "building",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A place with many floors",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-22",
+   "answer": "cabbage",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A round leafy vegetable",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-23",
+   "answer": "winter",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A part of the year",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-24",
+   "answer": "mosquito",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A very small enemy",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-25",
+   "answer": "snow",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something children wait for in winter",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 2,
+      "within_15": 2
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    },
+    {
+     "round": 4,
+     "clue": "Something cold from the sky",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 2,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-26",
+   "answer": "tomato",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A soft red thing in the salad",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A vegetable in many curries",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-27",
+   "answer": "sparrow",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A small common bird",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A bird in the garden",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-28",
+   "answer": "singer",
+   "chosen_round": 2,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A person on stage with a microphone",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 2,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A performer with a good voice",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A person with fans",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-29",
+   "answer": "honey",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something sweet that comes from nature",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "Something sweet in the kitchen",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-11-30",
+   "answer": "coin",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something small you find under the sofa",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-12-01",
+   "answer": "thorn",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A small sharp thing",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-12-02",
+   "answer": "stove",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something hot in the kitchen",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-12-03",
+   "answer": "raisin",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A small sweet thing in a pudding",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A dried food",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 1,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-12-04",
+   "answer": "magic",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something people pay to be fooled by",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 2,
+      "within_15": 2
+     }
+    },
+    {
+     "round": 4,
+     "clue": "Something in a children's film",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-12-05",
+   "answer": "wheel",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something that goes round",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A part of a vehicle",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-12-06",
+   "answer": "flute",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something you play with your breath",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-12-07",
+   "answer": "bone",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A hard thing inside the body",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-12-08",
+   "answer": "throne",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A seat that is not for everyone",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A piece of furniture you will not find at home",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 1
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-12-09",
+   "answer": "guest",
+   "chosen_round": 4,
+   "tried": [
+    {
+     "round": 2,
+     "clue": "A person who visits your home",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 3,
+     "clue": "A person who comes for dinner",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    },
+    {
+     "round": 4,
+     "clue": "A person at a party",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-12-10",
+   "answer": "secret",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something you should not repeat",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 2
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    },
+    {
+     "round": 4,
+     "clue": "Something shared between close friends",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 3,
+      "within_15": 3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-12-11",
+   "answer": "grass",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "Something soft to sit on in a park",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 0
+     }
+    }
+   ]
+  },
+  {
+   "date": "2027-12-12",
+   "answer": "bowl",
+   "chosen_round": 1,
+   "tried": [
+    {
+     "round": 1,
+     "clue": "A round thing found in every kitchen",
+     "gemma": {
+      "plays": 3,
+      "first_guess": 2,
+      "within_15": 3
+     },
+     "llama": {
+      "plays": 3,
+      "first_guess": 0,
+      "within_15": 3
+     }
+    }
+   ]
+  }
+ ],
+ "hinglish": {
+  "note": "One play per day. gemma2 played all 180 first clues. The 123 it did not solve were rewritten and played again by both models. Both often gave the answer in English, which the game does not accept.",
+  "gemma_first_clues_180": {
+   "plays": 180,
+   "first_guess": 24,
+   "within_15": 57,
+   "within_15_or_named_in_english": 93
+  },
+  "gemma_kept_first_clues_57": {
+   "plays": 57,
+   "first_guess": 24,
+   "within_15": 57,
+   "within_15_or_named_in_english": 57
+  },
+  "gemma_rewritten_123": {
+   "plays": 123,
+   "first_guess": 30,
+   "within_15": 56,
+   "within_15_or_named_in_english": 93
+  },
+  "llama_rewritten_123": {
+   "plays": 123,
+   "first_guess": 8,
+   "within_15": 34,
+   "within_15_or_named_in_english": 82
+  }
+ }
+}

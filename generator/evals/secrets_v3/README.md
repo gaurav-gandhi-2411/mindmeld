@@ -29,7 +29,24 @@ English clues are vague on purpose. In set 2, simulated players named the answer
 quarters of the sharper ones. Hinglish clues are written for an Indian player.
 
 Checked by script: no clue contains its answer or a form of it, no blocked word, no two English clues alike.
-**Not done yet:** simulated players have not played these clues, so how hard they are is unmeasured.
+
+Two local language models then played the clues. They are **simulated players, not people**. Target, as for set 2: at
+most 30% right on the first guess, at least 75% solved within 15 guesses. All counts:
+`reports/warmer-secrets-v3/simulated_games.json`.
+
+| | First guess | Solved within 15 | Plays |
+|---|---|---|---|
+| English, final, gemma2 | 30% | 94% | 540 |
+| English, final, llama3.1 | 24% | 78% | 540 |
+| Set 2 English, final, both models | 19% | 84 to 94% | 1,014 |
+| Hinglish, final, gemma2 | 30% | 63%, or 83% counting the answer said in English | 180 |
+| Hinglish, the 123 rewritten clues, llama3.1 | 7% | 28%, or 67% counting the answer said in English | 123 |
+
+- English took four rounds: 99 of the 180 first clues were replaced. Each day keeps the best clue, judged on the same
+  games, which flatters the totals.
+- 123 Hinglish clues that gemma2 did not solve were rewritten once, to say what kind of thing the answer is.
+- Hinglish misses the 75% target. Both models know the thing but often not its Hinglish word, so these numbers say
+  more about the models than about Indian players.
 
 ## Limits
 
