@@ -38,6 +38,11 @@ class AppConfig {
   static const bool analyticsEnabled =
       bool.fromEnvironment('ANALYTICS_ENABLED') ? true : monetized;
 
+  /// GoatCounter site code; empty means nothing is sent. To switch analytics on, put the code in
+  /// [defaultValue] (docs/analytics.md).
+  static const String goatCounterCode =
+      String.fromEnvironment('GOATCOUNTER_CODE', defaultValue: '');
+
   /// Whether the app offers daily reminders (win-screen card and Settings
   /// toggle). Off because nothing sends them: the sender's credentials were
   /// for a deleted Firebase project. Turn on only once delivery works

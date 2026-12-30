@@ -46,6 +46,7 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:intl/intl.dart';
+import 'package:mindmeld/analytics/goatcounter.dart';
 import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/persistence.dart';
 
@@ -350,8 +351,7 @@ AnalyticsExporter buildAnalyticsExporter({
   AppPersistence? persistence,
 }) {
   final db = persistence ?? AppPersistence.instance;
-  if (AppConfig.analyticsEnabled) {
-    return FirebaseExporter(persistence: db, client: client);
-  }
-  return _NoOpExporter(db);
+  return goatCounter.wrap(AppConfig.analyticsEnabled
+      ? FirebaseExporter(persistence: db, client: client)
+      : _NoOpExporter(db));
 }

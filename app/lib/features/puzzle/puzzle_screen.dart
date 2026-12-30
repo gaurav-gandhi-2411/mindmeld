@@ -466,6 +466,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
         'lang': widget.lang,
         'rank': entry.rank,
         'guess_number': newGuesses.length,
+        'mode': widget.isOnboarding ? 'tutorial' : (_skipStatsWrites ? 'other' : 'daily'),
       });
 
       // Onboarding-only funnel events — fired alongside (not instead of) the
