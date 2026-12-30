@@ -31,7 +31,7 @@ void main() {
   test('index.html allows pinch zoom after Flutter has forbidden it', () {
     final html = File('web/index.html').readAsStringSync();
     expect(html, contains('touch-action: pinch-zoom !important'));
-    expect(html, contains('native.call(this) * this.scale'));
+    expect(html, contains("report('scale', function () { return scale.call(this) / zoom(this); });"));
     expect(html, contains("content = 'width=device-width, initial-scale=1.0';"));
   });
 }
