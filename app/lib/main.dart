@@ -12,6 +12,7 @@ import 'package:mindmeld/ads/rewarded_ad_service.dart';
 import 'package:mindmeld/analytics/app_check_init.dart';
 import 'package:mindmeld/analytics/firebase_exporter.dart';
 import 'package:mindmeld/analytics/firebase_web_options.dart';
+import 'package:mindmeld/analytics/goatcounter.dart';
 import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/core/models.dart';
@@ -135,6 +136,7 @@ void main() async {
   // deferring this costs nothing functionally, only delays when the FIRST
   // flush/AdMob-load/Crashlytics-wiring happens by a few hundred ms.
   runApp(WarmerApp(exporter: exporter));
+  unawaited(loadSelectedLang().then(goatCounter.visit));
 
   // On web, FirebaseOptions must be supplied explicitly (no google-services.json).
   // The placeholder values in firebase_web_options.dart must be replaced before
