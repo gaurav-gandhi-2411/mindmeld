@@ -101,7 +101,7 @@
     .wl-body { margin: auto; padding: 24px; max-width: 320px; }
     .wl-name { margin: 16px 0 8px; font-size: 32px; font-weight: 700; }
     .wl-name span { color: var(--wl-accent); }
-    .wl-line { margin: 0 0 24px; font-size: 16px; line-height: 1.5; }
+    .wl-line { margin: 0 0 24px; font-size: 16px; line-height: 1.5; text-wrap: balance; }
     .wl-bar { width: 160px; height: 4px; margin: 0 auto 8px; overflow: hidden; border-radius: 2px; background: var(--wl-hairline); }
     .wl-bar div { width: 40%; height: 100%; background: var(--wl-accent); animation: wl-slide 1.2s ease-in-out infinite; }
     .wl-wait { margin: 0; font-size: 14px; color: var(--wl-text2); }
@@ -150,7 +150,10 @@
     (function () {
       var screen = document.getElementById('warmer-loading');
       var fallback;
-      var giveUp = setTimeout(failed, 60000);
+      // On a very slow link the game may still be on its way, so this does not say it failed.
+      var giveUp = setTimeout(function () {
+        offerReload('Still loading. Your connection may be slow.');
+      }, 60000);
       function remove() {
         if (!screen) return;
         var el = screen;
@@ -164,10 +167,9 @@
           document.getElementById('warmer-loading-style').remove();
         }, still ? 0 : 200);
       }
-      function failed() {
+      function offerReload(message) {
         if (!screen) return;
-        document.getElementById('warmer-loading-line').textContent =
-          'Warmer did not start. Check your connection.';
+        document.getElementById('warmer-loading-line').textContent = message;
         screen.querySelector('.wl-bar').hidden = true;
         screen.querySelector('.wl-wait').hidden = true;
         screen.querySelector('button').hidden = false;
@@ -179,7 +181,10 @@
         clearTimeout(giveUp);
         fallback = setTimeout(remove, 5000);
       }, { once: true });
-      addEventListener('warmer-failed', failed, { once: true });
+      addEventListener('warmer-failed', function () {
+        clearTimeout(giveUp);
+        offerReload('Warmer did not start. Check your connection.');
+      }, { once: true });
     })();
   </script>
   <!-- loading-screen:end -->
