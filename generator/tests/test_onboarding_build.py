@@ -27,13 +27,14 @@ from build_onboarding import (
     build_and_write_onboarding,
     build_onboarding_payload,
     load_onboarding_content,
+    refresh_near,
     validate_onboarding_content,
     write_onboarding_payload,
 )
 from build_packs import aliases_for_secret, clue_leak_reason
 from config import CACHE_DIR, MODEL_REVISIONS, MODELS, ONBOARDING_MAX_GUESSES
 from embeddings import _cache_key, cosine_similarities, embed_vocab
-from payload import decode_secret
+from payload import _word_hash, decode_secret
 from rival import band_for_rank
 from vocab import load_en_vocab, load_hien_vocab
 
@@ -232,6 +233,27 @@ class TestWriteOnboardingPayload:
         out1 = write_onboarding_payload(payload1, tmp_path / "out1", "en")
         out2 = write_onboarding_payload(payload2, tmp_path / "out2", "en")
         assert out1.read_bytes() == out2.read_bytes()
+
+
+class TestEnglishNames:
+    """The "near" field of the Hinglish tutorial, built and refreshed."""
+
+    def test_build_and_refresh_write_the_same_file(self, tmp_path: Path) -> None:
+        payload = build_onboarding_payload("hi-en", _STUB_VOCAB, _STUB_MATRIX)
+        assert payload["near"] == [_word_hash("water", payload["salt"])]
+        path = write_onboarding_payload(payload, tmp_path, "hi-en")
+        built = path.read_bytes()
+
+        without = {key: value for key, value in payload.items() if key != "near"}
+        write_onboarding_payload(without, tmp_path, "hi-en")
+        refresh_near(path)
+
+        assert path.read_bytes() == built
+
+    def test_shipped_tutorial_has_the_current_names(self) -> None:
+        asset = Path(__file__).parents[2] / "app/assets/payloads/onboarding/hi-en.json.gz"
+        payload = json.loads(gzip.decompress(asset.read_bytes()))
+        assert payload["near"] == [_word_hash("water", payload["salt"])]
 
 
 class TestBuildAndWriteOnboarding:
