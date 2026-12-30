@@ -188,6 +188,13 @@ def load_answer_meanings(lang: str, packs: bool = False) -> dict[str, str]:
     return dict(rows)
 
 
+def load_english_names() -> dict[str, list[str]]:
+    """{Hinglish answer: its exact English names}; the app answers these with "say it in Hindi"."""
+    lines = (VOCAB_DIR / "answer-english-names-hi-en.tsv").read_text(encoding="utf-8").splitlines()
+    rows = (line.split("\t") for line in lines if line and not line.startswith("#"))
+    return {answer: names.split() for answer, names in rows}
+
+
 @lru_cache(maxsize=1)
 def load_lookalikes() -> list[str]:
     """Words that share an answer's loose spelling ("tally" for thaali) but mean something else.

@@ -1,0 +1,299 @@
+# Exact English names of Hinglish answers. The app answers these with "say it in Hindi" and takes no guess.
+# answer<TAB>names. Covers day and pack answers that are Hindi words; loanwords (fridge) are left out.
+# Written by Claude, then judged blind by two model families, 2026-12-30: reports/english-names/README.md.
+# A name both judges did not accept, or that may also be a Hindi word (man, door, sun), was dropped.
+lal	red
+mann	mind heart
+bistar	bed
+jheel	lake
+kangan	bracelet
+sharbat	squash
+saans	breath
+ummeed	hope
+nila	blue
+chachi	aunt aunty
+chane	chickpeas
+naak	nose
+murgi	chicken
+dada	grandpa grandfather
+kaddu	pumpkin
+chitra	drawing painting image picture
+thaali	plate dish platter
+namak	salt
+natak	drama play
+dadi	grandma grandmother
+tokri	basket
+bachcha	child baby kid
+sabzi	veggie vegetable
+aansoo	tear tears
+sehat	health
+kitaab	book
+safed	white
+daant	tooth teeth
+haath	hand
+zindagi	life
+kamra	room
+shaam	evening dusk
+behen	sister
+ghutna	knee
+patni	wife
+beti	daughter
+kismat	fortune destiny luck
+insaaf	justice
+ungli	finger
+takleef	trouble discomfort pain difficulty
+naach	dance dancing
+dawa	medicine
+gaadi	car vehicle
+pocha	mop
+izzat	respect honour honor
+palak	spinach
+anand	bliss happiness joy
+dupatta	scarf stole
+gajar	carrot
+din	day
+chhat	ceiling roof terrace
+honth	lips
+roti	bread flatbread
+phal	fruit
+andhera	dark darkness
+sarson	mustard
+nimboo	lime lemon
+aurat	woman
+adrak	ginger
+muh	face mouth
+elaichi	cardamom
+ladka	boy
+aaj	today
+dhania	cilantro coriander
+machli	fish
+chacha	uncle
+kaam	task job work
+aadmi	person
+kandha	shoulder
+bartan	vessel utensil utensils
+angoor	grape grapes
+chawal	rice
+aloo	potato
+rahat	comfort relief
+mithai	sweets sweet
+samay	time
+talab	pond
+mohalla	locality neighbourhood neighborhood
+almirah	closet wardrobe
+pati	husband
+sabun	soap
+sitara	star
+lahsun	garlic
+bhanji	niece
+aankhein	eye eyes
+dil	heart
+dukaan	shop store
+chandi	silver
+maa	mother mum
+takiya	pillow
+aata	dough flour
+pyaas	thirst
+hara	green
+peela	yellow
+seb	apple
+dahi	yogurt yoghurt
+ladki	girl
+dhoop	sunshine sunlight
+sawaal	question
+mooli	radish
+chappal	slippers slipper sandals
+gardan	neck
+juta	shoe shoes
+pita	dad father
+gham	grief sadness sorrow
+bhanja	nephew
+pyaaz	onion
+sukoon	peace calm
+cheeni	sugar
+kursi	chair
+darr	fear
+ande	eggs egg
+pyaar	love
+mitti	soil earth clay
+matar	peas pea
+maidan	ground playground field
+patta	leaf
+sach	truth true
+bhai	brother
+gussa	anger
+kadhai	wok
+dimag	brain mind
+haldi	turmeric
+darwaza	gate
+chinta	concern anxiety tension worry
+gosht	meat
+kurta	tunic
+awaaz	sound voice noise
+angoothi	ring
+jharu	broom
+deewar	wall
+angutha	thumb
+kharbooze	cantaloupe muskmelon melon
+patthar	stone rock
+rishtedaar	relative relatives
+dard	pain
+sharm	shyness embarrassment shame
+ghar	house home
+maali	gardener
+thela	cart handcart
+khamba	column pillar
+khilona	toy
+mor	peacock
+kumhar	potter
+resham	silk
+badal	cloud
+kutta	dog
+dulhan	bride
+madhumakkhi	honeybee bee
+jalan	jealousy envy burning
+beej	seed
+sabak	lesson
+jeb	pocket
+jeebh	tongue
+paani	water
+palna	cradle crib
+taang	leg
+kauwa	crow
+sui	needle
+pataakha	firecracker cracker
+chhutti	leave holiday vacation
+naai	barber
+amrood	guava
+jhoola	swing
+hawa	wind air breeze
+aangan	courtyard
+taala	lock
+daawat	banquet feast
+panna	emerald page
+thand	chill cold coldness
+haathi	elephant
+loha	iron
+galti	error mistake fault
+bulbula	bubble
+lekhak	writer author
+mahina	month
+balti	pail bucket
+chor	thief
+kabootar	dove pigeon
+saamaan	luggage goods stuff
+tota	parrot
+bhasha	language
+kinara	shore edge
+pankh	feather wings wing
+dopahar	midday afternoon
+karz	debt loan
+dakiya	postman mailman
+bori	sack
+daadhi	beard
+shabd	word
+gobhi	cauliflower
+dua	prayer blessing
+parda	curtain
+daam	price cost
+kheera	cucumber
+kainchi	scissors
+khet	farm field
+gubbara	balloon
+gehoon	wheat
+chhaatra	student pupil
+billi	cat
+qila	fort castle
+dushman	foe enemy
+pinjra	cage
+zakhm	injury wound
+abhineta	actor
+oont	camel
+sher	tiger lion
+chhed	hole
+chashma	glasses eyeglasses specs spectacles
+mendhak	frog
+chutkula	joke
+disha	direction
+darzi	tailor
+karkhana	factory
+khaansi	cough
+eent	brick
+jahaaz	ship
+paseena	sweat perspiration
+mez	table
+kadwa	bitter
+dhaga	thread string
+naksha	map
+kona	corner
+bhed	sheep
+daali	twig branch
+koyla	coal
+chammach	spoon
+badam	almond
+dibba	box container
+akhbaar	newspaper
+bukhar	fever
+raakh	ashes
+raja	king
+ghanti	bell
+judwaa	twin twins
+daya	pity mercy kindness compassion
+ghaas	grass
+dulha	bridegroom groom
+taamba	copper
+umar	age
+genda	marigold
+patloon	pants trousers
+saunf	aniseed fennel
+topi	cap
+gudiya	doll
+taaj	crown
+peetal	brass
+rani	queen
+batua	purse wallet
+syaahi	ink
+kohra	mist fog
+ped	tree
+bhaalu	bear
+rasoiya	chef cook
+rumal	handkerchief hanky
+khargosh	rabbit
+padosi	neighbour neighbor
+baadh	flood
+ullu	owl
+kisan	farmer
+makdi	spider
+katori	bowl
+thakan	tiredness exhaustion fatigue
+baans	bamboo
+toofan	hurricane storm
+tohfa	present gift
+saal	year
+kavita	poem poetry
+magarmachh	crocodile alligator
+dhool	dust
+imaarat	building
+pattagobhi	cabbage
+sardi	winter cold
+machhar	mosquito
+tamatar	tomato
+gauraiya	sparrow
+gayak	singer
+shahad	honey
+sikka	coin
+kaanta	fork thorn
+kishmish	raisins raisin
+jaadu	magic
+pahiya	wheel
+baansuri	flute
+takht	throne
+mehman	guest visitor
+raaz	mystery secret
+geet	song
+vaada	promise
+badla	revenge vengeance
+qurbani	sacrifice
+kahani	story
+ladai	battle fight
+jawaani	youth
