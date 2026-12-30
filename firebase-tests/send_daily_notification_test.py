@@ -27,9 +27,9 @@ credentials regardless. A `_FakeMessagingClient` (matching
 send_daily_notification.MessagingClient's structural shape) is injected in
 their place to record calls instead.
 
-Run (from repo root, needs JDK 21+ -- same requirement as the other
+Run (from repo root, needs JDK 25+ -- same requirement as the other
 firebase-tests):
-    JAVA_HOME=<jdk21+ path> firebase-tests/node_modules/.bin/firebase \\
+    JAVA_HOME=<jdk25+ path> firebase-tests/node_modules/.bin/firebase \\
         emulators:exec --project demo-mindmeld-rules-test --only firestore \\
         "uv run --with firebase-admin python firebase-tests/send_daily_notification_test.py"
 """

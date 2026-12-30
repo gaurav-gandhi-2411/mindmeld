@@ -20,7 +20,7 @@
  * This test pins that sequential pattern and would fail again if someone
  * reintroduces the batched version.
  *
- * Run (from repo root, needs JDK 21+):
+ * Run (from repo root, needs JDK 25+):
  *   firebase-tests/node_modules/.bin/firebase emulators:exec --project demo-mindmeld-rules-test \
  *     --only firestore,auth "node firebase-tests/create_group_flow.test.js"
  */
