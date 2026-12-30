@@ -10,7 +10,7 @@ import pytest
 import payload
 from payload import _word_hash, build_pack_payload, build_payload
 from profanity import load_en_profanity, load_hi_profanity
-from schedule import load_schedule, v2_schedule_path
+from schedule import load_schedule, schedule_path
 from vocab import (
     load_answer_forms,
     load_both_languages,
@@ -64,5 +64,5 @@ def test_no_name_is_a_hindi_word_a_winning_form_or_blocked() -> None:
 
 def test_most_hindi_answers_have_a_name() -> None:
     """138 of the 180 current answers; the rest are loanwords or lost every name in the checks."""
-    answers = set(load_schedule("hi-en", v2_schedule_path("hi-en")))
+    answers = set(load_schedule("hi-en", schedule_path("hi-en", 2)))
     assert len(answers & load_english_names().keys()) >= 138
