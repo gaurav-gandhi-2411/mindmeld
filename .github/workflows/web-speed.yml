@@ -5,7 +5,9 @@ name: Web speed
 # - Run by hand ("Run workflow"): measures the deployed site on three profiles.
 # - On a pull request that changes the app or how it is deployed: builds main and the PR, measures
 #   both on this same runner in turns, and fails if the PR is more than 15% worse on the slow
-#   profile, in time to playable or in bytes downloaded. Other pull requests pass in seconds.
+#   profile, in time to playable or in bytes downloaded. First paint, which is short enough for
+#   15% to be noise, fails only when it is also more than 0.5 s slower, or when it goes over 3 s
+#   on the slow profile while main was at or under 3 s. Other pull requests pass in seconds.
 #
 # A runner's CPU is not a phone's, so these numbers compare versions of Warmer. They are not the
 # time a player waits.
