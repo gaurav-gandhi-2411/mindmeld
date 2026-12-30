@@ -45,7 +45,7 @@ class GoatCounter {
   /// A normal pageview, once per page load.
   void visit(String lang) {
     if (AppConfig.supportedLangs.contains(lang) && _sent.add('visit')) {
-      _hit('visit', lang, isEvent: false);
+      _hit('visit', lang, isEvent: false, everyTime: false);
     }
   }
 
@@ -58,7 +58,7 @@ class GoatCounter {
         // 'mode' is 'tutorial', 'daily' (today's puzzle) or 'other' (archive, practice, packs).
         final mode = props?['mode'];
         if (mode != 'tutorial' && mode != 'daily') return;
-        if (_sent.add('first-guess')) _hit('first-guess', lang);
+        if (_sent.add('first-guess')) _hit('first-guess', lang, everyTime: false);
         // The saved guess list survives reloads, so this is once a day.
         if (mode == 'daily' && props?['guess_number'] == 1) _hit('daily-started', lang);
       case AnalyticsEvent.graduatedToDaily:
@@ -77,15 +77,23 @@ class GoatCounter {
     }
   }
 
-  void _hit(String event, String lang, {String suffix = '', bool isEvent = true}) {
+  void _hit(
+    String event,
+    String lang, {
+    String suffix = '',
+    bool isEvent = true,
+    bool everyTime = true,
+  }) {
     final base = endpoint;
     if (base == null) return;
     try {
       send(Uri.parse(base).replace(queryParameters: {
         'p': '$event/$lang$suffix',
         't': event,
-        // e: an event, not a pageview. ns: no sessions, so every one is counted.
-        if (isEvent) ...{'e': 'true', 'ns': '1'},
+        if (isEvent) 'e': 'true', // not a pageview
+        // Without ns (no sessions) GoatCounter counts a path once per visitor per 8 hours, so that
+        // first guesses compare with visits even when the page is reloaded.
+        if (everyTime) 'ns': '1',
         'rnd': '${_random.nextInt(0x7fffffff)}',
       }));
     } catch (_) {

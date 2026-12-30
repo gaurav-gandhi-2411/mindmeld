@@ -22,8 +22,8 @@ Archive, practice and pack play send no first guess, start or finish. A player w
 puzzle without a guess has a finish but no start.
 
 The query holds only `p` (path), `t` (event name), `rnd` (cache buster) and, except on the visit,
-`e=true` (an event) and `ns=1` (no sessions, so every one is counted). The visit is an ordinary
-pageview, which GoatCounter counts once per visitor per 8 hours.
+`e=true` (an event). All but the visit and the first guess also send `ns=1` (no sessions), so every
+one is counted; GoatCounter counts those two once per visitor, per language, per 8 hours.
 
 ## What is never sent
 
@@ -31,14 +31,15 @@ No cookies, no identifiers, no typed words, no ranks, no puzzle date, no group c
 and no referrer. GoatCounter's script is not loaded.
 
 GoatCounter's server still sees the IP address and browser header (User-Agent) with each request, as
-any server does. Its documentation says they are not stored:
-<https://www.goatcounter.com/help/sessions>.
+any server does. Its documentation says that it derives country, browser, system and language from
+them, keeps the IP address and header in memory for up to 8 hours, and does not store them:
+<https://www.goatcounter.com/help/privacy>.
 
 ## Switching it on
 
-1. Merge the privacy page change first. `docs/privacy-policy.md` and `privacy.html` in
-   `mindmeld-payloads` say that no analytics run; they must instead say what is listed above, and
-   that GoatCounter receives the IP address and browser type.
+1. Merge the privacy page change first: `mindmeld-payloads` PR #29. The live page says that no
+   analytics run. Leave the collection of individual pageviews off in GoatCounter (its default): the
+   new text relies on it.
 2. Then change one line in `app/lib/core/config.dart`, replacing `CODE` with the site code
    (lower-case letters, digits and hyphens):
 
@@ -47,7 +48,8 @@ any server does. Its documentation says they are not stored:
    ```
 
 Builds opened on `localhost`, and browsers driven by a script (`navigator.webdriver`, such as our
-`daily-play-check` and `web-speed` runs on the live site), are not counted.
+`daily-play-check` and `web-speed` runs on the live site), are not counted. Vercel previews
+opened by hand are.
 
 ## Testing
 

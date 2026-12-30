@@ -238,7 +238,8 @@ async function main() {
         assert.equal(method, 'GET');
         assert.equal(headers.cookie, undefined, 'a cookie was sent');
         assert.equal(headers.referer, undefined, 'a referrer was sent');
-        assert.deepEqual([...q.keys()].sort(), visit ? ['p', 'rnd', 't'] : ['e', 'ns', 'p', 'rnd', 't']);
+        assert.deepEqual([...q.keys()].sort(), visit ? ['p', 'rnd', 't']
+          : q.get('t') === 'first-guess' ? ['e', 'p', 'rnd', 't'] : ['e', 'ns', 'p', 'rnd', 't']);
       }
       console.log(`request headers: ${Object.keys(hits[0].headers).sort().join(', ')}`);
     }

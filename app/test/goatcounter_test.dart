@@ -161,7 +161,9 @@ void main() {
       'not-in-list/en',
     ]);
     expect(sent.first.queryParameters.keys, unorderedEquals(['p', 't', 'rnd']));
-    for (final url in sent.skip(1)) {
+    // Counted once per visitor, like the visit, so without 'ns'.
+    expect(sent[1].queryParameters.keys, unorderedEquals(['p', 't', 'e', 'rnd']));
+    for (final url in sent.skip(2)) {
       expect(
         url.queryParameters.keys,
         unorderedEquals(['p', 't', 'e', 'ns', 'rnd']),
