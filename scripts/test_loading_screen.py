@@ -72,3 +72,13 @@ def test_no_colour_outside_the_declarations() -> None:
 
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-v"]))
+
+
+def test_page_waits_for_the_events_that_are_sent() -> None:
+    page = _INDEX
+    ready = (_ROOT / "app/lib/core/ready_web.dart").read_text(encoding="utf-8")
+    bootstrap = (_ROOT / "app/web/flutter_bootstrap.js").read_text(encoding="utf-8")
+    assert "addEventListener('warmer-ready', remove" in page
+    assert "web.Event('warmer-ready')" in ready
+    assert "addEventListener('warmer-failed'" in page
+    assert "new Event('warmer-failed')" in bootstrap

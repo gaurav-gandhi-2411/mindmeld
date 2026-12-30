@@ -13,6 +13,7 @@ import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/core/payload_client.dart';
 import 'package:mindmeld/core/payload_codec.dart';
 import 'package:mindmeld/core/persistence.dart';
+import 'package:mindmeld/core/ready_signal.dart';
 import 'package:mindmeld/features/branding/heat_rings_mark.dart';
 import 'package:mindmeld/features/onboarding/first_run.dart';
 import 'package:mindmeld/features/onboarding/onboarding_config.dart';
@@ -137,6 +138,7 @@ class _OnboardingFlowState extends State<OnboardingFlow>
       _outcome = outcome;
       _secret = secret;
     });
+    signalAppReady(); // the first screen for a player who closed the page right after finishing
   }
 
   Future<void> _handleWin() => _showGraduationView(_OnboardingOutcome.won);

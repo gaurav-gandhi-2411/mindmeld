@@ -1,7 +1,7 @@
 // First visit with an empty browser, everything (page, offline cache, all hosts) on one shared link.
 // node firebase-tests/perf/link_perf.js URL [RUNS] [NAME:MBPS:DELAY_MS:CPU_SLOWDOWN:mobile|desktop]
 // MBPS 0 means no limit. The settings used for published numbers are in web-speed.yml.
-// "Playable" = the guess box exists. "Total" = everything downloaded until 8 quiet seconds.
+// "Playable" = the guess box exists and the loading screen no longer covers it. "Total" = everything downloaded until 8 quiet seconds.
 const puppeteer = require('puppeteer-core');
 const { proxy, state, link, reset } = require('./link_proxy.js');
 const [, , URL_, RUNS = '3', SETTINGS = 'slow:1.6:150:4:mobile'] = process.argv;
@@ -32,7 +32,7 @@ const secs = (ms) => ms && +(ms / 1000).toFixed(1);
         const s = await page.evaluate(() => {
           const p = document.querySelector('flt-semantics-placeholder'); if (p) p.click();
           const f = performance.getEntriesByName('first-contentful-paint')[0];
-          return { f: f && Math.round(f.startTime), i: !!document.querySelector('flt-semantics input, flt-semantics-host input, input[aria-label]') };
+          return { f: f && Math.round(f.startTime), i: !document.getElementById('warmer-loading') && !!document.querySelector('flt-semantics input, flt-semantics-host input, input[aria-label]') };
         }).catch(() => ({}));
         if (s.f && !fcp) fcp = s.f;
         if (s.i) input = Date.now() - t0;

@@ -3,11 +3,14 @@
 library;
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/payload_client.dart';
+import 'package:mindmeld/core/payload_codec.dart';
 import 'package:mindmeld/core/persistence.dart';
 import 'package:mindmeld/core/ready_signal.dart';
 import 'package:mindmeld/features/puzzle/puzzle_screen.dart';
@@ -78,5 +81,43 @@ void main() {
     second.answer.completeError(Exception('offline'));
     await pumpUntilLoaded(tester);
     expect(sent, 1);
+  });
+
+  testWidgets('a finished day leaves the signal to its result screen', (tester) async {
+    var sent = 0;
+    appReadySink = () => sent++;
+    const day = '2099-01-01';
+    final payload = DailyPayload.fromJson(jsonDecode(jsonEncode({
+      'v': 3,
+      'lang': 'en',
+      'date': day,
+      'model': 'test',
+      'n': 5000,
+      'salt': 'salt',
+      'words': {
+        PayloadCodec.hashWord('apple', 'salt'): [1, 65535],
+      },
+      'hints': <Object>[],
+      's': '',
+      'maxGuesses': 15,
+    })) as Map<String, dynamic>);
+
+    for (final (gaveUp, expected) in [(true, 0), (false, 1)]) {
+      await tester.runAsync(() => AppPersistence.instance.saveDayState(DayState(
+            date: day,
+            lang: 'en',
+            guesses: const [],
+            hintsUsed: 0,
+            won: false,
+            gaveUp: gaveUp,
+          )));
+      final client = _HeldClient();
+      await tester.pumpWidget(_screen(client));
+      client.answer.complete(PayloadResult(payload: payload, source: PayloadSource.bundledAsset));
+      await pumpUntil(tester, () => find.byType(CircularProgressIndicator).evaluate().isEmpty,
+          'the board');
+      await tester.pump();
+      expect(sent, expected, reason: 'gaveUp: $gaveUp');
+    }
   });
 }

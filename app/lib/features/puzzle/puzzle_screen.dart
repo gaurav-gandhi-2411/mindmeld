@@ -270,7 +270,9 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
               );
           _loading = false;
         });
-        signalAppReady();
+        // A finished day goes on to its result screen, which signals instead: the board would only
+        // flash by.
+        if (!(existing?.isFinished ?? false)) signalAppReady();
 
         // Already-finished-state redirect — pack mode only. Pack mode is a
         // pushed route (Navigator.push per puzzle) with no remount loop, and

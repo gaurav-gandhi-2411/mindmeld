@@ -138,14 +138,14 @@
         <p class="wl-line" id="warmer-loading-line">Guess the secret word. Closer in meaning is warmer.</p>
         <div class="wl-bar" aria-hidden="true"><div></div></div>
         <p class="wl-wait">Loading</p>
+        <noscript>
+          <style>#warmer-loading-line, .wl-bar, .wl-wait { display: none; }</style>
+          <p class="wl-line">Warmer needs JavaScript to run.</p>
+        </noscript>
       </div>
       <button type="button" hidden onclick="location.reload()">Try again</button>
     </div>
   </div>
-  <noscript>
-    <style>.wl-line, .wl-bar, .wl-wait { display: none; }</style>
-    <p style="position: fixed; left: 0; right: 0; bottom: 16px; z-index: 2147483647; margin: 0; text-align: center; font-family: sans-serif;">Warmer needs JavaScript to run.</p>
-  </noscript>
   <script>
     (function () {
       var screen = document.getElementById('warmer-loading');
@@ -172,7 +172,9 @@
         document.getElementById('warmer-loading-line').textContent = message;
         screen.querySelector('.wl-bar').hidden = true;
         screen.querySelector('.wl-wait').hidden = true;
-        screen.querySelector('button').hidden = false;
+        var button = screen.querySelector('button');
+        button.hidden = false;
+        button.focus();
       }
       // Sent by the app when its first real screen is up (app/lib/core/ready_signal.dart).
       addEventListener('warmer-ready', remove, { once: true });
