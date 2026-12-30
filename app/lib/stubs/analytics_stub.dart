@@ -12,6 +12,15 @@ class AnalyticsEvent {
   /// Props: `{fallback: bool, lang: String?, day: String?}`
   static const String adWatched = 'ad_watched';
   static const String puzzleStarted = 'puzzle_started';
+
+  /// Fired each time a player types the answer's English name in Hinglish and is asked for the
+  /// Hindi word. Props: `{lang: String}`. Never the typed word.
+  static const String nudgeShown = 'nudge_shown';
+
+  /// Fired each time a guess gets "Not in word list". Props: `{lang: String}`. Never the typed
+  /// word.
+  static const String notInWordList = 'not_in_word_list';
+
   static const String loss = 'loss';
 
   /// Fired on EVERY daily-puzzle terminal state (win, budget exhausted via a

@@ -89,6 +89,10 @@ class PayloadCodec {
     return payload.alt[hashWord(looseFoldPrefix + looseFoldHiEn(lower), payload.salt)];
   }
 
+  /// Whether [word] is an exact English name of a Hinglish answer (no spelling tolerance).
+  static bool isEnglishName(String word, DailyPayload payload) =>
+      payload.englishNames.contains(hashWord(word.trim(), payload.salt));
+
   /// Decode the obfuscated secret field.
   ///
   /// Mirrors Python decode_secret / derive_obfuscate_key:
