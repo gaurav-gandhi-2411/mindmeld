@@ -2,7 +2,9 @@ from __future__ import annotations
 
 """The simulated players must meet the same rules as a real player, and never see the answer."""
 
+import inspect
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -73,6 +75,46 @@ def test_model_that_never_gives_a_usable_word_stops(
     game = Game(payload)
     assert solver_b_local.play(game, "clue", "en", "any", 1) is False
     assert json.dumps(game.guesses) == "[]"
+
+
+@pytest.mark.parametrize(
+    ("lang", "hindi_prompt", "asks_for_hindi"),
+    [("en", "hindi", False), ("hi-en", "loose", False), ("hi-en", "hindi", True)],
+)
+def test_hinglish_players_are_told_to_guess_in_hindi(
+    payload: dict,
+    monkeypatch: pytest.MonkeyPatch,
+    lang: str,
+    hindi_prompt: str,
+    asks_for_hindi: bool,
+) -> None:
+    sent: list[str] = []
+
+    def ask(_model: str, messages: list[dict], *_: object) -> str:
+        sent.extend(m["content"] for m in messages)
+        return "ocean"
+
+    monkeypatch.setattr(solver_b_local, "ask", ask)
+    assert solver_b_local.play(Game(payload), "clue", lang, "any", 1, hindi_prompt)
+    assert ("Every guess must be a Hindi word" in sent[0]) is asks_for_hindi
+    assert ("one Hindi word in English letters" in sent[1]) is asks_for_hindi
+
+
+def test_hindi_prompt_is_the_default() -> None:
+    assert inspect.signature(solver_b_local.play).parameters["hindi_prompt"].default == "hindi"
+
+
+def test_hindi_prompt_names_no_scheduled_answer() -> None:
+    vocab = Path(__file__).parents[1] / "vocab"
+    answers = {
+        word
+        for file in vocab.glob("secrets_hi-en*.txt")
+        for word in file.read_text(encoding="utf-8").splitlines()
+        if not word.startswith("#")
+    }
+    assert len(answers) > 200  # the lists were found
+    prompt = " ".join(solver_b_local.HINDI_PROMPTS["hindi"])
+    assert not answers & set(re.findall("[a-z]+", prompt.lower()))
 
 
 def test_spearman_handles_ties_and_order() -> None:
