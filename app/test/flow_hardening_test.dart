@@ -264,6 +264,7 @@ void main() {
 
       expect(find.text('Not in word list'), findsOneWidget,
           reason: 'S6: error message for non-vocab word');
+      await waitForEvent(tester, AnalyticsEvent.notInWordList);
       // Confirm no guess was persisted.
       final after = await tester.runAsync(
         () => AppPersistence.instance.loadDayState('2026-06-12', 'en'),
