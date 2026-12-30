@@ -191,6 +191,6 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js" async onerror="dispatchEvent(new Event('warmer-failed'))"></script>
+  <script src="flutter_bootstrap.js" async onerror="window.dispatchEvent(new Event('warmer-failed'))"></script>
 </body>
 </html>

@@ -46,6 +46,13 @@ def test_stops_moving_for_reduced_motion() -> None:
     assert ">Loading</p>" in _BLOCK
 
 
+def test_a_bootstrap_that_fails_to_load_is_reported() -> None:
+    """Inside an onerror attribute a bare dispatchEvent is the script element's, not window's."""
+    tag = re.search(r'<script src="flutter_bootstrap\.js"[^>]*>', _INDEX)
+    assert tag
+    assert "window.dispatchEvent(new Event('warmer-failed'))" in tag.group(0)
+
+
 def test_colours_are_the_design_tokens() -> None:
     light_css, dark_css = _BLOCK.split("@media (prefers-color-scheme: dark)")
     light = _declared(light_css)
