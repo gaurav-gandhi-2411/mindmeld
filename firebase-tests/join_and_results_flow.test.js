@@ -31,6 +31,8 @@ const {
   setDoc,
   updateDoc,
   arrayUnion,
+  deleteDoc,
+  writeBatch,
   serverTimestamp,
 } = require('firebase/firestore');
 const { initializeTestEnvironment } = require('@firebase/rules-unit-testing');
@@ -84,23 +86,34 @@ async function setDisplayNameLikeClient(db, uid, displayName) {
   }
 }
 
-/** Mirrors SocialService.previewGroupForCode: resolve code -> fetch group, no profile write. */
-async function previewGroupForCode(db, code) {
+/** Mirrors SocialService.previewGroupForCode: resolve code -> prove it -> fetch group, no profile write. */
+async function previewGroupForCode(db, code, uid) {
   const codeSnap = await getDoc(doc(db, 'codes', code));
   if (!codeSnap.exists()) return null;
   const groupId = codeSnap.data().groupId;
+  const proof = doc(db, 'groups', groupId, 'joins', uid);
+  await setDoc(proof, { code });
   const groupSnap = await getDoc(doc(db, 'groups', groupId));
+  await deleteDoc(proof);
   if (!groupSnap.exists()) return null;
   return { groupId, data: groupSnap.data() };
 }
 
-/** Mirrors _LiveSocialClient.joinGroup: read-then-arrayUnion-write + best-effort user index. */
-async function joinGroupLikeClient(db, groupId, uid) {
+/** Mirrors _LiveSocialClient.joinGroup: prove the code, read, then join and clear the proof. */
+async function joinGroupLikeClient(db, groupId, uid, code) {
   const groupRef = doc(db, 'groups', groupId);
+  const proof = doc(db, 'groups', groupId, 'joins', uid);
+  await setDoc(proof, { code });
   const snap = await getDoc(groupRef);
   const members = snap.data().memberUids || [];
-  if (members.includes(uid)) return; // idempotent no-op, matches the real client.
-  await updateDoc(groupRef, { memberUids: arrayUnion(uid) });
+  if (members.includes(uid)) {
+    await deleteDoc(proof);
+    return; // idempotent no-op, matches the real client.
+  }
+  const batch = writeBatch(db);
+  batch.update(groupRef, { memberUids: arrayUnion(uid) });
+  batch.delete(proof);
+  await batch.commit();
   await setDoc(doc(db, 'users', uid), { groupIds: arrayUnion(groupId) }, { merge: true });
 }
 
@@ -170,7 +183,7 @@ async function main() {
     bobUid = (await signInAnonymously(bob.auth)).user.uid;
     // At this point Bob has NEVER called setDisplayName — previewing must not
     // require or create a profile, mirroring JoinFlowScreen's preview step.
-    const preview = await previewGroupForCode(bob.db, code);
+    const preview = await previewGroupForCode(bob.db, code, bobUid);
     if (!preview || preview.data.name !== 'Office Crew') {
       throw new Error(`expected to preview "Office Crew", got ${JSON.stringify(preview)}`);
     }
@@ -180,8 +193,8 @@ async function main() {
 
   await check('bob sets a display name and joins; group now has both members', async () => {
     await setDisplayNameLikeClient(bob.db, bobUid, 'Bob');
-    const preview = await previewGroupForCode(bob.db, code);
-    await joinGroupLikeClient(bob.db, preview.groupId, bobUid);
+    const preview = await previewGroupForCode(bob.db, code, bobUid);
+    await joinGroupLikeClient(bob.db, preview.groupId, bobUid, code);
 
     const groupSnap = await getDoc(doc(alice.db, 'groups', groupId));
     const members = groupSnap.data().memberUids;
@@ -191,7 +204,7 @@ async function main() {
   });
 
   await check('joining twice (re-tap / duplicate deep-link open) is idempotent, not an error', async () => {
-    await joinGroupLikeClient(bob.db, groupId, bobUid);
+    await joinGroupLikeClient(bob.db, groupId, bobUid, code);
     const groupSnap = await getDoc(doc(alice.db, 'groups', groupId));
     const members = groupSnap.data().memberUids;
     const bobCount = members.filter((m) => m === bobUid).length;
@@ -202,7 +215,7 @@ async function main() {
   await check('carol (first-timer) also joins the group', async () => {
     carolUid = (await signInAnonymously(carol.auth)).user.uid;
     await setDisplayNameLikeClient(carol.db, carolUid, 'Carol');
-    await joinGroupLikeClient(carol.db, groupId, carolUid);
+    await joinGroupLikeClient(carol.db, groupId, carolUid, code);
     const groupSnap = await getDoc(doc(alice.db, 'groups', groupId));
     if (!groupSnap.data().memberUids.includes(carolUid)) {
       throw new Error('carol should be a member after joining');

@@ -4,7 +4,7 @@ import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/features/packs/pack_selector_screen.dart';
 import 'package:mindmeld/iap/entitlements.dart';
-import 'package:mindmeld/iap/revenuecat_gateway.dart';
+import 'package:mindmeld/iap/iap_stub_adapter.dart';
 import 'package:mindmeld/notifications/notification_client.dart';
 import 'package:mindmeld/notifications/notification_service.dart';
 import 'package:mindmeld/social/social_service.dart';
@@ -59,6 +59,7 @@ class SettingsScreen extends StatefulWidget {
     /// Optional social service override for tests (used by the "Delete my
     /// data" action). When null [buildSocialService] is used.
     this.socialService,
+    this.remindersEnabled = AppConfig.remindersEnabled,
   });
 
   final String currentLang;
@@ -73,6 +74,9 @@ class SettingsScreen extends StatefulWidget {
 
   /// Optional social service override; package-private for test injection.
   final SocialService? socialService;
+
+  /// Whether to show the daily-reminder toggle.
+  final bool remindersEnabled;
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -418,7 +422,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
 
           // Restore purchases (only visible when iap is wired up on native).
-          // iapEnabledEffective is false on web (purchases_flutter is native-only).
+          // iapEnabledEffective is false on web (there is no web store).
           if (AppConfig.iapEnabledEffective)
             ListTile(
               leading: const Icon(Icons.restore),
@@ -494,7 +498,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             RadioListTile<String>(
               title: const Text('Chill'),
-              subtitle: const Text('Easier — slower solver (~par +4)'),
+              subtitle: const Text('Easier — slower solver'),
               value: 'chill',
               // ignore: deprecated_member_use
               groupValue: _rivalTier,
@@ -505,7 +509,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             RadioListTile<String>(
               title: const Text('Even'),
-              subtitle: const Text('Matched — similar pace (~par)'),
+              subtitle: const Text('Matched — steady pace'),
               value: 'even',
               // ignore: deprecated_member_use
               groupValue: _rivalTier,
@@ -516,7 +520,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             RadioListTile<String>(
               title: const Text('Sharp'),
-              subtitle: const Text('Harder — fast solver (~par −2)'),
+              subtitle: const Text('Harder — fast solver'),
               value: 'sharp',
               // ignore: deprecated_member_use
               groupValue: _rivalTier,
@@ -531,21 +535,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // (native push out of scope, see spec-phase6b.md); the toggle
           // itself renders cross-platform since [NotificationService]
           // degrades gracefully everywhere.
-          const Divider(),
-          const ListTile(
-            title: Text('Notifications'),
-            dense: true,
-            enabled: false,
-          ),
-          SwitchListTile(
-            title: const Text('Daily puzzle reminder'),
-            subtitle: Text(
-              _notifStatusText(_notifPermission == NotifPermission.granted &&
-                  _notifSubscribedLocally),
+          if (widget.remindersEnabled) ...[
+            const Divider(),
+            const ListTile(
+              title: Text('Notifications'),
+              dense: true,
+              enabled: false,
             ),
-            value: _notifPermission == NotifPermission.granted && _notifSubscribedLocally,
-            onChanged: _notifBusy ? null : _setNotifEnabled,
-          ),
+            SwitchListTile(
+              title: const Text('Daily puzzle reminder'),
+              subtitle: Text(
+                _notifStatusText(_notifPermission == NotifPermission.granted &&
+                    _notifSubscribedLocally),
+              ),
+              value: _notifPermission == NotifPermission.granted && _notifSubscribedLocally,
+              onChanged: _notifBusy ? null : _setNotifEnabled,
+            ),
+          ],
         ],
       ),
     );

@@ -27,9 +27,12 @@ import 'package:mindmeld/features/branding/heat_rings_mark.dart';
 import 'package:mindmeld/features/puzzle/puzzle_screen.dart';
 import 'package:mindmeld/features/stats/stats_screen.dart';
 import 'package:mindmeld/main.dart';
+import 'package:mindmeld/social/unposted_results.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+import 'support/pump_until.dart';
 
 // ---------------------------------------------------------------------------
 // Shared helpers
@@ -41,20 +44,22 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 /// and pack_isolation_test.dart, so a guess of "ocean" always wins. When
 /// [pack]/[idx] are non-null the payload is pack-shaped (phase 6c); otherwise
 /// it's a plain daily payload.
-DailyPayload _buildOceanPayload({String? pack, int? idx}) {
+DailyPayload _buildOceanPayload({String? pack, int? idx, int? par, int maxGuesses = 10}) {
   const salt = '7ca5996a071e2723';
   final hash = PayloadCodec.hashWord('ocean', salt);
+  final sea = PayloadCodec.hashWord('sea', salt);
   final packFields = pack != null ? '"pack":"$pack","idx":$idx,' : '';
   final date =
       pack != null ? '$pack-${idx.toString().padLeft(3, '0')}' : '2099-01-01';
   final json = '''{
     "v":3,"lang":"en","date":"$date",
-    "model":"test","n":1,"salt":"$salt",
-    "words":{"$hash":[1,65535]},
+    "model":"test","n":10000,"salt":"$salt",
+    "words":{"$hash":[1,65535],"$sea":[2,60000]},
     "hints":[[2,"sea"]],
     "s":"TbCpaqQ=",
     $packFields
-    "maxGuesses":10
+    ${par == null ? '' : '"parGuesses":$par,'}
+    "maxGuesses":$maxGuesses
   }''';
   final bytes = Uint8List.fromList(GZipCodec().encode(utf8.encode(json)));
   return PayloadCodec.decode(bytes);
@@ -72,10 +77,27 @@ class _FixedClient extends PayloadClient {
       );
 
   @override
+  Future<PayloadResult> fetchOnboarding(String lang) => fetch(lang, '');
+
+  @override
   Future<PayloadResult> fetchPack(String packId, int idx, String lang) =>
       Future.value(
         PayloadResult(payload: _payload, source: PayloadSource.bundledAsset),
       );
+}
+
+/// Serves the puzzle once, then fails, as when the connection drops during the game.
+class _OnceClient extends PayloadClient {
+  _OnceClient(this._payload);
+  final DailyPayload _payload;
+  bool _served = false;
+
+  @override
+  Future<PayloadResult> fetch(String lang, String date) async {
+    if (_served) throw StateError('offline');
+    _served = true;
+    return PayloadResult(payload: _payload, source: PayloadSource.network);
+  }
 }
 
 /// Pumps until the pending chain of real async work (sqflite I/O, the
@@ -84,42 +106,7 @@ class _FixedClient extends PayloadClient {
 /// flow_hardening_test.dart: sqflite_common_ffi does real OS-thread I/O that
 /// plain `tester.pump()` cannot flush on its own.
 Future<void> _settle(WidgetTester tester) async {
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 200));
-  });
-  await tester.pump();
-}
-
-/// Taps "Guess" and drives the win flow (including the 600ms win-flash
-/// delay in PuzzleScreen._submitGuess) to completion. Copied from
-/// pack_isolation_test.dart's `_tapGuessAndAwaitWin` — the winning path does
-/// real sqflite I/O BEFORE scheduling the fake-timer delay, so runAsync and
-/// pump(duration) must be interleaved.
-Future<void> _tapGuessAndAwaitWin(WidgetTester tester) async {
-  await tester.tap(find.text('Guess'));
-  await tester.pump();
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-  });
-  await tester.pump(const Duration(milliseconds: 700)); // fires the win-flash timer
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-  });
-  await tester.pump();
-}
-
-/// Keeps draining real async work and advancing fake time until [done] holds
-/// (at most ~2s of real time). The fixed 300ms waits above assume the sqflite
-/// write finishes in time; on a loaded CI runner it sometimes doesn't, so the
-/// win-flash timer is scheduled after the 700ms pump and onWin never fires
-/// (app-tests on PR #38, 2026-11-03: expected 1 onWin call, got 0).
-Future<void> _pumpUntil(WidgetTester tester, bool Function() done) async {
-  for (var i = 0; i < 20 && !done(); i++) {
-    await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 100));
-    });
-    await tester.pump(const Duration(milliseconds: 700));
-  }
+  await pumpUntilLoaded(tester);
 }
 
 /// Finds [text] rendered specifically inside an [AppBar] — used to
@@ -142,10 +129,15 @@ Finder _navDestination(String label) => find.descendant(
 /// Column is `_StatBox`'s own layout (private widget, so not addressable by
 /// type from a test file) containing exactly [value, label] as its two
 /// children — rather than a brittle assumption about text-widget ordering.
-void _expectStatValue(String label, String expectedValue) {
+bool _hasStatValue(String label, String value) {
+  if (find.text(label).evaluate().isEmpty) return false;
   final statBox =
       find.ancestor(of: find.text(label), matching: find.byType(Column)).first;
-  expect(find.descendant(of: statBox, matching: find.text(expectedValue)), findsOneWidget,
+  return find.descendant(of: statBox, matching: find.text(value)).evaluate().length == 1;
+}
+
+void _expectStatValue(String label, String expectedValue) {
+  expect(_hasStatValue(label, expectedValue), isTrue,
       reason: 'Stat "$label" must show "$expectedValue"');
 }
 
@@ -236,6 +228,64 @@ void main() {
           reason: 'returning to the Puzzle tab must show the win screen again');
     },
   );
+
+  for (final win in [true, false]) {
+    testWidgets(
+        'a ${win ? 'win' : 'loss'} is kept for Friends even if the connection drops before the result screen',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({'social_display_name': 'Alice'});
+      await tester.pumpWidget(WarmerApp(
+        overrides: AppOverrides(
+          fixedDate: '2099-01-01',
+          lang: 'en',
+          dbPath: dbPath,
+          skipOnboarding: true,
+          payloadClient: _OnceClient(_buildOceanPayload(par: 4, maxGuesses: win ? 10 : 1)),
+        ),
+      ));
+      await _settle(tester);
+      await tester.enterText(find.byType(TextField), win ? 'ocean' : 'sea');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      List<UnpostedResult> kept = [];
+      await pumpUntil(tester, () {
+        UnpostedResults.load().then((r) => kept = r);
+        return kept.isNotEmpty && find.textContaining('(LOADING…)').evaluate().isNotEmpty;
+      }, 'the result screen without a puzzle, and a saved result');
+      expect(kept.single.toJson(), {
+        'date': '2099-01-01', 'outcome': win ? 'win' : 'loss', 'guessesUsed': 1,
+        'par': 4, 'scoreVsPar': -3, 'lang': 'en',
+      });
+    });
+  }
+
+  // Only the daily puzzle is for Friends.
+  for (final mode in ['daily', 'practice', 'pack', 'first visit']) {
+    testWidgets('winning the $mode puzzle saves ${mode == 'daily' ? 'a' : 'no'} result for Friends',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({'social_display_name': 'Alice'});
+      var won = false;
+      await tester.pumpWidget(MaterialApp(
+        home: PuzzleScreen(
+          lang: 'en',
+          date: '2099-01-01',
+          payloadClient: _FixedClient(_buildOceanPayload(par: 4)),
+          onWin: () => won = true,
+          onLoss: () {},
+          isPractice: mode == 'practice',
+          packId: mode == 'pack' ? 'bollywood' : null,
+          packIdx: mode == 'pack' ? 1 : null,
+          isOnboarding: mode == 'first visit',
+          onSkip: () {},
+        ),
+      ));
+      await _settle(tester);
+      await tester.enterText(find.byType(TextField), 'ocean');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await pumpUntil(tester, () => won, 'the win');
+      final saved = await tester.runAsync(UnpostedResults.load);
+      expect(saved, hasLength(mode == 'daily' ? 1 : 0));
+    });
+  }
 
   // ===========================================================================
   // (b) Back is not a dead end
@@ -481,8 +531,9 @@ void main() {
         await _settle(tester);
 
         await tester.enterText(find.byType(TextField), 'ocean');
-        await _tapGuessAndAwaitWin(tester);
-        await _pumpUntil(tester, () => onWinCalls >= 1);
+        await tester.tap(find.text('Guess'));
+        await tester.pump();
+        await pumpUntil(tester, () => onWinCalls >= 1, 'onWin');
 
         expect(onWinCalls, equals(1), reason: 'an active win must call onWin exactly once');
 
@@ -620,15 +671,16 @@ void main() {
       // this is the exact live repro: win, then switch tabs within the
       // session, with no app restart in between.
       await tester.enterText(find.byType(TextField), 'ocean');
-      await _tapGuessAndAwaitWin(tester);
-      await _pumpUntil(tester, () => _appBarTitle('You got it!').evaluate().isNotEmpty);
+      await tester.tap(find.text('Guess'));
+      await tester.pump();
+      await pumpUntil(tester, () => _appBarTitle('You got it!').evaluate().isNotEmpty, 'the win screen');
 
       expect(_appBarTitle('You got it!'), findsOneWidget,
           reason: 'sanity: the active win must route to the win screen');
 
       await tester.tap(_navDestination('Stats'));
-      await _settle(tester);
-      await _settle(tester);
+      // A refresh keeps the old numbers on screen, so there is no spinner to wait for.
+      await pumpUntil(tester, () => _hasStatValue('Played', '1'), 'the refreshed stats');
 
       _expectStatValue('Played', '1');
       _expectStatValue('Streak', '1');
@@ -661,8 +713,8 @@ void main() {
         await tester.pumpWidget(const MaterialApp(
           home: StatsScreen(lang: 'en', active: true),
         ));
-        await _settle(tester);
-        await _settle(tester);
+        // A refresh keeps the old numbers on screen, so there is no spinner to wait for.
+        await pumpUntil(tester, () => _hasStatValue('Played', '1'), 'the refreshed stats');
 
         _expectStatValue('Played', '1');
         _expectStatValue('Streak', '1');

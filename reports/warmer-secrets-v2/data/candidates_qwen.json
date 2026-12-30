@@ -1,0 +1,652 @@
+[
+ {
+  "en": "city",
+  "hi": "shehar",
+  "loanword": false
+ },
+ {
+  "en": "food",
+  "hi": "khana",
+  "loanword": false
+ },
+ {
+  "en": "water",
+  "hi": "paani",
+  "loanword": false
+ },
+ {
+  "en": "love",
+  "hi": "pyaar",
+  "loanword": false
+ },
+ {
+  "en": "home",
+  "hi": "ghar",
+  "loanword": false
+ },
+ {
+  "en": "mother",
+  "hi": "maa",
+  "loanword": false
+ },
+ {
+  "en": "father",
+  "hi": "pita",
+  "loanword": false
+ },
+ {
+  "en": "child",
+  "hi": "bachcha",
+  "loanword": false
+ },
+ {
+  "en": "book",
+  "hi": "kitaab",
+  "loanword": false
+ },
+ {
+  "en": "dance",
+  "hi": "naach",
+  "loanword": false
+ },
+ {
+  "en": "day",
+  "hi": "din",
+  "loanword": false
+ },
+ {
+  "en": "night",
+  "hi": "raat",
+  "loanword": false
+ },
+ {
+  "en": "work",
+  "hi": "kaam",
+  "loanword": false
+ },
+ {
+  "en": "job",
+  "hi": "naukri",
+  "loanword": false
+ },
+ {
+  "en": "time",
+  "hi": "samay",
+  "loanword": false
+ },
+ {
+  "en": "yesterday",
+  "hi": "kal",
+  "loanword": false
+ },
+ {
+  "en": "today",
+  "hi": "aaj",
+  "loanword": false
+ },
+ {
+  "en": "evening",
+  "hi": "shaam",
+  "loanword": false
+ },
+ {
+  "en": "room",
+  "hi": "kamra",
+  "loanword": false
+ },
+ {
+  "en": "door",
+  "hi": "darwaza",
+  "loanword": false
+ },
+ {
+  "en": "bed",
+  "hi": "bedroom",
+  "loanword": false
+ },
+ {
+  "en": "television",
+  "hi": "tele",
+  "loanword": false
+ },
+ {
+  "en": "computer",
+  "hi": "computer",
+  "loanword": true
+ },
+ {
+  "en": "phone",
+  "hi": "mobile",
+  "loanword": false
+ },
+ {
+  "en": "car",
+  "hi": "gaadi",
+  "loanword": false
+ },
+ {
+  "en": "bicycle",
+  "hi": "cycle",
+  "loanword": false
+ },
+ {
+  "en": "star",
+  "hi": "sitara",
+  "loanword": false
+ },
+ {
+  "en": "desert",
+  "hi": "registan",
+  "loanword": false
+ },
+ {
+  "en": "hill",
+  "hi": "parbat",
+  "loanword": false
+ },
+ {
+  "en": "mosque",
+  "hi": "masjid",
+  "loanword": false
+ },
+ {
+  "en": "cloud",
+  "hi": "chinta",
+  "loanword": false
+ },
+ {
+  "en": "wind",
+  "hi": "dhoop",
+  "loanword": false
+ },
+ {
+  "en": "sky",
+  "hi": "sadak",
+  "loanword": false
+ },
+ {
+  "en": "bird",
+  "hi": "bhanja",
+  "loanword": false
+ },
+ {
+  "en": "settlement",
+  "hi": "basti",
+  "loanword": false
+ },
+ {
+  "en": "neighborhood",
+  "hi": "mohalla",
+  "loanword": false
+ },
+ {
+  "en": "countryside",
+  "hi": "dehat",
+  "loanword": false
+ },
+ {
+  "en": "dessert",
+  "hi": "mithai",
+  "loanword": false
+ },
+ {
+  "en": "yogurt",
+  "hi": "dahi",
+  "loanword": false
+ },
+ {
+  "en": "paneer",
+  "hi": "paneer",
+  "loanword": true
+ },
+ {
+  "en": "gram",
+  "hi": "besan",
+  "loanword": false
+ },
+ {
+  "en": "khichdi",
+  "hi": "khichdi",
+  "loanword": true
+ },
+ {
+  "en": "key",
+  "hi": "chaabi",
+  "loanword": false
+ },
+ {
+  "en": "trunk",
+  "hi": "sandook",
+  "loanword": false
+ },
+ {
+  "en": "platter",
+  "hi": "thaali",
+  "loanword": false
+ },
+ {
+  "en": "basket",
+  "hi": "tokri",
+  "loanword": false
+ },
+ {
+  "en": "chimney",
+  "hi": "chimni",
+  "loanword": false
+ },
+ {
+  "en": "freedom",
+  "hi": "azaadi",
+  "loanword": false
+ },
+ {
+  "en": "justice",
+  "hi": "insaaf",
+  "loanword": false
+ },
+ {
+  "en": "passion",
+  "hi": "junoon",
+  "loanword": false
+ },
+ {
+  "en": "sadness",
+  "hi": "udaasi",
+  "loanword": false
+ },
+ {
+  "en": "rock",
+  "hi": "chattan",
+  "loanword": false
+ },
+ {
+  "en": "heart",
+  "hi": "dil",
+  "loanword": false
+ },
+ {
+  "en": "sister",
+  "hi": "behen",
+  "loanword": false
+ },
+ {
+  "en": "brother",
+  "hi": "bhai",
+  "loanword": false
+ },
+ {
+  "en": "pen",
+  "hi": "pen",
+  "loanword": true
+ },
+ {
+  "en": "paper",
+  "hi": "paper",
+  "loanword": true
+ },
+ {
+  "en": "bus",
+  "hi": "bus",
+  "loanword": true
+ },
+ {
+  "en": "airport",
+  "hi": "airport",
+  "loanword": true
+ },
+ {
+  "en": "chair",
+  "hi": "kursi",
+  "loanword": false
+ },
+ {
+  "en": "table",
+  "hi": "mez",
+  "loanword": false
+ },
+ {
+  "en": "rice",
+  "hi": "chawal",
+  "loanword": false
+ },
+ {
+  "en": "pasta",
+  "hi": "pasta",
+  "loanword": true
+ },
+ {
+  "en": "camera",
+  "hi": "camera",
+  "loanword": true
+ },
+ {
+  "en": "chicken",
+  "hi": "murgi",
+  "loanword": false
+ },
+ {
+  "en": "fish",
+  "hi": "machli",
+  "loanword": false
+ },
+ {
+  "en": "beef",
+  "hi": "gosht",
+  "loanword": false
+ },
+ {
+  "en": "egg",
+  "hi": "ande",
+  "loanword": false
+ },
+ {
+  "en": "orange",
+  "hi": "santara",
+  "loanword": false
+ },
+ {
+  "en": "apple",
+  "hi": "seb",
+  "loanword": false
+ },
+ {
+  "en": "banana",
+  "hi": "kela",
+  "loanword": false
+ },
+ {
+  "en": "mango",
+  "hi": "aam",
+  "loanword": false
+ },
+ {
+  "en": "light",
+  "hi": "roshni",
+  "loanword": false
+ },
+ {
+  "en": "dark",
+  "hi": "andhera",
+  "loanword": false
+ },
+ {
+  "en": "hope",
+  "hi": "ummeed",
+  "loanword": false
+ },
+ {
+  "en": "health",
+  "hi": "sehat",
+  "loanword": false
+ },
+ {
+  "en": "yoga",
+  "hi": "yoga",
+  "loanword": true
+ },
+ {
+  "en": "border",
+  "hi": "sarhad",
+  "loanword": false
+ },
+ {
+  "en": "cucumber",
+  "hi": "kaddu",
+  "loanword": false
+ },
+ {
+  "en": "tomato",
+  "hi": "tamatar",
+  "loanword": false
+ },
+ {
+  "en": "onion",
+  "hi": "lahsun",
+  "loanword": false
+ },
+ {
+  "en": "potato",
+  "hi": "aloo",
+  "loanword": false
+ },
+ {
+  "en": "spinach",
+  "hi": "palak",
+  "loanword": false
+ },
+ {
+  "en": "carrot",
+  "hi": "gajar",
+  "loanword": false
+ },
+ {
+  "en": "radish",
+  "hi": "mooli",
+  "loanword": false
+ },
+ {
+  "en": "salt",
+  "hi": "namak",
+  "loanword": false
+ },
+ {
+  "en": "oil",
+  "hi": "tel",
+  "loanword": false
+ },
+ {
+  "en": "lemon",
+  "hi": "nimboo",
+  "loanword": false
+ },
+ {
+  "en": "ginger",
+  "hi": "adrak",
+  "loanword": false
+ },
+ {
+  "en": "bread",
+  "hi": "roti",
+  "loanword": false
+ },
+ {
+  "en": "medicine",
+  "hi": "dawa",
+  "loanword": false
+ },
+ {
+  "en": "office",
+  "hi": "dukaan",
+  "loanword": false
+ },
+ {
+  "en": "bank",
+  "hi": "bank",
+  "loanword": true
+ },
+ {
+  "en": "coat",
+  "hi": "coat",
+  "loanword": true
+ },
+ {
+  "en": "dust",
+  "hi": "dust",
+  "loanword": true
+ },
+ {
+  "en": "gold",
+  "hi": "gold",
+  "loanword": true
+ },
+ {
+  "en": "ice",
+  "hi": "ice",
+  "loanword": true
+ },
+ {
+  "en": "jewel",
+  "hi": "jewel",
+  "loanword": true
+ },
+ {
+  "en": "knife",
+  "hi": "churi",
+  "loanword": false
+ },
+ {
+  "en": "leaf",
+  "hi": "patta",
+  "loanword": false
+ },
+ {
+  "en": "note",
+  "hi": "note",
+  "loanword": true
+ },
+ {
+  "en": "pencil",
+  "hi": "pencil",
+  "loanword": true
+ },
+ {
+  "en": "scissors",
+  "hi": "scissors",
+  "loanword": true
+ },
+ {
+  "en": "ship",
+  "hi": "nauka",
+  "loanword": false
+ },
+ {
+  "en": "skirt",
+  "hi": "lehnga",
+  "loanword": false
+ },
+ {
+  "en": "snow",
+  "hi": "snow",
+  "loanword": true
+ },
+ {
+  "en": "sun",
+  "hi": "sun",
+  "loanword": true
+ },
+ {
+  "en": "toilet",
+  "hi": "toilet",
+  "loanword": true
+ },
+ {
+  "en": "truck",
+  "hi": "truck",
+  "loanword": true
+ },
+ {
+  "en": "van",
+  "hi": "van",
+  "loanword": true
+ },
+ {
+  "en": "wall",
+  "hi": "wall",
+  "loanword": true
+ },
+ {
+  "en": "wood",
+  "hi": "wood",
+  "loanword": true
+ },
+ {
+  "en": "pillow",
+  "hi": "takiya",
+  "loanword": false
+ },
+ {
+  "en": "shirt",
+  "hi": "kurta",
+  "loanword": false
+ },
+ {
+  "en": "cake",
+  "hi": "cake",
+  "loanword": true
+ },
+ {
+  "en": "candy",
+  "hi": "candy",
+  "loanword": true
+ },
+ {
+  "en": "carpet",
+  "hi": "darpan",
+  "loanword": false
+ },
+ {
+  "en": "fork",
+  "hi": "chashma",
+  "loanword": false
+ },
+ {
+  "en": "spoon",
+  "hi": "chamcha",
+  "loanword": false
+ },
+ {
+  "en": "gym",
+  "hi": "gym",
+  "loanword": true
+ },
+ {
+  "en": "restaurant",
+  "hi": "restaurant",
+  "loanword": true
+ },
+ {
+  "en": "piano",
+  "hi": "piano",
+  "loanword": true
+ },
+ {
+  "en": "guitar",
+  "hi": "guitar",
+  "loanword": true
+ },
+ {
+  "en": "violin",
+  "hi": "violin",
+  "loanword": true
+ },
+ {
+  "en": "story",
+  "hi": "kahani",
+  "loanword": false
+ },
+ {
+  "en": "lake",
+  "hi": "jheel",
+  "loanword": false
+ },
+ {
+  "en": "field",
+  "hi": "baal",
+  "loanword": false
+ },
+ {
+  "en": "toothbrush",
+  "hi": "taaza",
+  "loanword": false
+ },
+ {
+  "en": "toothpaste",
+  "hi": "kheer",
+  "loanword": false
+ },
+ {
+  "en": "beach",
+  "hi": "taapu",
+  "loanword": false
+ }
+]

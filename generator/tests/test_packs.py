@@ -24,10 +24,13 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+import build_packs
 from build_packs import build_one_pack, clue_leak_reason
 from config import SALT_SUFFIX, derive_salt, derive_salt_for_key
-from packs import PackMeta, load_packs_meta, validate_pack_content
+from packs import PackMeta, load_pack_secrets, load_packs_meta, validate_pack_content
 from payload import build_pack_payload, build_payload, decode_secret, write_payload
+from profanity import load_en_profanity, load_hi_profanity, load_hint_blocklist
+from vocab import load_answer_meanings, load_hien_vocab
 
 # ---------------------------------------------------------------------------
 # Stub vocab — deterministic, no model needed (mirrors test_payload.py's stub)
@@ -514,18 +517,47 @@ class TestDailyPathUnaffected:
         always compress to the same gzip bytes. This hash was captured against
         the current (post-refactor) code and must never change for this input.
 
-        Updated for the maxGuesses formula change (fixed `par + 6` offset ->
-        `max_guesses_for_par`, see rival.py) — the golden byte string
-        necessarily changes because maxGuesses is baked into the payload,
-        but the guard's INTENT (catch unintended byte drift) is unchanged.
+        The hash changes only when the payload format or config.PAR_GUESSES / MAX_GUESSES
+        changes on purpose.
         """
         p = build_payload(_STUB_VOCAB, _STUB_MATRIX, "ocean", "en", date(2026, 6, 12))
         out_path = write_payload(p, tmp_path, "en", date(2026, 6, 12))
         digest = hashlib.sha256(out_path.read_bytes()).hexdigest()
-        assert digest == "ba1fdc65ffaef08dae8e151da6964a6e7e2b2df73be10777b903648e7919ee6d"
+        assert digest == "e703aa41d6816bf5bc2d78a573ab3f4068ba66828791c48ef440604e0344711c"
 
     def test_daily_payload_has_no_pack_fields(self) -> None:
         """Daily payloads must never carry the pack-only "pack"/"idx" fields."""
         p = build_payload(_STUB_VOCAB, _STUB_MATRIX, "ocean", "en", date(2026, 6, 12))
         assert "pack" not in p
         assert "idx" not in p
+
+
+class TestHinglishPacksAreRankedByMeaning:
+    def test_every_live_pack_answer_has_a_meaning_and_is_allowed(self) -> None:
+        answers = {
+            s
+            for pack in load_packs_meta()
+            if pack.status == "live"
+            for s in load_pack_secrets(pack, "hi-en")
+        }
+        assert set(load_answer_meanings("hi-en", packs=True)) == answers
+        blocked = load_en_profanity() | load_hi_profanity() | load_hint_blocklist()
+        assert answers.isdisjoint(blocked)
+
+    def test_the_builder_passes_the_meaning(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    ) -> None:
+        marker = np.array([0.0, 1.0], dtype=np.float32)
+        seen: list[object] = []
+
+        def fake_build(*args: object, answer_vec: object = None, **kwargs: object) -> dict:
+            seen.append(answer_vec)
+            raise KeyboardInterrupt  # stop before any file is written
+
+        pack = next(p for p in load_packs_meta() if p.id == "bollywood")
+        monkeypatch.setattr(build_packs, "answer_vectors", lambda lang, packs: {"pyaar": marker})
+        monkeypatch.setattr(build_packs, "build_pack_payload", fake_build)
+        vocab, matrix = {"hi-en": load_hien_vocab()}, {"hi-en": np.zeros((1, 2), np.float32)}
+        with pytest.raises(KeyboardInterrupt):
+            build_packs.build_one_pack(pack, ["hi-en"], vocab, matrix, tmp_path, False)
+        assert seen == [marker]

@@ -101,12 +101,11 @@ function Invoke-VercelCommand {
     return Invoke-NativeCommand -FilePath 'npx' -ArgumentList (@('vercel') + $Arguments) -Description $Description
 }
 
-Invoke-Step "flutter build web (--wasm, ANALYTICS_ENABLED=true)" {
+Invoke-Step "flutter build web (--wasm)" {
     Push-Location (Join-Path $repoRoot 'app')
     try {
         Invoke-NativeCommand -FilePath 'flutter' -Description "flutter build web" -ArgumentList @(
-            'build', 'web', '--release', '--no-web-resources-cdn', '--wasm',
-            '--dart-define=ANALYTICS_ENABLED=true'
+            'build', 'web', '--release', '--no-web-resources-cdn', '--wasm'
         ) | Out-Null
     } finally {
         Pop-Location
@@ -267,25 +266,13 @@ Invoke-Step "Deploy to Vercel production" {
         # STDERR must not be treated as a script-terminating error.
         $deployLines = Invoke-VercelCommand -Arguments @('deploy', '--prod', '--yes') `
             -Description "Vercel production deploy"
-        # Real incident (2026-08-14): the previous regex matched a `"url":
-        # "https://..."` JSON-shaped line, which Vercel CLI 58.x's `deploy`
-        # command does not emit without an explicit --json flag (confirmed via
-        # `vercel deploy --help`) -- it never matched, deploymentUrl stayed
-        # $null, and the next guard threw "Could not parse the deployment
-        # URL", even though the deploy itself succeeded. Per Vercel's own
-        # --help example ("Write Deployment URL to a file: $ vercel >
-        # deployment-url.txt"), a completed non-interactive deploy writes
-        # ONLY the bare final URL to stdout -- no label, no quotes, no other
-        # text on that line (all the "Building...", "Uploading..." progress
-        # goes to stderr, which Invoke-VercelCommand also captures into
-        # $deployLines via 2>&1, so this must match a line that is nothing
-        # BUT a URL to avoid picking up a labeled "Inspect"/"Production" line
-        # instead). -Last, not -First: if any other bare-URL-only line ever
-        # precedes it, the actual deployment URL is the final one written.
-        $urlLine = $deployLines | Where-Object { $_.Trim() -match '^https://\S+$' } | Select-Object -Last 1
-        if ($urlLine) {
-            $global:deploymentUrl = $urlLine.Trim()
-        }
+        # Find the deployment's own URL wherever it appears. The CLI's output shape has changed
+        # twice: a bare URL line, then (58.4) a JSON block. Matching the URL works for both.
+        # "$_" matters: under PowerShell 7, stderr lines arrive as ErrorRecords, not strings
+        # (2026-12-27: that crashed this step after the upload, before the alias was set).
+        $global:deploymentUrl = $deployLines |
+            ForEach-Object { [regex]::Matches("$_", 'https://playwarmer-[a-z0-9]+-gaurav-gandhi-2411s-projects\.vercel\.app') } |
+            ForEach-Object { $_.Value } | Select-Object -Last 1
     } finally {
         Pop-Location
     }

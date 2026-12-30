@@ -126,7 +126,7 @@ IconData packIconForKey(String key) {
 
 /// True when [pack] should be playable without a purchase:
 ///   - free packs are always unlocked
-///   - web builds never gate packs behind IAP (purchases_flutter is native-only)
+///   - web builds never gate packs behind IAP (there is no web store)
 ///   - native builds require [pack.id] to be present in [entitlements.packs]
 ///
 /// [iapEnabledEffective] defaults to [AppConfig.iapEnabledEffective] (the real

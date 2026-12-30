@@ -1,9 +1,9 @@
 /// [IapGateway] adapter that delegates to [IapStub].
 ///
-/// Used when [AppConfig.iapEnabled] is false or the RevenueCat API key is
-/// empty.  All behaviour is identical to the existing stub: purchase() always
-/// returns [PurchaseOutcome.comingSoon], restore() is a no-op, current()
-/// returns [Entitlements.empty].
+/// The only gateway for now: purchase() always returns [PurchaseOutcome.comingSoon],
+/// restore() is a no-op, current() returns [Entitlements.empty]. The RevenueCat
+/// gateway was removed because its plugin loads a script on every web visit;
+/// it is in git history before 2026-12-29.
 library;
 
 import 'package:mindmeld/iap/entitlements.dart';
@@ -41,3 +41,6 @@ class IapStubAdapter implements IapGateway {
   Future<PurchaseOutcome> purchasePack(String packId) async =>
       PurchaseOutcome.comingSoon;
 }
+
+/// The [IapGateway] screens use unless a test passes its own.
+IapGateway buildIapGateway() => IapStubAdapter();

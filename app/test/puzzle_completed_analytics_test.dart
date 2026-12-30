@@ -30,6 +30,8 @@ import 'package:mindmeld/stubs/analytics_stub.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'support/pump_until.dart';
+
 // ---------------------------------------------------------------------------
 // Fakes
 // ---------------------------------------------------------------------------
@@ -139,8 +141,8 @@ Future<void> _pumpPuzzleScreen(
       home: PuzzleScreen(
         lang: 'en',
         date: '2099-03-01',
-        onWin: () {},
-        onLoss: () {},
+        onWin: () => _finished = true,
+        onLoss: () => _finished = true,
         payloadClient: _PreloadedClient(payload),
         isPractice: isPractice,
         exporter: exporter,
@@ -148,68 +150,33 @@ Future<void> _pumpPuzzleScreen(
       ),
     ),
   );
-
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-  });
-  await tester.pump();
+  await pumpUntil(tester, () => find.byType(TextField).evaluate().isNotEmpty, 'the puzzle to load');
 }
 
-/// Repeatedly interleaves a real-time drain ([WidgetTester.runAsync], letting
-/// pending sqflite I/O complete) with a fake-clock advance
-/// ([WidgetTester.pump]) for [rounds] iterations of [roundMs] each.
-///
-/// `_submitGuess` performs TWO sequential real awaits before scheduling its
-/// terminal-outcome fake timer (`_saveState` then `recordWin`/`recordLoss`),
-/// unlike `_useHint`'s single-real-await-then-timer shape. A single
-/// runAsync-then-pump(duration) round (as used in
-/// daily_win_navigation_test.dart's `_tapGuessAndAwaitWin`) can leave the
-/// fake timer created only *after* the one pump(duration) call has already
-/// run, so it's never advanced past — this loop removes the ordering
-/// dependency by repeating both halves several times.
-Future<void> _drainRealAndFakeAsync(
-  WidgetTester tester, {
-  int rounds = 6,
-  int roundMs = 150,
-}) async {
-  for (var i = 0; i < rounds; i++) {
-    await tester.runAsync(() async {
-      await Future<void>.delayed(Duration(milliseconds: roundMs));
-    });
-    await tester.pump(Duration(milliseconds: roundMs));
-  }
-}
+/// Set when PuzzleScreen reports a win or loss, its last step after every write and timer.
+bool _finished = false;
 
-/// Types [word] into the guess field and taps "Guess", then drains both the
-/// real sqflite I/O and the fake-timer delay that follows a terminal guess
-/// outcome (win = 600ms, budget-exhausted loss = 400ms) via
-/// [_drainRealAndFakeAsync].
-Future<void> _submitGuessAndAwaitOutcome(WidgetTester tester, String word) async {
+/// Types [word], taps "Guess" and waits until [until] holds, by default until the puzzle ends.
+Future<void> _submitGuessAndAwaitOutcome(WidgetTester tester, String word,
+    {bool Function()? until}) async {
+  _finished = false;
   await tester.enterText(find.byType(TextField), word);
   await tester.tap(find.text('Guess'));
   await tester.pump();
-  await _drainRealAndFakeAsync(tester);
+  await pumpUntil(tester, until ?? () => _finished, 'the guess to be handled');
 }
 
-/// Taps the hint button (matched by its current label) and drains both the
-/// real sqflite I/O and the 400ms budget-exhausted-via-hint fake-timer delay.
+/// Taps the hint button (matched by its current label) and waits for the puzzle to end.
 Future<void> _tapHintAndAwaitOutcome(WidgetTester tester, String hintButtonLabel) async {
+  _finished = false;
   await tester.tap(find.widgetWithText(OutlinedButton, hintButtonLabel));
   await tester.pump();
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-  });
-  await tester.pump(const Duration(milliseconds: 500));
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-  });
-  await tester.pump();
+  await pumpUntil(tester, () => _finished, 'the puzzle to finish');
 }
 
-/// Taps "Give up", confirms the "Give up" action in the resulting dialog, and
-/// drains the resulting real sqflite write. `_giveUp()` has no fake-timer
-/// delay (unlike the guess/hint terminal paths), so only runAsync is needed.
+/// Taps "Give up", confirms in the dialog, and waits for the puzzle to end.
 Future<void> _giveUpAndConfirm(WidgetTester tester) async {
+  _finished = false;
   await tester.tap(find.widgetWithText(TextButton, 'Give up'));
   await tester.pump();
 
@@ -221,10 +188,7 @@ Future<void> _giveUpAndConfirm(WidgetTester tester) async {
     matching: find.widgetWithText(TextButton, 'Give up'),
   ));
   await tester.pump();
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-  });
-  await tester.pump();
+  await pumpUntil(tester, () => _finished, 'the puzzle to finish');
 }
 
 // ---------------------------------------------------------------------------
@@ -324,9 +288,9 @@ void main() {
 
       // Submit one non-winning guess first — "Give up" only unlocks after
       // _giveUpMinGuesses (1) guesses, and this guess must not itself exhaust
-      // the (generous, 10-slot) budget. No terminal outcome fires here, so
-      // the drain is just settling the guess's own real sqflite write.
-      await _submitGuessAndAwaitOutcome(tester, 'wrongword');
+      // the (generous, 10-slot) budget, so wait for the button instead of an ending.
+      await _submitGuessAndAwaitOutcome(tester, 'wrongword',
+          until: () => find.widgetWithText(TextButton, 'Give up').evaluate().isNotEmpty);
       expect(find.widgetWithText(TextButton, 'Give up'), findsOneWidget,
           reason: 'sanity: Give up must be unlocked after one guess');
 

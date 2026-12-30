@@ -61,8 +61,9 @@ The `publish` command:
 3. `git add -A` → commit (`chore: payload drop <first>..<last> (<langs>) [skip ci]`) →
    `git push origin main`. Skips commit/push if nothing changed.
 
-The app bundles 7 days of payloads as assets (`app/assets/payloads/`) and falls back to them
-on any fetch failure.
+The app bundles 7 days of payloads as assets (`app/assets/payloads/`). They cover a failed fetch
+only for those same dates. When a day was never published, the app serves the latest earlier
+published puzzle and labels it with its date.
 
 ## Quick start — app
 
@@ -92,10 +93,9 @@ cd app
 # --wasm: adopted 2026-07-12 (launch-1 wave) after measuring a real Lighthouse
 # improvement (TBT 221ms->13.5ms, LCP 2864ms->2635ms, -417KB) — see
 # reports/renderer-decision-2026-07-12.md for the full before/after evidence.
-# --dart-define=ANALYTICS_ENABLED=true: without this, Firebase Analytics never
-# initializes and the PM header's D1-retention/completion-rate success metrics
-# have zero data — see docs/known-limitations.md.
-flutter build web --release --no-web-resources-cdn --wasm --dart-define=ANALYTICS_ENABLED=true
+# No ANALYTICS_ENABLED: it would load Firebase and the Google tag on every visit
+# (docs/spec-phase-c.md, W3 and W5).
+flutter build web --release --no-web-resources-cdn --wasm
 # Guard: fails loudly if a Firebase web plugin (auth/firestore/analytics/core)
 # didn't register — see scripts/check_web_plugin_registrant.py docstring for why.
 cd ..
@@ -104,7 +104,7 @@ uv run python scripts\check_web_plugin_registrant.py --project-dir app
 # domains — see scripts/check_authorized_domains.py docstring and the
 # "Authorized domains" section in docs/firebase-setup.md.
 uv run python scripts\check_authorized_domains.py --project-id warmer-prod-260813 --domain playwarmer.vercel.app
-# Flutter ≥ 3.35 no longer ships a caching SW; generate one and patch the bootstrap.
+# Adds offline support: a service worker that keeps the files the page loaded and today's puzzle.
 # This also copies the tracked app/web/vercel.json (rewrites + Cache-Control
 # headers) into the build dir — web-dist/ is gitignored deploy staging only,
 # never the source of truth for vercel.json. It also copies+templates the
@@ -213,8 +213,8 @@ tracked separately, not counted against the own-domain bundle budget.
   `paraphrase-multilingual-MiniLM-L12-v2`, scored ~random on romanized Hinglish (it
   clusters by script, not meaning) and was replaced; its old figures are not comparable to
   the held-out number above. See `docs/known-limitations.md` for the residual gaps.
-- **Tests** (CI, main at `e31e43c`, [Unit tests run 41598947746](https://github.com/gaurav-gandhi-2411/mindmeld/actions/runs/41598947746)):
-  generator 782 passed, 0 failed, 5 skipped; app 539 passed, 0 failed, 0 skipped, with
+- **Tests** (CI, main at `3e9a896`, [Unit tests run 51981916077](https://github.com/gaurav-gandhi-2411/mindmeld/actions/runs/51981916077)):
+  generator 834 passed, 0 failed, 5 skipped; app 544 passed, 0 failed, 0 skipped, with
   `flutter analyze` clean. The 5 generator skips need a locally warmed embedding cache or the
   local Ollama judge. Integration tests `app_test.dart` (full guess→win loop in both languages)
   and `first_session_test.dart` (onboarding) run on every PR in the `e2e-web` and

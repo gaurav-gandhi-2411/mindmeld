@@ -29,16 +29,21 @@ from pathlib import Path
 # This must run before the local imports below.
 sys.path.insert(0, str(Path(__file__).parent))
 
-from clues import clue_for_date, load_clues  # noqa: E402
+from clues import clue_for_date, load_clues, v2_clues_path  # noqa: E402
 from config import (  # noqa: E402
     EN_MAX_GZIP_BYTES,
     HIEN_MAX_GZIP_BYTES,
     START_DATE,
 )
-from embeddings import embed_vocab  # noqa: E402
+from embeddings import answer_vectors, embed_vocab  # noqa: E402
 from manifest import build_manifest, write_manifest  # noqa: E402
 from payload import build_payload, write_payload  # noqa: E402
-from schedule import load_schedule, secret_for_date, validate_schedule  # noqa: E402
+from schedule import (  # noqa: E402
+    load_schedule,
+    secret_for_date,
+    v2_schedule_path,
+    validate_schedule,
+)
 from vocab import apply_devanagari_patch, load_en_vocab, load_hien_vocab  # noqa: E402
 
 LANG_LOADERS = {
@@ -124,7 +129,13 @@ def main() -> None:
         print(f"[{lang}] Validating schedule against vocab...")
         try:
             validate_schedule(lang, vocab, schedule)
-            print(f"[{lang}] Schedule validation passed.")
+            # Epoch 2 (config.EPOCH2_START): validated the same way, clue count must pair.
+            schedule_v2 = load_schedule(lang, v2_schedule_path(lang))
+            validate_schedule(lang, vocab, schedule_v2)
+            if len(load_clues(lang, v2_clues_path(lang))) != len(schedule_v2):
+                raise ValueError(f"epoch-2 clue/secret count mismatch for {lang}")
+            print(f"[{lang}] Schedule validation passed (epoch 1: {len(schedule)}, "
+                  f"epoch 2: {len(schedule_v2)}).")
         except ValueError as exc:
             print(f"[{lang}] Schedule validation FAILED:\n{exc}")
             sys.exit(1)
@@ -136,6 +147,7 @@ def main() -> None:
         # untouched. No-op for lang="en" and when the patch file is empty.
         embed_input = apply_devanagari_patch(vocab) if lang == "hi-en" else vocab
         matrix = embed_vocab(embed_input, lang, show_progress=True)
+        meanings = answer_vectors(lang)
         print(f"[{lang}] Embedding matrix shape: {matrix.shape}")
 
         day_records: list[dict] = []
@@ -144,9 +156,18 @@ def main() -> None:
         day_max_guesses_values: list[int] = []
 
         for puzzle_date in days:
-            secret = secret_for_date(puzzle_date, lang, schedule)
-            clue = clue_for_date(puzzle_date, lang, clues)
-            payload = build_payload(vocab, matrix, secret, lang, puzzle_date, clue=clue)
+            # None -> date-keyed epoch dispatch (epoch 1 before EPOCH2_START, unchanged).
+            secret = secret_for_date(puzzle_date, lang)
+            clue = clue_for_date(puzzle_date, lang)
+            payload = build_payload(
+                vocab,
+                matrix,
+                secret,
+                lang,
+                puzzle_date,
+                clue=clue,
+                answer_vec=meanings.get(secret),
+            )
             out_path = write_payload(payload, out_dir, lang, puzzle_date)
             file_bytes = out_path.stat().st_size
             day_sizes.append(file_bytes)

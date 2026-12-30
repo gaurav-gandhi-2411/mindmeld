@@ -18,6 +18,8 @@ import 'package:mindmeld/features/puzzle/puzzle_screen.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'support/pump_until.dart';
+
 /// [PayloadClient] that returns a pre-loaded [DailyPayload] without any I/O.
 ///
 /// Used in widget tests to make [PuzzleScreen._load()] resolve in a single
@@ -81,11 +83,7 @@ void main() {
     );
 
     // runAsync lets real async operations (sqflite FFI) complete on OS threads.
-    await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 200));
-    });
-    // Then pump to process the setState calls that resulted from the async work.
-    await tester.pump();
+    await pumpUntilLoaded(tester);
 
     // The guess input TextField must be visible.
     expect(find.byType(TextField), findsOneWidget);
@@ -120,10 +118,7 @@ void main() {
       ),
     );
 
-    await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 200));
-    });
-    await tester.pump();
+    await pumpUntilLoaded(tester);
 
     expect(find.byType(TextField), findsOneWidget);
     expect(find.text('Guess'), findsOneWidget);
