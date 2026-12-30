@@ -1,0 +1,67 @@
+"""The loading screen in app/web/index.html must stay free of requests and match the app's look.
+
+Run with:
+    uv run pytest scripts/test_loading_screen.py
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pytest
+
+_ROOT = Path(__file__).resolve().parent.parent
+_INDEX = (_ROOT / "app/web/index.html").read_text(encoding="utf-8")
+_TOKENS = (_ROOT / "app/lib/core/design_tokens.dart").read_text(encoding="utf-8")
+_BLOCK = _INDEX.split("<!-- loading-screen:start -->")[1].split("<!-- loading-screen:end -->")[0]
+
+
+def _token(theme: str, name: str) -> str:
+    """The "#RRGGBB" of one WarmerTokens colour; "ring-cold" means the base of the cold band."""
+    body = _TOKENS.split(f"static const WarmerTokens {theme} = WarmerTokens(")[1].split("\n  );")[0]
+    if name.startswith("ring-"):
+        pattern = rf"\b{name[5:]}: HeatSpec\(\s*base: Color\(0xFF([0-9A-F]{{6}})\)"
+    else:
+        head, *tail = name.split("-")
+        pattern = rf"\b{head}{''.join(t.title() for t in tail)}: Color\(0xFF([0-9A-F]{{6}})\)"
+    match = re.search(pattern, body)
+    assert match, f"no {name} in WarmerTokens.{theme}"
+    return f"#{match.group(1)}"
+
+
+def _declared(css: str) -> dict[str, str]:
+    return dict(re.findall(r"--wl-([a-z0-9-]+): (#[0-9A-Fa-f]{6});", css))
+
+
+def test_makes_no_request() -> None:
+    for pattern in (r"\bsrc\s*=", r"\bhref\s*=", r"url\(", r"@import", r"https?:", r"\bfetch\("):
+        assert not re.search(pattern, _BLOCK), pattern
+
+
+def test_stops_moving_for_reduced_motion() -> None:
+    rule = _BLOCK.split("@media (prefers-reduced-motion: reduce) {")[1].split("</style>")[0]
+    assert "animation: none" in rule
+    assert "transition: none" in rule
+    assert ">Loading</p>" in _BLOCK
+
+
+def test_colours_are_the_design_tokens() -> None:
+    light_css, dark_css = _BLOCK.split("@media (prefers-color-scheme: dark)")
+    light = _declared(light_css)
+    dark = _declared(dark_css.split("#warmer-loading.wl-done")[0])
+    assert light, "no light colours found"
+    assert {n for n in light if not n.startswith("ring-")} == set(dark)
+    for theme, colours in (("light", light), ("dark", dark)):
+        for name, value in colours.items():
+            assert value == _token(theme, name), f"{theme} {name}"
+
+
+def test_no_colour_outside_the_declarations() -> None:
+    """Every rule must go through a variable, or the check above would not see it."""
+    rest = re.sub(r"--wl-[a-z0-9-]+: #[0-9A-Fa-f]{6};", "", _BLOCK)
+    assert not re.search(r"#[0-9A-Fa-f]{6}\b|\brgba?\(|\bhsla?\(", rest)
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -18,6 +18,8 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <!-- For the loading screen. Flutter swaps in its own viewport tag when it starts. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Warmer — daily semantic word game. Guess the hidden word by similarity in English or Hinglish.">
   <meta name="theme-color" content="#171614">
 
@@ -49,6 +51,138 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
+  <!-- loading-screen:start -->
+  <!--
+    Shown from the first paint until the app says it is ready. All of it is inline, so it costs no
+    extra request. Colours are WarmerTokens (app/lib/core/design_tokens.dart); the ring colours stay
+    the light ones in both themes, like HeatRingsMark. scripts/test_loading_screen.py checks this.
+  -->
+  <style id="warmer-loading-style">
+    #warmer-loading {
+      --wl-canvas: #FAF8F4;
+      --wl-hairline: #ECE8E1;
+      --wl-text1: #26231F;
+      --wl-text2: #6B665D;
+      --wl-accent: #DD6B4D;
+      --wl-accent-ink: #26231F;
+      --wl-ring-freezing: #6B89A8;
+      --wl-ring-cold: #7E9BB5;
+      --wl-ring-warm: #D9AE6B;
+      --wl-ring-scorching: #D65F49;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 2147483647;
+      box-sizing: border-box;
+      display: flex;
+      overflow: auto;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      background: var(--wl-canvas);
+      color: var(--wl-text1);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      text-align: center;
+      transition: opacity 0.2s;
+    }
+    @media (prefers-color-scheme: dark) {
+      #warmer-loading {
+        --wl-canvas: #171614;
+        --wl-hairline: #302D29;
+        --wl-text1: #F2EFE9;
+        --wl-text2: #9C968C;
+        --wl-accent: #E87A5C;
+        --wl-accent-ink: #171614;
+      }
+    }
+    #warmer-loading.wl-done { opacity: 0; pointer-events: none; }
+    #warmer-loading [hidden] { display: none; }
+    .wl-body { margin: auto; padding: 24px; max-width: 320px; }
+    .wl-name { margin: 16px 0 8px; font-size: 32px; font-weight: 700; }
+    .wl-name span { color: var(--wl-accent); }
+    .wl-line { margin: 0 0 24px; font-size: 16px; line-height: 1.5; }
+    .wl-bar { width: 160px; height: 4px; margin: 0 auto 8px; overflow: hidden; border-radius: 2px; background: var(--wl-hairline); }
+    .wl-bar div { width: 40%; height: 100%; background: var(--wl-accent); animation: wl-slide 1.2s ease-in-out infinite; }
+    .wl-wait { margin: 0; font-size: 14px; color: var(--wl-text2); }
+    #warmer-loading button {
+      margin-top: 8px;
+      padding: 12px 24px;
+      border: 0;
+      border-radius: 24px;
+      background: var(--wl-accent);
+      color: var(--wl-accent-ink);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    @keyframes wl-slide {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(250%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #warmer-loading { transition: none; }
+      .wl-bar div { width: 100%; animation: none; }
+    }
+  </style>
+  <div id="warmer-loading">
+    <div class="wl-body">
+      <svg width="96" height="96" viewBox="0 0 100 100" fill="none" stroke-width="5" aria-hidden="true">
+        <circle cx="50" cy="50" r="30" stroke="var(--wl-ring-freezing)"/>
+        <circle cx="50" cy="50" r="22" stroke="var(--wl-ring-cold)"/>
+        <circle cx="50" cy="50" r="14" stroke="var(--wl-ring-warm)"/>
+        <circle cx="50" cy="50" r="6.5" fill="var(--wl-ring-scorching)"/>
+      </svg>
+      <div role="status">
+        <p class="wl-name">warm<span>er</span></p>
+        <p class="wl-line" id="warmer-loading-line">Guess the secret word. Closer in meaning is warmer.</p>
+        <div class="wl-bar" aria-hidden="true"><div></div></div>
+        <p class="wl-wait">Loading</p>
+      </div>
+      <button type="button" hidden onclick="location.reload()">Try again</button>
+    </div>
+  </div>
+  <noscript>
+    <style>.wl-line, .wl-bar, .wl-wait { display: none; }</style>
+    <p style="position: fixed; left: 0; right: 0; bottom: 16px; z-index: 2147483647; margin: 0; text-align: center; font-family: sans-serif;">Warmer needs JavaScript to run.</p>
+  </noscript>
+  <script>
+    (function () {
+      var screen = document.getElementById('warmer-loading');
+      var fallback;
+      var giveUp = setTimeout(failed, 60000);
+      function remove() {
+        if (!screen) return;
+        var el = screen;
+        screen = null;
+        clearTimeout(giveUp);
+        clearTimeout(fallback);
+        el.classList.add('wl-done');
+        var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        setTimeout(function () {
+          el.remove();
+          document.getElementById('warmer-loading-style').remove();
+        }, still ? 0 : 200);
+      }
+      function failed() {
+        if (!screen) return;
+        document.getElementById('warmer-loading-line').textContent =
+          'Warmer did not start. Check your connection.';
+        screen.querySelector('.wl-bar').hidden = true;
+        screen.querySelector('.wl-wait').hidden = true;
+        screen.querySelector('button').hidden = false;
+      }
+      // Sent by the app when its first real screen is up (app/lib/core/ready_signal.dart).
+      addEventListener('warmer-ready', remove, { once: true });
+      // Never trap a player: if that event does not come, the drawn app is shown anyway.
+      addEventListener('flutter-first-frame', function () {
+        clearTimeout(giveUp);
+        fallback = setTimeout(remove, 5000);
+      }, { once: true });
+      addEventListener('warmer-failed', failed, { once: true });
+    })();
+  </script>
+  <!-- loading-screen:end -->
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
@@ -57,6 +191,6 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js" async></script>
+  <script src="flutter_bootstrap.js" async onerror="dispatchEvent(new Event('warmer-failed'))"></script>
 </body>
 </html>
