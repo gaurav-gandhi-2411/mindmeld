@@ -47,11 +47,11 @@ very close, the answer may be the Hindi word for it.""",
     "hindi": (
         "Hindi word written in English letters (Hinglish)",
         """
-Every guess must be a Hindi word typed in English letters, the way people in India chat: paani, not
-water; mausam, not weather. Think of the thing, then give its everyday Hindi name. Never answer with
-the English name when Hindi has its own word. If an English word is already very close, the answer
-is the Hindi word for it. Only things with no Hindi name of their own, like bus, keep the English
-word.""",
+Every guess must be a Hindi word typed in English letters, the way people in India chat: mausam,
+not weather; kapda, not cloth. Think of the thing, then give its everyday Hindi name. Never answer
+with the English name when Hindi has its own word. If an English word is already very close, the
+answer is the Hindi word for it. Only things with no Hindi name of their own, like internet, keep
+the English word.""",
         "one Hindi word in English letters",
     ),
 }

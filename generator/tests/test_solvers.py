@@ -2,7 +2,9 @@ from __future__ import annotations
 
 """The simulated players must meet the same rules as a real player, and never see the answer."""
 
+import inspect
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -96,6 +98,23 @@ def test_hinglish_players_are_told_to_guess_in_hindi(
     assert solver_b_local.play(Game(payload), "clue", lang, "any", 1, hindi_prompt)
     assert ("Every guess must be a Hindi word" in sent[0]) is asks_for_hindi
     assert ("one Hindi word in English letters" in sent[1]) is asks_for_hindi
+
+
+def test_hindi_prompt_is_the_default() -> None:
+    assert inspect.signature(solver_b_local.play).parameters["hindi_prompt"].default == "hindi"
+
+
+def test_hindi_prompt_names_no_scheduled_answer() -> None:
+    vocab = Path(__file__).parents[1] / "vocab"
+    answers = {
+        word
+        for file in vocab.glob("secrets_hi-en*.txt")
+        for word in file.read_text(encoding="utf-8").splitlines()
+        if not word.startswith("#")
+    }
+    assert len(answers) > 200  # the lists were found
+    prompt = " ".join(solver_b_local.HINDI_PROMPTS["hindi"])
+    assert not answers & set(re.findall("[a-z]+", prompt.lower()))
 
 
 def test_spearman_handles_ties_and_order() -> None:
