@@ -1,0 +1,902 @@
+[
+ {
+  "en": "red",
+  "hi": "lal",
+  "origin": "claude"
+ },
+ {
+  "en": "guitar",
+  "hi": "guitar",
+  "origin": "qwen"
+ },
+ {
+  "en": "mind",
+  "hi": "mann",
+  "origin": "claude"
+ },
+ {
+  "en": "bed",
+  "hi": "bistar",
+  "origin": "claude"
+ },
+ {
+  "en": "lake",
+  "hi": "jheel",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "bangle",
+  "hi": "kangan",
+  "origin": "claude"
+ },
+ {
+  "en": "juice",
+  "hi": "sharbat",
+  "origin": "claude"
+ },
+ {
+  "en": "breath",
+  "hi": "saans",
+  "origin": "claude"
+ },
+ {
+  "en": "hope",
+  "hi": "ummeed",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "blue",
+  "hi": "nila",
+  "origin": "claude"
+ },
+ {
+  "en": "aunt",
+  "hi": "chachi",
+  "origin": "claude"
+ },
+ {
+  "en": "pencil",
+  "hi": "pencil",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "chickpeas",
+  "hi": "chane",
+  "origin": "claude"
+ },
+ {
+  "en": "college",
+  "hi": "college",
+  "origin": "claude"
+ },
+ {
+  "en": "cumin",
+  "hi": "jeera",
+  "origin": "claude"
+ },
+ {
+  "en": "nose",
+  "hi": "naak",
+  "origin": "claude"
+ },
+ {
+  "en": "chicken",
+  "hi": "murgi",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "grandfather",
+  "hi": "dada",
+  "origin": "claude"
+ },
+ {
+  "en": "pumpkin",
+  "hi": "kaddu",
+  "origin": "claude"
+ },
+ {
+  "en": "painting",
+  "hi": "chitra",
+  "origin": "claude"
+ },
+ {
+  "en": "platter",
+  "hi": "thaali",
+  "origin": "qwen"
+ },
+ {
+  "en": "bag",
+  "hi": "thaila",
+  "origin": "claude"
+ },
+ {
+  "en": "camera",
+  "hi": "camera",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "drama",
+  "hi": "natak",
+  "origin": "claude"
+ },
+ {
+  "en": "bicycle",
+  "hi": "cycle",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "grandmother",
+  "hi": "dadi",
+  "origin": "claude"
+ },
+ {
+  "en": "basket",
+  "hi": "tokri",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "child",
+  "hi": "bachcha",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "vegetable",
+  "hi": "sabzi",
+  "origin": "claude"
+ },
+ {
+  "en": "pickle",
+  "hi": "achaar",
+  "origin": "claude"
+ },
+ {
+  "en": "tears",
+  "hi": "aansoo",
+  "origin": "claude"
+ },
+ {
+  "en": "health",
+  "hi": "sehat",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "book",
+  "hi": "kitaab",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "white",
+  "hi": "safed",
+  "origin": "claude"
+ },
+ {
+  "en": "fridge",
+  "hi": "fridge",
+  "origin": "claude"
+ },
+ {
+  "en": "yoga",
+  "hi": "yoga",
+  "origin": "qwen"
+ },
+ {
+  "en": "toilet",
+  "hi": "toilet",
+  "origin": "qwen"
+ },
+ {
+  "en": "teeth",
+  "hi": "daant",
+  "origin": "claude"
+ },
+ {
+  "en": "hand",
+  "hi": "haath",
+  "origin": "claude"
+ },
+ {
+  "en": "life",
+  "hi": "zindagi",
+  "origin": "claude"
+ },
+ {
+  "en": "gym",
+  "hi": "gym",
+  "origin": "qwen"
+ },
+ {
+  "en": "room",
+  "hi": "kamra",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "evening",
+  "hi": "shaam",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "clove",
+  "hi": "laung",
+  "origin": "claude"
+ },
+ {
+  "en": "sister",
+  "hi": "behen",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "knee",
+  "hi": "ghutna",
+  "origin": "claude"
+ },
+ {
+  "en": "ice",
+  "hi": "ice",
+  "origin": "qwen"
+ },
+ {
+  "en": "skirt",
+  "hi": "lehnga",
+  "origin": "qwen"
+ },
+ {
+  "en": "wife",
+  "hi": "patni",
+  "origin": "claude"
+ },
+ {
+  "en": "daughter",
+  "hi": "beti",
+  "origin": "claude"
+ },
+ {
+  "en": "destiny",
+  "hi": "kismat",
+  "origin": "claude"
+ },
+ {
+  "en": "justice",
+  "hi": "insaaf",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "finger",
+  "hi": "ungli",
+  "origin": "claude"
+ },
+ {
+  "en": "trouble",
+  "hi": "takleef",
+  "origin": "claude"
+ },
+ {
+  "en": "dance",
+  "hi": "naach",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "medicine",
+  "hi": "dawa",
+  "origin": "qwen"
+ },
+ {
+  "en": "car",
+  "hi": "gaadi",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "border",
+  "hi": "sarhad",
+  "origin": "qwen"
+ },
+ {
+  "en": "respect",
+  "hi": "izzat",
+  "origin": "claude"
+ },
+ {
+  "en": "balcony",
+  "hi": "balcony",
+  "origin": "claude"
+ },
+ {
+  "en": "mango",
+  "hi": "aam",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "spinach",
+  "hi": "palak",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "joy",
+  "hi": "anand",
+  "origin": "claude"
+ },
+ {
+  "en": "tamarind",
+  "hi": "imli",
+  "origin": "claude"
+ },
+ {
+  "en": "cricket",
+  "hi": "cricket",
+  "origin": "claude"
+ },
+ {
+  "en": "scarf",
+  "hi": "dupatta",
+  "origin": "claude"
+ },
+ {
+  "en": "carrot",
+  "hi": "gajar",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "day",
+  "hi": "din",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "toothbrush",
+  "hi": "toothbrush",
+  "origin": "claude"
+ },
+ {
+  "en": "freedom",
+  "hi": "azaadi",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "roof",
+  "hi": "chhat",
+  "origin": "claude"
+ },
+ {
+  "en": "lips",
+  "hi": "honth",
+  "origin": "claude"
+ },
+ {
+  "en": "bread",
+  "hi": "roti",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "radio",
+  "hi": "radio",
+  "origin": "claude"
+ },
+ {
+  "en": "fruit",
+  "hi": "phal",
+  "origin": "claude"
+ },
+ {
+  "en": "song",
+  "hi": "geet",
+  "origin": "claude"
+ },
+ {
+  "en": "mustard",
+  "hi": "sarson",
+  "origin": "claude"
+ },
+ {
+  "en": "lemon",
+  "hi": "nimboo",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "woman",
+  "hi": "aurat",
+  "origin": "claude"
+ },
+ {
+  "en": "ginger",
+  "hi": "adrak",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "mouth",
+  "hi": "muh",
+  "origin": "claude"
+ },
+ {
+  "en": "cardamom",
+  "hi": "elaichi",
+  "origin": "claude"
+ },
+ {
+  "en": "boy",
+  "hi": "ladka",
+  "origin": "claude"
+ },
+ {
+  "en": "today",
+  "hi": "aaj",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "coriander",
+  "hi": "dhania",
+  "origin": "claude"
+ },
+ {
+  "en": "fish",
+  "hi": "machli",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "uncle",
+  "hi": "chacha",
+  "origin": "claude"
+ },
+ {
+  "en": "belt",
+  "hi": "belt",
+  "origin": "claude"
+ },
+ {
+  "en": "work",
+  "hi": "kaam",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "man",
+  "hi": "aadmi",
+  "origin": "claude"
+ },
+ {
+  "en": "shoulder",
+  "hi": "kandha",
+  "origin": "claude"
+ },
+ {
+  "en": "truck",
+  "hi": "truck",
+  "origin": "qwen"
+ },
+ {
+  "en": "utensil",
+  "hi": "bartan",
+  "origin": "claude"
+ },
+ {
+  "en": "hill",
+  "hi": "parbat",
+  "origin": "qwen"
+ },
+ {
+  "en": "banana",
+  "hi": "kela",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "rice",
+  "hi": "chawal",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "taxi",
+  "hi": "taxi",
+  "origin": "claude"
+ },
+ {
+  "en": "coat",
+  "hi": "coat",
+  "origin": "qwen"
+ },
+ {
+  "en": "potato",
+  "hi": "aloo",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "bathroom",
+  "hi": "bathroom",
+  "origin": "claude"
+ },
+ {
+  "en": "relief",
+  "hi": "rahat",
+  "origin": "claude"
+ },
+ {
+  "en": "dessert",
+  "hi": "mithai",
+  "origin": "qwen"
+ },
+ {
+  "en": "time",
+  "hi": "samay",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "pond",
+  "hi": "talab",
+  "origin": "claude"
+ },
+ {
+  "en": "neighborhood",
+  "hi": "mohalla",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "wardrobe",
+  "hi": "almirah",
+  "origin": "claude"
+ },
+ {
+  "en": "husband",
+  "hi": "pati",
+  "origin": "claude"
+ },
+ {
+  "en": "restaurant",
+  "hi": "restaurant",
+  "origin": "qwen"
+ },
+ {
+  "en": "gold",
+  "hi": "gold",
+  "origin": "qwen"
+ },
+ {
+  "en": "soap",
+  "hi": "sabun",
+  "origin": "claude"
+ },
+ {
+  "en": "star",
+  "hi": "sitara",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "garlic",
+  "hi": "lahsun",
+  "origin": "claude"
+ },
+ {
+  "en": "niece",
+  "hi": "bhanji",
+  "origin": "claude"
+ },
+ {
+  "en": "candy",
+  "hi": "candy",
+  "origin": "qwen"
+ },
+ {
+  "en": "pasta",
+  "hi": "pasta",
+  "origin": "qwen"
+ },
+ {
+  "en": "bottle",
+  "hi": "bottle",
+  "origin": "claude"
+ },
+ {
+  "en": "eyes",
+  "hi": "aankhein",
+  "origin": "claude"
+ },
+ {
+  "en": "heart",
+  "hi": "dil",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "paper",
+  "hi": "paper",
+  "origin": "qwen"
+ },
+ {
+  "en": "shop",
+  "hi": "dukaan",
+  "origin": "claude"
+ },
+ {
+  "en": "silver",
+  "hi": "chandi",
+  "origin": "claude"
+ },
+ {
+  "en": "mother",
+  "hi": "maa",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "pillow",
+  "hi": "takiya",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "flour",
+  "hi": "aata",
+  "origin": "claude"
+ },
+ {
+  "en": "chimney",
+  "hi": "chimni",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "thirst",
+  "hi": "pyaas",
+  "origin": "claude"
+ },
+ {
+  "en": "green",
+  "hi": "hara",
+  "origin": "claude"
+ },
+ {
+  "en": "yellow",
+  "hi": "peela",
+  "origin": "claude"
+ },
+ {
+  "en": "pudding",
+  "hi": "kheer",
+  "origin": "claude"
+ },
+ {
+  "en": "apple",
+  "hi": "seb",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "yogurt",
+  "hi": "dahi",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "girl",
+  "hi": "ladki",
+  "origin": "claude"
+ },
+ {
+  "en": "sunlight",
+  "hi": "dhoop",
+  "origin": "claude"
+ },
+ {
+  "en": "question",
+  "hi": "sawaal",
+  "origin": "claude"
+ },
+ {
+  "en": "cinnamon",
+  "hi": "dalchini",
+  "origin": "claude"
+ },
+ {
+  "en": "radish",
+  "hi": "mooli",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "slipper",
+  "hi": "chappal",
+  "origin": "claude"
+ },
+ {
+  "en": "neck",
+  "hi": "gardan",
+  "origin": "claude"
+ },
+ {
+  "en": "shoe",
+  "hi": "juta",
+  "origin": "claude"
+ },
+ {
+  "en": "father",
+  "hi": "pita",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "sorrow",
+  "hi": "gham",
+  "origin": "claude"
+ },
+ {
+  "en": "son",
+  "hi": "beta",
+  "origin": "claude"
+ },
+ {
+  "en": "nephew",
+  "hi": "bhanja",
+  "origin": "claude"
+ },
+ {
+  "en": "onion",
+  "hi": "pyaaz",
+  "origin": "claude"
+ },
+ {
+  "en": "phone",
+  "hi": "mobile",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "turban",
+  "hi": "pagdi",
+  "origin": "claude"
+ },
+ {
+  "en": "peace",
+  "hi": "sukoon",
+  "origin": "claude"
+ },
+ {
+  "en": "sugar",
+  "hi": "cheeni",
+  "origin": "claude"
+ },
+ {
+  "en": "chair",
+  "hi": "kursi",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "fear",
+  "hi": "darr",
+  "origin": "claude"
+ },
+ {
+  "en": "egg",
+  "hi": "ande",
+  "origin": "qwen"
+ },
+ {
+  "en": "love",
+  "hi": "pyaar",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "soil",
+  "hi": "mitti",
+  "origin": "claude"
+ },
+ {
+  "en": "mosque",
+  "hi": "masjid",
+  "origin": "qwen"
+ },
+ {
+  "en": "peas",
+  "hi": "matar",
+  "origin": "claude"
+ },
+ {
+  "en": "field",
+  "hi": "maidan",
+  "origin": "claude"
+ },
+ {
+  "en": "leaf",
+  "hi": "patta",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "truth",
+  "hi": "sach",
+  "origin": "claude"
+ },
+ {
+  "en": "countryside",
+  "hi": "dehat",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "happiness",
+  "hi": "khushi",
+  "origin": "claude"
+ },
+ {
+  "en": "wok",
+  "hi": "kadhai",
+  "origin": "claude"
+ },
+ {
+  "en": "brain",
+  "hi": "dimag",
+  "origin": "claude"
+ },
+ {
+  "en": "turmeric",
+  "hi": "haldi",
+  "origin": "claude"
+ },
+ {
+  "en": "door",
+  "hi": "darwaza",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "worry",
+  "hi": "chinta",
+  "origin": "claude"
+ },
+ {
+  "en": "meat",
+  "hi": "gosht",
+  "origin": "claude"
+ },
+ {
+  "en": "shirt",
+  "hi": "kurta",
+  "origin": "qwen"
+ },
+ {
+  "en": "sound",
+  "hi": "awaaz",
+  "origin": "claude"
+ },
+ {
+  "en": "ring",
+  "hi": "angoothi",
+  "origin": "claude"
+ },
+ {
+  "en": "broom",
+  "hi": "jharu",
+  "origin": "claude"
+ },
+ {
+  "en": "buddy",
+  "hi": "yaar",
+  "origin": "claude"
+ },
+ {
+  "en": "thumb",
+  "hi": "angutha",
+  "origin": "claude"
+ },
+ {
+  "en": "melon",
+  "hi": "kharbooze",
+  "origin": "claude"
+ },
+ {
+  "en": "stone",
+  "hi": "patthar",
+  "origin": "claude"
+ },
+ {
+  "en": "relatives",
+  "hi": "rishtedaar",
+  "origin": "claude"
+ },
+ {
+  "en": "key",
+  "hi": "chaabi",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "salt",
+  "hi": "namak",
+  "origin": "claude+qwen"
+ },
+ {
+  "en": "pain",
+  "hi": "dard",
+  "origin": "claude"
+ },
+ {
+  "en": "shyness",
+  "hi": "sharm",
+  "origin": "claude"
+ },
+ {
+  "en": "home",
+  "hi": "ghar",
+  "origin": "claude+qwen"
+ }
+]

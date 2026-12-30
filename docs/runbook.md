@@ -7,8 +7,7 @@ session-by-session history) rather than duplicating them.
 
 ## Deploy
 
-Canonical flow: `./deploy-warmer.ps1` (repo root) — build (`--wasm`,
-`--dart-define=ANALYTICS_ENABLED=true`) → guard scripts (web-plugin registrant, Firebase
+Canonical flow: `./deploy-warmer.ps1` (repo root) — build (`--wasm`) → guard scripts (web-plugin registrant, Firebase
 Auth authorized domains) → generate service worker → **guard: verify `web-dist/` is linked
 to the real `playwarmer` Vercel project, not a stray one (see Gotcha 1 below)** → stage into
 `web-dist/` → `vercel deploy --prod` → post-deploy smoke check (`firebase-tests/smoke_check.js`).
@@ -78,7 +77,7 @@ any automated gate. Root cause of why the automatic aliasing stopped working par
 a session not fully determined.
 
 **Fixed mechanically**: `deploy-warmer.ps1` no longer trusts `vercel deploy`'s own aliasing.
-After every deploy it (1) parses the deployment URL from the deploy command's own JSON output
+After every deploy it (1) reads the deployment URL from the bare URL line the deploy command prints
 and explicitly runs `npx vercel alias set <that-url> playwarmer.vercel.app`, then (2) fetches
 the live `main.dart.wasm` and byte-compares its size against the just-built local file, purging
 the CDN cache (`npx vercel cache purge`) and re-checking once before failing loudly on any
@@ -115,19 +114,18 @@ happens within one page load).
 **Delete throwaway sandbox projects when done** (`npx vercel remove <project> --yes`) —
 don't leave stray experiment projects lying around in the account.
 
-### 3. Firestore collection-group query needs a one-time console index
+### 3. "Delete my data" reports that it could not delete
 
-`SocialService.deleteMyData()`'s results-cleanup step needs a composite index created once
-in the Firebase console on first production use — see `docs/known-limitations.md` entry 12
-for the full detail and manual-action owner. Not a code/rules fix.
+Any failed server step shows that message, and the player can try again. Results are deleted by
+exact path, so no Firestore index is needed. See `docs/known-limitations.md` entry 12.
 
 ### 4. FCM / notifications
 
 - Web push requires the PWA be installed to the home screen on iOS Safari (Apple platform
   constraint, not fixable app-side) — `docs/known-limitations.md` entry 4.
 - `scripts/send_daily_notification.py` is the daily-notification sender, wired into
-  `.github/workflows/daily-notification.yml` — check that workflow's run history first if
-  notifications stop arriving before assuming an app-side bug.
+  `.github/workflows/daily-notification.yml`. **Reminders are off:** the workflow is disabled and
+  the app hides the controls unless it is built with `REMINDERS_ENABLED=true`.
 - `app/web/firebase-messaging-sw.js` is templated at build time by
   `scripts/make_web_sw.py` with the real Firebase web config — if notifications silently
   fail after a deploy, confirm this templating step actually ran (it's part of
@@ -143,17 +141,15 @@ steps; running only `--packs <one-pack>` instead of `--packs all` silently drops
 pack from the published manifest. Always verify the full manifest after any partial pack
 publish.
 
-### 6. Analytics is now enabled in production (launch-1 wave) — was silently off before
+### 6. Analytics: off
 
-`AppConfig.analyticsEnabled` gates ALL Firebase Analytics (custom events + Firebase's own
-automatic session/retention events) — every previous production deploy omitted
-`--dart-define=ANALYTICS_ENABLED=true`, so **zero analytics data was ever collected before
-this wave**, despite the app being fully wired for it (see `docs/known-limitations.md` and
-PLAN.md's launch-1 entry for the full story). `deploy-warmer.ps1`/README now always pass
-this flag — if a future manual deploy omits it, analytics silently goes dark again with no
-error anywhere. If D1-retention/completion-rate numbers ever look suspiciously flat or
-absent in the Firebase console, check this flag was actually set on the deployed build
-before assuming a data or instrumentation bug.
+The web build does not pass `ANALYTICS_ENABLED`, so no analytics code loads and nothing is recorded.
+Until 2026-12-29 the flag was on, but Google Analytics was never linked (no measurement ID), so no
+data was ever collected. It only made every visit load Firebase and the Google tag. GoatCounter
+replaces it: `docs/spec-phase-c.md`, W5. Update the privacy policy before any analytics goes live.
+
+Firebase now loads only for Friends: when a player opens it, creates or joins a group, or finishes a
+puzzle after having used Friends before.
 
 ### 7. Firebase console checks (where to look)
 
@@ -167,7 +163,7 @@ before assuming a data or instrumentation bug.
   collections; Rules tab should match the committed `firestore.rules` exactly (no
   console-only edits — if it doesn't match, someone hand-edited it in the console, which
   should never happen).
-- **Analytics/GA4**: DebugView (real-time, useful right after a deploy to confirm events
+- **Analytics/GA4** (only once Analytics is linked, see section 6): DebugView (real-time, useful right after a deploy to confirm events
   are actually arriving) and the standard retention/engagement reports (populate on a
   ~24-48h delay, not real-time).
 - **App Check**: metrics-only mode today (see `docs/known-limitations.md` entry 11) — the

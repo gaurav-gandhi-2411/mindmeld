@@ -71,7 +71,18 @@ class _FakeSocialClient implements SocialClient {
   Future<List<SocialGroup>> myGroups(String uid) async => [];
 
   @override
-  Future<void> joinGroup({required String groupId, required String uid}) async {}
+  Future<SocialGroup?> previewGroup({
+    required String groupId,
+    required String uid,
+    required String code,
+  }) async => null;
+
+  @override
+  Future<void> joinGroup({
+    required String groupId,
+    required String uid,
+    required String code,
+  }) async {}
 
   @override
   Future<void> writeResult({
@@ -87,6 +98,14 @@ class _FakeSocialClient implements SocialClient {
   }) async {}
 
   @override
+  Future<bool> hasResult({
+    required String groupId,
+    required String date,
+    required String uid,
+  }) async =>
+      false;
+
+  @override
   Future<Map<String, LeaderboardEntry>> fetchResults({
     required String groupId,
     required String date,
@@ -100,7 +119,7 @@ class _FakeSocialClient implements SocialClient {
   Future<void> removeSelfFromGroup({required String groupId, required String uid}) async {}
 
   @override
-  Future<void> deleteOwnResultsBestEffort(String uid) async {}
+  Future<void> deleteOwnResults({required String groupId, required String uid}) async {}
 }
 
 // ---------------------------------------------------------------------------

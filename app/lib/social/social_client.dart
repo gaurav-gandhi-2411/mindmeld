@@ -3,8 +3,7 @@
 ///
 /// ## Architecture — thin client injection
 ///
-/// Mirrors [AnalyticsClient] (firebase_exporter.dart) and [RcClient]
-/// (revenuecat_gateway.dart): [SocialClient] is the abstract interface the
+/// Mirrors [AnalyticsClient] (firebase_exporter.dart): [SocialClient] is the abstract interface the
 /// rest of the app depends on; [_LiveSocialClient] is the ONLY place
 /// firebase_auth / cloud_firestore SDK calls live; tests inject a fake that
 /// never touches a platform channel.
@@ -36,6 +35,16 @@ String _generateCode(Random random) {
   ).join();
 }
 
+/// Every date a result can be filed under: the first puzzle day up to the day after [now], which
+/// covers players in time zones ahead of this device.
+List<String> resultDates(DateTime now) {
+  final last = DateTime.utc(now.year, now.month, now.day + 1);
+  return [
+    for (var d = DateTime.utc(2026, 6, 12); !d.isAfter(last); d = d.add(const Duration(days: 1)))
+      d.toIso8601String().substring(0, 10),
+  ];
+}
+
 /// Abstract interface for the Firestore/Auth operations 6a needs.
 ///
 /// Tests inject a fake; production supplies [buildSocialClient].
@@ -65,8 +74,19 @@ abstract class SocialClient {
   /// All groups the caller belongs to.
   Future<List<SocialGroup>> myGroups(String uid);
 
-  /// Add uid to a group's memberUids. No-op if already a member.
-  Future<void> joinGroup({required String groupId, required String uid});
+  /// Fetch a group the caller has not joined, using its invite [code].
+  Future<SocialGroup?> previewGroup({
+    required String groupId,
+    required String uid,
+    required String code,
+  });
+
+  /// Add uid to a group's memberUids, using its invite [code]. No-op if already a member.
+  Future<void> joinGroup({
+    required String groupId,
+    required String uid,
+    required String code,
+  });
 
   /// Write today's result to one group. Create-only: callers must treat a
   /// permission-denied re-write (result already recorded) as a benign no-op.
@@ -81,6 +101,9 @@ abstract class SocialClient {
     required int scoreVsPar,
     required String lang,
   });
+
+  /// Whether the server has a result from [uid] for that day. Throws if it cannot be reached.
+  Future<bool> hasResult({required String groupId, required String date, required String uid});
 
   /// Fetch the day's PRESENT result docs for a group, keyed by uid.
   ///
@@ -104,15 +127,9 @@ abstract class SocialClient {
   /// delete-my-data flow). No-op if [uid] is already not a member.
   Future<void> removeSelfFromGroup({required String groupId, required String uid});
 
-  /// Best-effort deletion of every past result doc across every group/day
-  /// that carries [uid] — see this method's `_LiveSocialClient`
-  /// implementation doc comment for why this is "best-effort" (a
-  /// production collection-group query may need a one-time index) rather
-  /// than a guaranteed operation. MUST be called BEFORE
-  /// [removeSelfFromGroup] for each group — `firestore.rules` still
-  /// membership-gates reading these docs, so once the caller has left a
-  /// group this can no longer find that group's results.
-  Future<void> deleteOwnResultsBestEffort(String uid);
+  /// Deletes every result [uid] has written in [groupId]. Throws if the server refuses or cannot
+  /// be reached, so the caller never reports a deletion that did not happen.
+  Future<void> deleteOwnResults({required String groupId, required String uid});
 }
 
 /// Production [SocialClient] backed by real Firebase SDKs.
@@ -232,7 +249,9 @@ class _LiveSocialClient implements SocialClient {
     final query = await _db
         .collection('groups')
         .where('memberUids', arrayContains: uid)
-        .get();
+        // Offline, a default get() answers from an empty cache, and "Delete my data" would then
+        // skip every group and still report success.
+        .get(const GetOptions(source: Source.server));
     return query.docs
         .map(_groupFromSnap)
         .whereType<SocialGroup>()
@@ -240,18 +259,53 @@ class _LiveSocialClient implements SocialClient {
   }
 
   @override
-  Future<void> joinGroup({required String groupId, required String uid}) async {
+  Future<SocialGroup?> previewGroup({
+    required String groupId,
+    required String uid,
+    required String code,
+  }) async {
+    final proof = _inviteProof(groupId, uid);
+    await proof.set({'code': code});
+    try {
+      return await getGroup(groupId);
+    } finally {
+      // Best effort: a leftover proof is harmless and must not fail the preview.
+      try {
+        await proof.delete();
+      } catch (e) {
+        debugPrint('SocialClient: could not remove the invite proof: $e');
+      }
+    }
+  }
+
+  @override
+  Future<void> joinGroup({
+    required String groupId,
+    required String uid,
+    required String code,
+  }) async {
     final groupRef = _db.collection('groups').doc(groupId);
+    final proof = _inviteProof(groupId, uid);
+    // firestore.rules only accepts this write when [code] belongs to the group, and only lets
+    // someone who made it read or join the group.
+    await proof.set({'code': code});
     final snap = await groupRef.get();
     if (!snap.exists) {
       throw StateError('joinGroup: group $groupId does not exist');
     }
     final members = List<String>.from(snap.data()!['memberUids'] as List? ?? []);
-    if (members.contains(uid)) return; // already a member — idempotent no-op.
+    if (members.contains(uid)) {
+      await proof.delete();
+      return; // already a member — idempotent no-op.
+    }
 
-    await groupRef.update({
-      'memberUids': FieldValue.arrayUnion([uid]),
-    });
+    // One batch, so joining always clears the proof too.
+    final batch = _db.batch()
+      ..update(groupRef, {
+        'memberUids': FieldValue.arrayUnion([uid]),
+      })
+      ..delete(proof);
+    await batch.commit();
     // Best-effort convenience index on the user's own profile; not the
     // source of truth for membership (that's groups/{id}.memberUids).
     await _db.collection('users').doc(uid).set(
@@ -289,6 +343,19 @@ class _LiveSocialClient implements SocialClient {
       'lang': lang,
       'finishedAt': FieldValue.serverTimestamp(),
     });
+  }
+
+  @override
+  Future<bool> hasResult({
+    required String groupId,
+    required String date,
+    required String uid,
+  }) async {
+    final snap = await _db
+        .doc('groups/$groupId/days/$date/results/$uid')
+        .get(const GetOptions(source: Source.server));
+    // A write this browser has queued but not sent also "exists".
+    return snap.exists && !snap.metadata.hasPendingWrites;
   }
 
   @override
@@ -336,37 +403,23 @@ class _LiveSocialClient implements SocialClient {
   }
 
   @override
-  Future<void> deleteOwnResultsBestEffort(String uid) async {
-    // Collection-group query across every groups/{id}/days/{date}/results
-    // subcollection, filtered to this uid's own docs (firestore.rules'
-    // get/list rule on that subcollection still requires group membership,
-    // which is why the caller MUST run this before removeSelfFromGroup —
-    // see this method's doc comment on the SocialClient interface).
-    //
-    // Best-effort, not guaranteed: a collection-group query needs a
-    // Firestore index scoped to COLLECTION_GROUP for the 'uid' field. A
-    // single-collection index (the default) does NOT cover collection-group
-    // queries — production may need a ONE-TIME manual step (Firebase
-    // console -> Firestore -> Indexes -> Collection group, or letting the
-    // first failed query's error surface a console link to auto-create it)
-    // before this succeeds live. Failure here must never block the more
-    // important profile+membership deletion in SocialService.deleteMyData(),
-    // so every failure is caught and logged, never rethrown.
-    try {
-      final query =
-          await _db.collectionGroup('results').where('uid', isEqualTo: uid).get();
-      for (final resultDoc in query.docs) {
-        try {
-          await resultDoc.reference.delete();
-        } catch (e) {
-          debugPrint(
-              'SocialClient: deleteOwnResultsBestEffort failed for ${resultDoc.reference.path}: $e');
-        }
+  Future<void> deleteOwnResults({required String groupId, required String uid}) async {
+    // By exact path, not by query: firestore.rules lets a player delete their own result, but
+    // denies a collection-group query over `results`. Deleting a missing document is a no-op.
+    final days = _db.collection('groups').doc(groupId).collection('days');
+    final dates = resultDates(DateTime.now());
+    const maxWritesPerBatch = 500; // Firestore's limit.
+    for (var i = 0; i < dates.length; i += maxWritesPerBatch) {
+      final batch = _db.batch();
+      for (final date in dates.skip(i).take(maxWritesPerBatch)) {
+        batch.delete(days.doc(date).collection('results').doc(uid));
       }
-    } catch (e) {
-      debugPrint('SocialClient: deleteOwnResultsBestEffort query failed (non-fatal): $e');
+      await batch.commit();
     }
   }
+
+  DocumentReference<Map<String, dynamic>> _inviteProof(String groupId, String uid) =>
+      _db.collection('groups').doc(groupId).collection('joins').doc(uid);
 
   SocialGroup? _groupFromSnap(DocumentSnapshot<Map<String, dynamic>> snap) {
     if (!snap.exists) return null;

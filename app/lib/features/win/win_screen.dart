@@ -768,7 +768,8 @@ class _LossScreenState extends State<LossScreen> {
                   borderRadius: BorderRadius.circular(WarmerRadius.sm),
                 ),
                 child: Text(
-                  'Your best: ${bestGuess.band.label} #${bestGuess.rank} — so close!',
+                  'Your best: ${bestGuess.band.label} #${bestGuess.rank}'
+                  '${bestGuess.band.index <= TemperatureBand.hot.index ? ' — so close!' : ''}',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color: Theme.of(context).colorScheme.onErrorContainer,
                       ),

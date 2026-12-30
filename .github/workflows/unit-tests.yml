@@ -46,10 +46,16 @@ jobs:
         run: uv sync --frozen --python 3.13
 
       # Key names every pinned revision: changing a pin changes the key.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: .hf-cache
           key: hf-models-minilm-1110a243-hinglish-4b06ad91-indicnli-aab1d6a0
+
+      # mindmeld-payloads validates published payloads against its ci/blocklist.txt,
+      # which is generated from this repo's blocklist; fail if the two have drifted.
+      - name: Blocklist parity with mindmeld-payloads
+        working-directory: generator
+        run: uv run --frozen python ../scripts/ci/check_blocklist_parity.py
 
       - name: Fetch pinned models (fails on upstream drift)
         working-directory: generator
@@ -63,6 +69,11 @@ jobs:
         run: >-
           uv run --frozen pytest -q -p no:cacheprovider
           --junitxml="${{ runner.temp }}/results/generator-junit.xml"
+
+      - name: Offline worker and its build script
+        run: |
+          node --test scripts/web_sw/worker_test.js
+          uv run --frozen --project generator pytest -q -p no:cacheprovider scripts/test_make_web_sw.py
 
       - name: Test counts to job summary
         if: always()

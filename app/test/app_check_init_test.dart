@@ -10,9 +10,7 @@
 ///
 /// Coverage:
 ///   1. Placeholder (empty) site key never activates, regardless of
-///      Firebase readiness — mirrors [AppConfig.revenueCatApiKey]'s
-///      empty-default gating pattern (see revenuecat_gateway_test.dart's
-///      "empty API key" test).
+///      Firebase readiness.
 ///   2. Firebase not yet ready never activates, even with a real-looking key.
 ///   3. Only firebaseReady=true AND a non-empty site key activates.
 ///   4. [ensureAppCheckActivated] never throws and is a safe no-op on a
@@ -61,7 +59,7 @@ void main() {
     });
 
     test('appCheckRecaptchaSiteKey defaults to empty (placeholder) with no '
-        'dart-define supplied, matching AppConfig.revenueCatApiKey\'s pattern', () {
+        'dart-define supplied', () {
       expect(appCheckRecaptchaSiteKey, isEmpty);
     });
   });

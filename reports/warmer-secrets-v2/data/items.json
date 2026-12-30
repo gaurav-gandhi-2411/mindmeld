@@ -1,0 +1,1832 @@
+[
+ {
+  "id": "i000",
+  "en": "balcony",
+  "hi": "balcony"
+ },
+ {
+  "id": "i001",
+  "en": "brain",
+  "hi": "dimag"
+ },
+ {
+  "id": "i002",
+  "en": "basket",
+  "hi": "tokri"
+ },
+ {
+  "id": "i003",
+  "en": "aunt",
+  "hi": "chachi"
+ },
+ {
+  "id": "i004",
+  "en": "harvest",
+  "hi": "fasal"
+ },
+ {
+  "id": "i005",
+  "en": "niece",
+  "hi": "bhanji"
+ },
+ {
+  "id": "i006",
+  "en": "carpet",
+  "hi": "darpan"
+ },
+ {
+  "id": "i007",
+  "en": "chicken",
+  "hi": "murgi"
+ },
+ {
+  "id": "i008",
+  "en": "paneer",
+  "hi": "paneer"
+ },
+ {
+  "id": "i009",
+  "en": "sky",
+  "hi": "sadak"
+ },
+ {
+  "id": "i010",
+  "en": "key",
+  "hi": "chaabi"
+ },
+ {
+  "id": "i011",
+  "en": "salt",
+  "hi": "namak"
+ },
+ {
+  "id": "i012",
+  "en": "clove",
+  "hi": "laung"
+ },
+ {
+  "id": "i013",
+  "en": "hunger",
+  "hi": "bhook"
+ },
+ {
+  "id": "i014",
+  "en": "ship",
+  "hi": "nauka"
+ },
+ {
+  "id": "i015",
+  "en": "scissors",
+  "hi": "scissors"
+ },
+ {
+  "id": "i016",
+  "en": "waterfall",
+  "hi": "jharna"
+ },
+ {
+  "id": "i017",
+  "en": "spinach",
+  "hi": "palak"
+ },
+ {
+  "id": "i018",
+  "en": "chair",
+  "hi": "kursi"
+ },
+ {
+  "id": "i019",
+  "en": "sister",
+  "hi": "behen"
+ },
+ {
+  "id": "i020",
+  "en": "college",
+  "hi": "college"
+ },
+ {
+  "id": "i021",
+  "en": "woman",
+  "hi": "aurat"
+ },
+ {
+  "id": "i022",
+  "en": "health",
+  "hi": "sehat"
+ },
+ {
+  "id": "i023",
+  "en": "medicine",
+  "hi": "dawa"
+ },
+ {
+  "id": "i024",
+  "en": "onion",
+  "hi": "lahsun"
+ },
+ {
+  "id": "i025",
+  "en": "father",
+  "hi": "pita"
+ },
+ {
+  "id": "i026",
+  "en": "friend",
+  "hi": "dost"
+ },
+ {
+  "id": "i027",
+  "en": "station",
+  "hi": "station"
+ },
+ {
+  "id": "i028",
+  "en": "lemon",
+  "hi": "nimboo"
+ },
+ {
+  "id": "i029",
+  "en": "onion",
+  "hi": "pyaaz"
+ },
+ {
+  "id": "i030",
+  "en": "grandfather",
+  "hi": "dada"
+ },
+ {
+  "id": "i031",
+  "en": "spoon",
+  "hi": "chamcha"
+ },
+ {
+  "id": "i032",
+  "en": "home",
+  "hi": "ghar"
+ },
+ {
+  "id": "i033",
+  "en": "relatives",
+  "hi": "rishtedaar"
+ },
+ {
+  "id": "i034",
+  "en": "soil",
+  "hi": "mitti"
+ },
+ {
+  "id": "i035",
+  "en": "sun",
+  "hi": "sun"
+ },
+ {
+  "id": "i036",
+  "en": "television",
+  "hi": "tele"
+ },
+ {
+  "id": "i037",
+  "en": "radish",
+  "hi": "mooli"
+ },
+ {
+  "id": "i038",
+  "en": "sleep",
+  "hi": "neend"
+ },
+ {
+  "id": "i039",
+  "en": "husband",
+  "hi": "pati"
+ },
+ {
+  "id": "i040",
+  "en": "anger",
+  "hi": "gussa"
+ },
+ {
+  "id": "i041",
+  "en": "pasta",
+  "hi": "pasta"
+ },
+ {
+  "id": "i042",
+  "en": "blanket",
+  "hi": "razaai"
+ },
+ {
+  "id": "i043",
+  "en": "guitar",
+  "hi": "guitar"
+ },
+ {
+  "id": "i044",
+  "en": "oil",
+  "hi": "tel"
+ },
+ {
+  "id": "i045",
+  "en": "turban",
+  "hi": "pagdi"
+ },
+ {
+  "id": "i046",
+  "en": "coffee",
+  "hi": "chai"
+ },
+ {
+  "id": "i047",
+  "en": "freedom",
+  "hi": "azaadi"
+ },
+ {
+  "id": "i048",
+  "en": "rice",
+  "hi": "chawal"
+ },
+ {
+  "id": "i049",
+  "en": "city",
+  "hi": "shehar"
+ },
+ {
+  "id": "i050",
+  "en": "sesame",
+  "hi": "til"
+ },
+ {
+  "id": "i051",
+  "en": "mirror",
+  "hi": "aaina"
+ },
+ {
+  "id": "i052",
+  "en": "ear",
+  "hi": "kan"
+ },
+ {
+  "id": "i053",
+  "en": "gold",
+  "hi": "gold"
+ },
+ {
+  "id": "i054",
+  "en": "grapes",
+  "hi": "angoor"
+ },
+ {
+  "id": "i055",
+  "en": "wedding",
+  "hi": "shaadi"
+ },
+ {
+  "id": "i056",
+  "en": "light",
+  "hi": "roshni"
+ },
+ {
+  "id": "i057",
+  "en": "drama",
+  "hi": "natak"
+ },
+ {
+  "id": "i058",
+  "en": "tamarind",
+  "hi": "imli"
+ },
+ {
+  "id": "i059",
+  "en": "knee",
+  "hi": "ghutna"
+ },
+ {
+  "id": "i060",
+  "en": "bus",
+  "hi": "bus"
+ },
+ {
+  "id": "i061",
+  "en": "wok",
+  "hi": "kadhai"
+ },
+ {
+  "id": "i062",
+  "en": "office",
+  "hi": "dukaan"
+ },
+ {
+  "id": "i063",
+  "en": "shampoo",
+  "hi": "shampoo"
+ },
+ {
+  "id": "i064",
+  "en": "white",
+  "hi": "safed"
+ },
+ {
+  "id": "i065",
+  "en": "apple",
+  "hi": "seb"
+ },
+ {
+  "id": "i066",
+  "en": "juice",
+  "hi": "sharbat"
+ },
+ {
+  "id": "i067",
+  "en": "red",
+  "hi": "lal"
+ },
+ {
+  "id": "i068",
+  "en": "fish",
+  "hi": "machli"
+ },
+ {
+  "id": "i069",
+  "en": "bowl",
+  "hi": "katora"
+ },
+ {
+  "id": "i070",
+  "en": "road",
+  "hi": "sadak"
+ },
+ {
+  "id": "i071",
+  "en": "childhood",
+  "hi": "bachpan"
+ },
+ {
+  "id": "i072",
+  "en": "pickle",
+  "hi": "achaar"
+ },
+ {
+  "id": "i073",
+  "en": "forest",
+  "hi": "jungle"
+ },
+ {
+  "id": "i074",
+  "en": "bread",
+  "hi": "roti"
+ },
+ {
+  "id": "i075",
+  "en": "toothpaste",
+  "hi": "toothpaste"
+ },
+ {
+  "id": "i076",
+  "en": "stairs",
+  "hi": "seedi"
+ },
+ {
+  "id": "i077",
+  "en": "buddy",
+  "hi": "yaar"
+ },
+ {
+  "id": "i078",
+  "en": "soap",
+  "hi": "sabun"
+ },
+ {
+  "id": "i079",
+  "en": "bed",
+  "hi": "bistar"
+ },
+ {
+  "id": "i080",
+  "en": "pen",
+  "hi": "pen"
+ },
+ {
+  "id": "i081",
+  "en": "work",
+  "hi": "kaam"
+ },
+ {
+  "id": "i082",
+  "en": "cloth",
+  "hi": "kapda"
+ },
+ {
+  "id": "i083",
+  "en": "orange",
+  "hi": "santara"
+ },
+ {
+  "id": "i084",
+  "en": "stone",
+  "hi": "patthar"
+ },
+ {
+  "id": "i085",
+  "en": "worry",
+  "hi": "chinta"
+ },
+ {
+  "id": "i086",
+  "en": "jewel",
+  "hi": "jewel"
+ },
+ {
+  "id": "i087",
+  "en": "airport",
+  "hi": "airport"
+ },
+ {
+  "id": "i088",
+  "en": "earrings",
+  "hi": "baaliya"
+ },
+ {
+  "id": "i089",
+  "en": "beach",
+  "hi": "taapu"
+ },
+ {
+  "id": "i090",
+  "en": "sofa",
+  "hi": "sofa"
+ },
+ {
+  "id": "i091",
+  "en": "melon",
+  "hi": "kharbooze"
+ },
+ {
+  "id": "i092",
+  "en": "kitchen",
+  "hi": "rasoi"
+ },
+ {
+  "id": "i093",
+  "en": "mind",
+  "hi": "mann"
+ },
+ {
+  "id": "i094",
+  "en": "food",
+  "hi": "khana"
+ },
+ {
+  "id": "i095",
+  "en": "trunk",
+  "hi": "sandook"
+ },
+ {
+  "id": "i096",
+  "en": "room",
+  "hi": "kamra"
+ },
+ {
+  "id": "i097",
+  "en": "mop",
+  "hi": "pocha"
+ },
+ {
+  "id": "i098",
+  "en": "relief",
+  "hi": "rahat"
+ },
+ {
+  "id": "i099",
+  "en": "tiredness",
+  "hi": "thakan"
+ },
+ {
+  "id": "i100",
+  "en": "school",
+  "hi": "school"
+ },
+ {
+  "id": "i101",
+  "en": "blue",
+  "hi": "nila"
+ },
+ {
+  "id": "i102",
+  "en": "boy",
+  "hi": "ladka"
+ },
+ {
+  "id": "i103",
+  "en": "gym",
+  "hi": "gym"
+ },
+ {
+  "id": "i104",
+  "en": "laptop",
+  "hi": "laptop"
+ },
+ {
+  "id": "i105",
+  "en": "yogurt",
+  "hi": "dahi"
+ },
+ {
+  "id": "i106",
+  "en": "pizza",
+  "hi": "pizza"
+ },
+ {
+  "id": "i107",
+  "en": "settlement",
+  "hi": "basti"
+ },
+ {
+  "id": "i108",
+  "en": "darkness",
+  "hi": "andhera"
+ },
+ {
+  "id": "i109",
+  "en": "turmeric",
+  "hi": "haldi"
+ },
+ {
+  "id": "i110",
+  "en": "wardrobe",
+  "hi": "almirah"
+ },
+ {
+  "id": "i111",
+  "en": "lamp",
+  "hi": "diya"
+ },
+ {
+  "id": "i112",
+  "en": "skirt",
+  "hi": "lehnga"
+ },
+ {
+  "id": "i113",
+  "en": "football",
+  "hi": "football"
+ },
+ {
+  "id": "i114",
+  "en": "son",
+  "hi": "beta"
+ },
+ {
+  "id": "i115",
+  "en": "perfume",
+  "hi": "khushbu"
+ },
+ {
+  "id": "i116",
+  "en": "teeth",
+  "hi": "daant"
+ },
+ {
+  "id": "i117",
+  "en": "wife",
+  "hi": "patni"
+ },
+ {
+  "id": "i118",
+  "en": "dream",
+  "hi": "sapna"
+ },
+ {
+  "id": "i119",
+  "en": "toothbrush",
+  "hi": "taaza"
+ },
+ {
+  "id": "i120",
+  "en": "day",
+  "hi": "din"
+ },
+ {
+  "id": "i121",
+  "en": "destiny",
+  "hi": "kismat"
+ },
+ {
+  "id": "i122",
+  "en": "finger",
+  "hi": "ungli"
+ },
+ {
+  "id": "i123",
+  "en": "fire",
+  "hi": "aag"
+ },
+ {
+  "id": "i124",
+  "en": "flour",
+  "hi": "aata"
+ },
+ {
+  "id": "i125",
+  "en": "ship",
+  "hi": "jahaaz"
+ },
+ {
+  "id": "i126",
+  "en": "birthday",
+  "hi": "birthday"
+ },
+ {
+  "id": "i127",
+  "en": "potato",
+  "hi": "aloo"
+ },
+ {
+  "id": "i128",
+  "en": "dessert",
+  "hi": "mithai"
+ },
+ {
+  "id": "i129",
+  "en": "vegetable",
+  "hi": "sabzi"
+ },
+ {
+  "id": "i130",
+  "en": "dark",
+  "hi": "andhera"
+ },
+ {
+  "id": "i131",
+  "en": "respect",
+  "hi": "izzat"
+ },
+ {
+  "id": "i132",
+  "en": "body",
+  "hi": "sharir"
+ },
+ {
+  "id": "i133",
+  "en": "island",
+  "hi": "island"
+ },
+ {
+  "id": "i134",
+  "en": "tomato",
+  "hi": "tamatar"
+ },
+ {
+  "id": "i135",
+  "en": "field",
+  "hi": "maidan"
+ },
+ {
+  "id": "i136",
+  "en": "coconut",
+  "hi": "nariyal"
+ },
+ {
+  "id": "i137",
+  "en": "story",
+  "hi": "kahani"
+ },
+ {
+  "id": "i138",
+  "en": "countryside",
+  "hi": "dehat"
+ },
+ {
+  "id": "i139",
+  "en": "egg",
+  "hi": "ande"
+ },
+ {
+  "id": "i140",
+  "en": "desert",
+  "hi": "registan"
+ },
+ {
+  "id": "i141",
+  "en": "belt",
+  "hi": "belt"
+ },
+ {
+  "id": "i142",
+  "en": "girl",
+  "hi": "ladki"
+ },
+ {
+  "id": "i143",
+  "en": "watermelon",
+  "hi": "tarbooz"
+ },
+ {
+  "id": "i144",
+  "en": "boat",
+  "hi": "nauka"
+ },
+ {
+  "id": "i145",
+  "en": "needle",
+  "hi": "suii"
+ },
+ {
+  "id": "i146",
+  "en": "love",
+  "hi": "pyaar"
+ },
+ {
+  "id": "i147",
+  "en": "money",
+  "hi": "paisa"
+ },
+ {
+  "id": "i148",
+  "en": "sorrow",
+  "hi": "gham"
+ },
+ {
+  "id": "i149",
+  "en": "sunlight",
+  "hi": "dhoop"
+ },
+ {
+  "id": "i150",
+  "en": "wall",
+  "hi": "wall"
+ },
+ {
+  "id": "i151",
+  "en": "river",
+  "hi": "nadi"
+ },
+ {
+  "id": "i152",
+  "en": "music",
+  "hi": "gaana"
+ },
+ {
+  "id": "i153",
+  "en": "nail",
+  "hi": "nakhoon"
+ },
+ {
+  "id": "i154",
+  "en": "shoulder",
+  "hi": "kandha"
+ },
+ {
+  "id": "i155",
+  "en": "kite",
+  "hi": "patang"
+ },
+ {
+  "id": "i156",
+  "en": "phone",
+  "hi": "mobile"
+ },
+ {
+  "id": "i157",
+  "en": "mosque",
+  "hi": "masjid"
+ },
+ {
+  "id": "i158",
+  "en": "mountain",
+  "hi": "pahad"
+ },
+ {
+  "id": "i159",
+  "en": "heart",
+  "hi": "dil"
+ },
+ {
+  "id": "i160",
+  "en": "eyes",
+  "hi": "aankhein"
+ },
+ {
+  "id": "i161",
+  "en": "toothpaste",
+  "hi": "kheer"
+ },
+ {
+  "id": "i162",
+  "en": "bird",
+  "hi": "bhanja"
+ },
+ {
+  "id": "i163",
+  "en": "courage",
+  "hi": "himmat"
+ },
+ {
+  "id": "i164",
+  "en": "cardamom",
+  "hi": "elaichi"
+ },
+ {
+  "id": "i165",
+  "en": "bag",
+  "hi": "thaila"
+ },
+ {
+  "id": "i166",
+  "en": "joy",
+  "hi": "anand"
+ },
+ {
+  "id": "i167",
+  "en": "lentils",
+  "hi": "dal"
+ },
+ {
+  "id": "i168",
+  "en": "passion",
+  "hi": "junoon"
+ },
+ {
+  "id": "i169",
+  "en": "garlic",
+  "hi": "lahsun"
+ },
+ {
+  "id": "i170",
+  "en": "yoga",
+  "hi": "yoga"
+ },
+ {
+  "id": "i171",
+  "en": "candy",
+  "hi": "candy"
+ },
+ {
+  "id": "i172",
+  "en": "time",
+  "hi": "samay"
+ },
+ {
+  "id": "i173",
+  "en": "laughter",
+  "hi": "hansi"
+ },
+ {
+  "id": "i174",
+  "en": "head",
+  "hi": "sar"
+ },
+ {
+  "id": "i175",
+  "en": "meat",
+  "hi": "gosht"
+ },
+ {
+  "id": "i176",
+  "en": "pain",
+  "hi": "dard"
+ },
+ {
+  "id": "i177",
+  "en": "uncle",
+  "hi": "chacha"
+ },
+ {
+  "id": "i178",
+  "en": "teacher",
+  "hi": "teacher"
+ },
+ {
+  "id": "i179",
+  "en": "field",
+  "hi": "baal"
+ },
+ {
+  "id": "i180",
+  "en": "pond",
+  "hi": "talab"
+ },
+ {
+  "id": "i181",
+  "en": "daughter",
+  "hi": "beti"
+ },
+ {
+  "id": "i182",
+  "en": "platter",
+  "hi": "thaali"
+ },
+ {
+  "id": "i183",
+  "en": "treasure",
+  "hi": "khazana"
+ },
+ {
+  "id": "i184",
+  "en": "trouble",
+  "hi": "takleef"
+ },
+ {
+  "id": "i185",
+  "en": "shadow",
+  "hi": "parchhain"
+ },
+ {
+  "id": "i186",
+  "en": "door",
+  "hi": "darwaza"
+ },
+ {
+  "id": "i187",
+  "en": "market",
+  "hi": "bazar"
+ },
+ {
+  "id": "i188",
+  "en": "sunrise",
+  "hi": "subah"
+ },
+ {
+  "id": "i189",
+  "en": "plate",
+  "hi": "thali"
+ },
+ {
+  "id": "i190",
+  "en": "fridge",
+  "hi": "fridge"
+ },
+ {
+  "id": "i191",
+  "en": "village",
+  "hi": "gaon"
+ },
+ {
+  "id": "i192",
+  "en": "pomegranate",
+  "hi": "anaar"
+ },
+ {
+  "id": "i193",
+  "en": "question",
+  "hi": "sawaal"
+ },
+ {
+  "id": "i194",
+  "en": "sugar",
+  "hi": "cheeni"
+ },
+ {
+  "id": "i195",
+  "en": "yellow",
+  "hi": "peela"
+ },
+ {
+  "id": "i196",
+  "en": "family",
+  "hi": "parivar"
+ },
+ {
+  "id": "i197",
+  "en": "promise",
+  "hi": "vaada"
+ },
+ {
+  "id": "i198",
+  "en": "hope",
+  "hi": "ummeed"
+ },
+ {
+  "id": "i199",
+  "en": "nose",
+  "hi": "naak"
+ },
+ {
+  "id": "i200",
+  "en": "coriander",
+  "hi": "dhania"
+ },
+ {
+  "id": "i201",
+  "en": "utensil",
+  "hi": "bartan"
+ },
+ {
+  "id": "i202",
+  "en": "song",
+  "hi": "geet"
+ },
+ {
+  "id": "i203",
+  "en": "painting",
+  "hi": "chitra"
+ },
+ {
+  "id": "i204",
+  "en": "soldier",
+  "hi": "sipahi"
+ },
+ {
+  "id": "i205",
+  "en": "fritter",
+  "hi": "pakora"
+ },
+ {
+  "id": "i206",
+  "en": "fruit",
+  "hi": "phal"
+ },
+ {
+  "id": "i207",
+  "en": "hospital",
+  "hi": "hospital"
+ },
+ {
+  "id": "i208",
+  "en": "diamond",
+  "hi": "heera"
+ },
+ {
+  "id": "i209",
+  "en": "hair",
+  "hi": "baal"
+ },
+ {
+  "id": "i210",
+  "en": "eggplant",
+  "hi": "baingan"
+ },
+ {
+  "id": "i211",
+  "en": "thirst",
+  "hi": "pyaas"
+ },
+ {
+  "id": "i212",
+  "en": "dance",
+  "hi": "naach"
+ },
+ {
+  "id": "i213",
+  "en": "stomach",
+  "hi": "pet"
+ },
+ {
+  "id": "i214",
+  "en": "victory",
+  "hi": "jeet"
+ },
+ {
+  "id": "i215",
+  "en": "car",
+  "hi": "gaadi"
+ },
+ {
+  "id": "i216",
+  "en": "candle",
+  "hi": "mombatti"
+ },
+ {
+  "id": "i217",
+  "en": "cake",
+  "hi": "cake"
+ },
+ {
+  "id": "i218",
+  "en": "shop",
+  "hi": "dukaan"
+ },
+ {
+  "id": "i219",
+  "en": "milk",
+  "hi": "dudh"
+ },
+ {
+  "id": "i220",
+  "en": "cumin",
+  "hi": "jeera"
+ },
+ {
+  "id": "i221",
+  "en": "scarf",
+  "hi": "dupatta"
+ },
+ {
+  "id": "i222",
+  "en": "ocean",
+  "hi": "samunder"
+ },
+ {
+  "id": "i223",
+  "en": "taxi",
+  "hi": "taxi"
+ },
+ {
+  "id": "i224",
+  "en": "chest",
+  "hi": "seena"
+ },
+ {
+  "id": "i225",
+  "en": "truck",
+  "hi": "truck"
+ },
+ {
+  "id": "i226",
+  "en": "book",
+  "hi": "kitaab"
+ },
+ {
+  "id": "i227",
+  "en": "cloud",
+  "hi": "chinta"
+ },
+ {
+  "id": "i228",
+  "en": "life",
+  "hi": "zindagi"
+ },
+ {
+  "id": "i229",
+  "en": "peace",
+  "hi": "sukoon"
+ },
+ {
+  "id": "i230",
+  "en": "chocolate",
+  "hi": "chocolate"
+ },
+ {
+  "id": "i231",
+  "en": "night",
+  "hi": "raat"
+ },
+ {
+  "id": "i232",
+  "en": "pencil",
+  "hi": "pencil"
+ },
+ {
+  "id": "i233",
+  "en": "nephew",
+  "hi": "bhanja"
+ },
+ {
+  "id": "i234",
+  "en": "green",
+  "hi": "hara"
+ },
+ {
+  "id": "i235",
+  "en": "sari",
+  "hi": "saree"
+ },
+ {
+  "id": "i236",
+  "en": "silence",
+  "hi": "khamoshi"
+ },
+ {
+  "id": "i237",
+  "en": "computer",
+  "hi": "computer"
+ },
+ {
+  "id": "i238",
+  "en": "lips",
+  "hi": "honth"
+ },
+ {
+  "id": "i239",
+  "en": "doctor",
+  "hi": "doctor"
+ },
+ {
+  "id": "i240",
+  "en": "mustard",
+  "hi": "sarson"
+ },
+ {
+  "id": "i241",
+  "en": "bedsheet",
+  "hi": "chadar"
+ },
+ {
+  "id": "i242",
+  "en": "chili",
+  "hi": "mirch"
+ },
+ {
+  "id": "i243",
+  "en": "man",
+  "hi": "aadmi"
+ },
+ {
+  "id": "i244",
+  "en": "hotel",
+  "hi": "hotel"
+ },
+ {
+  "id": "i245",
+  "en": "mouth",
+  "hi": "muh"
+ },
+ {
+  "id": "i246",
+  "en": "banana",
+  "hi": "kela"
+ },
+ {
+  "id": "i247",
+  "en": "khichdi",
+  "hi": "khichdi"
+ },
+ {
+  "id": "i248",
+  "en": "shyness",
+  "hi": "sharm"
+ },
+ {
+  "id": "i249",
+  "en": "hand",
+  "hi": "haath"
+ },
+ {
+  "id": "i250",
+  "en": "youth",
+  "hi": "jawaani"
+ },
+ {
+  "id": "i251",
+  "en": "note",
+  "hi": "note"
+ },
+ {
+  "id": "i252",
+  "en": "justice",
+  "hi": "insaaf"
+ },
+ {
+  "id": "i253",
+  "en": "biscuit",
+  "hi": "biscuit"
+ },
+ {
+  "id": "i254",
+  "en": "thumb",
+  "hi": "angutha"
+ },
+ {
+  "id": "i255",
+  "en": "job",
+  "hi": "naukri"
+ },
+ {
+  "id": "i256",
+  "en": "umbrella",
+  "hi": "chhata"
+ },
+ {
+  "id": "i257",
+  "en": "letter",
+  "hi": "khat"
+ },
+ {
+  "id": "i258",
+  "en": "moon",
+  "hi": "chaand"
+ },
+ {
+  "id": "i259",
+  "en": "neck",
+  "hi": "gardan"
+ },
+ {
+  "id": "i260",
+  "en": "child",
+  "hi": "bachcha"
+ },
+ {
+  "id": "i261",
+  "en": "sadness",
+  "hi": "udaasi"
+ },
+ {
+  "id": "i262",
+  "en": "hill",
+  "hi": "parbat"
+ },
+ {
+  "id": "i263",
+  "en": "today",
+  "hi": "aaj"
+ },
+ {
+  "id": "i264",
+  "en": "chickpeas",
+  "hi": "chane"
+ },
+ {
+  "id": "i265",
+  "en": "shoe",
+  "hi": "juta"
+ },
+ {
+  "id": "i266",
+  "en": "roof",
+  "hi": "chhat"
+ },
+ {
+  "id": "i267",
+  "en": "piano",
+  "hi": "piano"
+ },
+ {
+  "id": "i268",
+  "en": "gram",
+  "hi": "besan"
+ },
+ {
+  "id": "i269",
+  "en": "brother",
+  "hi": "bhai"
+ },
+ {
+  "id": "i270",
+  "en": "path",
+  "hi": "raasta"
+ },
+ {
+  "id": "i271",
+  "en": "lie",
+  "hi": "jhooth"
+ },
+ {
+  "id": "i272",
+  "en": "waist",
+  "hi": "kamar"
+ },
+ {
+  "id": "i273",
+  "en": "neighborhood",
+  "hi": "mohalla"
+ },
+ {
+  "id": "i274",
+  "en": "knife",
+  "hi": "churi"
+ },
+ {
+  "id": "i275",
+  "en": "pumpkin",
+  "hi": "kaddu"
+ },
+ {
+  "id": "i276",
+  "en": "library",
+  "hi": "library"
+ },
+ {
+  "id": "i277",
+  "en": "ring",
+  "hi": "angoothi"
+ },
+ {
+  "id": "i278",
+  "en": "evening",
+  "hi": "shaam"
+ },
+ {
+  "id": "i279",
+  "en": "bone",
+  "hi": "haddi"
+ },
+ {
+  "id": "i280",
+  "en": "wood",
+  "hi": "wood"
+ },
+ {
+  "id": "i281",
+  "en": "henna",
+  "hi": "mehandi"
+ },
+ {
+  "id": "i282",
+  "en": "butterfly",
+  "hi": "titli"
+ },
+ {
+  "id": "i283",
+  "en": "grandmother",
+  "hi": "dadi"
+ },
+ {
+  "id": "i284",
+  "en": "ice",
+  "hi": "ice"
+ },
+ {
+  "id": "i285",
+  "en": "bangle",
+  "hi": "kangan"
+ },
+ {
+  "id": "i286",
+  "en": "dust",
+  "hi": "dust"
+ },
+ {
+  "id": "i287",
+  "en": "bicycle",
+  "hi": "cycle"
+ },
+ {
+  "id": "i288",
+  "en": "metro",
+  "hi": "metro"
+ },
+ {
+  "id": "i289",
+  "en": "violin",
+  "hi": "violin"
+ },
+ {
+  "id": "i290",
+  "en": "law",
+  "hi": "kanoon"
+ },
+ {
+  "id": "i291",
+  "en": "water",
+  "hi": "paani"
+ },
+ {
+  "id": "i292",
+  "en": "wisdom",
+  "hi": "gyaan"
+ },
+ {
+  "id": "i293",
+  "en": "glasses",
+  "hi": "chashma"
+ },
+ {
+  "id": "i294",
+  "en": "carrot",
+  "hi": "gajar"
+ },
+ {
+  "id": "i295",
+  "en": "star",
+  "hi": "sitara"
+ },
+ {
+  "id": "i296",
+  "en": "toothbrush",
+  "hi": "toothbrush"
+ },
+ {
+  "id": "i297",
+  "en": "truth",
+  "hi": "sach"
+ },
+ {
+  "id": "i298",
+  "en": "radio",
+  "hi": "radio"
+ },
+ {
+  "id": "i299",
+  "en": "sound",
+  "hi": "awaaz"
+ },
+ {
+  "id": "i300",
+  "en": "border",
+  "hi": "sarhad"
+ },
+ {
+  "id": "i301",
+  "en": "paper",
+  "hi": "paper"
+ },
+ {
+  "id": "i302",
+  "en": "palace",
+  "hi": "mahal"
+ },
+ {
+  "id": "i303",
+  "en": "toilet",
+  "hi": "toilet"
+ },
+ {
+  "id": "i304",
+  "en": "wind",
+  "hi": "dhoop"
+ },
+ {
+  "id": "i305",
+  "en": "broom",
+  "hi": "jharu"
+ },
+ {
+  "id": "i306",
+  "en": "cinnamon",
+  "hi": "dalchini"
+ },
+ {
+  "id": "i307",
+  "en": "festival",
+  "hi": "tyohar"
+ },
+ {
+  "id": "i308",
+  "en": "lightning",
+  "hi": "bijli"
+ },
+ {
+  "id": "i309",
+  "en": "mango",
+  "hi": "aam"
+ },
+ {
+  "id": "i310",
+  "en": "bathroom",
+  "hi": "bathroom"
+ },
+ {
+  "id": "i311",
+  "en": "camera",
+  "hi": "camera"
+ },
+ {
+  "id": "i312",
+  "en": "medicine",
+  "hi": "dawai"
+ },
+ {
+  "id": "i313",
+  "en": "fun",
+  "hi": "mazaa"
+ },
+ {
+  "id": "i314",
+  "en": "window",
+  "hi": "khidki"
+ },
+ {
+  "id": "i315",
+  "en": "ticket",
+  "hi": "ticket"
+ },
+ {
+  "id": "i316",
+  "en": "snack",
+  "hi": "samosa"
+ },
+ {
+  "id": "i317",
+  "en": "chimney",
+  "hi": "chimni"
+ },
+ {
+  "id": "i318",
+  "en": "land",
+  "hi": "zameen"
+ },
+ {
+  "id": "i319",
+  "en": "memory",
+  "hi": "yaad"
+ },
+ {
+  "id": "i320",
+  "en": "slipper",
+  "hi": "chappal"
+ },
+ {
+  "id": "i321",
+  "en": "bed",
+  "hi": "bedroom"
+ },
+ {
+  "id": "i322",
+  "en": "leaf",
+  "hi": "patta"
+ },
+ {
+  "id": "i323",
+  "en": "bank",
+  "hi": "bank"
+ },
+ {
+  "id": "i324",
+  "en": "flower",
+  "hi": "phool"
+ },
+ {
+  "id": "i325",
+  "en": "bottle",
+  "hi": "bottle"
+ },
+ {
+  "id": "i326",
+  "en": "van",
+  "hi": "van"
+ },
+ {
+  "id": "i327",
+  "en": "restaurant",
+  "hi": "restaurant"
+ },
+ {
+  "id": "i328",
+  "en": "twin",
+  "hi": "judwaa"
+ },
+ {
+  "id": "i329",
+  "en": "sugarcane",
+  "hi": "ganna"
+ },
+ {
+  "id": "i330",
+  "en": "happiness",
+  "hi": "khushi"
+ },
+ {
+  "id": "i331",
+  "en": "coat",
+  "hi": "coat"
+ },
+ {
+  "id": "i332",
+  "en": "lake",
+  "hi": "jheel"
+ },
+ {
+  "id": "i333",
+  "en": "shirt",
+  "hi": "kurta"
+ },
+ {
+  "id": "i334",
+  "en": "fear",
+  "hi": "darr"
+ },
+ {
+  "id": "i335",
+  "en": "rain",
+  "hi": "baarish"
+ },
+ {
+  "id": "i336",
+  "en": "table",
+  "hi": "mez"
+ },
+ {
+  "id": "i337",
+  "en": "rickshaw",
+  "hi": "rickshaw"
+ },
+ {
+  "id": "i338",
+  "en": "silver",
+  "hi": "chandi"
+ },
+ {
+  "id": "i339",
+  "en": "peas",
+  "hi": "matar"
+ },
+ {
+  "id": "i340",
+  "en": "okra",
+  "hi": "bhindi"
+ },
+ {
+  "id": "i341",
+  "en": "fork",
+  "hi": "chashma"
+ },
+ {
+  "id": "i342",
+  "en": "cucumber",
+  "hi": "kaddu"
+ },
+ {
+  "id": "i343",
+  "en": "ginger",
+  "hi": "adrak"
+ },
+ {
+  "id": "i344",
+  "en": "tears",
+  "hi": "aansoo"
+ },
+ {
+  "id": "i345",
+  "en": "bridge",
+  "hi": "pul"
+ },
+ {
+  "id": "i346",
+  "en": "yesterday",
+  "hi": "kal"
+ },
+ {
+  "id": "i347",
+  "en": "breath",
+  "hi": "saans"
+ },
+ {
+  "id": "i348",
+  "en": "sand",
+  "hi": "ret"
+ },
+ {
+  "id": "i349",
+  "en": "wheat",
+  "hi": "gehoon"
+ },
+ {
+  "id": "i350",
+  "en": "clock",
+  "hi": "ghadi"
+ },
+ {
+  "id": "i351",
+  "en": "temple",
+  "hi": "mandir"
+ },
+ {
+  "id": "i352",
+  "en": "journey",
+  "hi": "safar"
+ },
+ {
+  "id": "i353",
+  "en": "pudding",
+  "hi": "kheer"
+ },
+ {
+  "id": "i354",
+  "en": "cricket",
+  "hi": "cricket"
+ },
+ {
+  "id": "i355",
+  "en": "train",
+  "hi": "train"
+ },
+ {
+  "id": "i356",
+  "en": "rock",
+  "hi": "chattan"
+ },
+ {
+  "id": "i357",
+  "en": "snow",
+  "hi": "snow"
+ },
+ {
+  "id": "i358",
+  "en": "picture",
+  "hi": "tasveer"
+ },
+ {
+  "id": "i359",
+  "en": "mother",
+  "hi": "maa"
+ },
+ {
+  "id": "i360",
+  "en": "sweets",
+  "hi": "mithai"
+ },
+ {
+  "id": "i361",
+  "en": "wall",
+  "hi": "deewar"
+ },
+ {
+  "id": "i362",
+  "en": "pillow",
+  "hi": "takiya"
+ },
+ {
+  "id": "i363",
+  "en": "garden",
+  "hi": "bagicha"
+ },
+ {
+  "id": "i364",
+  "en": "rainbow",
+  "hi": "rainbow"
+ },
+ {
+  "id": "i365",
+  "en": "beef",
+  "hi": "gosht"
+ }
+]

@@ -18,6 +18,8 @@ import 'package:mindmeld/features/puzzle/puzzle_screen.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'support/pump_until.dart';
+
 /// [PayloadClient] that serves a fixed pack payload for [fetchPack] without
 /// any I/O — mirrors _PreloadedClient in widget_test.dart.
 class _PackPreloadedClient extends PayloadClient {
@@ -64,33 +66,19 @@ DailyPayload _buildOceanPayload({String? pack, int? idx}) {
   return PayloadCodec.decode(bytes);
 }
 
-/// Pumps until PuzzleScreen's async _load() and the guess-submit persistence
-/// writes complete (mirrors flow_hardening_test.dart's _pumpUntilLoaded).
+/// Set when PuzzleScreen reports a win or loss, its last step after every write and timer.
+bool _finished = false;
+
 Future<void> _settle(WidgetTester tester) async {
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-  });
-  await tester.pump();
+  await pumpUntil(tester, () => find.byType(TextField).evaluate().isNotEmpty, 'the puzzle to load');
 }
 
-/// Taps "Guess" and drives the win flow to completion.
-///
-/// The winning path does real sqflite I/O (saveState/recordWin/analytics)
-/// BEFORE scheduling the 600ms win-flash delay, so a single pump(duration)
-/// isn't enough: the fake-timer isn't even created until the real I/O drains.
-/// This interleaves runAsync (drain real I/O) with pump(duration) (fire the
-/// resulting fake timer) so no timer is left pending when the test ends.
+/// Taps "Guess" and waits until the win is saved and reported.
 Future<void> _tapGuessAndAwaitWin(WidgetTester tester) async {
+  _finished = false;
   await tester.tap(find.text('Guess'));
   await tester.pump();
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-  });
-  await tester.pump(const Duration(milliseconds: 700)); // fires the win-flash timer
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-  });
-  await tester.pump();
+  await pumpUntil(tester, () => _finished, 'the puzzle to finish');
 }
 
 void main() {
@@ -133,7 +121,7 @@ void main() {
             packIdx: 1,
             packTitle: 'Bollywood',
             payloadClient: packClient,
-            onWin: () {},
+            onWin: () => _finished = true,
             onLoss: () {},
           ),
         ),
@@ -183,7 +171,7 @@ void main() {
             lang: 'en',
             date: '2099-01-01',
             payloadClient: dailyClient,
-            onWin: () {},
+            onWin: () => _finished = true,
             onLoss: () {},
           ),
         ),

@@ -1,0 +1,354 @@
+# Held-out list, written 2026-12-27 by a separate Claude agent that could not see the vocabulary or
+# the earlier lists; not human-reviewed. Score with measure.py --heldout, which prints totals only.
+# Do not look at individual misses or tune against them: that would end its use as evidence.
+# SECTION heldout
+darwaza	door
+khidki	window
+deewar	wall
+chhat	roof
+farsh	floor
+kamra	room
+seedhi	stairs
+palang	bed
+takiya	pillow
+chadar	bedsheet
+kambal	blanket
+gadda	mattress
+kursi	chair
+almari	cupboard
+parda	curtain
+taala	lock
+chabi	key
+jhadu	broom
+balti	bucket
+sabun	soap
+tauliya	towel
+kanghi	comb
+aaina	mirror
+pankha	fan
+batti	light
+mombatti	candle
+maachis	matchbox
+ghadi	clock, watch
+dabba	box
+kooda	garbage
+rasoi	kitchen
+chulha	stove
+bartan	utensils
+thali	plate
+katori	bowl
+chammach	spoon
+chaku	knife
+belan	rolling pin
+kadhai	wok
+tawa	griddle
+roti	flatbread
+chawal	rice
+daal	lentils
+sabzi	vegetable
+paratha	layered flatbread
+poori	fried bread
+khichdi	rice and lentil dish
+achaar	pickle
+dahi	curd
+doodh	milk
+makhan	butter
+paneer	cottage cheese
+malai	cream
+ghee	clarified butter
+tel	oil
+namak	salt
+cheeni	sugar
+gud	jaggery
+mirch	chilli
+haldi	turmeric
+jeera	cumin
+dhaniya	coriander
+adrak	ginger
+lehsun	garlic
+pyaaz	onion
+aloo	potato
+tamatar	tomato
+gobhi	cauliflower
+baingan	aubergine
+bhindi	okra
+palak	spinach
+matar	peas
+gajar	carrot
+mooli	radish
+kheera	cucumber
+nimbu	lemon
+aam	mango
+kela	banana
+seb	apple
+angoor	grapes
+santara	orange
+anaar	pomegranate
+papita	papaya
+tarbooz	watermelon
+amrood	guava
+nariyal	coconut
+mithai	sweets
+jalebi	syrupy fried sweet
+chai	tea
+paani	water
+nashta	breakfast
+masala	spice
+kapda	cloth
+kameez	shirt
+kurta	long shirt
+pajama	loose trousers
+saree	draped garment
+dupatta	scarf
+topi	cap
+joota	shoe
+chappal	slipper
+mauja	sock
+rumaal	handkerchief
+jeb	pocket
+dhaga	thread
+sui	needle
+chashma	spectacles
+gehna	jewellery
+sar	head
+baal	hair
+aankh	eye
+kaan	ear
+naak	nose
+muh	mouth, face
+daant	tooth
+jeebh	tongue
+hoth	lip
+gaal	cheek
+gardan	neck
+kandha	shoulder
+haath	hand
+ungli	finger
+nakhun	fingernail
+pet	stomach
+kamar	waist
+ghutna	knee
+pair	foot
+khoon	blood
+haddi	bone
+dil	heart
+maa	mother
+pita	father
+beta	son
+beti	daughter
+bhai	brother
+behen	sister
+dada	paternal grandfather
+dadi	paternal grandmother
+nana	maternal grandfather
+chacha	paternal uncle
+mausi	maternal aunt
+bua	paternal aunt
+pati	husband
+patni	wife
+saas	mother-in-law
+sasur	father-in-law
+bachcha	child
+ladka	boy
+ladki	girl
+aadmi	man
+aurat	woman
+dost	friend
+gaay	cow
+bhains	buffalo
+bakri	goat
+ghoda	horse
+haathi	elephant
+sher	lion, tiger
+bhaalu	bear
+magarmachh	crocodile
+hiran	deer
+lomdi	fox
+khargosh	rabbit
+billi	cat
+chooha	mouse, rat
+oont	camel
+saanp	snake
+machli	fish
+kachua	tortoise
+mendhak	frog
+chidiya	small bird
+tota	parrot
+mor	peacock
+kabootar	pigeon
+kauwa	crow
+murgi	hen
+makkhi	housefly
+machchhar	mosquito
+titli	butterfly
+cheenti	ant
+makdi	spider
+ped	tree
+paudha	plant
+patta	leaf
+phool	flower
+phal	fruit
+jad	root
+beej	seed
+ghaas	grass
+lakdi	wood
+kaanta	thorn, fork
+gulab	rose
+mitti	soil
+pahad	mountain
+nadi	river
+samundar	sea
+jheel	lake
+jharna	waterfall
+pathar	stone
+ret	sand
+aasman	sky
+suraj	sun
+chaand	moon
+taara	star
+badal	cloud
+baarish	rain
+hawa	air, wind
+toofan	storm
+dhoop	sunshine
+chhaya	shade
+thand	cold
+garmi	heat, summer
+sardi	winter, a cold
+kohra	fog
+barf	ice, snow
+aag	fire
+dhuaan	smoke
+ghar	home
+gaon	village
+shehar	city
+desh	country
+duniya	world
+sadak	road
+gali	lane
+bazaar	market
+dukaan	shop
+mandir	temple
+masjid	mosque
+khet	farm field
+bageecha	garden
+aspatal	hospital
+pul	bridge
+raasta	path
+safar	journey
+gaadi	vehicle
+naav	boat
+kiraya	rent, fare
+musafir	traveller
+kaam	work
+naukri	job
+daftar	office
+mazdoor	labourer
+kisaan	farmer
+darzi	tailor
+dhobi	washerman
+paisa	money
+tankhwah	salary
+kitaab	book
+kalam	pen
+kagaz	paper
+padhai	studies
+sawaal	question
+jawaab	answer
+khel	game
+khushi	happiness
+gham	sorrow
+gussa	anger
+darr	fear
+pyaar	love
+nafrat	hatred
+sharm	shame, shyness
+himmat	courage
+umeed	hope
+chinta	worry
+bharosa	trust
+hansi	laughter
+aansoo	tear
+dard	pain
+sapna	dream
+yaad	memory
+neend	sleep
+thakaan	tiredness
+jhooth	lie
+sach	truth
+subah	morning
+dopahar	afternoon
+shaam	evening
+raat	night
+din	day
+kal	yesterday, tomorrow
+aaj	today
+hafta	week
+mahina	month
+saal	year
+samay	time
+abhi	right now
+parso	day after tomorrow, day before yesterday
+jaldi	quickly, hurry
+accha	good
+bura	bad
+bada	big
+chhota	small
+lamba	long, tall
+mota	fat, thick
+patla	thin
+naya	new
+purana	old
+saaf	clean
+ganda	dirty
+garam	hot
+meetha	sweet
+khatta	sour
+teekha	spicy
+kadwa	bitter
+sasta	cheap
+mehnga	expensive
+sundar	beautiful
+aasaan	easy
+mushkil	difficult
+amir	rich
+gareeb	poor
+bhaari	heavy
+halka	light in weight
+gehra	deep
+tez	fast, sharp
+laal	red
+peela	yellow
+safed	white
+khana	to eat, food
+peena	to drink
+sona	to sleep, gold
+uthna	to get up
+baithna	to sit
+chalna	to walk
+daudna	to run
+bolna	to speak
+sunna	to listen
+dekhna	to see
+likhna	to write
+padhna	to read, to study
+hansna	to laugh
+rona	to cry
+nachna	to dance
+gaana	to sing, song
+kharidna	to buy
+bechna	to sell
+dena	to give
+lena	to take
+khelna	to play
+seekhna	to learn
+pakana	to cook
+dhona	to wash
+kholna	to open
+todna	to break
+girna	to fall
+milna	to meet
+poochna	to ask
+sochna	to think
+bhoolna	to forget
+nahana	to bathe

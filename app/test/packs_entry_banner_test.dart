@@ -19,6 +19,8 @@ import 'package:mindmeld/features/puzzle/puzzle_screen.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'support/pump_until.dart';
+
 /// [PayloadClient] that returns a pre-loaded [DailyPayload] without any I/O —
 /// mirrors widget_test.dart's helper.
 class _PreloadedClient extends PayloadClient {
@@ -89,10 +91,7 @@ void main() {
         ),
       ),
     );
-    await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 200));
-    });
-    await tester.pump();
+    await pumpUntil(tester, () => find.byType(TextField).evaluate().isNotEmpty, 'the puzzle to load');
   }
 
   testWidgets(
@@ -105,7 +104,12 @@ void main() {
 
     await tester.tap(find.byType(PacksEntryBanner));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 300));
+    await pumpUntil(
+        tester,
+        () =>
+            find.byType(PackSelectorScreen).evaluate().isNotEmpty &&
+            find.byType(CircularProgressIndicator).evaluate().isEmpty,
+        'the pack selector to load');
 
     expect(find.byType(PackSelectorScreen), findsOneWidget,
         reason: 'tapping the banner must navigate to the pack selector');

@@ -29,6 +29,8 @@ import 'package:mindmeld/features/puzzle/puzzle_screen.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'support/pump_until.dart';
+
 /// Builds a two-word payload where "ocean" is the rank-1 secret and "sea" is
 /// rank 2 — a valid, non-winning guess that keeps the puzzle active. Adapted
 /// from daily_win_navigation_test.dart's `_buildOceanPayload` (same
@@ -103,10 +105,7 @@ class _FailOnceThenSucceedClient extends PayloadClient {
 /// payload fetch, the resulting setState calls) has drained. Mirrors the
 /// `_settle` helper in daily_win_navigation_test.dart.
 Future<void> _settle(WidgetTester tester) async {
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 200));
-  });
-  await tester.pump();
+  await pumpUntilLoaded(tester);
 }
 
 void main() {
@@ -180,7 +179,7 @@ void main() {
       // guesses.isNotEmpty transition.
       await tester.enterText(find.byType(TextField), 'sea');
       await tester.tap(find.text('Guess'));
-      await _settle(tester);
+      await pumpUntil(tester, () => find.byType(GuessTile).evaluate().isNotEmpty, 'the guess to be shown');
 
       expect(find.text('Make your first guess above'), findsNothing,
           reason: 'the empty-state nudge must disappear once a guess has been made');

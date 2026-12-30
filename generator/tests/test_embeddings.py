@@ -27,7 +27,8 @@ import numpy as np
 import pytest
 
 import config
-from embeddings import _cache_key, embed_vocab
+import embeddings
+from embeddings import _cache_key, cosine_similarities, embed_vocab
 
 
 def test_cache_key_differs_for_reordered_vocab_same_set():
@@ -58,6 +59,23 @@ def test_cache_key_differs_by_revision():
     assert _cache_key(vocab, "m", "rev-a") != _cache_key(vocab, "m", "rev-b")
 
 
+def test_cache_key_differs_by_library_version(monkeypatch: pytest.MonkeyPatch) -> None:
+    before = _cache_key(["dog"], "m", "r1")
+    monkeypatch.setattr(embeddings, "version", lambda _lib: "0.0.0")
+    assert _cache_key(["dog"], "m", "r1") != before
+
+
+def test_similarities_do_not_depend_on_row_position_or_batch() -> None:
+    """Float BLAS results can change with row position and batch shape; these must not."""
+    rng = np.random.default_rng(42)
+    matrix = rng.normal(size=(501, 768)).astype(np.float32)
+    matrix /= np.linalg.norm(matrix, axis=1, keepdims=True)
+    full = cosine_similarities(matrix, matrix[0])
+    one_by_one = np.array([cosine_similarities(row[None, :], matrix[0])[0] for row in matrix])
+    assert np.array_equal(full, one_by_one)
+    assert np.allclose(full, matrix @ matrix[0], atol=1e-5)
+
+
 class _FakeSentenceTransformer:
     """Deterministic stand-in for SentenceTransformer: encodes each word as
     a unit vector whose direction is keyed to the WORD, not its position,
@@ -68,9 +86,14 @@ class _FakeSentenceTransformer:
     """
 
     def __init__(
-        self, model_name: str, revision: str | None = None, token: str | None = None
+        self,
+        model_name: str,
+        revision: str | None = None,
+        token: str | None = None,
+        device: str | None = None,
     ) -> None:
         del model_name, revision, token
+        assert device == "cpu", "a GPU gives slightly different vectors"
 
     def encode(
         self,
@@ -151,11 +174,15 @@ def test_embed_vocab_passes_pinned_revision(
 
     class _Spy(_FakeSentenceTransformer):
         def __init__(
-            self, model_name: str, revision: str | None = None, token: str | None = None
+            self,
+            model_name: str,
+            revision: str | None = None,
+            token: str | None = None,
+            device: str | None = None,
         ) -> None:
             seen["model_name"] = model_name
             seen["revision"] = revision
-            super().__init__(model_name, revision, token)
+            super().__init__(model_name, revision, token, device)
 
     fake_module = types.ModuleType("sentence_transformers")
     fake_module.SentenceTransformer = _Spy  # type: ignore[attr-defined]

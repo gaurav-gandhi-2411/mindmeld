@@ -295,27 +295,17 @@ registration) doesn't sufficiently curb this once flipped from monitor to enforc
 real abuse/cost-spike evidence surfaces — a Cloud Function-based per-uid creation
 throttle would be the fix, real infra work not scoped here.
 
-### 12. Data-deletion result-doc cleanup needs a one-time Firestore index
+### 12. Data-deletion result cleanup — fixed 2026-12-26
 
-`SocialService.deleteMyData()`'s collection-group query over `results.uid` requires
-a one-time Firestore console composite index on first production use. Until it
-exists, this specific step fails (caught/logged; the rest of the deletion —
-profile doc, group membership, local cache — still completes).
+"Delete my data" used a collection-group query that `firestore.rules` always denied, so past
+results stayed while the app reported success. A missing index was wrongly blamed. The app now
+deletes each result by its path and reports a failure if any step fails. Anyone who used the
+button before this fix still has old results in their former groups; those need an admin delete.
 
-**Why accepted, not a code fix:** Firestore collection-group indexes are a
-console/infra step, not something a rules/client change can provision.
+### 13. Published privacy page still needs updating
 
-**Action needed (GG, manual):** create the index the first time `deleteMyData()`
-triggers the "index required" error — the error message includes a direct console
-link to create the exact index needed.
-
-### 13. Privacy policy contact address — still a placeholder
-
-`docs/privacy-policy.md` still has `PLACEHOLDER_EMAIL` in the contact/deletion
-sections.
-
-**Action needed (GG, before public launch):** replace with a real, monitored
-contact address.
+`docs/privacy-policy.md` has the real contact address. The page players open, `privacy.html` in
+mindmeld-payloads, is a separate copy and must be republished whenever this file changes.
 
 ## Performance
 

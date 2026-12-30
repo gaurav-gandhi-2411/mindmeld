@@ -9,6 +9,7 @@ rules_version = '2';
 //   groups/{groupId}                              { name, code, createdBy, memberUids[], createdAt }
 //   groups/{groupId}/days/{date}/results/{uid}    { uid, displayName, outcome, guessesUsed,
 //                                                    par, scoreVsPar, lang, finishedAt }
+//   groups/{groupId}/joins/{uid}                  { code }      // short-lived proof of the invite code
 //   codes/{code}                                  { groupId }   // join-by-code lookup
 //
 // Posture: friend-group social trust (spec's "Anti-cheat posture" section). Rules stop
@@ -139,16 +140,12 @@ service cloud.firestore {
     // groups/{groupId}
     // -------------------------------------------------------------------
     match /groups/{groupId} {
-      // Single-doc get is open to ANY signed-in user holding the groupId —
-      // not membership-gated. Consequence: the member roster (uids) and,
-      // transitively via users/{uid} get, their display names are visible
-      // to anyone with a join link/code, whether or not they ever join.
-      // Accepted for the friend-group trust model (spec's "Anti-cheat
-      // posture"): groupId is only ever learned via an unguessable code
-      // lookup or existing membership, and the doc holds no puzzle/spoiler
-      // data. `list` (queries) IS restricted to members, so groups can't be
-      // enumerated/browsed at large.
-      allow get: if isSignedIn();
+      // Readable by members, and by someone who has just proved they hold the
+      // invite code (joins/{uid} below), so the join screen can show the
+      // group's name before they commit. Anyone with the code can therefore
+      // see the member list; anyone without it cannot. `list` (queries) is
+      // members-only, so groups can't be browsed at large.
+      allow get: if isMember(resource.data) || holdsInviteCode();
       allow list: if isSignedIn() && request.auth.uid in resource.data.memberUids;
 
       // keys().hasOnly(...) closes the same extra-fields gap noted on
@@ -164,14 +161,21 @@ service cloud.firestore {
         && isValidNameCharset(request.resource.data.name)
         && request.resource.data.code is string;
 
-      // Join flow: the ONLY allowed mutation is adding your own uid to
-      // memberUids. Every other field must stay identical; no removing or
-      // adding anyone else's uid; you cannot add yourself twice.
+      // True when the caller has a joins/{uid} document, which can only be
+      // written with a code that points at this group.
+      function holdsInviteCode() {
+        return isSignedIn()
+          && exists(/databases/$(database)/documents/groups/$(groupId)/joins/$(request.auth.uid));
+      }
+
+      // Join flow: needs the invite code, and the ONLY allowed mutation is
+      // adding your own uid to memberUids. Every other field must stay
+      // identical; no removing or adding anyone else's uid; you cannot add
+      // yourself twice.
       function isJoinUpdate() {
-        return request.resource.data.memberUids.size() == resource.data.memberUids.size() + 1
-          && request.resource.data.memberUids.hasAll(resource.data.memberUids)
-          && request.auth.uid in request.resource.data.memberUids
-          && !(request.auth.uid in resource.data.memberUids);
+        return holdsInviteCode()
+          && !(request.auth.uid in resource.data.memberUids)
+          && request.resource.data.memberUids == resource.data.memberUids.concat([request.auth.uid]);
       }
 
       // Data-deletion (Play/GDPR) / "leave group" flow: the symmetric
@@ -180,19 +184,31 @@ service cloud.firestore {
       // a security concern (the group itself still cannot be deleted --
       // see `allow delete: if false` below).
       function isSelfRemovalUpdate() {
-        return request.resource.data.memberUids.size() == resource.data.memberUids.size() - 1
-          && resource.data.memberUids.hasAll(request.resource.data.memberUids)
-          && request.auth.uid in resource.data.memberUids
-          && !(request.auth.uid in request.resource.data.memberUids);
+        return request.auth.uid in resource.data.memberUids
+          && request.resource.data.memberUids == resource.data.memberUids.removeAll([request.auth.uid]);
       }
 
       allow update: if isSignedIn()
         && (isJoinUpdate() || isSelfRemovalUpdate())
-        && request.resource.data.name == resource.data.name
-        && request.resource.data.code == resource.data.code
-        && request.resource.data.createdBy == resource.data.createdBy;
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberUids']);
 
       allow delete: if false;
+
+      // -----------------------------------------------------------------
+      // groups/{groupId}/joins/{uid} — proof that the caller holds the
+      // invite code. The app writes it just before previewing or joining and
+      // deletes it straight after. Never readable: it contains the code.
+      // -----------------------------------------------------------------
+      match /joins/{uid} {
+        allow read: if false;
+        allow create, update: if isSignedIn()
+          && uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['code'])
+          && request.resource.data.code is string
+          && request.resource.data.code.matches('^[A-Z0-9]{1,16}$')
+          && get(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.groupId == groupId;
+        allow delete: if isSignedIn() && uid == request.auth.uid;
+      }
 
       // -----------------------------------------------------------------
       // groups/{groupId}/days/{date}/results/{uid}
