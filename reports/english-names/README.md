@@ -19,6 +19,8 @@ one of these words, the app says "say it in Hindi" and takes no guess.
 | Wrong pairs accepted | 0 of 310 | 78 of 310 | 232 of 310 |
 | Words flagged as also Hindi | 22 of 504 | 24 of 504 | 480 of 504 (11 flagged by both) |
 
+gemma2 gave no clear answer for one word, wall. It is counted as not flagged; Claude did not flag it either.
+
 gemma2 is a lenient judge: it accepted a quarter of the wrong pairs. Its approval is weak evidence on its
 own, so a name was kept only when both accepted it.
 
