@@ -4735,6 +4735,57 @@
    ]
   }
  },
+ "hinglish_prompt_comparison": {
+  "note": "Same clues, days and seeds. fresh_replay above holds the old-prompt plays.",
+  "old_prompt": {
+   "gemma": {
+    "plays": 360,
+    "first_guess": 0.294,
+    "first_guess_95ci": "0.231-0.358",
+    "solved_within_15": 0.578,
+    "solved_within_15_95ci": "0.508-0.647",
+    "unsolved_but_right_in_english": 0.244,
+    "median_guesses": 2,
+    "days_never_solved": 69,
+    "rejected_words_per_play": 11.0
+   },
+   "llama": {
+    "plays": 360,
+    "first_guess": 0.092,
+    "first_guess_95ci": "0.053-0.133",
+    "solved_within_15": 0.353,
+    "solved_within_15_95ci": "0.292-0.419",
+    "unsolved_but_right_in_english": 0.264,
+    "median_guesses": 4.0,
+    "days_never_solved": 104,
+    "rejected_words_per_play": 26.0
+   }
+  },
+  "hindi_only_prompt": {
+   "gemma": {
+    "plays": 360,
+    "first_guess": 0.297,
+    "first_guess_95ci": "0.233-0.364",
+    "solved_within_15": 0.608,
+    "solved_within_15_95ci": "0.542-0.675",
+    "unsolved_but_right_in_english": 0.15,
+    "median_guesses": 2.0,
+    "days_never_solved": 62,
+    "rejected_words_per_play": 9.0
+   },
+   "llama": {
+    "plays": 360,
+    "first_guess": 0.117,
+    "first_guess_95ci": "0.075-0.164",
+    "solved_within_15": 0.328,
+    "solved_within_15_95ci": "0.264-0.397",
+    "unsolved_but_right_in_english": 0.125,
+    "median_guesses": 3.0,
+    "days_never_solved": 109,
+    "rejected_words_per_play": 20.9
+   }
+  }
+ },
  "selection_games": {
   "note": "Claude wrote every clue. Each English day keeps the best of up to four clues, judged on these same games, which flatters the final numbers. Round 1 of English was also played once by gemma2 on all 180 days; the 63 days it did not solve went straight to round 2 and that game is not in the counts below. The ranks come from the build of 2026-12-30; only the clue text changed between rounds.",
   "english_final": {

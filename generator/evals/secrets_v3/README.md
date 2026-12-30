@@ -38,13 +38,19 @@ most 30% right on the first guess, at least 75% solved within 15 guesses. All co
 |---|---|---|
 | English, gemma2 | 30% (23 to 37) | 92% (88 to 95) |
 | English, llama3.1 | 24% (19 to 31) | 76% (70 to 82) |
-| Hinglish, gemma2 | 29% (23 to 36) | 58% (51 to 65); 82% counting answers said in English |
-| Hinglish, llama3.1 | 9% (5 to 13) | 35% (29 to 42); 62% counting answers said in English |
+
+Hinglish, the same 360 plays per model with two versions of the instructions to the player:
+
+| Player | Told to guess in | First guess (95% range) | Solved within 15 (95% range) | Not solved, but named in English | Days never solved |
+|---|---|---|---|---|---|
+| gemma2 | any language | 29% (23 to 36) | 58% (51 to 65) | 24% | 69 of 180 |
+| gemma2 | Hindi only | 30% (23 to 36) | 61% (54 to 68) | 15% | 62 of 180 |
+| llama3.1 | any language | 9% (5 to 13) | 35% (29 to 42) | 26% | 104 of 180 |
+| llama3.1 | Hindi only | 12% (8 to 16) | 33% (26 to 40) | 12% | 109 of 180 |
 
 - English meets the target on both models, but narrowly: the first-guess ranges reach past 30%, and llama3.1 may be under
   75%. Set 2 scored 19% and 84 to 94%, on the games used to choose its clues.
-- **Hinglish misses the 75% target on both models.** They often give the answer in English, so part of the miss is
-  the models' Hinglish. No person has played these clues.
+- **Hinglish misses the 75% target on both models, with either instruction.** Told to guess in Hindi only, fewer unsolved plays name the answer in English (24% to 15% and 26% to 12%), but the solve rate moves by 3 points or less, inside the noise. So answering in English was not the main cause. They still type 9 (gemma2) and 21 (llama3.1) words per play that the game does not know, so weak Hinglish is a likely part of it, but these plays cannot separate that from hard clues. No person has played these clues.
 - These plays came after the clues were final, with new seeds, and no clue was changed because of them. The earlier
   games, used to replace 99 English and 123 Hinglish first clues, are in the same file and are not results.
 
