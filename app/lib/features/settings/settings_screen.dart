@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:mindmeld/ads/consent_manager.dart';
 import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/design_tokens.dart';
@@ -10,6 +11,11 @@ import 'package:mindmeld/notifications/notification_service.dart';
 import 'package:mindmeld/social/social_service.dart';
 import 'package:mindmeld/stubs/iap_stub.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+// js_interop, not html: html is false under --wasm (see main.dart).
+import 'open_mail_stub.dart'
+    // ignore: uri_does_not_exist
+    if (dart.library.js_interop) 'open_mail_web.dart';
 
 const String _kLangPref = 'selected_lang';
 const String _kRivalEnabledPref = 'rival_enabled';
@@ -43,6 +49,18 @@ Future<void> setSelectedLang(String lang) async {
 /// Snackbar text shown after a purchase attempt in stub / coming-soon mode.
 const String _kComingSoonMessage =
     'Coming soon! In-app purchases will be available in the next update.';
+
+/// The `mailto:` link behind "Send feedback", with the version and edition in the subject.
+Uri feedbackUri(String lang) {
+  final edition = lang == 'hi-en' ? 'Hinglish' : 'English';
+  final subject = 'Warmer feedback (version ${AppConfig.version}, $edition)';
+  // Not queryParameters: that writes spaces as "+", which mail apps show as they are.
+  return Uri(
+    scheme: 'mailto',
+    path: AppConfig.feedbackEmail,
+    query: 'subject=${Uri.encodeComponent(subject)}',
+  );
+}
 
 /// Settings screen: language toggle, IAP, replay onboarding, about.
 class SettingsScreen extends StatefulWidget {
@@ -287,6 +305,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  void _sendFeedback() {
+    // Without a mail app the browser does nothing, and the page cannot tell.
+    Clipboard.setData(const ClipboardData(text: AppConfig.feedbackEmail)).ignore();
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Email address copied')));
+    if (openMail(feedbackUri(widget.currentLang).toString())) return;
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Send feedback'),
+        content: const SelectableText(AppConfig.feedbackEmail),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Close'),
+          ),
+        ],
+      ),
+    );
+  }
+
   /// "Delete my data": confirms, then calls [SocialService.deleteMyData].
   ///
   /// See [SocialService.deleteMyData]'s doc comment for exactly what this
@@ -351,18 +390,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
             enabled: false,
           ),
           ...AppConfig.supportedLangs.map(
-            (lang) => ListTile(
-              title: Text(AppConfig.langLabels[lang] ?? lang),
-              leading: Radio<String>(
-                value: lang,
-                // ignore: deprecated_member_use
-                groupValue: _lang,
-                // ignore: deprecated_member_use
-                onChanged: (v) {
-                  if (v != null) _setLang(v);
-                },
+            // Merged, so that a screen reader names the radio button.
+            (lang) => MergeSemantics(
+              child: ListTile(
+                title: Text(AppConfig.langLabels[lang] ?? lang),
+                leading: Radio<String>(
+                  value: lang,
+                  // ignore: deprecated_member_use
+                  groupValue: _lang,
+                  // ignore: deprecated_member_use
+                  onChanged: (v) {
+                    if (v != null) _setLang(v);
+                  },
+                ),
+                onTap: () => _setLang(lang),
               ),
-              onTap: () => _setLang(lang),
             ),
           ),
 
@@ -470,10 +512,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
             title: const Text('How to play'),
             onTap: widget.onReplayOnboarding,
           ),
+          ListTile(
+            leading: const Icon(Icons.mail_outline),
+            title: const Text('Send feedback'),
+            subtitle: const Text(AppConfig.feedbackEmail),
+            onTap: _sendFeedback,
+          ),
           const ListTile(
             leading: Icon(Icons.info_outline),
             title: Text('About'),
-            subtitle: Text('Warmer v1.0.0 — Semantic Daily Word Game'),
+            subtitle: Text('Warmer v${AppConfig.version} — Semantic Daily Word Game'),
           ),
 
           const Divider(),

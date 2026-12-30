@@ -25,14 +25,13 @@ bool webShareAvailable() {
   }
 }
 
-/// Invoke the Web Share API with [title], [text], and [url].
+/// Invoke the Web Share API with [title] and [text]; a link goes inside [text].
 Future<bool> shareViaWebApi({
   required String title,
   required String text,
-  required String url,
 }) async {
   try {
-    final data = web.ShareData(title: title, text: text, url: url);
+    final data = web.ShareData(title: title, text: text);
     await web.window.navigator.share(data).toDart;
     return true;
   } catch (_) {

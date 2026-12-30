@@ -47,6 +47,39 @@
   <meta name="twitter:description" content="Guess the hidden word by semantic similarity. New puzzle daily, in English or Hinglish.">
   <meta name="twitter:image" content="https://playwarmer.vercel.app/icons/og-image.png">
 
+  <!-- Flutter forbids pinch zoom: it rewrites the viewport tag and sets touch-action: none.
+       pinch-zoom allows two fingers and leaves one-finger gestures to Flutter. -->
+  <style>
+    body, flt-semantics { touch-action: pinch-zoom !important; }
+    /* A screen reader's text fields are 13px, which makes an iPhone zoom in on focus. */
+    flt-semantics input, flt-semantics textarea { font-size: 16px !important; }
+  </style>
+  <script>
+    // Flutter reads the size and scale of visualViewport. On a pinch it would lay the app out again
+    // inside the zoomed part, and draw it at up to 5 times the resolution. So hide the zoom from it:
+    // the browser then simply magnifies the page.
+    (function () {
+      if (!window.VisualViewport) return;
+      function real(name) { return Object.getOwnPropertyDescriptor(VisualViewport.prototype, name).get; }
+      function report(name, get) {
+        Object.defineProperty(VisualViewport.prototype, name, { configurable: true, get: get });
+      }
+      var width = real('width'), height = real('height'), scale = real('scale');
+      // How far the player has zoomed in. Not the scale itself: a phone showing the "desktop site"
+      // starts below 1. Under 1% is rounding.
+      function zoom(viewport) {
+        var by = document.documentElement.clientWidth / width.call(viewport);
+        return by > 1.01 ? by : 1;
+      }
+      report('width', function () { return width.call(this) * zoom(this); });
+      report('height', function () { return height.call(this) * zoom(this); });
+      report('scale', function () { return scale.call(this) / zoom(this); });
+    })();
+    addEventListener('flutter-first-frame', function () {
+      document.querySelector('meta[name="viewport"]').content = 'width=device-width, initial-scale=1.0';
+    }, { once: true });
+  </script>
+
   <title>Warmer — daily semantic word game</title>
   <link rel="manifest" href="manifest.json">
 </head>

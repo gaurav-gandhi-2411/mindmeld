@@ -427,10 +427,16 @@ def _build_payload_core(
     if accepts:
         result["accepts"] = accepts
     # The answer's English names. App versions that predate this field ignore it.
-    names = load_english_names().get(secret_lower, []) if lang == "hi-en" else []
-    if names:
-        result["near"] = [_word_hash(name, salt) for name in names]
+    near = near_hashes(secret_lower, lang, salt)
+    if near:
+        result["near"] = near
     return result
+
+
+def near_hashes(secret: str, lang: str, salt: str) -> list[str]:
+    """Hashes of the answer's English names, as stored in a payload's "near" field."""
+    names = load_english_names().get(secret, []) if lang == "hi-en" else []
+    return [_word_hash(name, salt) for name in names]
 
 
 def build_payload(

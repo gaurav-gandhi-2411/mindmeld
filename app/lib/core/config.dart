@@ -93,6 +93,11 @@ class AppConfig {
   /// start playing. Included on all platforms (native + web).
   static const String playUrl = 'https://playwarmer.vercel.app/';
 
+  /// Shown in Settings and in the feedback subject; a test holds it equal to pubspec.yaml.
+  static const String version = '1.0.0';
+
+  static const String feedbackEmail = 'gauravgandhi429@gmail.com';
+
   // ---------------------------------------------------------------------------
   // AdMob IDs
   // ---------------------------------------------------------------------------

@@ -5,6 +5,7 @@ Mindmeld onboarding-puzzle builder CLI (first-session hook, spec-first-session-h
 
 Usage:
     python build_onboarding.py [--out ../payloads]
+    python build_onboarding.py --refresh-near ../app/assets/payloads/onboarding/hi-en.json.gz
 
 For each language (en, hi-en), builds ONE dedicated onboarding puzzle — a
 first-run-only puzzle shown to brand-new players before they ever see the
@@ -29,6 +30,8 @@ Output:
 """
 
 import argparse
+import gzip
+import json
 import sys
 from pathlib import Path
 
@@ -48,7 +51,7 @@ from config import (  # noqa: E402
     ONBOARDING_MAX_GUESSES,
 )
 from embeddings import embed_vocab  # noqa: E402
-from payload import _gzip_json, build_pack_payload  # noqa: E402
+from payload import _gzip_json, build_pack_payload, decode_secret, near_hashes  # noqa: E402
 from profanity import is_profane, load_en_profanity, load_hi_profanity  # noqa: E402
 from vocab import apply_devanagari_patch, load_en_vocab, load_hien_vocab  # noqa: E402
 
@@ -76,6 +79,12 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         type=str,
         default="../payloads",
         help="Output directory for the onboarding payloads",
+    )
+    parser.add_argument(
+        "--refresh-near",
+        type=Path,
+        metavar="FILE",
+        help="Only update the English names in an already built {lang}.json.gz",
     )
     return parser.parse_args(argv)
 
@@ -192,6 +201,22 @@ def write_onboarding_payload(payload: dict, out_dir: Path, lang: str) -> Path:
     return out_path
 
 
+def refresh_near(path: Path) -> None:
+    """
+    Rewrite a built onboarding file with the current English names, leaving the rest as it is.
+
+    A change to the names list needs no rebuild, which would re-embed the whole vocabulary.
+    """
+    payload = json.loads(gzip.decompress(path.read_bytes()))
+    near = near_hashes(decode_secret(payload), payload["lang"], payload["salt"])
+    payload.pop("near", None)
+    # "near" sits before "pack" and "idx", as in a build, so both write the same bytes.
+    tail = {key: payload.pop(key) for key in ("pack", "idx")}
+    payload.update({"near": near} if near else {})
+    payload.update(tail)
+    path.write_bytes(_gzip_json(payload))
+
+
 def build_and_write_onboarding(
     lang: str,
     vocab: list[str],
@@ -213,6 +238,9 @@ def build_and_write_onboarding(
 def main(argv: list[str] | None = None) -> None:
     """Main entry point for the onboarding-puzzle builder CLI."""
     args = _parse_args(argv)
+    if args.refresh_near:
+        refresh_near(args.refresh_near)
+        return
     out_dir = Path(args.out).resolve()
 
     print(f"Building onboarding puzzle(s) for langs: {list(LANG_LOADERS)}")

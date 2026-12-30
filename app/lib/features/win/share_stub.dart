@@ -22,7 +22,6 @@ bool webShareAvailable() => false;
 Future<bool> shareViaWebApi({
   required String title,
   required String text,
-  required String url,
 }) async =>
     false;
 

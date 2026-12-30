@@ -89,11 +89,38 @@ void main() {
       final guesses = makeGuesses([TemperatureBand.scorching]);
       final text = buildShareCard(
           guesses: guesses, puzzleNumber: 1, lang: 'en');
-      expect(text, contains('playwarmer.vercel.app'));
+      expect(text.split('\n').last, 'https://playwarmer.vercel.app/');
+      expect('playwarmer.vercel.app'.allMatches(text), hasLength(1));
     });
 
-    test('URL does not contain secret word', () {
-      expect('playwarmer.vercel.app', isNot(contains('ocean')));
+    test('win and loss, daily and pack: no guessed word in the text, the link once', () {
+      // Sentinels that no fixed share wording contains. buildShareCard is given no answer, clue
+      // or hint, so the guesses are the only words that could get in.
+      final guesses = [
+        for (final (i, word) in ['qqzebra', 'qqmango', 'qqanswer'].indexed)
+          Guess(
+              word: word,
+              rank: 3 - i,
+              similarity: 0.5,
+              band: i == 2 ? TemperatureBand.win : TemperatureBand.warm),
+      ];
+      for (final won in [true, false]) {
+        for (final packName in [null, 'Cricket']) {
+          final text = buildShareCard(
+              guesses: guesses,
+              puzzleNumber: 7,
+              lang: 'hi-en',
+              parGuesses: 4,
+              maxGuesses: 15,
+              rivalSolveAt: 5,
+              currentStreak: 3,
+              won: won,
+              packName: packName);
+          expect(text, isNot(contains('qq')));
+          expect(text.split('\n').last, 'https://playwarmer.vercel.app/');
+          expect('playwarmer'.allMatches(text), hasLength(1));
+        }
+      }
     });
 
     test('emoji order matches guess chronological order', () {

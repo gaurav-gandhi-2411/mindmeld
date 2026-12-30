@@ -73,7 +73,6 @@ class _GroupLeaderboardScreenState extends State<GroupLeaderboardScreen> {
       final shared = await shareViaWebApi(
         title: 'Warmer',
         text: text,
-        url: widget.group.joinLink,
       );
       if (shared) return;
     }
