@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:mindmeld/core/design_tokens.dart';
+import 'package:mindmeld/core/ready_signal.dart';
 import 'package:mindmeld/features/social/display_name_dialog.dart';
 import 'package:mindmeld/social/social_models.dart';
 import 'package:mindmeld/social/social_service.dart';
@@ -71,11 +72,15 @@ class _JoinFlowScreenState extends State<JoinFlowScreen> {
             _state = _JoinFlowState.offline;
         }
       });
+      signalAppReady();
     } catch (e) {
       // SocialService.previewGroupForCode never throws by contract, but this
       // guarantees the screen never sits on a spinner forever, regardless of cause.
       debugPrint('JoinFlowScreen._loadPreview unexpected error: $e');
-      if (mounted) setState(() => _state = _JoinFlowState.offline);
+      if (mounted) {
+        setState(() => _state = _JoinFlowState.offline);
+        signalAppReady();
+      }
     }
   }
 
