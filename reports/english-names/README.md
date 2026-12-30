@@ -33,4 +33,5 @@ is small: those words simply get a rank or "Not in word list", as they do today.
 **Kept: 441 names for 295 answers.** 28 answers have no name left, 12 of them in the current schedule.
 
 - `judgements.tsv`: every pair with both answers.
+- `also-hindi.tsv`: whether each judge called a word an ordinary Hindi word too.
 - `dropped.tsv`: every dropped name with the reason.
