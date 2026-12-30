@@ -10,6 +10,7 @@
  *   npx firebase-tools emulators:exec --only firestore "node rules.test.js"
  * (from this directory — firebase.json here points at ../firestore.rules)
  */
+const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const {
@@ -463,6 +464,13 @@ async function main() {
   });
   await check("a member can list/read the day's results", async () => {
     await assertSucceeds(getDocs(collection(bob, `groups/g1/days/${today}/results`)));
+  });
+  // The app asks this after a failed post, to tell "already there" from "not sent".
+  await check('a member can read one result, whether or not it exists; a non-member cannot', async () => {
+    assert.equal((await assertSucceeds(getDoc(doc(bob, `groups/g1/days/${today}/results/bob`)))).exists(), true);
+    assert.equal((await assertSucceeds(getDoc(doc(bob, 'groups/g1/days/2020-01-01/results/bob')))).exists(), false);
+    const carol = testEnv.authenticatedContext('carol').firestore();
+    await assertFails(getDoc(doc(carol, 'groups/g1/days/2020-01-01/results/carol')));
   });
   await check('a non-member cannot read the day\'s results (spoiler safety at the rules layer)', async () => {
     const carol = testEnv.authenticatedContext('carol').firestore();

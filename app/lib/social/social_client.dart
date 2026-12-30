@@ -102,6 +102,9 @@ abstract class SocialClient {
     required String lang,
   });
 
+  /// Whether the server has a result from [uid] for that day. Throws if it cannot be reached.
+  Future<bool> hasResult({required String groupId, required String date, required String uid});
+
   /// Fetch the day's PRESENT result docs for a group, keyed by uid.
   ///
   /// Absence of a uid from the returned map (for a uid in the group's
@@ -340,6 +343,19 @@ class _LiveSocialClient implements SocialClient {
       'lang': lang,
       'finishedAt': FieldValue.serverTimestamp(),
     });
+  }
+
+  @override
+  Future<bool> hasResult({
+    required String groupId,
+    required String date,
+    required String uid,
+  }) async {
+    final snap = await _db
+        .doc('groups/$groupId/days/$date/results/$uid')
+        .get(const GetOptions(source: Source.server));
+    // A write this browser has queued but not sent also "exists".
+    return snap.exists && !snap.metadata.hasPendingWrites;
   }
 
   @override

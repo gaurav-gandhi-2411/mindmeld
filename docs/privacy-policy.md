@@ -1,6 +1,6 @@
 # Warmer Privacy Policy
 
-**Last updated:** 2026-12-27
+**Last updated:** 2026-12-30
 
 <!-- Published copy: privacy.html in gaurav-gandhi-2411/mindmeld-payloads (linked from
 Settings). Change both together. -->
@@ -18,9 +18,10 @@ page says what happens to your data, in plain words.
 
 ## What stays on your device
 
-Your guesses, streaks, stats, pack progress and settings are saved in your browser's storage. Warmer
-also keeps a short local log of game events there (up to 500 entries). Today that log stays on your
-device. Clearing the site's data in your browser deletes all of this.
+Your guesses, streaks, stats, pack progress and settings are saved in your browser's storage. If you
+use Friends, results that could not be sent yet wait there too (the latest 30). Warmer also keeps a
+short local log of game events there (up to 500 entries). Today that log stays on your device.
+Clearing the site's data in your browser deletes all of this.
 
 ## What other companies receive when the page loads
 
@@ -35,8 +36,7 @@ that deliver it. For Warmer those are:
 
 Each has its own privacy policy: [Vercel](https://vercel.com/legal/privacy-policy),
 [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement),
-[Google](https://policies.google.com/privacy),
-[jsDelivr](https://www.jsdelivr.com/terms/privacy-policy).
+[Google](https://policies.google.com/privacy).
 
 ## If you play with friends
 
