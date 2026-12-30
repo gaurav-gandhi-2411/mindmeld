@@ -1,15 +1,16 @@
 // First visit with an empty browser, everything (page, offline cache, all hosts) on one shared link.
-// node firebase-tests/perf/link_perf.js URL [slow|mid|desktop] [runs]
+// node firebase-tests/perf/link_perf.js URL [RUNS] [NAME:MBPS:DELAY_MS:CPU_SLOWDOWN:mobile|desktop]
+// MBPS 0 means no limit. The settings used for published numbers are in web-speed.yml.
 // "Playable" = the guess box exists. "Total" = everything downloaded until 8 quiet seconds.
 const puppeteer = require('puppeteer-core');
 const { proxy, state, link, reset } = require('./link_proxy.js');
-const PROFILES = {
-  slow: { mbps: 1.6, rtt: 150, cpu: 4, mobile: true },
-  mid: { mbps: 9, rtt: 60, cpu: 4, mobile: true },
-  desktop: { mbps: 0, rtt: 0, cpu: 1, mobile: false },
-};
-const [, , URL_, NAME = 'slow', RUNS = '3'] = process.argv;
-const P = PROFILES[NAME];
+const [, , URL_, RUNS = '3', SETTINGS = 'slow:1.6:150:4:mobile'] = process.argv;
+const [NAME, mbps, rtt, cpu, view] = SETTINGS.split(':');
+const P = { mbps: Number(mbps), rtt: Number(rtt), cpu: Number(cpu), mobile: view === 'mobile' };
+if (!URL_ || !(P.mbps >= 0 && P.rtt >= 0 && P.cpu >= 1) || !['mobile', 'desktop'].includes(view)) {
+  console.error('Bad arguments. Usage: link_perf.js URL [RUNS] [NAME:MBPS:DELAY_MS:CPU_SLOWDOWN:mobile|desktop]');
+  process.exit(2);
+}
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const secs = (ms) => ms && +(ms / 1000).toFixed(1);
 (async () => {
