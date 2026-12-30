@@ -50,7 +50,14 @@ Hinglish, the same 360 plays per model with two versions of the instructions to 
 
 - English meets the target on both models, but narrowly: the first-guess ranges reach past 30%, and llama3.1 may be under
   75%. Set 2 scored 19% and 84 to 94%, on the games used to choose its clues.
-- **Hinglish misses the 75% target on both models, with either instruction.** Told to guess in Hindi only, fewer unsolved plays name the answer in English (24% to 15% and 26% to 12%), but the solve rate moves by 3 points or less, inside the noise. So answering in English was not the main cause. They still type 9 (gemma2) and 21 (llama3.1) words per play that the game does not know, so weak Hinglish is a likely part of it, but these plays cannot separate that from hard clues. No person has played these clues.
+- **Hinglish misses the 75% target on both models, with either instruction.** Telling the players to use Hindi did
+  not measurably raise the solve rate. Change, paired by day: gemma2 +3 points (95% range -1 to +7), llama3.1 -3
+  (-8 to +3).
+- For gemma2, naming the answer in English is still 40% of the misses. For llama3.1 most misses never reach the idea.
+  Weak Hinglish and hard clues cannot be told apart from these plays. No person has played these clues.
+- Some unsolved plays ended early, after 12 typed words in one turn were unknown or already tried: gemma2 17 of 152 (any
+  language) and 10 of 141 (Hindi only), llama3.1 70 of 233 and 37 of 242.
+- A first 60 gemma2 plays with the Hindi-only instruction were thrown away: its example words included answers.
 - These plays came after the clues were final, with new seeds, and no clue was changed because of them. The earlier
   games, used to replace 99 English and 123 Hinglish first clues, are in the same file and are not results.
 
