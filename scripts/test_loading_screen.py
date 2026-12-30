@@ -41,7 +41,7 @@ def test_makes_no_request() -> None:
 
 def test_stops_moving_for_reduced_motion() -> None:
     rule = _BLOCK.split("@media (prefers-reduced-motion: reduce) {")[1].split("</style>")[0]
-    assert "animation: none" in rule
+    assert ".wl-bar { display: none; }" in rule
     assert "transition: none" in rule
     assert ">Loading</p>" in _BLOCK
 
@@ -70,10 +70,6 @@ def test_no_colour_outside_the_declarations() -> None:
     assert not re.search(r"#[0-9A-Fa-f]{6}\b|\brgba?\(|\bhsla?\(", rest)
 
 
-if __name__ == "__main__":
-    raise SystemExit(pytest.main([__file__, "-v"]))
-
-
 def test_page_waits_for_the_events_that_are_sent() -> None:
     page = _INDEX
     ready = (_ROOT / "app/lib/core/ready_web.dart").read_text(encoding="utf-8")
@@ -82,3 +78,7 @@ def test_page_waits_for_the_events_that_are_sent() -> None:
     assert "web.Event('warmer-ready')" in ready
     assert "addEventListener('warmer-failed'" in page
     assert "new Event('warmer-failed')" in bootstrap
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

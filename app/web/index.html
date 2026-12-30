@@ -99,30 +99,32 @@
     #warmer-loading.wl-done { opacity: 0; pointer-events: none; }
     #warmer-loading [hidden] { display: none; }
     .wl-body { margin: auto; padding: 24px; max-width: 320px; }
-    .wl-name { margin: 16px 0 8px; font-size: 32px; font-weight: 700; }
+    .wl-name { margin: 0 0 8px; font-size: 32px; font-weight: 700; }
     .wl-name span { color: var(--wl-accent); }
     .wl-line { margin: 0 0 24px; font-size: 16px; line-height: 1.5; text-wrap: balance; }
+    .wl-line span { display: block; }
     .wl-bar { width: 160px; height: 4px; margin: 0 auto 8px; overflow: hidden; border-radius: 2px; background: var(--wl-hairline); }
     .wl-bar div { width: 40%; height: 100%; background: var(--wl-accent); animation: wl-slide 1.2s ease-in-out infinite; }
     .wl-wait { margin: 0; font-size: 14px; color: var(--wl-text2); }
     #warmer-loading button {
-      margin-top: 8px;
+      margin-top: 16px;
       padding: 12px 24px;
-      border: 0;
-      border-radius: 24px;
+      border: 1px solid transparent;
+      border-radius: 12px;
       background: var(--wl-accent);
       color: var(--wl-accent-ink);
       font: inherit;
       font-weight: 600;
       cursor: pointer;
     }
+    #warmer-loading button.wl-quiet { border-color: var(--wl-text2); background: transparent; color: var(--wl-text1); }
     @keyframes wl-slide {
       from { transform: translateX(-100%); }
       to { transform: translateX(250%); }
     }
     @media (prefers-reduced-motion: reduce) {
       #warmer-loading { transition: none; }
-      .wl-bar div { width: 100%; animation: none; }
+      .wl-bar { display: none; }
     }
   </style>
   <div id="warmer-loading">
@@ -135,7 +137,7 @@
       </svg>
       <div role="status">
         <p class="wl-name">warm<span>er</span></p>
-        <p class="wl-line" id="warmer-loading-line">Guess the secret word. Closer in meaning is warmer.</p>
+        <p class="wl-line" id="warmer-loading-line"><span>Guess the secret word.</span> <span>Closer in meaning is warmer.</span></p>
         <div class="wl-bar" aria-hidden="true"><div></div></div>
         <p class="wl-wait">Loading</p>
         <noscript>
@@ -152,7 +154,7 @@
       var fallback;
       // On a very slow link the game may still be on its way, so this does not say it failed.
       var giveUp = setTimeout(function () {
-        offerReload('Still loading. Your connection may be slow.');
+        offerReload('Still loading. Your connection may be slow.', 'Reload', true);
       }, 60000);
       function remove() {
         if (!screen) return;
@@ -167,14 +169,16 @@
           document.getElementById('warmer-loading-style').remove();
         }, still ? 0 : 200);
       }
-      function offerReload(message) {
+      function offerReload(message, label, loading) {
         if (!screen) return;
         document.getElementById('warmer-loading-line').textContent = message;
-        screen.querySelector('.wl-bar').hidden = true;
-        screen.querySelector('.wl-wait').hidden = true;
+        screen.querySelector('.wl-bar').hidden = !loading;
+        screen.querySelector('.wl-wait').hidden = !loading;
         var button = screen.querySelector('button');
+        button.textContent = label;
+        button.className = loading ? 'wl-quiet' : '';
         button.hidden = false;
-        button.focus();
+        if (!loading) button.focus();
       }
       // Sent by the app when its first real screen is up (app/lib/core/ready_signal.dart).
       addEventListener('warmer-ready', remove, { once: true });
@@ -185,7 +189,7 @@
       }, { once: true });
       addEventListener('warmer-failed', function () {
         clearTimeout(giveUp);
-        offerReload('Warmer did not start. Check your connection.');
+        offerReload('Warmer did not start. Check your connection.', 'Try again', false);
       }, { once: true });
     })();
   </script>
