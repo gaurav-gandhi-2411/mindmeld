@@ -14,8 +14,7 @@
 // first time a user opts in to notifications (win/loss screen) and
 // getToken() is called — and NEVER during initial page load/boot. It
 // therefore never competes with flutter_service_worker.js (scope "/",
-// registered eagerly on every cold visit and gating app boot per
-// SW_REGISTRATION_TIMEOUT_MILLIS in make_web_sw.py) for control of real
+// registered after the first frame, see scripts/web_sw/) for control of real
 // page/asset traffic. This file carries ZERO caching logic by design — that
 // stays exclusively in flutter_service_worker.js.
 //

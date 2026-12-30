@@ -1,0 +1,25 @@
+# Common English spellings that are also how Hinglish players write a Hindi word, name or loanword
+# (to = then, door = far, bank = bank). In Hinglish the Hindi word wins. Every other common English
+# word keeps its own meaning: tests/test_english_lookup.py. Chosen by Claude, not human-reviewed.
+aa aap ab abbas abdul abdullah abi ac ache ada ae ag ahmad ain airport aj akbar allah ami amir ang
+anita ant ap are assam aye az ba baba bach bali ban banana band bank bare bazaar bedroom bel belt
+beta bin birthday blood bo bollywood bombay boring bowler buffet bus camera cha chai chain chant
+char chennai chimney chun church cinnamon college comb computer cream crore cupboard cycle dam dan
+dane dar das de debit den der dev di din dino do doctor dolly door doorstep ee es etiquette ev fan
+finalist finalists fir fridge ga gala gale ge generosity gupta guru ha haan had hai hal hall ham
+han hara hare hassan hath he heater hee hen hi hind ho hon hospital hu hue hum hun ibrahim ik imam
+in indo is isa islamabad ja jab jai jan jane jang jay je jeb jeep ji jin jo jungle ka kabul kai
+kale kan kapoor kara karachi karate karen kat ke kettle ki kia ko koch kolkata kris krishna ku
+kumar la lad lag lai le len lena li lo log logo loo loot lori ma madras maharashtra mai main mali
+malik mama man mana mane mann mantra manu mar mara mare marta mast mat mata me mei mein mel mere
+metro microwave mil milan mile mina mirror mis mit mixer mobile mohammad mona na nam nan nana nas
+nay ne ni niche nokia ol om oo or pad pair pak pal par pas patel patton pe perfume pet petrol
+pharma pi pickle pinky police powder pradesh proud pune pure quran ra radio rag rahman rahul
+railway rainbow raja rajasthan ram rang ravi razor re ro ru sahara sake sal salman sang sanskrit
+school se sha sham shampoo sharia sharif sharma shia shiva shri si sikh skin so sofa sonia station
+stove sultan sun sur ta tab taj tang tara tat tata te teen tees tel tha the thi til to toaster
+toothbrush toothpaste tu turk umpire un us use va vale van var ve vijay wicket wo ya yah ye yeh
+yoo yu yun zara
+kare maan
+maine pee per tune
+theen chala chhoti

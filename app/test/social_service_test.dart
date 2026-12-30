@@ -103,7 +103,27 @@ class _FakeSocialClient implements SocialClient {
   }
 
   @override
-  Future<void> joinGroup({required String groupId, required String uid}) async {
+  Future<SocialGroup?> previewGroup({
+    required String groupId,
+    required String uid,
+    required String code,
+  }) async {
+    _checkCode(groupId, code);
+    return getGroup(groupId);
+  }
+
+  // Like firestore.rules: the code must belong to this group.
+  void _checkCode(String groupId, String code) {
+    if (groups[groupId]?['code'] != code) throw StateError('permission-denied');
+  }
+
+  @override
+  Future<void> joinGroup({
+    required String groupId,
+    required String uid,
+    required String code,
+  }) async {
+    _checkCode(groupId, code);
     final g = groups[groupId];
     if (g == null) throw StateError('joinGroup: no such group');
     final members = g['memberUids'] as List<String>;
@@ -141,6 +161,14 @@ class _FakeSocialClient implements SocialClient {
   }
 
   @override
+  Future<bool> hasResult({
+    required String groupId,
+    required String date,
+    required String uid,
+  }) async =>
+      results[groupId]?[date]?.containsKey(uid) ?? false;
+
+  @override
   Future<Map<String, LeaderboardEntry>> fetchResults({
     required String groupId,
     required String date,
@@ -174,7 +202,7 @@ class _FakeSocialClient implements SocialClient {
 
   int deleteOwnProfileCalls = 0;
   int removeSelfFromGroupCalls = 0;
-  int deleteOwnResultsBestEffortCalls = 0;
+  bool failResultDeletion = false;
 
   @override
   Future<void> deleteOwnProfile(String uid) async {
@@ -189,12 +217,10 @@ class _FakeSocialClient implements SocialClient {
   }
 
   @override
-  Future<void> deleteOwnResultsBestEffort(String uid) async {
-    deleteOwnResultsBestEffortCalls++;
-    for (final byDate in results.values) {
-      for (final byUid in byDate.values) {
-        byUid.remove(uid);
-      }
+  Future<void> deleteOwnResults({required String groupId, required String uid}) async {
+    if (failResultDeletion) throw StateError('permission-denied');
+    for (final byUid in [...?results[groupId]?.values]) {
+      byUid.remove(uid);
     }
   }
 }
@@ -328,6 +354,47 @@ void main() {
       }
     });
 
+    // Firebase no longer loads with the page, so a group member's win must load it.
+    test('a group member who has not opened Friends since a reload still has the win posted', () async {
+      final fake = _FakeSocialClient(uidToAssign: 'alice');
+      final before = SocialService(client: fake, firebaseInitializer: () async => true);
+      await before.createGroup(groupName: 'Group One', displayName: 'Alice');
+
+      var loads = 0;
+      final afterReload = SocialService(
+        client: fake,
+        firebaseInitializer: () async {
+          loads++;
+          return true;
+        },
+      );
+      expect(afterReload.hasLocalIdentity, isFalse);
+      await afterReload.writeResultToAllGroups(
+        date: '2026-07-06', outcome: 'win', guessesUsed: 4, par: 6, scoreVsPar: -2, lang: 'en',
+      );
+
+      expect(loads, 1);
+      expect(fake.results.values.single['2026-07-06']!['alice']!['outcome'], 'win');
+    });
+
+    test('finishing a puzzle never loads Firebase for a player who has not used Friends', () async {
+      var loads = 0;
+      final fake = _FakeSocialClient(uidToAssign: 'alice');
+      final service = SocialService(
+        client: fake,
+        firebaseInitializer: () async {
+          loads++;
+          return true;
+        },
+      );
+      await service.writeResultToAllGroups(
+        date: '2026-07-06', outcome: 'win', guessesUsed: 4, par: 6, scoreVsPar: -2, lang: 'en',
+      );
+
+      expect(loads, 0);
+      expect(fake.writeResultCalls, 0);
+    });
+
     test('a duplicate write for the same day is swallowed, not thrown (create-only)', () async {
       final fake = _FakeSocialClient(uidToAssign: 'alice');
       final service = SocialService(client: fake, firebaseInitializer: () async => true);
@@ -445,7 +512,7 @@ void main() {
       expect(users.containsKey('bob'), isTrue); // bob's own profile untouched
     });
 
-    test('best-effort result deletion removes only the deleting user\'s own rows', () async {
+    test('result deletion removes only the deleting user\'s own rows', () async {
       final fake = _FakeSocialClient(uidToAssign: 'alice');
       final service = SocialService(client: fake, firebaseInitializer: () async => true);
       final group = (await service.createGroup(groupName: 'Friends', displayName: 'Alice')).group!;
@@ -455,8 +522,45 @@ void main() {
 
       await service.deleteMyData();
 
-      expect(fake.deleteOwnResultsBestEffortCalls, 1);
       expect(fake.results[group.id]!['2026-07-06']!.containsKey('alice'), isFalse);
+    });
+
+    test('a refused result deletion is not reported as deleted, and can be retried', () async {
+      final fake = _FakeSocialClient(uidToAssign: 'alice')..failResultDeletion = true;
+      final service = SocialService(client: fake, firebaseInitializer: () async => true);
+      final group = (await service.createGroup(groupName: 'Friends', displayName: 'Alice')).group!;
+
+      expect((await service.deleteMyData()).isSuccess, isFalse);
+      expect(fake.groups[group.id]!['memberUids'], contains('alice'));
+      expect(fake.users.containsKey('alice'), isTrue);
+
+      fake.failResultDeletion = false;
+      expect((await service.deleteMyData()).isSuccess, isTrue);
+      expect(fake.users.containsKey('alice'), isFalse);
+    });
+
+    test('a player who only turned on reminders still gets their server data deleted', () async {
+      for (final granted in [true, false]) {
+        SharedPreferences.setMockInitialValues({'notif_granted': granted, 'notif_lang': 'en'});
+        final fake = _FakeSocialClient(uidToAssign: 'alice');
+        final service = SocialService(client: fake, firebaseInitializer: () async => true);
+
+        expect((await service.deleteMyData()).status, DeleteMyDataStatus.success);
+        expect(fake.deleteOwnProfileCalls, 1);
+        final prefs = await SharedPreferences.getInstance();
+        expect(prefs.containsKey('notif_granted'), isFalse);
+        // Nothing is left, so a second tap says so.
+        final again = SocialService(client: _FakeSocialClient(), firebaseInitializer: () async => true);
+        expect((await again.deleteMyData()).status, DeleteMyDataStatus.notSignedIn);
+      }
+    });
+
+    test('resultDates covers the first puzzle day to tomorrow, once each', () {
+      final dates = resultDates(DateTime(2026, 12, 31, 23, 30));
+      expect(dates.first, '2026-06-12');
+      expect(dates.last, '2027-01-01');
+      expect(dates.toSet().length, 204);
+      expect(dates.length, 204);
     });
   });
 }

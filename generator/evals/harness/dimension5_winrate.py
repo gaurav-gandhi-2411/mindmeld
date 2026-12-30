@@ -4,7 +4,7 @@ from __future__ import annotations
 Dimension 5 — difficulty / win-rate modeling.
 
 Simulates a population of "competent player" guessers per puzzle and
-estimates win-rate under the REAL maxGuesses (rival.max_guesses_for_par(par),
+estimates win-rate under the REAL maxGuesses (config.MAX_GUESSES,
 from rival.py's own par calculation — the same par a live payload ships
 with). Unlike rival.generate_rival_data (one smooth, deterministic path per
 tier, used to render the in-game rival), this simulates N independent NOISY
@@ -27,7 +27,7 @@ player"): at maxGuesses=14 (a representative mid-range budget) they produce
 median win-rate ~0.82. Win-rate is HIGHLY sensitive to both these constants
 and to maxGuesses itself.
 
-maxGuesses formula (rival.max_guesses_for_par): `max(12, round(par * 1.5))`
+maxGuesses formula (config.MAX_GUESSES): a flat 15
 — see rival.py's module-level comment for the full calibration story. This
 REPLACED an earlier fixed `par + 6` offset, which this very simulation
 exposed as miscalibrated: across the 220 puzzles in this eval's own content
@@ -51,8 +51,9 @@ import random
 
 import numpy as np
 
+from config import MAX_GUESSES
 from packs import load_pack_secrets, load_packs_meta
-from rival import generate_rival_data, max_guesses_for_par
+from rival import generate_rival_data
 from schedule import load_schedule
 from vocab import load_en_vocab, load_hien_vocab
 
@@ -74,7 +75,7 @@ def _vocab_size(lang: str) -> int:
 def _simulate_one(n: int, max_guesses: int, rng: random.Random) -> int | None:
     """Simulate one noisy player trajectory. Returns guesses-to-win, or None
     if not solved within max_guesses (the actual per-puzzle budget, from
-    rival.max_guesses_for_par(par) — NOT the unrelated _MAX_STEPS safety cap,
+    config.MAX_GUESSES — NOT the unrelated _MAX_STEPS safety cap,
     which only guards against a pathological infinite loop for unreasonably
     large max_guesses values)."""
     # Mirrors rival.py's own _generate_path threshold, which in turn mirrors
@@ -116,7 +117,7 @@ def simulate_puzzle_winrate(
 ) -> dict:
     """Run n_sims noisy player simulations against one puzzle; return win-rate stats."""
     _, par = generate_rival_data(n, secret, key)
-    max_guesses = max_guesses_for_par(par)
+    max_guesses = MAX_GUESSES
 
     seed = f"{secret}{key}winrate"
 

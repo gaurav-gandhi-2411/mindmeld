@@ -20,21 +20,30 @@
 /// console output despite every failure path being "logged."
 library;
 
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
+import 'package:flutter/foundation.dart' show debugPrint, kIsWeb, visibleForTesting;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:mindmeld/analytics/app_check_init.dart';
 import 'package:mindmeld/analytics/firebase_web_options.dart';
+import 'package:mindmeld/social/firebase_loader.dart';
 import 'package:mindmeld/social/moderation_blocklist.dart' show isBlockedName;
 import 'package:mindmeld/social/name_sanitizer.dart';
 import 'package:mindmeld/social/social_client.dart';
 import 'package:mindmeld/social/social_models.dart';
+import 'package:mindmeld/social/unposted_results.dart';
 
 export 'package:mindmeld/social/name_sanitizer.dart' show NameRejectionReason, NameSanitizeResult;
 
 const String _kDisplayNamePrefsKey = 'social_display_name';
+
+/// Written by notification_service.dart on opt-in and kept (as false) after opt-out. Its presence
+/// means a `users/{uid}` doc may hold reminder fields, even with no display name.
+const String _kReminderPrefsKey = 'notif_granted';
+const String _kReminderLangPrefsKey = 'notif_lang';
 
 /// Max length for a display name — MUST match firestore.rules'
 /// `isValidDisplayName()` bound (1-40 chars).
@@ -162,18 +171,24 @@ class DeleteMyDataResult {
 class SocialService {
   SocialService({SocialClient? client, Future<bool> Function()? firebaseInitializer})
       : _client = client ?? defaultSocialClient,
-        _firebaseInitializer = firebaseInitializer ?? _defaultFirebaseInitializer;
+        _firebase = firebaseInitializer == null ? _sharedFirebase : _loader(firebaseInitializer);
 
   final SocialClient _client;
 
-  /// Provisions the Firebase app; overridable so tests can bypass the real
-  /// firebase_core platform channel entirely while still exercising a fake
-  /// [SocialClient] for the actual Firestore/Auth calls.
-  final Future<bool> Function() _firebaseInitializer;
+  /// Shared by every instance, because screens build their own [SocialService]. Tests pass a
+  /// `firebaseInitializer` to avoid the real firebase_core platform channel.
+  final FirebaseLoader _firebase;
 
-  /// Cached result of the first successful [_firebaseInitializer] call —
-  /// avoids re-deriving readiness from a global registry on every check.
-  bool _firebaseReady = false;
+  @visibleForTesting
+  FirebaseLoader get firebaseLoader => _firebase;
+
+  static final FirebaseLoader _sharedFirebase = _loader(_defaultFirebaseInitializer);
+
+  static FirebaseLoader _loader(Future<bool> Function() start) => FirebaseLoader(
+        start: start,
+        alreadyStarted: () => Firebase.apps.isNotEmpty,
+        timeout: _kSocialOpTimeout,
+      );
 
   // ---------------------------------------------------------------------------
   // Firebase lazy-init + sign-in
@@ -183,24 +198,12 @@ class SocialService {
   /// anonymous identity — checkable with zero network calls. Use this to
   /// decide whether to show the "gentle connect" state vs. live social UI.
   ///
-  /// Re-derives [_firebaseReady] from the real, process-global [Firebase.apps]
-  /// registry when this instance hasn't seen it true yet — NOT just returning
-  /// the cached flag as-is. Found live 2026-07-07: every call site that fires
-  /// a result write or checks identity ad hoc (e.g. `buildSocialService()` in
-  /// main.dart's win/loss handlers, or the "Challenge your group" CTA pushing
-  /// a brand-new [SocialHomeScreen]) constructs a FRESH [SocialService], whose
-  /// own [_firebaseReady] always starts false — even when Firebase was already
-  /// initialised and the player already signed in via a DIFFERENT instance
-  /// earlier in the same session. That silently no-opped every single
-  /// [writeResultToAllGroups] call (zero result docs ever written) and showed
-  /// a false "Connect to play with friends" empty state for players who
-  /// already had groups. [Firebase.apps] is safe to call with zero network
-  /// cost regardless of which app instance touched it (see
-  /// [_defaultFirebaseInitializer]), so this stays a local-only check.
-  bool get hasLocalIdentity {
-    if (!_firebaseReady) _firebaseReady = Firebase.apps.isNotEmpty;
-    return _firebaseReady && _client.currentUid != null;
-  }
+  /// Found live 2026-07-07: many call sites build a FRESH [SocialService] (the win/loss handlers in
+  /// main.dart, the "Challenge your group" button). When readiness was kept per instance, those
+  /// never wrote a result and showed a false "Connect to play with friends". So it comes from the
+  /// shared [FirebaseLoader]. It is false while Firebase is still loading: use [resumeIdentity] to
+  /// wait for that.
+  bool get hasLocalIdentity => _firebase.isReady && _client.currentUid != null;
 
   /// True if Firebase has ALREADY been initialised by some other explicit
   /// action — zero network calls, and critically, never triggers
@@ -214,9 +217,16 @@ class SocialService {
   /// with [ensureFirebaseReady], which DOES trigger initialisation — correct
   /// for [ensureSignedIn] and [NotificationService.optIn], both only ever
   /// called after an explicit user action.
-  bool get isFirebaseReadyLocally {
-    if (!_firebaseReady) _firebaseReady = Firebase.apps.isNotEmpty;
-    return _firebaseReady;
+  bool get isFirebaseReadyLocally => _firebase.isReady;
+
+  /// Starts Firebase for a player who has used Friends before, and says whether they are signed in.
+  ///
+  /// Firebase does not load with the page, so after a reload [hasLocalIdentity] is false even for a
+  /// group member. The saved display name marks such a player; anyone else never triggers a load.
+  Future<bool> resumeIdentity() async {
+    if (hasLocalIdentity) return true;
+    if (await cachedDisplayName() == null) return false;
+    return await ensureFirebaseReady() && hasLocalIdentity;
   }
 
   /// The signed-in uid, or null if there's no local identity yet. Used by UI
@@ -261,8 +271,7 @@ class SocialService {
     if (!webConfigReady) return false;
     try {
       debugPrint('SocialService: [1/4] Firebase.initializeApp() starting…');
-      await Firebase.initializeApp(options: kIsWeb ? firebaseWebOptions : null)
-          .timeout(_kSocialOpTimeout);
+      await Firebase.initializeApp(options: kIsWeb ? firebaseWebOptions : null);
       debugPrint('SocialService: [1/4] Firebase.initializeApp() done.');
       _applyFirestoreWebSettings();
       await ensureAppCheckActivated();
@@ -283,18 +292,10 @@ class SocialService {
   /// any explicit social/notification action) silently provision an identity
   /// for every visitor, violating the "Firebase touched only on explicit
   /// action" invariant far more than the bug this fixes. Returns false on any
-  /// failure (offline, misconfigured, timed out) — never throws. Idempotent
-  /// and safe to call from multiple independent [SocialService]/
-  /// [NotificationService] instances (see [hasLocalIdentity]'s doc comment
-  /// for why re-deriving from [Firebase.apps] rather than trusting a
-  /// per-instance cache matters).
-  Future<bool> ensureFirebaseReady() async {
-    if (!_firebaseReady) _firebaseReady = Firebase.apps.isNotEmpty;
-    if (!_firebaseReady) {
-      _firebaseReady = await _firebaseInitializer();
-    }
-    return _firebaseReady;
-  }
+  /// failure (offline, misconfigured, timed out) — never throws. Safe to call
+  /// from several [SocialService]/[NotificationService] instances at once: they
+  /// share one [FirebaseLoader].
+  Future<bool> ensureFirebaseReady() => _firebase.load();
 
   /// Silently provision (or resume) an anonymous identity. Returns null on
   /// any failure (offline, misconfigured, timed out) — never throws.
@@ -403,11 +404,14 @@ class SocialService {
       return const JoinCodeResult(status: JoinCodeStatus.offline);
     }
     try {
-      final groupId = await _client.resolveCode(code.trim().toUpperCase()).timeout(_kSocialOpTimeout);
+      final cleanCode = code.trim().toUpperCase();
+      final groupId = await _client.resolveCode(cleanCode).timeout(_kSocialOpTimeout);
       if (groupId == null) {
         return const JoinCodeResult(status: JoinCodeStatus.codeNotFound);
       }
-      final group = await _client.getGroup(groupId).timeout(_kSocialOpTimeout);
+      final group = await _client
+          .previewGroup(groupId: groupId, uid: uid, code: cleanCode)
+          .timeout(_kSocialOpTimeout);
       if (group == null) {
         return const JoinCodeResult(status: JoinCodeStatus.codeNotFound);
       }
@@ -429,7 +433,8 @@ class SocialService {
       return const JoinCodeResult(status: JoinCodeStatus.offline);
     }
     try {
-      final groupId = await _client.resolveCode(code.trim().toUpperCase()).timeout(_kSocialOpTimeout);
+      final cleanCode = code.trim().toUpperCase();
+      final groupId = await _client.resolveCode(cleanCode).timeout(_kSocialOpTimeout);
       if (groupId == null) {
         return const JoinCodeResult(status: JoinCodeStatus.codeNotFound);
       }
@@ -442,7 +447,9 @@ class SocialService {
         case SetDisplayNameStatus.success:
           break;
       }
-      await _client.joinGroup(groupId: groupId, uid: uid).timeout(_kSocialOpTimeout);
+      await _client
+          .joinGroup(groupId: groupId, uid: uid, code: cleanCode)
+          .timeout(_kSocialOpTimeout);
       final group = await _client.getGroup(groupId).timeout(_kSocialOpTimeout);
       return JoinCodeResult(status: JoinCodeStatus.success, group: group);
     } catch (e) {
@@ -452,12 +459,15 @@ class SocialService {
   }
 
   /// All groups the signed-in player belongs to. Empty (never throws) if
-  /// there's no local identity yet or the fetch fails.
+  /// there's no local identity yet or the fetch fails. Also posts any result that could not be
+  /// posted earlier, without waiting for it.
   Future<List<SocialGroup>> myGroups() async {
     if (!hasLocalIdentity) return [];
     final uid = _client.currentUid!;
     try {
-      return await _client.myGroups(uid).timeout(_kSocialOpTimeout);
+      final groups = await _client.myGroups(uid).timeout(_kSocialOpTimeout);
+      unawaited(_postUnposted(groups));
+      return groups;
     } catch (e) {
       debugPrint('SocialService: myGroups failed: $e');
       return [];
@@ -468,11 +478,11 @@ class SocialService {
   // Results + leaderboard
   // ---------------------------------------------------------------------------
 
-  /// Write today's result to every group the player belongs to.
+  /// Post a finished puzzle to every group the player belongs to.
   ///
-  /// Fully self-healing: never throws, never blocks the win/loss screen.
-  /// A permission-denied re-write (result already recorded for today) is
-  /// treated as a benign no-op, matching the create-only rules contract.
+  /// Never throws and never blocks the win/loss screen. The result is saved on the device first
+  /// (see [UnpostedResults]). If it cannot be posted now, it is posted the next time Friends
+  /// connects.
   Future<void> writeResultToAllGroups({
     required String date,
     required String outcome,
@@ -481,34 +491,91 @@ class SocialService {
     required int scoreVsPar,
     required String lang,
   }) async {
-    if (!hasLocalIdentity) return; // no social identity — nothing to do.
-    final uid = _client.currentUid!;
+    if (await cachedDisplayName() == null) return; // never used Friends — nothing to do.
+    await keepResult(UnpostedResult(
+      date: date,
+      outcome: outcome,
+      guessesUsed: guessesUsed,
+      par: par,
+      scoreVsPar: scoreVsPar,
+      lang: lang,
+    ));
+    if (!await resumeIdentity()) return;
     try {
-      final displayName = await cachedDisplayName();
-      if (displayName == null) return; // no profile yet; shouldn't happen post-join.
-
-      final groups = await _client.myGroups(uid).timeout(_kSocialOpTimeout);
-      for (final group in groups) {
-        try {
-          await _client.writeResult(
-            groupId: group.id,
-            date: date,
-            uid: uid,
-            displayName: displayName,
-            outcome: outcome,
-            guessesUsed: guessesUsed,
-            par: par,
-            scoreVsPar: scoreVsPar,
-            lang: lang,
-          ).timeout(_kSocialOpTimeout);
-        } catch (e) {
-          // Already recorded today (create-only rules deny the re-write) or
-          // a transient error — log and move on to the next group.
-          debugPrint('SocialService: writeResult failed for group ${group.id}: $e');
-        }
-      }
+      await _postUnposted(await _client.myGroups(_client.currentUid!).timeout(_kSocialOpTimeout));
     } catch (e) {
       debugPrint('SocialService: writeResultToAllGroups failed: $e');
+    }
+  }
+
+  /// Saves a finished result on the device, for a player who has used Friends. Uses no network.
+  Future<void> keepResult(UnpostedResult result) async {
+    if (await cachedDisplayName() != null) await UnpostedResults.add(result);
+  }
+
+  // Shared by every instance, because screens build their own [SocialService].
+  static bool _deleting = false;
+  static final Set<Future<void>> _posting = {};
+
+  /// Posts every saved result to [groups]. A result stays saved until all of them have it.
+  Future<void> _postUnposted(List<SocialGroup> groups) async {
+    final post = _postAll(groups);
+    _posting.add(post);
+    try {
+      await post;
+    } finally {
+      _posting.remove(post);
+    }
+  }
+
+  Future<void> _postAll(List<SocialGroup> groups) async {
+    final uid = _client.currentUid;
+    final displayName = await cachedDisplayName();
+    if (uid == null || displayName == null) return;
+    final waiting = await UnpostedResults.load();
+    if (waiting.isEmpty) return;
+    if (groups.isEmpty) {
+      // Not in a group yet. Keep the latest, so that joining one later today still shows it; older
+      // ones were never meant for a group.
+      for (final old in waiting.take(waiting.length - 1)) {
+        await UnpostedResults.remove(old.date);
+      }
+      return;
+    }
+    for (final result in waiting) {
+      if (_deleting) return;
+      final posted = await Future.wait([
+        for (final group in groups) _post(result, group.id, uid, displayName),
+      ]);
+      if (!posted.contains(false)) await UnpostedResults.remove(result.date);
+    }
+  }
+
+  /// True if [groupId] now has a result from this player for that day.
+  Future<bool> _post(UnpostedResult result, String groupId, String uid, String displayName) async {
+    try {
+      await _client.writeResult(
+        groupId: groupId,
+        date: result.date,
+        uid: uid,
+        displayName: displayName,
+        outcome: result.outcome,
+        guessesUsed: result.guessesUsed,
+        par: result.par,
+        scoreVsPar: result.scoreVsPar,
+        lang: result.lang,
+      ).timeout(_kSocialOpTimeout);
+      return true;
+    } catch (e) {
+      debugPrint('SocialService: writeResult failed for group $groupId: $e');
+    }
+    try {
+      // The rules refuse a second result for the same day, so a refusal can mean "already there".
+      return await _client
+          .hasResult(groupId: groupId, date: result.date, uid: uid)
+          .timeout(_kSocialOpTimeout);
+    } catch (_) {
+      return false;
     }
   }
 
@@ -545,24 +612,14 @@ class SocialService {
 
   /// "Delete my data": removes the player's server-side social identity.
   ///
-  /// Concretely deletes/removes, in this order (order matters — see
-  /// [SocialClient.deleteOwnResultsBestEffort]'s doc comment):
-  ///   1. Every past result doc (score + displayName) this uid wrote, across
-  ///      every group/day, on a BEST-EFFORT basis (a collection-group query
-  ///      that may need a one-time production index — failures here are
-  ///      logged and non-fatal, never block steps 2-4).
-  ///   2. This uid's own entry in every group's `memberUids` (leave every
-  ///      group).
-  ///   3. The `users/{uid}` profile doc itself (displayName, notification
-  ///      subscription state, etc).
-  ///   4. The locally-cached display name (SharedPreferences).
+  /// Deletes, in this order:
+  ///   1. For each group the player is in: their past results, then their membership. Results go
+  ///      first because the membership is how a retry finds the group again.
+  ///   2. The `users/{uid}` profile doc (display name, notification fields).
+  ///   3. The locally cached display name, reminder state and results waiting to be posted.
   ///
-  /// Returns [DeleteMyDataStatus.notSignedIn] as a no-op when there is no
-  /// local identity at all — nothing to delete. Returns
-  /// [DeleteMyDataStatus.offline] if the CORE deletion (steps 2-4) fails;
-  /// step 1 failing alone still counts as [DeleteMyDataStatus.success]
-  /// since it's explicitly best-effort (see docs/privacy-policy.md for what
-  /// this does and doesn't cover).
+  /// Returns [DeleteMyDataStatus.notSignedIn] when there is no local identity. Returns
+  /// [DeleteMyDataStatus.offline] if any server step fails; every step can be repeated safely.
   ///
   /// Root-caused live 2026-07-11: this used to gate on [hasLocalIdentity]
   /// alone, which is false on every fresh page load until Firebase is
@@ -581,7 +638,10 @@ class SocialService {
   /// uid was recovered after a full fresh browser-process reload of a
   /// persisted profile) — so this can never orphan the original identity.
   Future<DeleteMyDataResult> deleteMyData() async {
-    if (!hasLocalIdentity && await cachedDisplayName() == null) {
+    final prefs = await SharedPreferences.getInstance();
+    if (!hasLocalIdentity &&
+        await cachedDisplayName() == null &&
+        !prefs.containsKey(_kReminderPrefsKey)) {
       return const DeleteMyDataResult(DeleteMyDataStatus.notSignedIn);
     }
     final uid = await ensureSignedIn();
@@ -589,27 +649,27 @@ class SocialService {
       return const DeleteMyDataResult(DeleteMyDataStatus.offline);
     }
 
+    _deleting = true;
     try {
-      await _client.deleteOwnResultsBestEffort(uid).timeout(_kSocialOpTimeout);
-    } catch (e) {
-      // Best-effort by design -- log and continue to the steps that matter
-      // most (profile + membership deletion below).
-      debugPrint('SocialService: deleteOwnResultsBestEffort failed (non-fatal): $e');
-    }
-
-    try {
+      // A result still being posted would land after its group was cleaned.
+      await Future.wait([..._posting]);
       final groups = await _client.myGroups(uid).timeout(_kSocialOpTimeout);
       for (final group in groups) {
+        await _client.deleteOwnResults(groupId: group.id, uid: uid).timeout(_kSocialOpTimeout);
         await _client.removeSelfFromGroup(groupId: group.id, uid: uid).timeout(_kSocialOpTimeout);
       }
       await _client.deleteOwnProfile(uid).timeout(_kSocialOpTimeout);
+      await prefs.remove(_kDisplayNamePrefsKey);
+      await UnpostedResults.clear();
     } catch (e) {
       debugPrint('SocialService: deleteMyData FAILED: $e');
       return const DeleteMyDataResult(DeleteMyDataStatus.offline);
+    } finally {
+      _deleting = false;
     }
 
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_kDisplayNamePrefsKey);
+    await prefs.remove(_kReminderPrefsKey);
+    await prefs.remove(_kReminderLangPrefsKey);
     return const DeleteMyDataResult(DeleteMyDataStatus.success);
   }
 }

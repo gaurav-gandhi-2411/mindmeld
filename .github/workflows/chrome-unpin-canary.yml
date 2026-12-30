@@ -1,0 +1,149 @@
+# Monthly: does the e2e-web-wasm suite pass on the LATEST stable Chrome? If yes, propose removing
+# the Chrome 158 pin in e2e-web.yml's e2e-web-wasm job (#96). If not, do nothing.
+#
+# WHY: #96 pinned Chrome 158 because 159.0.8154.58 hung every wasm `flutter drive` (2026-12-18).
+# A pin that nobody re-checks becomes permanent. This re-checks monthly at zero cost (public repo,
+# GITHUB_TOKEN only). GG decision E, 2026-12-19.
+#
+# The test steps mirror e2e-web.yml's e2e-web-wasm job with `chrome-version: stable`; keep them in
+# step when that job changes. A hang hits the 22-minute timeout and counts as a failure.
+#
+# Proposal: commit the one-line unpin to branch chore/unpin-chrome-wasm-<version> (never
+# force-pushed; an existing branch means that version was already proposed), then `gh pr create`.
+# This repo has "Allow GitHub Actions to create and approve pull requests" OFF (checked
+# 2026-12-19), so the PR call may be refused. In that case open an issue with the compare link
+# instead (one click to make the PR). Note that a GITHUB_TOKEN-pushed branch does not trigger CI
+# on its own: push any commit or close and reopen the PR to run the required checks.
+# Dispatch with propose=false (the default) to test Chrome only and change nothing.
+
+name: Chrome unpin canary (wasm)
+
+on:
+  schedule:
+    - cron: "41 5 3 * *"
+  workflow_dispatch:
+    inputs:
+      propose:
+        description: "If the suite passes on latest Chrome, push the unpin branch and open a PR/issue"
+        type: boolean
+        default: false
+  # A PR touching this file runs the Chrome test only (propose stays off), proving the test path.
+  pull_request:
+    paths:
+      - .github/workflows/chrome-unpin-canary.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chrome-unpin-canary
+  cancel-in-progress: false
+
+jobs:
+  wasm-on-latest-chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    outputs:
+      chrome_version: ${{ steps.ver.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          flutter-version: '3.44.2'
+
+      - name: flutter pub get
+        working-directory: app
+        run: flutter pub get
+
+      - uses: browser-actions/setup-chrome@v2
+        id: chrome
+        with:
+          chrome-version: stable
+          install-chromedriver: true
+
+      - name: Record Chrome version
+        id: ver
+        run: |
+          v=$("${{ steps.chrome.outputs.chrome-path }}" --version | grep -oE '[0-9]+(\.[0-9]+)+' | head -1)
+          echo "Chrome under test: $v"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Start chromedriver
+        run: |
+          "${{ steps.chrome.outputs.chromedriver-path }}" --port=4444 &
+          sleep 2
+          curl -sf http://localhost:4444/status
+
+      - name: Run integration_test/app_test.dart on WASM
+        working-directory: app
+        run: |
+          flutter drive \
+            --driver=test_driver/integration_test.dart \
+            --target=integration_test/app_test.dart \
+            -d web-server \
+            --browser-name=chrome \
+            --chrome-binary="${{ steps.chrome.outputs.chrome-path }}" \
+            --web-port=7359 \
+            --wasm
+
+      - name: Run integration_test/first_session_test.dart on WASM
+        working-directory: app
+        run: |
+          flutter drive \
+            --driver=test_driver/integration_test.dart \
+            --target=integration_test/first_session_test.dart \
+            -d web-server \
+            --browser-name=chrome \
+            --chrome-binary="${{ steps.chrome.outputs.chrome-path }}" \
+            --web-port=7360 \
+            --wasm
+
+  propose-unpin:
+    needs: wasm-on-latest-chrome
+    if: success() && (github.event_name == 'schedule' || inputs.propose)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      CHROME: ${{ needs.wasm-on-latest-chrome.outputs.chrome_version }}
+      BRANCH: chore/unpin-chrome-wasm
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Commit the unpin and propose it
+        run: |
+          set -euo pipefail
+          f=.github/workflows/e2e-web.yml
+          if [ "$(grep -c '^          chrome-version: 158$' "$f")" != "1" ]; then
+            echo "The pin line is not present exactly once (already unpinned, or the job changed). Nothing to do."
+            exit 0
+          fi
+          # One branch per Chrome version, never force-pushed: if this version was already
+          # proposed (open, closed or declined), do not propose it again.
+          branch="$BRANCH-$CHROME"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+            echo "Branch $branch already exists (this Chrome version was already proposed). Nothing to do."
+            exit 0
+          fi
+          sed -i 's/^          chrome-version: 158$/          chrome-version: stable/' "$f"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -q -am "ci(e2e-web-wasm): unpin Chrome; latest stable ($CHROME) passes the wasm suite"
+          git push origin "$branch"
+          BRANCH="$branch"
+          title="ci(e2e-web-wasm): unpin Chrome (latest stable $CHROME passes)"
+          body="Chrome unpin canary run ${{ github.server_url }}/$REPO/actions/runs/${{ github.run_id }}: both wasm integration suites passed on Chrome $CHROME. This changes \`chrome-version: 158\` to \`stable\` in e2e-web.yml (#96's pin). The branch was pushed with GITHUB_TOKEN, so push any commit or close and reopen this PR to run the required checks before merging. Also update the job's pin comment."
+          if gh pr create --repo "$REPO" --base main --head "$BRANCH" --title "$title" --body "$body"; then
+            exit 0
+          fi
+          echo "PR creation refused (Actions may not create PRs in this repo); opening an issue instead."
+          gh issue create --repo "$REPO" --title "$title" \
+            --body "$body Create the PR: ${{ github.server_url }}/$REPO/compare/main...$BRANCH?expand=1"

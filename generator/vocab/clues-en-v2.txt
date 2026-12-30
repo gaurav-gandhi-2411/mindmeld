@@ -1,0 +1,183 @@
+# English clues (epoch 2) -- one per line, keyed line-by-line to secrets_en_v2.txt
+# <=~12 words each; frames domain without naming the answer
+# MODEL-WRITTEN (Claude, 2026-12-18), NOT human-reviewed; checked by build_packs.clue_leak_reason
+Stop signs, ripe tomatoes, and every embarrassed cheek
+Six strings, a campfire, and one friend who knows four chords
+The invisible room where every thought lives and wanders
+Made every morning, unmade every night, missed all afternoon
+Still water ringed by shore, perfect for a rowboat afternoon
+Round, bright, and it jingles with every wave of the wrist
+What oranges give up when squeezed, poured at breakfast
+Taken without thinking, held underwater, and it fogs up a mirror
+The thing with feathers that keeps you going through bad days
+Cloudless skies, deep oceans, and the mood of a sad song
+Your parent's sister, armed with cheek pinches and secret sweets
+You write with it in class
+A kind of bean sold in tins
+A place where your timetable matters
+A spice used in most curries
+A part of you that winter is hard on
+A farm animal, and not the largest one
+An older member of the family
+A vegetable that is orange inside
+Something framed on the wall
+A dish that carries food to the table
+Something added to food for taste
+A gadget most people now own without buying one
+A kind of film, with a lot of feelings
+Something with wheels that you ride
+A relative you may visit in the holidays
+Something to carry fruit home in
+A very young person
+A healthy kind of food
+A jar on the shelf, opened at lunch
+Water that comes from the body
+More important than money, many people say
+A birthday gift that needs no batteries
+A light colour
+A large thing in the kitchen
+Some people do this before breakfast
+Every home has one, and guests ask where it is
+A part of the mouth
+A part of the body that is always busy
+Everyone gets only one
+A place where people sweat
+A space inside a building
+A part of the day
+A spice a cook uses with care
+A girl in the family
+A part of the leg
+You see it outside in winter
+An item of clothing that comes in many lengths
+A married person
+A younger member of the family
+Some believe in it, others make their own
+An idea that laws should protect
+A part of the arm or hand
+A word for a difficult situation
+Couples learn one before their wedding
+Something from a doctor
+Something with a key and an owner
+A tool for cleaning floors
+It is earned slowly and lost quickly
+A part of a home that is outdoors
+A fruit people argue about
+A leaf people eat
+A good feeling
+A sour thing in a cook's cupboard
+A sport played with a bat
+Something to wear in winter
+A vegetable from under the ground
+A unit of time
+Something you use at the bathroom sink
+A white food made from milk
+A part of a house, high up
+A part of the face people notice when you talk
+A food found in nearly every country
+A machine at home that makes sound
+A gift for someone in hospital
+It comes every night
+Something you add to a sandwich
+A yellow fruit
+An adult person
+A spice used in tea
+A part of the face with more than one job
+A spice used in desserts
+A young person
+A day that is not far away
+A green herb
+An animal people eat
+A relative with plenty of opinions
+An accessory you notice when it is missing
+A reason people get up early
+A grown person, perhaps in a suit
+A part of the body that gets stiff at a desk
+A vehicle often seen on the highway
+A kitchen tool
+A fruit that is easy to snack on
+A fruit people take to work
+Sold in small packets and in very big ones
+A vehicle in the city
+An item of clothing with pockets
+A vegetable nearly every kitchen has
+A part of the home that needs cleaning often
+A good feeling after a hard day
+A part of a meal
+Something you can spend or waste
+Water, but not the sea
+A place where many families live
+A big piece of furniture in the bedroom
+A man in the family
+A place to go on a Saturday night
+A metal that thieves love
+Something by the sink
+Something bright in the sky
+A vegetable with a strong taste
+A young relative
+A small thing to give a child
+An Italian dish
+Something that holds a drink
+A part of the face
+A part inside the body
+Something an office always runs out of
+A place to spend money
+A metal used in jewellery
+A member of your family
+Something on the bed
+A dry thing in the kitchen
+A tall part of an old house
+What your body feels when it needs something
+A calm colour
+A bright colour
+A soft end to a meal
+A fruit that makes a good juice
+A food made from milk
+A young person with a school bag
+House plants need it
+Something a student says in class
+A smell from a bakery
+A vegetable in a salad
+Something for the feet
+A part of the upper body
+Something worn nearly every day
+One of the adults at home
+A deep sad feeling
+A young member of the family
+A relative who is usually younger than you
+A vegetable that keeps well
+A device with a screen
+A musical instrument
+What parents want after eight in the evening
+Something in a kitchen jar
+The furniture you use most at work
+An unpleasant feeling
+Breakfast for many people
+Something money is said not to buy
+Something you find in a garden
+A sport with goals
+A green vegetable sold frozen
+A place to play outdoors
+Something from a tree
+A thing people look for in an argument
+A boy in the family
+A strong, unpleasant feeling
+A pan for frying food
+An important organ
+A spice used in Indian cooking
+A part of a room
+A feeling that keeps people awake
+Comes from animals, kept in the freezer
+Clothing for the office
+Something loud or soft
+A gift made of gold
+Something used to clean the house
+A part of every building
+A part of the hand
+A big summer fruit
+Something hard on the ground
+People who come for the holidays
+Something small in your pocket
+A machine in an office
+A reason to take a tablet
+A feeling around new people
+A place where people live

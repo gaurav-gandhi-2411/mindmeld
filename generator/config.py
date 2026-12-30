@@ -91,7 +91,7 @@ HIEN_EN_TOP_N = 10_000  # top English words included in hi-en vocab
 # ---------------------------------------------------------------------------
 
 EN_MAX_GZIP_BYTES = 1_500_000  # 1.5 MB
-HIEN_MAX_GZIP_BYTES = 400_000  # 400 KB
+HIEN_MAX_GZIP_BYTES = 420_000  # 420 KB; 400 until 2026-12-28, when about 550 words were added
 
 # ---------------------------------------------------------------------------
 # Quantization
@@ -108,6 +108,28 @@ QSIM_OFFSET = 1.0
 # ---------------------------------------------------------------------------
 
 START_DATE = date(2026, 6, 12)
+
+# Schedule epoch 2 (GG decision 2026-12-18). Epoch 1 is the hand-curated 68-pair cycle
+# (secrets_{lang}.txt / clues-{lang}.txt), indexed from START_DATE; every date before
+# EPOCH2_START keeps exactly that mapping, so already-published payloads never change.
+# From EPOCH2_START the schedule reads secrets_{lang}_v2.txt / clues-{lang}-v2.txt
+# (180 MODEL-GENERATED pairs judged by Claude with a permissive qwen2.5:7b second check,
+# not human-curated -- see
+# evals/secrets_v2/README.md), indexed from EPOCH2_START. Epoch 2 cycles after 180 days
+# (EPOCH2_START + 180 = 2027-06-16), which would repeat a secret within 365 days: add an
+# epoch 3 before that date.
+EPOCH2_START = date(2026, 12, 18)
+SECRETS_V2_SUFFIX = "_v2"
+
+# ---------------------------------------------------------------------------
+# Par and guess limit (GG decision 2026-12-27): one value per language, not per puzzle. The old
+# per-puzzle par followed the random rival path and said nothing about the word.
+# ---------------------------------------------------------------------------
+
+MAX_GUESSES = 15
+# Median guesses of the two local models on the rewritten clues: 3 in English, 2 to 3.75 in
+# Hinglish. The owner ruled out 3 (2026-12-27), so par is the next value up.
+PAR_GUESSES = {"en": 4, "hi-en": 4}
 
 # ---------------------------------------------------------------------------
 # Anti-cheat salt derivation

@@ -60,7 +60,18 @@ class _FakeSocialClient implements SocialClient {
   Future<List<SocialGroup>> myGroups(String uid) async => [];
 
   @override
-  Future<void> joinGroup({required String groupId, required String uid}) async {}
+  Future<SocialGroup?> previewGroup({
+    required String groupId,
+    required String uid,
+    required String code,
+  }) async => null;
+
+  @override
+  Future<void> joinGroup({
+    required String groupId,
+    required String uid,
+    required String code,
+  }) async {}
 
   @override
   Future<void> writeResult({
@@ -76,6 +87,14 @@ class _FakeSocialClient implements SocialClient {
   }) async {}
 
   @override
+  Future<bool> hasResult({
+    required String groupId,
+    required String date,
+    required String uid,
+  }) async =>
+      false;
+
+  @override
   Future<Map<String, LeaderboardEntry>> fetchResults({
     required String groupId,
     required String date,
@@ -89,7 +108,7 @@ class _FakeSocialClient implements SocialClient {
   Future<void> removeSelfFromGroup({required String groupId, required String uid}) async {}
 
   @override
-  Future<void> deleteOwnResultsBestEffort(String uid) async {}
+  Future<void> deleteOwnResults({required String groupId, required String uid}) async {}
 }
 
 /// Configurable [NotificationClient] for widget tests.
@@ -168,6 +187,15 @@ void main() {
       final show = await shouldShowNotificationOptInCard(
         service: _buildService(),
         isWeb: false,
+        enabled: true,
+      );
+      expect(show, isFalse);
+    });
+
+    test('false by default: no reminder is offered while none can be sent', () async {
+      final show = await shouldShowNotificationOptInCard(
+        service: _buildService(permission: NotifPermission.notDetermined),
+        isWeb: true,
       );
       expect(show, isFalse);
     });
@@ -176,6 +204,7 @@ void main() {
       final show = await shouldShowNotificationOptInCard(
         service: _buildService(permission: NotifPermission.notDetermined),
         isWeb: true,
+        enabled: true,
       );
       expect(show, isTrue);
     });
@@ -200,7 +229,7 @@ void main() {
         vapidKey: 'real-vapid-key',
       );
 
-      final show = await shouldShowNotificationOptInCard(service: service, isWeb: true);
+      final show = await shouldShowNotificationOptInCard(service: service, isWeb: true, enabled: true);
       expect(show, isFalse);
     });
 
@@ -215,7 +244,7 @@ void main() {
         vapidKey: 'real-vapid-key',
       );
 
-      final show = await shouldShowNotificationOptInCard(service: service, isWeb: true);
+      final show = await shouldShowNotificationOptInCard(service: service, isWeb: true, enabled: true);
       expect(show, isFalse);
     });
 
@@ -224,6 +253,7 @@ void main() {
       final show = await shouldShowNotificationOptInCard(
         service: _buildService(),
         isWeb: true,
+        enabled: true,
       );
       expect(show, isFalse);
     });
@@ -272,7 +302,7 @@ void main() {
       expect(prefs.getBool('notif_win_card_dismissed'), isTrue);
 
       // Dismissal must suppress future shows (never nag).
-      final show = await shouldShowNotificationOptInCard(service: _buildService(), isWeb: true);
+      final show = await shouldShowNotificationOptInCard(service: _buildService(), isWeb: true, enabled: true);
       expect(show, isFalse);
     });
 

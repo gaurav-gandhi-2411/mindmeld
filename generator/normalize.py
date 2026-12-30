@@ -68,6 +68,43 @@ def normalize(word: str) -> str:
     return result
 
 
+# Marks loose-fold entries in a payload's alt map. Players cannot type it into a match.
+LOOSE_PREFIX = "~"
+
+# Second, looser fold: only tried after every exact and normalize() lookup has failed.
+_LOOSE_RULES: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"c*(?:ch)+"), "ch"),  # bachcha / baccha / bacha
+    (re.compile(r"ph"), "f"),
+    (re.compile(r"z"), "j"),
+    (re.compile(r"w"), "v"),
+    (re.compile(r"q"), "k"),
+    (re.compile(r"nh"), "h"),  # munh / muh
+    (re.compile(r"([kgtdbj])h"), r"\1"),  # ghar / gar, dost / dosth
+    (re.compile(r"([a-z])\1"), r"\1"),  # billi / bili
+    (re.compile(r"[eo]h"), "ah"),  # pehla / pahla, bohot / bahut
+    (re.compile(r"o"), "u"),  # kyon / kyun
+    (re.compile(r"iy"), "i"),  # duniya / dunia
+    (re.compile(r"y"), "i"),  # kya / kia
+    (re.compile(r"ai$|ae$|e$"), "i"),
+    (re.compile(r"(?<=[aeiou])[nh]$"), ""),  # nahin / nahi, subah / suba
+    (re.compile(r"(?<=[aeiou])([a-z])a([rlmnfs])$"), r"\1\2"),  # garam / garm
+]
+
+
+def loose_fold(word: str) -> str:
+    """
+    Collapse common Hinglish spelling habits (z/j, w/v, dropped "h", doubled letters, final n).
+
+    Coarser than normalize(): different words can share a result, so prefer any exact or
+    normalize() match. Mirrored by looseFoldHiEn in app/lib/core/normalize.dart; both are tested
+    against evals/fixtures_loose_fold.json.
+    """
+    result = normalize(word)
+    for pattern, replacement in _LOOSE_RULES:
+        result = pattern.sub(replacement, result)
+    return result
+
+
 @lru_cache(maxsize=1)
 def load_alias_map() -> dict[str, str]:
     """

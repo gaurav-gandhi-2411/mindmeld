@@ -576,3 +576,22 @@ class TestAltMap:
     def test_n_unchanged_by_alt(self, hien_payload: dict) -> None:
         """n must equal len(words), not len(words)+len(alt)."""
         assert hien_payload["n"] == len(hien_payload["words"])
+
+
+def test_entries_are_stored_by_rank_without_changing_them() -> None:
+    from payload import _gzip_json
+
+    payload = {
+        "v": 3,
+        "words": {"cc": [3, 10], "aa": [1, 30], "bb": [2, 20]},
+        "alt": {"zz": [2, 20], "yy": [2, 20], "xx": [1, 30]},
+        "s": "secret",
+    }
+    stored = json.loads(gzip.decompress(_gzip_json(payload)))
+    assert stored == payload
+    assert list(stored) == list(payload)
+    assert list(stored["words"]) == ["aa", "bb", "cc"]
+    assert list(stored["alt"]) == ["xx", "yy", "zz"]
+    assert list(payload["words"]) == ["cc", "aa", "bb"], "the caller's payload is not touched"
+    del payload["alt"]
+    assert "alt" not in json.loads(gzip.decompress(_gzip_json(payload)))
