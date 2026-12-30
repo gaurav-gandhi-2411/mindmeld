@@ -55,16 +55,26 @@
     flt-semantics input, flt-semantics textarea { font-size: 16px !important; }
   </style>
   <script>
-    // Flutter sizes the app from visualViewport, which shrinks on a pinch: the app would be laid out
-    // again inside the zoomed part instead of being magnified. So report the size before zoom.
-    ['width', 'height'].forEach(function (side) {
+    // Flutter reads the size and scale of visualViewport. On a pinch it would lay the app out again
+    // inside the zoomed part, and draw it at up to 5 times the resolution. So hide the zoom from it:
+    // the browser then simply magnifies the page.
+    (function () {
       if (!window.VisualViewport) return;
-      var native = Object.getOwnPropertyDescriptor(VisualViewport.prototype, side).get;
-      Object.defineProperty(VisualViewport.prototype, side, {
-        configurable: true,
-        get: function () { return native.call(this) * this.scale; },
-      });
-    });
+      function real(name) { return Object.getOwnPropertyDescriptor(VisualViewport.prototype, name).get; }
+      function report(name, get) {
+        Object.defineProperty(VisualViewport.prototype, name, { configurable: true, get: get });
+      }
+      var width = real('width'), height = real('height'), scale = real('scale');
+      // How far the player has zoomed in. Not the scale itself: a phone showing the "desktop site"
+      // starts below 1. Under 1% is rounding.
+      function zoom(viewport) {
+        var by = document.documentElement.clientWidth / width.call(viewport);
+        return by > 1.01 ? by : 1;
+      }
+      report('width', function () { return width.call(this) * zoom(this); });
+      report('height', function () { return height.call(this) * zoom(this); });
+      report('scale', function () { return scale.call(this) / zoom(this); });
+    })();
     addEventListener('flutter-first-frame', function () {
       document.querySelector('meta[name="viewport"]').content = 'width=device-width, initial-scale=1.0';
     }, { once: true });
