@@ -10,6 +10,7 @@ import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/payload_client.dart';
 import 'package:mindmeld/core/payload_codec.dart';
 import 'package:mindmeld/core/persistence.dart';
+import 'package:mindmeld/core/ready_signal.dart';
 import 'package:mindmeld/core/rival_state.dart';
 import 'package:mindmeld/features/branding/heat_rings_mark.dart';
 import 'package:mindmeld/features/onboarding/first_run.dart';
@@ -269,6 +270,9 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
               );
           _loading = false;
         });
+        // A finished day goes on to its result screen, which signals instead: the board would only
+        // flash by.
+        if (!(existing?.isFinished ?? false)) signalAppReady();
 
         // Already-finished-state redirect — pack mode only. Pack mode is a
         // pushed route (Navigator.push per puzzle) with no remount loop, and
@@ -321,6 +325,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
           _loadError = e.toString();
           _loading = false;
         });
+        signalAppReady();
       }
     }
   }

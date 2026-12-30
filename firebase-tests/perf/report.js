@@ -1,10 +1,14 @@
 // Turns link_perf.js output (one JSON object per line) into a Markdown table.
 //   node report.js RUNS live.jsonl             one table row per profile
-//   node report.js RUNS main.jsonl pr.jsonl    compares medians; exit 1 if the PR is over 15% worse
+//   node report.js RUNS main.jsonl pr.jsonl    compares medians; exit 1 if the PR is over a limit
 // A missing or incomplete measurement is a failure, never a pass.
 const fs = require('fs');
 
 const MAX_WORSE = 0.15;
+// First paint is around 1 s, where 15% is noise: it must also be this much slower in seconds.
+const FIRST_PAINT_SLACK_S = 0.5;
+// And it must not go from within this on the slow profile to over it.
+const FIRST_PAINT_CEILING_S = 3;
 const NOTE =
   "Measured on a GitHub runner, whose CPU is not a phone's. Use these numbers to compare versions of " +
   'Warmer, not as the time a player waits.';
@@ -42,19 +46,29 @@ function table(profiles) {
   ].join('\n');
 }
 
-/** Compares the slow profile. Time to playable and downloaded bytes decide; first paint is shown. */
+/** Is `b` (the PR) too much worse than `a` (main) in this column? */
+function tooMuchWorse(key, a, b) {
+  const worse = b / a - 1 > MAX_WORSE;
+  if (key !== 'first_paint_s') return worse;
+  const slowerBy = Math.round((b - a) * 1000) / 1000; // 2.2 - 1.7 is 0.5000000000000002
+  return (worse && slowerBy > FIRST_PAINT_SLACK_S) || (a <= FIRST_PAINT_CEILING_S && b > FIRST_PAINT_CEILING_S);
+}
+
+/** Compares the slow profile. All three columns decide. */
 function compare(main, pr) {
   if (!main.slow || !pr.slow) throw new Error('both sides need the slow profile');
   let ok = true;
   const rows = COLUMNS.map(([key, title]) => {
     const [a, b] = [main, pr].map((side) => median(side.slow.map((r) => r[key])));
     const change = b / a - 1;
-    const checked = key !== 'first_paint_s';
-    const bad = checked && change > MAX_WORSE;
+    const bad = tooMuchWorse(key, a, b);
     if (bad) ok = false;
-    return `| ${title} | ${a} | ${b} | ${(change * 100).toFixed(1)}% | ${checked ? (bad ? 'FAIL' : 'ok') : 'not checked'} |`;
+    const limit = key === 'first_paint_s'
+      ? `+${MAX_WORSE * 100}% and +${FIRST_PAINT_SLACK_S} s, or newly over ${FIRST_PAINT_CEILING_S} s`
+      : `+${MAX_WORSE * 100}%`;
+    return `| ${title} | ${a} | ${b} | ${(change * 100).toFixed(1)}% | ${limit} | ${bad ? 'FAIL' : 'ok'} |`;
   });
-  const text = ['| Slow profile, median | main | this PR | Change | Limit +15% |', '|---|---|---|---|---|', ...rows].join('\n');
+  const text = ['| Slow profile, median | main | this PR | Change | Limit | Result |', '|---|---|---|---|---|---|', ...rows].join('\n');
   return { ok, text };
 }
 

@@ -18,6 +18,7 @@ import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/payload_client.dart';
 import 'package:mindmeld/core/payload_codec.dart';
 import 'package:mindmeld/core/persistence.dart';
+import 'package:mindmeld/core/ready_signal.dart';
 import 'package:mindmeld/features/archive/archive_screen.dart';
 import 'package:mindmeld/features/branding/heat_rings_mark.dart';
 import 'package:mindmeld/features/onboarding/first_run.dart';
@@ -598,6 +599,7 @@ class _WinShellState extends State<_WinShell> {
         _stats = stats;
         _rivalTier = rivalTier;
       });
+      signalAppReady();
     }
 
     // Fire-and-forget: writes to every group the player belongs to (no-op
@@ -685,6 +687,7 @@ class _LossShellState extends State<_LossShell> {
         _dayState = state;
         _rivalTier = rivalTier;
       });
+      signalAppReady();
     }
 
     // Fire-and-forget (see _WinShellState._load for the matching win path).

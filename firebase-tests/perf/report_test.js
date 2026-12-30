@@ -18,6 +18,32 @@ test('passes up to 15% worse and fails above it, for time and for bytes', () => 
   assert.equal(compare(main, side(run(10, 1000))).ok, true);
 });
 
+const painted = (first_paint_s) => side({ ...run(20, 3000), first_paint_s });
+const paints = (main, pr) => compare(painted(main), painted(pr)).ok;
+
+test('first paint fails only when over 15% and over 0.5 s worse', () => {
+  assert.equal(paints(1, 1.5), true); // 50% worse, exactly 0.5 s
+  assert.equal(paints(1.7, 2.2), true); // 0.5 s, although the subtraction gives a little more
+  assert.equal(paints(1, 1.6), false); // both over
+  assert.equal(paints(20, 23), true); // 3 s slower, exactly 15%
+  assert.equal(paints(20, 23.1), false);
+  assert.equal(paints(10, 11), true); // 1 s slower, only 10%
+  assert.equal(paints(21, 1), true); // much better
+});
+
+test('first paint fails when it goes over 3 s from 3 s or less', () => {
+  assert.equal(paints(2.9, 3), true); // 3 s is not over
+  assert.equal(paints(2.9, 3.1), false); // small change, but over the line
+  assert.equal(paints(3, 3.1), false); // main at the line counts as within it
+  assert.equal(paints(3.1, 3.2), true); // main was already over: only the other rule
+});
+
+test('the table says which column failed', () => {
+  const { text } = compare(painted(1), painted(4));
+  assert.match(text, /First paint \(s\) \| 1 \| 4 \| 300\.0% \| \+15% and \+0\.5 s, or newly over 3 s \| FAIL \|/);
+  assert.match(text, /Playable \(s\) \| 20 \| 20 \| 0\.0% \| \+15% \| ok \|/);
+});
+
 test('one odd run does not decide', () => {
   const main = side(run(20, 3000), run(20, 3000), run(20, 3000));
   assert.equal(compare(main, side(run(20, 3000), run(60, 3000), run(20, 3000))).ok, true);
