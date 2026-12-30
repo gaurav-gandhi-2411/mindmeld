@@ -66,7 +66,7 @@ def problems(payloads: Path, build_a: Path, build_b: Path, count: int) -> list[s
                 found.append(f"{lang}/{name}: holds another day or language")
             if decode_secret(payload) != secret_for_date(day, lang):
                 found.append(f"{lang}/{name}: not the scheduled answer")
-            # The schedule starts a set over when its words run out, or when the next set is missing.
+            # The schedule starts a set over when its words run out or the next set is missing.
             if (again := _last_use(day, lang)) is not None:
                 found.append(f"{lang}/{name}: repeats the answer of {again}")
             clue = payload["clue"].lower()
