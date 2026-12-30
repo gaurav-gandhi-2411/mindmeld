@@ -13,7 +13,7 @@
  * app/test/social_service_test.dart) existed for these paths before this —
  * the 2026-07-07 create-group bug slipped through exactly that kind of gap.
  *
- * Run (from repo root, needs JDK 21+):
+ * Run (from repo root, needs JDK 25+):
  *   firebase-tests/node_modules/.bin/firebase emulators:exec --project demo-mindmeld-rules-test \
  *     --only firestore,auth "node firebase-tests/join_and_results_flow.test.js"
  */
