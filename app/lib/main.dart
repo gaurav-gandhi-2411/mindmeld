@@ -197,6 +197,8 @@ class WarmerApp extends StatelessWidget {
     return MaterialApp(
       title: 'Warmer',
       debugShowCheckedModeBanner: false,
+      // The UI is English; this also sets the page's lang attribute to "en" in any browser.
+      supportedLocales: const [Locale('en')],
       theme: buildWarmerTheme(Brightness.light),
       darkTheme: buildWarmerTheme(Brightness.dark),
       home: _AppShell(overrides: overrides, exporter: exporter),
