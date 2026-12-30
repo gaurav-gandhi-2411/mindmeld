@@ -34,19 +34,18 @@ Two local language models then played the clues. They are **simulated players, n
 most 30% right on the first guess, at least 75% solved within 15 guesses. All counts:
 `reports/warmer-secrets-v3/simulated_games.json`.
 
-| | First guess | Solved within 15 | Plays |
-|---|---|---|---|
-| English, final, gemma2 | 30% | 94% | 540 |
-| English, final, llama3.1 | 24% | 78% | 540 |
-| Set 2 English, final, both models | 19% | 84 to 94% | 1,014 |
-| Hinglish, final, gemma2 | 30% | 63%, or 83% counting the answer said in English | 180 |
-| Hinglish, the 123 rewritten clues, llama3.1 | 7% | 28%, or 67% counting the answer said in English | 123 |
+| 360 plays each | First guess (95% range) | Solved within 15 (95% range) |
+|---|---|---|
+| English, gemma2 | 30% (23 to 37) | 92% (88 to 95) |
+| English, llama3.1 | 24% (19 to 31) | 76% (70 to 82) |
+| Hinglish, gemma2 | 29% (23 to 36) | 58% (51 to 65); 82% counting answers said in English |
+| Hinglish, llama3.1 | 9% (5 to 13) | 35% (29 to 42); 62% counting answers said in English |
 
-- English took four rounds: 99 of the 180 first clues were replaced. Each day keeps the best clue, judged on the same
-  games, which flatters the totals.
-- 123 Hinglish clues that gemma2 did not solve were rewritten once, to say what kind of thing the answer is.
-- Hinglish misses the 75% target. Both models know the thing but often not its Hinglish word, so these numbers say
-  more about the models than about Indian players.
+- English is at the target on both models, with no margin: the ranges cross both limits. Set 2 scored 19% and 84 to 94%.
+- **Hinglish misses the 75% target on both models.** They often give the answer in English, so part of the miss is
+  the models' Hinglish. No person has played these clues.
+- These plays came after the clues were final, with new seeds, and no clue was changed because of them. The earlier
+  games, used to replace 99 English and 123 Hinglish first clues, are in the same file and are not results.
 
 ## Limits
 
