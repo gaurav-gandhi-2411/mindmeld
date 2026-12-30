@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import shutil
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -12,6 +12,7 @@ import pytest
 
 import add_set
 from payload import build_payload, write_payload
+from schedule import epoch_for_date
 
 _WORDS = ["ocean", "sea", "wave", "river", "boat"]
 _ANGLES = np.array([0.0, 0.2, 0.4, 0.6, 0.8])
@@ -27,6 +28,7 @@ def _write(root: Path, lang: str, day: date, clue: str = "salty") -> None:
 @pytest.fixture
 def dirs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Path, Path]:
     monkeypatch.setattr(add_set, "secret_for_date", lambda day, lang: "ocean")
+    monkeypatch.setattr(add_set, "NO_REPEAT_DAYS", 0)  # one answer keeps the builds small
     repo, a, b = (tmp_path / n for n in ("repo", "a", "b"))
     langs = {}
     for lang in add_set.LANGS:
@@ -127,3 +129,22 @@ def test_a_guess_only_hint_stops_the_command_and_nothing_is_written(
     monkeypatch.setattr(add_set, "load_hint_blocklist", real)
     assert add_set.main() == 0
     assert "added 4 files" in capsys.readouterr().out
+
+
+def test_an_answer_used_within_a_year_is_refused(
+    dirs: tuple[Path, Path, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Without the next set's words, the schedule silently starts the last set over."""
+    repo, a, b = dirs
+    monkeypatch.setattr(add_set, "NO_REPEAT_DAYS", 365)
+    assert f"en/{_NEW[1]}.json.gz: repeats the answer of {_NEW[0]}" in add_set.problems(
+        repo, a, b, 2
+    )
+
+
+@pytest.mark.parametrize("lang", add_set.LANGS)
+def test_the_day_after_the_last_set_would_repeat_an_answer(lang: str) -> None:
+    _, start = epoch_for_date(date(2099, 1, 1))
+    past_the_end = start + timedelta(days=180)
+    assert add_set._last_use(past_the_end, lang) == start
+    assert add_set._last_use(past_the_end - timedelta(days=1), lang) is None

@@ -18,12 +18,23 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from archive_check import blocked_words, reasons
+from config import START_DATE
 from manifest import build_manifest, merge_manifests, write_manifest
 from payload import decode_secret
 from profanity import load_hint_blocklist
 from schedule import secret_for_date
 
 LANGS = ("en", "hi-en")
+NO_REPEAT_DAYS = 365
+
+
+def _last_use(day: date, lang: str) -> date | None:
+    """The latest day within a year before `day` with the same answer."""
+    answer = secret_for_date(day, lang)
+    earlier = (day - timedelta(days=i) for i in range(1, NO_REPEAT_DAYS + 1))
+    return next(
+        (d for d in earlier if d >= START_DATE and secret_for_date(d, lang) == answer), None
+    )
 
 
 def problems(payloads: Path, build_a: Path, build_b: Path, count: int) -> list[str]:
@@ -55,6 +66,9 @@ def problems(payloads: Path, build_a: Path, build_b: Path, count: int) -> list[s
                 found.append(f"{lang}/{name}: holds another day or language")
             if decode_secret(payload) != secret_for_date(day, lang):
                 found.append(f"{lang}/{name}: not the scheduled answer")
+            # The schedule starts a set over when its words run out, or when the next set is missing.
+            if (again := _last_use(day, lang)) is not None:
+                found.append(f"{lang}/{name}: repeats the answer of {again}")
             clue = payload["clue"].lower()
             if not clue.strip():
                 found.append(f"{lang}/{name}: empty clue")
