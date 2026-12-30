@@ -75,6 +75,29 @@ def test_model_that_never_gives_a_usable_word_stops(
     assert json.dumps(game.guesses) == "[]"
 
 
+@pytest.mark.parametrize(
+    ("lang", "hindi_prompt", "asks_for_hindi"),
+    [("en", "hindi", False), ("hi-en", "loose", False), ("hi-en", "hindi", True)],
+)
+def test_hinglish_players_are_told_to_guess_in_hindi(
+    payload: dict,
+    monkeypatch: pytest.MonkeyPatch,
+    lang: str,
+    hindi_prompt: str,
+    asks_for_hindi: bool,
+) -> None:
+    sent: list[str] = []
+
+    def ask(_model: str, messages: list[dict], *_: object) -> str:
+        sent.extend(m["content"] for m in messages)
+        return "ocean"
+
+    monkeypatch.setattr(solver_b_local, "ask", ask)
+    assert solver_b_local.play(Game(payload), "clue", lang, "any", 1, hindi_prompt)
+    assert ("Every guess must be a Hindi word" in sent[0]) is asks_for_hindi
+    assert ("one Hindi word in English letters" in sent[1]) is asks_for_hindi
+
+
 def test_spearman_handles_ties_and_order() -> None:
     x = np.array([1.0, 2.0, 2.0, 4.0])
     assert analyse.spearman(x, x) == pytest.approx(1.0)
