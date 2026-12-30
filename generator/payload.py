@@ -390,7 +390,11 @@ def _build_payload_core(
             if (
                 candidate is not None
                 and candidate not in guess_only
-                and not _is_morphological_variant(candidate, secret_lower)
+                # Word by word too, so that a phrase never holds the answer (nimbu pani for paani).
+                and not any(
+                    _is_morphological_variant(part, secret_lower)
+                    for part in (candidate, *candidate.split())
+                )
             ):
                 word_at_rank = candidate
                 actual_rank = search_rank

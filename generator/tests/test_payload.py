@@ -358,6 +358,19 @@ class TestHintMorphologicalExclusion:
             f"Morphological variant 'clouds' must not appear in hints; got hints={payload['hints']}"
         )
 
+    def test_phrase_holding_the_secret_is_not_a_hint(self) -> None:
+        """The Hinglish tutorial once offered "nimbu pani" as a hint for paani."""
+        vocab = ["paani", "nimbu pani", "nadi", "badal", "chai", "pahad"]
+        matrix = np.eye(len(vocab), 8, dtype=np.float32)
+        matrix[1, 0] = 3.0  # nearest to the secret, so it would take the rank-2 hint
+        matrix[1] /= np.linalg.norm(matrix[1])
+
+        payload = build_payload(vocab, matrix, "paani", "en", date(2026, 6, 12))
+
+        hint_words = [word for _rank, word in payload["hints"]]
+        assert hint_words
+        assert "nimbu pani" not in hint_words
+
     def test_secret_not_substring_in_json(self, payload: dict) -> None:
         """
         The plaintext secret must not appear as a substring anywhere in the emitted JSON.
