@@ -18,6 +18,8 @@ import 'package:mindmeld/features/packs/pack_selector_screen.dart';
 import 'package:mindmeld/features/packs/packs_entry_banner.dart';
 import 'package:mindmeld/iap/entitlements.dart';
 import 'package:mindmeld/iap/iap_stub_adapter.dart';
+import 'package:mindmeld/social/social_service.dart';
+import 'package:mindmeld/social/unposted_results.dart';
 import 'package:mindmeld/stubs/analytics_stub.dart';
 import 'package:mindmeld/stubs/rewarded_ad_stub.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -146,6 +148,9 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   DailyPayload? _payload;
   DayState? _dayState;
   String? _inputError;
+
+  /// True after the player typed the answer's English name; cleared by the next guess.
+  bool _sayItInHindi = false;
   bool _loading = true;
   String? _loadError;
 
@@ -216,6 +221,19 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       await AppPersistence.instance.savePackState(_toPackState(state));
     } else {
       await AppPersistence.instance.saveDayState(state);
+    }
+    final par = _payload?.parGuesses;
+    if (state.isFinished && par != null && !_skipStatsWrites && !widget.isOnboarding) {
+      // Here, not on the win/loss screen: that one downloads the puzzle again first, which can fail.
+      final guessesUsed = state.guesses.length + state.hintsUsed;
+      await buildSocialService().keepResult(UnpostedResult(
+        date: widget.date,
+        outcome: state.won ? 'win' : 'loss',
+        guessesUsed: guessesUsed,
+        par: par,
+        scoreVsPar: guessesUsed - par,
+        lang: widget.lang,
+      ));
     }
   }
 
@@ -373,7 +391,10 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     if (_submitting) return;
     final raw = _controller.text.trim().toLowerCase();
     if (raw.isEmpty) return;
-    setState(() => _submitting = true);
+    setState(() {
+      _submitting = true;
+      _sayItInHindi = false;
+    });
     try {
       final payload = _payload!;
       final state = _dayState!;
@@ -382,8 +403,22 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
 
       // Vocab lookup first (needed for rank-based duplicate detection).
       final entry = PayloadCodec.lookupWord(raw, payload);
+
+      // The answer's English name in the Hinglish edition: right idea, wrong language. Costs no
+      // guess. A word that wins is never turned away.
+      if (entry?.rank != 1 && PayloadCodec.isEnglishName(raw, payload)) {
+        setState(() {
+          _sayItInHindi = true;
+          _inputError = null;
+          _controller.clear();
+        });
+        await _analytics.logEvent(AnalyticsEvent.nudgeShown, {'lang': widget.lang});
+        return;
+      }
+
       if (entry == null) {
         setState(() => _inputError = 'Not in word list');
+        await _analytics.logEvent(AnalyticsEvent.notInWordList, {'lang': widget.lang});
         return;
       }
 
@@ -1113,6 +1148,19 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                         labelText: 'Your guess',
                         hintText: 'Enter a word…',
                         errorText: _inputError,
+                        helper: _sayItInHindi
+                            ? Semantics(
+                                liveRegion: true,
+                                child: Text(
+                                  'Right idea! Now say it in Hindi.',
+                                  style: TextStyle(
+                                    // Not the accent: that is close to the error colour below the field.
+                                    color: Theme.of(context).colorScheme.onSurface,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              )
+                            : null,
                         border: const OutlineInputBorder(),
                         isDense: true,
                       ),

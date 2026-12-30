@@ -201,19 +201,16 @@ puzzle for yourself; no stakes large enough to justify real DRM-grade obfuscatio
 **Revisit if:** the game ever ships a stakes-bearing competitive mode (money, ranked
 ladders).
 
-### 7. `npm audit` — 5 moderate transitive findings, deferred
+### 7. `npm audit`: 7 moderate findings in test tooling, deferred
 
-`firebase-tests/` (dev/test tooling, not shipped code) has 5 moderate-severity
-transitive advisories via `firebase-tools` → `@google-cloud/pubsub`/`gaxios`
-(GHSA-8988-4f7v-96qf, GHSA-w5hq-g745-h8pq).
+`firebase-tests/` (dev/test tooling, not shipped code) has 7 moderate findings, all from old `glob`
+and `minimatch` copies under `firebase-tools` (`archiver`, `exegesis`). `firebase-tools` 16
+(2026-12-30) removed every high-severity `tar` advisory.
 
-**Why accepted:** the only available fix (`npm audit fix --force`) downgrades
-`firebase-tools` from `^15.22.4` to `14.23.0` — a regression, not a forward patch.
-Below the critical/high bar; this package never runs against production traffic
-(local emulator + puppeteer only).
+**Why accepted:** no newer `firebase-tools` drops them. The package only runs the local emulator and
+the browser checks, never production traffic.
 
-**Revisit if:** `firebase-tools` ships a patch release that clears these without a
-downgrade.
+**Revisit if:** a `firebase-tools` release updates `archiver` and `exegesis`.
 
 ### 8. `pip-audit` — torch CVE-2025-3000, no fix available, deferred
 

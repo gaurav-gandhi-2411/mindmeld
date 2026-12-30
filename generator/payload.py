@@ -47,6 +47,7 @@ from rival import generate_rival_data, scorching_cutoff
 from vocab import (
     load_answer_forms,
     load_commonsense_overrides,
+    load_english_names,
     load_hindi_frequency,
     load_lookalikes,
     parse_hinglish_file,
@@ -425,6 +426,10 @@ def _build_payload_core(
         result["alt"] = alt_map
     if accepts:
         result["accepts"] = accepts
+    # The answer's English names. App versions that predate this field ignore it.
+    names = load_english_names().get(secret_lower, []) if lang == "hi-en" else []
+    if names:
+        result["near"] = [_word_hash(name, salt) for name in names]
     return result
 
 

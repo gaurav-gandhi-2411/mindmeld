@@ -1,0 +1,78 @@
+// Turns link_perf.js output (one JSON object per line) into a Markdown table.
+//   node report.js RUNS live.jsonl             one table row per profile
+//   node report.js RUNS main.jsonl pr.jsonl    compares medians; exit 1 if the PR is over 15% worse
+// A missing or incomplete measurement is a failure, never a pass.
+const fs = require('fs');
+
+const MAX_WORSE = 0.15;
+const NOTE =
+  "Measured on a GitHub runner, whose CPU is not a phone's. Use these numbers to compare versions of " +
+  'Warmer, not as the time a player waits.';
+const COLUMNS = [
+  ['first_paint_s', 'First paint (s)'],
+  ['playable_s', 'Playable (s)'],
+  ['kb_total', 'Total downloaded (KB)'],
+];
+
+const median = (list) => [...list].sort((a, b) => a - b)[Math.floor((list.length - 1) / 2)];
+
+/** Returns {profile: [run, ...]}; throws unless every profile has `runs` complete runs. */
+function read(file, runs) {
+  const profiles = {};
+  for (const line of fs.readFileSync(file, 'utf8').split('\n').filter((l) => l.startsWith('{'))) {
+    const run = JSON.parse(line);
+    for (const [key] of COLUMNS) {
+      if (!(run[key] > 0)) throw new Error(`${file}: a ${run.profile} run has no ${key}`);
+    }
+    (profiles[run.profile] ||= []).push(run);
+  }
+  if (!Object.keys(profiles).length) throw new Error(`${file}: no measurements`);
+  for (const [name, list] of Object.entries(profiles)) {
+    if (list.length !== runs) throw new Error(`${file}: ${name} has ${list.length} runs, expected ${runs}`);
+  }
+  return profiles;
+}
+
+function table(profiles) {
+  const cell = (list, key) => `**${median(list.map((r) => r[key]))}** (${list.map((r) => r[key]).join(', ')})`;
+  return [
+    `| Profile | ${COLUMNS.map(([, title]) => title).join(' | ')} |`,
+    `|---|${COLUMNS.map(() => '---|').join('')}`,
+    ...Object.entries(profiles).map(([name, list]) => `| ${name} | ${COLUMNS.map(([key]) => cell(list, key)).join(' | ')} |`),
+  ].join('\n');
+}
+
+/** Compares the slow profile. Time to playable and downloaded bytes decide; first paint is shown. */
+function compare(main, pr) {
+  if (!main.slow || !pr.slow) throw new Error('both sides need the slow profile');
+  let ok = true;
+  const rows = COLUMNS.map(([key, title]) => {
+    const [a, b] = [main, pr].map((side) => median(side.slow.map((r) => r[key])));
+    const change = b / a - 1;
+    const checked = key !== 'first_paint_s';
+    const bad = checked && change > MAX_WORSE;
+    if (bad) ok = false;
+    return `| ${title} | ${a} | ${b} | ${(change * 100).toFixed(1)}% | ${checked ? (bad ? 'FAIL' : 'ok') : 'not checked'} |`;
+  });
+  const text = ['| Slow profile, median | main | this PR | Change | Limit +15% |', '|---|---|---|---|---|', ...rows].join('\n');
+  return { ok, text };
+}
+
+module.exports = { read, table, compare };
+
+if (require.main === module) {
+  const [, , runs, first, second] = process.argv;
+  try {
+    const a = read(first, Number(runs));
+    if (second) {
+      const { ok, text } = compare(a, read(second, Number(runs)));
+      console.log(`${text}\n\n${NOTE}`);
+      if (!ok) process.exitCode = 1;
+    } else {
+      console.log(`Median, then each run.\n\n${table(a)}\n\n${NOTE}`);
+    }
+  } catch (e) {
+    console.log(`FAIL: ${e.message}`);
+    process.exitCode = 1;
+  }
+}

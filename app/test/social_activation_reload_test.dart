@@ -151,6 +151,14 @@ class _FakeSocialClient implements SocialClient {
   }
 
   @override
+  Future<bool> hasResult({
+    required String groupId,
+    required String date,
+    required String uid,
+  }) async =>
+      results[groupId]?[date]?.containsKey(uid) ?? false;
+
+  @override
   Future<Map<String, LeaderboardEntry>> fetchResults({
     required String groupId,
     required String date,

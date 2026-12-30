@@ -20,6 +20,8 @@
 /// console output despite every failure path being "logged."
 library;
 
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart' show debugPrint, kIsWeb, visibleForTesting;
@@ -32,6 +34,7 @@ import 'package:mindmeld/social/moderation_blocklist.dart' show isBlockedName;
 import 'package:mindmeld/social/name_sanitizer.dart';
 import 'package:mindmeld/social/social_client.dart';
 import 'package:mindmeld/social/social_models.dart';
+import 'package:mindmeld/social/unposted_results.dart';
 
 export 'package:mindmeld/social/name_sanitizer.dart' show NameRejectionReason, NameSanitizeResult;
 
@@ -456,12 +459,15 @@ class SocialService {
   }
 
   /// All groups the signed-in player belongs to. Empty (never throws) if
-  /// there's no local identity yet or the fetch fails.
+  /// there's no local identity yet or the fetch fails. Also posts any result that could not be
+  /// posted earlier, without waiting for it.
   Future<List<SocialGroup>> myGroups() async {
     if (!hasLocalIdentity) return [];
     final uid = _client.currentUid!;
     try {
-      return await _client.myGroups(uid).timeout(_kSocialOpTimeout);
+      final groups = await _client.myGroups(uid).timeout(_kSocialOpTimeout);
+      unawaited(_postUnposted(groups));
+      return groups;
     } catch (e) {
       debugPrint('SocialService: myGroups failed: $e');
       return [];
@@ -472,11 +478,11 @@ class SocialService {
   // Results + leaderboard
   // ---------------------------------------------------------------------------
 
-  /// Write today's result to every group the player belongs to.
+  /// Post a finished puzzle to every group the player belongs to.
   ///
-  /// Fully self-healing: never throws, never blocks the win/loss screen.
-  /// A permission-denied re-write (result already recorded for today) is
-  /// treated as a benign no-op, matching the create-only rules contract.
+  /// Never throws and never blocks the win/loss screen. The result is saved on the device first
+  /// (see [UnpostedResults]). If it cannot be posted now, it is posted the next time Friends
+  /// connects.
   Future<void> writeResultToAllGroups({
     required String date,
     required String outcome,
@@ -485,34 +491,91 @@ class SocialService {
     required int scoreVsPar,
     required String lang,
   }) async {
-    if (!await resumeIdentity()) return; // never used Friends — nothing to do.
-    final uid = _client.currentUid!;
+    if (await cachedDisplayName() == null) return; // never used Friends — nothing to do.
+    await keepResult(UnpostedResult(
+      date: date,
+      outcome: outcome,
+      guessesUsed: guessesUsed,
+      par: par,
+      scoreVsPar: scoreVsPar,
+      lang: lang,
+    ));
+    if (!await resumeIdentity()) return;
     try {
-      final displayName = await cachedDisplayName();
-      if (displayName == null) return; // no profile yet; shouldn't happen post-join.
-
-      final groups = await _client.myGroups(uid).timeout(_kSocialOpTimeout);
-      for (final group in groups) {
-        try {
-          await _client.writeResult(
-            groupId: group.id,
-            date: date,
-            uid: uid,
-            displayName: displayName,
-            outcome: outcome,
-            guessesUsed: guessesUsed,
-            par: par,
-            scoreVsPar: scoreVsPar,
-            lang: lang,
-          ).timeout(_kSocialOpTimeout);
-        } catch (e) {
-          // Already recorded today (create-only rules deny the re-write) or
-          // a transient error — log and move on to the next group.
-          debugPrint('SocialService: writeResult failed for group ${group.id}: $e');
-        }
-      }
+      await _postUnposted(await _client.myGroups(_client.currentUid!).timeout(_kSocialOpTimeout));
     } catch (e) {
       debugPrint('SocialService: writeResultToAllGroups failed: $e');
+    }
+  }
+
+  /// Saves a finished result on the device, for a player who has used Friends. Uses no network.
+  Future<void> keepResult(UnpostedResult result) async {
+    if (await cachedDisplayName() != null) await UnpostedResults.add(result);
+  }
+
+  // Shared by every instance, because screens build their own [SocialService].
+  static bool _deleting = false;
+  static final Set<Future<void>> _posting = {};
+
+  /// Posts every saved result to [groups]. A result stays saved until all of them have it.
+  Future<void> _postUnposted(List<SocialGroup> groups) async {
+    final post = _postAll(groups);
+    _posting.add(post);
+    try {
+      await post;
+    } finally {
+      _posting.remove(post);
+    }
+  }
+
+  Future<void> _postAll(List<SocialGroup> groups) async {
+    final uid = _client.currentUid;
+    final displayName = await cachedDisplayName();
+    if (uid == null || displayName == null) return;
+    final waiting = await UnpostedResults.load();
+    if (waiting.isEmpty) return;
+    if (groups.isEmpty) {
+      // Not in a group yet. Keep the latest, so that joining one later today still shows it; older
+      // ones were never meant for a group.
+      for (final old in waiting.take(waiting.length - 1)) {
+        await UnpostedResults.remove(old.date);
+      }
+      return;
+    }
+    for (final result in waiting) {
+      if (_deleting) return;
+      final posted = await Future.wait([
+        for (final group in groups) _post(result, group.id, uid, displayName),
+      ]);
+      if (!posted.contains(false)) await UnpostedResults.remove(result.date);
+    }
+  }
+
+  /// True if [groupId] now has a result from this player for that day.
+  Future<bool> _post(UnpostedResult result, String groupId, String uid, String displayName) async {
+    try {
+      await _client.writeResult(
+        groupId: groupId,
+        date: result.date,
+        uid: uid,
+        displayName: displayName,
+        outcome: result.outcome,
+        guessesUsed: result.guessesUsed,
+        par: result.par,
+        scoreVsPar: result.scoreVsPar,
+        lang: result.lang,
+      ).timeout(_kSocialOpTimeout);
+      return true;
+    } catch (e) {
+      debugPrint('SocialService: writeResult failed for group $groupId: $e');
+    }
+    try {
+      // The rules refuse a second result for the same day, so a refusal can mean "already there".
+      return await _client
+          .hasResult(groupId: groupId, date: result.date, uid: uid)
+          .timeout(_kSocialOpTimeout);
+    } catch (_) {
+      return false;
     }
   }
 
@@ -553,7 +616,7 @@ class SocialService {
   ///   1. For each group the player is in: their past results, then their membership. Results go
   ///      first because the membership is how a retry finds the group again.
   ///   2. The `users/{uid}` profile doc (display name, notification fields).
-  ///   3. The locally cached display name and reminder state.
+  ///   3. The locally cached display name, reminder state and results waiting to be posted.
   ///
   /// Returns [DeleteMyDataStatus.notSignedIn] when there is no local identity. Returns
   /// [DeleteMyDataStatus.offline] if any server step fails; every step can be repeated safely.
@@ -586,19 +649,25 @@ class SocialService {
       return const DeleteMyDataResult(DeleteMyDataStatus.offline);
     }
 
+    _deleting = true;
     try {
+      // A result still being posted would land after its group was cleaned.
+      await Future.wait([..._posting]);
       final groups = await _client.myGroups(uid).timeout(_kSocialOpTimeout);
       for (final group in groups) {
         await _client.deleteOwnResults(groupId: group.id, uid: uid).timeout(_kSocialOpTimeout);
         await _client.removeSelfFromGroup(groupId: group.id, uid: uid).timeout(_kSocialOpTimeout);
       }
       await _client.deleteOwnProfile(uid).timeout(_kSocialOpTimeout);
+      await prefs.remove(_kDisplayNamePrefsKey);
+      await UnpostedResults.clear();
     } catch (e) {
       debugPrint('SocialService: deleteMyData FAILED: $e');
       return const DeleteMyDataResult(DeleteMyDataStatus.offline);
+    } finally {
+      _deleting = false;
     }
 
-    await prefs.remove(_kDisplayNamePrefsKey);
     await prefs.remove(_kReminderPrefsKey);
     await prefs.remove(_kReminderLangPrefsKey);
     return const DeleteMyDataResult(DeleteMyDataStatus.success);

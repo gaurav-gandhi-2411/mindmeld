@@ -136,6 +136,7 @@ class DailyPayload {
     required this.hints,
     required this.s,
     this.alt = const {},
+    this.englishNames = const {},
     this.rival,
     this.parGuesses,
     this.clue,
@@ -168,6 +169,10 @@ class DailyPayload {
   /// Alt-spelling lookup (hi-en only): hash of normalized variant → [rank, qsim]
   /// of the canonical word. Absent in non-hi-en payloads; defaults to empty map.
   final Map<String, WordEntry> alt;
+
+  /// Hashes of the answer's exact English names (hi-en only), from the optional `near` field.
+  /// Typing one gets "say it in Hindi" instead of a rank.
+  final Set<String> englishNames;
 
   /// Ordered hint list: each entry is [rank, plaintext_word].
   final List<({int rank, String word})> hints;
@@ -253,6 +258,7 @@ class DailyPayload {
       salt: json['salt'] as String,
       words: words,
       alt: alt,
+      englishNames: {...?(json['near'] as List<dynamic>?)?.cast<String>()},
       hints: hints,
       s: json['s'] as String,
       rival: rival,

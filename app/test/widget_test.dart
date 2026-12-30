@@ -15,6 +15,7 @@ import 'package:mindmeld/core/payload_client.dart';
 import 'package:mindmeld/core/payload_codec.dart';
 import 'package:mindmeld/core/persistence.dart';
 import 'package:mindmeld/features/puzzle/puzzle_screen.dart';
+import 'package:mindmeld/stubs/analytics_stub.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -99,6 +100,7 @@ void main() {
     await tester.tap(find.text('Guess'));
     await tester.pump();
     expect(find.text('Not in word list'), findsOneWidget);
+    await waitForEvent(tester, AnalyticsEvent.notInWordList);
   });
 
   testWidgets('PuzzleScreen smoke — hi-en variant loads without error',
