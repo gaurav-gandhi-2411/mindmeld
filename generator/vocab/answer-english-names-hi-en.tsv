@@ -1,13 +1,12 @@
 # Exact English names of Hinglish answers. The app answers these with "say it in Hindi" and takes no guess.
 # answer<TAB>names. Covers day and pack answers that are Hindi words; loanwords (fridge) are left out.
-# Written by Claude, then judged blind by two model families, 2026-12-30: reports/english-names/README.md.
-# A name both judges did not accept, or that may also be a Hindi word (man, door, sun), was dropped.
+# Written by Claude, then judged blind by three model families, 2026-12-31: reports/english-names/README.md.
+# A name fewer than two of them accepted, or that may also be a Hindi word (man, door, sun), was dropped.
 lal	red
-mann	mind heart
-bistar	bed
+mann	mind
+bistar	bed bedding
 jheel	lake
 kangan	bracelet
-sharbat	squash
 saans	breath
 ummeed	hope
 nila	blue
@@ -36,6 +35,7 @@ kamra	room
 shaam	evening dusk
 behen	sister
 ghutna	knee
+lehnga	skirt
 patni	wife
 beti	daughter
 kismat	fortune destiny luck
@@ -76,7 +76,7 @@ angoor	grape grapes
 chawal	rice
 aloo	potato
 rahat	comfort relief
-mithai	sweets sweet
+mithai	sweets sweet dessert
 samay	time
 talab	pond
 mohalla	locality neighbourhood neighborhood
@@ -96,6 +96,7 @@ aata	dough flour
 pyaas	thirst
 hara	green
 peela	yellow
+kheer	pudding
 seb	apple
 dahi	yogurt yoghurt
 ladki	girl
@@ -127,8 +128,8 @@ dimag	brain mind
 haldi	turmeric
 darwaza	gate
 chinta	concern anxiety tension worry
-gosht	meat
-kurta	tunic
+gosht	mutton meat
+kurta	shirt tunic
 awaaz	sound voice noise
 angoothi	ring
 jharu	broom
@@ -221,9 +222,11 @@ khaansi	cough
 eent	brick
 jahaaz	ship
 paseena	sweat perspiration
-mez	table
+mez	table desk
 kadwa	bitter
+ghonsla	nest
 dhaga	thread string
+battakh	duck
 naksha	map
 kona	corner
 bhed	sheep
@@ -246,6 +249,8 @@ umar	age
 genda	marigold
 patloon	pants trousers
 saunf	aniseed fennel
+gend	ball
+lomdi	fox
 topi	cap
 gudiya	doll
 taaj	crown
@@ -285,7 +290,7 @@ sikka	coin
 kaanta	fork thorn
 kishmish	raisins raisin
 jaadu	magic
-pahiya	wheel
+pahiya	wheel tyre
 baansuri	flute
 takht	throne
 mehman	guest visitor
