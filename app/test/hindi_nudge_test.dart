@@ -46,6 +46,9 @@ class _FixedClient extends PayloadClient {
   @override
   Future<PayloadResult> fetch(String lang, String date) =>
       Future.value(PayloadResult(payload: _payload, source: PayloadSource.bundledAsset));
+
+  @override
+  Future<PayloadResult> fetchOnboarding(String lang) => fetch(lang, _date);
 }
 
 /// "kitaab" wins and "book" is rank 2; "tome" is not in the word list at all.
@@ -127,8 +130,11 @@ void main() {
 
   testWidgets('an English name gets the nudge, ranked or not, and costs no guess', (tester) async {
     await open(tester, ['book', 'tome']);
-    for (final word in ['book', 'Tome ']) {
-      await guess(tester, word, () => shown(_nudge));
+    for (final (word, says) in [
+      ('book', _nudge),
+      ('Tome ', '"tome" is English too. Say it in Hindi.'),
+    ]) {
+      await guess(tester, word, () => shown(says));
       expect(find.text('Not in word list'), findsNothing);
       expect(find.byType(GuessTile), findsNothing);
       expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, isEmpty);
@@ -136,6 +142,83 @@ void main() {
     expect(await saved(tester), 0);
     expect(events('nudge_shown'), [
       {'lang': 'hi-en'},
+      {'lang': 'hi-en'},
+    ]);
+    expect(events('guess_made'), isEmpty);
+  });
+
+  testWidgets('a further English name changes the message, and so does the same one again',
+      (tester) async {
+    await open(tester, ['book', 'tome']);
+    await guess(tester, 'book', () => shown(_nudge));
+    await guess(tester, 'tome', () => shown('"tome" is English too. Say it in Hindi.'));
+    expect(find.text(_nudge), findsNothing);
+    await guess(tester, 'tome', () => shown('"tome" is still English. Say it in Hindi.'));
+    await guess(tester, 'tome', () => shown('"tome" is English too. Say it in Hindi.'));
+    expect(exporter.events.toString(), isNot(contains('tome')));
+  });
+
+  testWidgets('the field keeps focus after every kind of guess, by button and by Done',
+      (tester) async {
+    await open(tester, ['book']);
+    bool focused() => tester.widget<TextField>(find.byType(TextField)).focusNode!.hasFocus;
+    Future<void> done(String word, bool Function() until) async {
+      await tester.showKeyboard(find.byType(TextField));
+      tester.testTextInput.enterText(word);
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pump();
+      await pumpUntil(tester, until, 'the guess "$word" to be handled');
+    }
+
+    // Nudge, not in the list, ordinary guess, duplicate.
+    final steps = <(String, bool Function())>[
+      ('book', () => shown(_nudge)),
+      ('xyzquux', () => shown('Not in word list')),
+      ('kalam', () => find.byType(GuessTile).evaluate().isNotEmpty),
+      ('kalam', () => shown('Already guessed that word')),
+    ];
+    for (final (word, until) in steps) {
+      await done(word, until);
+      expect(focused(), isTrue, reason: 'Done after "$word"');
+      expect(tester.testTextInput.isVisible, isTrue, reason: 'Done after "$word"');
+    }
+    FocusManager.instance.primaryFocus!.unfocus();
+    await tester.pump();
+    expect(focused(), isFalse);
+    await guess(tester, 'book', () => shown(_nudge));
+    expect(focused(), isTrue, reason: 'the Guess button gives focus back');
+  }, semanticsEnabled: false);
+
+  testWidgets('with a screen reader on, the field lets go of focus, so that a tap revives it',
+      (tester) async {
+    await open(tester, ['book']);
+    await tester.showKeyboard(find.byType(TextField));
+    await guess(tester, 'book', () => shown(_nudge));
+    expect(tester.widget<TextField>(find.byType(TextField)).focusNode!.hasFocus, isFalse);
+  });
+
+  testWidgets('the tutorial the app ships with nudges "water"', (tester) async {
+    final bytes = File('assets/payloads/onboarding/hi-en.json.gz').readAsBytesSync();
+    final payload = DailyPayload.fromJson(
+        jsonDecode(utf8.decode(gzip.decode(bytes))) as Map<String, dynamic>);
+    expect(payload.englishNames, [PayloadCodec.hashWord('water', payload.salt)]);
+    await tester.pumpWidget(MaterialApp(
+      home: PuzzleScreen(
+        lang: 'hi-en',
+        date: _date,
+        isOnboarding: true,
+        packId: 'onboarding',
+        packIdx: 1,
+        onSkip: () {},
+        onWin: () {},
+        onLoss: () {},
+        payloadClient: _FixedClient(payload),
+        exporter: exporter,
+      ),
+    ));
+    await pumpUntil(tester, () => find.byType(TextField).evaluate().isNotEmpty, 'the tutorial');
+    await guess(tester, 'water', () => shown(_nudge));
+    expect(events('nudge_shown'), [
       {'lang': 'hi-en'},
     ]);
     expect(events('guess_made'), isEmpty);

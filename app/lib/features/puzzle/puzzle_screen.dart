@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:intl/intl.dart';
 import 'package:mindmeld/ads/rewarded_ad_service.dart';
 import 'package:mindmeld/analytics/firebase_exporter.dart';
@@ -150,8 +151,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   DayState? _dayState;
   String? _inputError;
 
-  /// True after the player typed the answer's English name; cleared by the next guess.
-  bool _sayItInHindi = false;
+  /// Set after the player typed the answer's English name; cleared by the next guess.
+  String? _nudge;
   bool _loading = true;
   String? _loadError;
 
@@ -393,12 +394,21 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   }
 
   Future<void> _submitGuess() async {
+    // Before any await: a phone browser opens the keyboard only in response to a gesture.
+    // With a screen reader on, the browser takes focus off the field itself; if Flutter held on to
+    // it, the field would ignore everything typed next.
+    if (SemanticsBinding.instance.semanticsEnabled) {
+      _focusNode.unfocus();
+    } else {
+      _focusNode.requestFocus();
+    }
     if (_submitting) return;
     final raw = _controller.text.trim().toLowerCase();
     if (raw.isEmpty) return;
+    final previousNudge = _nudge;
     setState(() {
       _submitting = true;
-      _sayItInHindi = false;
+      _nudge = null;
     });
     try {
       final payload = _payload!;
@@ -412,8 +422,14 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       // The answer's English name in the Hinglish edition: right idea, wrong language. Costs no
       // guess. A word that wins is never turned away.
       if (entry?.rank != 1 && PayloadCodec.isEnglishName(raw, payload)) {
+        var nudge = 'Right idea! Now say it in Hindi.';
+        if (previousNudge != null) {
+          nudge = '"$raw" is English too. Say it in Hindi.';
+          // A live region speaks only a change, so the same word again is worded differently.
+          if (nudge == previousNudge) nudge = '"$raw" is still English. Say it in Hindi.';
+        }
         setState(() {
-          _sayItInHindi = true;
+          _nudge = nudge;
           _inputError = null;
           _controller.clear();
         });
@@ -1154,11 +1170,11 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                         labelText: 'Your guess',
                         hintText: 'Enter a word…',
                         errorText: _inputError,
-                        helper: _sayItInHindi
+                        helper: _nudge != null
                             ? Semantics(
                                 liveRegion: true,
                                 child: Text(
-                                  'Right idea! Now say it in Hindi.',
+                                  _nudge!,
                                   style: TextStyle(
                                     // Not the accent: that is close to the error colour below the field.
                                     color: Theme.of(context).colorScheme.onSurface,
@@ -1171,13 +1187,18 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                         isDense: true,
                       ),
                       textInputAction: TextInputAction.done,
+                      // Replaces the default, which drops focus and closes the keyboard.
+                      onEditingComplete: () {},
                       onSubmitted: (_) => _submitGuess(),
                     ),
                   ),
                   const SizedBox(width: WarmerSpacing.sm),
-                  FilledButton(
-                    onPressed: _submitGuess,
-                    child: const Text('Guess'),
+                  // Counts as part of the field, so that tapping it does not drop focus.
+                  TextFieldTapRegion(
+                    child: FilledButton(
+                      onPressed: _submitGuess,
+                      child: const Text('Guess'),
+                    ),
                   ),
                 ],
               ),
