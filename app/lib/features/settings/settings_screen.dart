@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:mindmeld/ads/consent_manager.dart';
 import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/design_tokens.dart';
@@ -305,6 +306,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   void _sendFeedback() {
+    // Without a mail app the browser does nothing, and the page cannot tell.
+    Clipboard.setData(const ClipboardData(text: AppConfig.feedbackEmail)).ignore();
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Email address copied')));
     if (openMail(feedbackUri(widget.currentLang).toString())) return;
     showDialog<void>(
       context: context,
@@ -507,16 +512,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
             title: const Text('How to play'),
             onTap: widget.onReplayOnboarding,
           ),
-          const ListTile(
-            leading: Icon(Icons.info_outline),
-            title: Text('About'),
-            subtitle: Text('Warmer v${AppConfig.version} — Semantic Daily Word Game'),
-          ),
           ListTile(
             leading: const Icon(Icons.mail_outline),
             title: const Text('Send feedback'),
             subtitle: const Text(AppConfig.feedbackEmail),
             onTap: _sendFeedback,
+          ),
+          const ListTile(
+            leading: Icon(Icons.info_outline),
+            title: Text('About'),
+            subtitle: Text('Warmer v${AppConfig.version} — Semantic Daily Word Game'),
           ),
 
           const Divider(),

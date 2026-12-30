@@ -36,6 +36,8 @@ void main() {
     await tester.pump();
     expect(find.text(AppConfig.feedbackEmail), findsOneWidget);
     await tester.tap(find.text('Send feedback'));
+    await tester.pump();
+    expect(find.text('Email address copied'), findsOneWidget);
     await tester.pumpAndSettle();
     expect(tester.widget<SelectableText>(find.byType(SelectableText)).data,
         AppConfig.feedbackEmail);

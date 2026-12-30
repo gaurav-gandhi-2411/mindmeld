@@ -1161,6 +1161,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
               padding: const EdgeInsets.fromLTRB(
                   WarmerSpacing.lg, WarmerSpacing.md, WarmerSpacing.lg, 0),
               child: Row(
+                // Keeps the button beside the field when a message below it wraps.
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
                     child: TextField(
