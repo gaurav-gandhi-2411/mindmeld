@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:mindmeld/analytics/firebase_exporter.dart';
+import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/rival_state.dart' show kRivalName;
@@ -29,12 +30,12 @@ import 'share_stub.dart'
 ///   Warmer #N (English)  🟦🟦🟨🟧🟥⭐
 ///   6/15 · Par −2 · Beat the bot 🤖✓
 ///   🔥 3 day streak
-///   playwarmer.vercel.app
+///   https://playwarmer.vercel.app/
 ///
 /// Format for losses:
 ///   Warmer #N (English)  🟦🟦🟨🟧🟥💀
 ///   Didn't get it — best: 🟥 · streak reset
-///   playwarmer.vercel.app
+///   https://playwarmer.vercel.app/
 ///
 /// - [won] controls the terminal emoji (⭐ for win, 💀 for loss).
 /// - Par and rival lines are omitted when payload is v1 (parGuesses null).
@@ -116,7 +117,8 @@ String buildShareCard({
     lines.add("Didn't get it — best: $bestEmoji · streak reset");
   }
 
-  lines.add('playwarmer.vercel.app');
+  // The only copy of the link: apps join a share's text and url in different ways.
+  lines.add(AppConfig.playUrl);
   return lines.join('\n');
 }
 
@@ -243,7 +245,6 @@ class _WinScreenState extends State<WinScreen> {
       final shared = await shareViaWebApi(
         title: shareTitle,
         text: _shareText,
-        url: 'https://playwarmer.vercel.app/',
       );
       if (shared) return;
     }
@@ -658,7 +659,6 @@ class _LossScreenState extends State<LossScreen> {
       final shared = await shareViaWebApi(
         title: shareTitle,
         text: _shareText,
-        url: 'https://playwarmer.vercel.app/',
       );
       if (shared) return;
     }
