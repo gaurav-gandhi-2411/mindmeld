@@ -41,7 +41,8 @@ most 30% right on the first guess, at least 75% solved within 15 guesses. All co
 | Hinglish, gemma2 | 29% (23 to 36) | 58% (51 to 65); 82% counting answers said in English |
 | Hinglish, llama3.1 | 9% (5 to 13) | 35% (29 to 42); 62% counting answers said in English |
 
-- English is at the target on both models, with no margin: the ranges cross both limits. Set 2 scored 19% and 84 to 94%.
+- English meets the target on both models, but narrowly: the first-guess ranges reach past 30%, and llama3.1 may be under
+  75%. Set 2 scored 19% and 84 to 94%, on the games used to choose its clues.
 - **Hinglish misses the 75% target on both models.** They often give the answer in English, so part of the miss is
   the models' Hinglish. No person has played these clues.
 - These plays came after the clues were final, with new seeds, and no clue was changed because of them. The earlier
