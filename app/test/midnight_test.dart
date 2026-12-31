@@ -22,11 +22,25 @@ import 'support/pump_until.dart';
 const _first = '2099-01-01';
 const _second = '2099-01-02';
 
-/// "ocean" is the answer on both days; the clue tells the days apart.
+/// The answer is "ocean" on the first day and "river" on the second.
 class _Client extends PayloadClient {
+  @override
+  Future<Set<String>?> publishedDates(String lang, {bool forArchive = false}) async =>
+      {_first, _second};
+
+  @override
+  Future<PayloadResult> fetchOnboarding(String lang) => fetch(lang, _first);
+
   @override
   Future<PayloadResult> fetch(String lang, String date) async {
     const salt = '7ca5996a071e2723';
+    final answer = date == _second ? 'river' : 'ocean';
+    // The hidden answer is stored XORed with a key that depends on the salt only.
+    final ocean = base64Decode('TbCpaqQ=');
+    final hidden = [
+      for (var i = 0; i < 5; i++)
+        ocean[i] ^ 'ocean'.codeUnitAt(i) ^ answer.codeUnitAt(i),
+    ];
     final json = jsonEncode({
       'v': 3,
       'lang': lang,
@@ -35,13 +49,13 @@ class _Client extends PayloadClient {
       'n': 10000,
       'salt': salt,
       'words': {
-        PayloadCodec.hashWord('ocean', salt): [1, 65535],
+        PayloadCodec.hashWord(answer, salt): [1, 65535],
         PayloadCodec.hashWord('sea', salt): [2, 60000],
       },
       'hints': [
         [2, 'sea'],
       ],
-      's': 'TbCpaqQ=',
+      's': base64Encode(hidden),
       'clue': 'Clue of $date',
       'maxGuesses': 10,
     });
@@ -78,13 +92,14 @@ void main() {
   Future<void> waitFor(WidgetTester tester, Finder finder, String what) =>
       pumpUntil(tester, () => finder.evaluate().isNotEmpty, what);
 
-  Future<void> open(WidgetTester tester) async {
+  Future<void> open(WidgetTester tester, {bool tutorial = false}) async {
     tester.view.physicalSize = const Size(600, 3000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(WarmerApp(
-      overrides: AppOverrides(payloadClient: _Client(), skipOnboarding: true, now: () => now),
+      overrides: AppOverrides(payloadClient: _Client(), skipOnboarding: !tutorial, now: () => now),
     ));
+    if (tutorial) return;
     await waitFor(tester, find.text('Clue of $_first'), 'the first day');
   }
 
@@ -142,9 +157,10 @@ void main() {
     await leave(tester, const Duration(minutes: 1));
     await waitFor(tester, find.text('Clue of $_second'), 'the second day');
     expect(winScreen, findsNothing);
-    await guess(tester, 'ocean');
+    await guess(tester, 'river');
     await waitFor(tester, winScreen, 'the second win');
     await pumpUntilLoaded(tester);
+    expect(find.text('RIVER'), findsOneWidget);
     final stats = await tester.runAsync(() => AppPersistence.instance.loadStats('en'));
     expect((stats!.played, stats.currentStreak), (2, 2));
   });
@@ -185,6 +201,54 @@ void main() {
     await waitFor(tester, find.text('Clue of $_second'), 'the second day');
     expect(find.text('Give up'), findsNothing);
     expect((await saved(tester, _first))!.guesses, hasLength(1));
+  });
+
+  testWidgets('Stats opened after midnight does not break the streak of the game going on',
+      (tester) async {
+    await tester.runAsync(() => AppPersistence.instance
+        .recordWin(lang: 'en', guessCount: 3, today: DateTime(2098, 12, 31)));
+    await open(tester);
+    await guess(tester, 'sea');
+    await waitFor(tester, find.text('Give up'), 'the first guess');
+    now = DateTime(2099, 1, 2, 0, 3);
+    await tester.tap(find.text('Stats'));
+    await pumpUntilLoaded(tester);
+    await tester.tap(find.text('Puzzle'));
+    await tester.pump();
+    await guess(tester, 'ocean');
+    await waitFor(tester, winScreen, 'the win screen');
+    await pumpUntilLoaded(tester);
+    final stats = await tester.runAsync(() => AppPersistence.instance.loadStats('en'));
+    expect(stats!.currentStreak, 2);
+  });
+
+  testWidgets('Practice lists the finished day once the new one has started', (tester) async {
+    await open(tester);
+    await tester.tap(find.text('Practice'));
+    await pumpUntilLoaded(tester);
+    expect(find.textContaining(', Jan 1'), findsNothing);
+    await leave(tester, const Duration(hours: 8));
+    await waitFor(tester, find.textContaining(', Jan 1'), 'the first day under Practice');
+  });
+
+  testWidgets('changing language after midnight shows that day\'s result', (tester) async {
+    await tester.runAsync(() => AppPersistence.instance.saveDayState(DayState(
+          date: _first,
+          lang: 'hi-en',
+          guesses: [Guess(word: 'ocean', rank: 1, similarity: 1, band: TemperatureBand.win)],
+          hintsUsed: 0,
+          won: true,
+          gaveUp: false,
+        )));
+    await open(tester);
+    now = DateTime(2099, 1, 2, 0, 3);
+    await tester.tap(find.text('Settings'));
+    await pumpUntilLoaded(tester);
+    await tester.tap(find.textContaining('Hinglish').first);
+    await pumpUntilLoaded(tester);
+    await tester.tap(find.text('Puzzle'));
+    await waitFor(tester, winScreen, 'the Hinglish result');
+    expect(find.text('OCEAN'), findsOneWidget);
   });
 
   testWidgets('coming back on the same day changes nothing', (tester) async {

@@ -294,11 +294,13 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   Future<void> _startNewDay(Duration away) async {
     if (_day == _today) return;
     if (away < const Duration(hours: 1)) {
-      final state = await AppPersistence.instance.loadDayState(_day, _lang);
-      final going = state != null &&
-          !state.isFinished &&
-          (state.guesses.isNotEmpty || state.hintsUsed > 0);
-      if (going || !mounted) return;
+      for (final lang in AppConfig.supportedLangs) {
+        final state = await AppPersistence.instance.loadDayState(_day, lang);
+        final going = state != null &&
+            !state.isFinished &&
+            (state.guesses.isNotEmpty || state.hintsUsed > 0);
+        if (going || !mounted) return;
+      }
     }
     setState(() {
       _day = _today;
@@ -527,6 +529,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     // unreachable until the flag was cleared). Instead only the index-0
     // IndexedStack child swaps between the result shells and the live puzzle
     // board; NavigationBar stays mounted and reachable in every state.
+    final day = _day;
+    final lang = _lang;
     final Widget puzzleTab;
     if (_won) {
       puzzleTab = _WinShell(
@@ -562,8 +566,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         lang: _lang,
         onPayloadLoaded: (payload) => _board = (lang: _lang, date: _day, payload: payload),
         date: _day,
-        onWin: _handleWin,
-        onLoss: _handleLoss,
+        // The board reports a win after a short pause; by then the player may have moved on.
+        onWin: () => day == _day && lang == _lang ? _handleWin() : null,
+        onLoss: () => day == _day && lang == _lang ? _handleLoss() : null,
         payloadClient: widget.overrides?.payloadClient,
         hintGate: widget.overrides?.hintGate,
         exporter: _exporter,
@@ -578,17 +583,18 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
           puzzleTab,
           ArchiveScreen(
             lang: _lang,
+            today: DateTime.parse(_day),
             active: _navIndex == 1,
             payloadClient: widget.overrides?.payloadClient,
           ),
-          StatsScreen(lang: _lang, active: _navIndex == 2),
+          StatsScreen(lang: _lang, today: DateTime.parse(_day), active: _navIndex == 2),
           SettingsScreen(
             currentLang: _lang,
             onLangChanged: _onLangChanged,
             onReplayOnboarding: () => setState(() => _showOnboarding = true),
             onRivalEnabledChanged: (on) => setState(() => _rivalEnabled = on),
           ),
-          SocialHomeScreen(date: _today, lang: _lang, active: _navIndex == 4),
+          SocialHomeScreen(date: _day, lang: _lang, active: _navIndex == 4),
         ],
       ),
       bottomNavigationBar: NavigationBar(

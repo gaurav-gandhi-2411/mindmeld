@@ -35,9 +35,18 @@ List<String> archiveDates(DateTime now, Set<String>? published) {
 /// `flow_hardening_test.dart`'s "S24: practice mode does not affect daily
 /// stats" for the proof this isolation holds.
 class ArchiveScreen extends StatefulWidget {
-  const ArchiveScreen({super.key, required this.lang, this.active = true, this.payloadClient});
+  const ArchiveScreen({
+    super.key,
+    required this.lang,
+    this.today,
+    this.active = true,
+    this.payloadClient,
+  });
 
   final String lang;
+
+  /// The day being played; earlier days are listed. Defaults to the clock's date.
+  final DateTime? today;
 
   /// Test override; defaults to the live [PayloadClient].
   final PayloadClient? payloadClient;
@@ -80,7 +89,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
   @override
   void didUpdateWidget(ArchiveScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.lang != widget.lang) {
+    if (oldWidget.lang != widget.lang || oldWidget.today != widget.today) {
       _solvedStates = null;
       if (widget.active) unawaited(_loadSolvedStates());
       return;
@@ -102,8 +111,9 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
   /// see [PuzzleScreen.isPractice].
   Future<void> _loadSolvedStates() async {
     final lang = widget.lang;
+    final today = widget.today;
     final dates = archiveDates(
-      DateTime.now(),
+      today ?? DateTime.now(),
       await _client.publishedDates(lang, forArchive: true),
     );
     // Parallel, not sequential — the date range only grows over the game's
@@ -114,8 +124,8 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
         (date) => AppPersistence.instance.loadDayState(date, lang),
       ),
     );
-    // A language switch while loading starts its own load; drop this one.
-    if (!mounted || lang != widget.lang) return;
+    // A new language or day while loading starts its own load; drop this one.
+    if (!mounted || lang != widget.lang || today != widget.today) return;
     setState(() {
       _dates = dates;
       _solvedStates = Map.fromIterables(dates, loaded);

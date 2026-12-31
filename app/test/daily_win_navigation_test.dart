@@ -71,6 +71,11 @@ class _FixedClient extends PayloadClient {
   _FixedClient(this._payload);
   final DailyPayload _payload;
 
+  // The app is pinned to 2099; without a list, Practice would show every day since 2026.
+  @override
+  Future<Set<String>?> publishedDates(String lang, {bool forArchive = false}) async =>
+      {_payload.date};
+
   @override
   Future<PayloadResult> fetch(String lang, String date) => Future.value(
         PayloadResult(payload: _payload, source: PayloadSource.bundledAsset),
