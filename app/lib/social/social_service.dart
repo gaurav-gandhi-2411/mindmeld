@@ -30,6 +30,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mindmeld/analytics/app_check_init.dart';
 import 'package:mindmeld/analytics/firebase_web_options.dart';
 import 'package:mindmeld/social/firebase_loader.dart';
+import 'package:mindmeld/social/group_quota.dart';
 import 'package:mindmeld/social/moderation_blocklist.dart' show isBlockedName;
 import 'package:mindmeld/social/name_sanitizer.dart';
 import 'package:mindmeld/social/social_client.dart';
@@ -37,6 +38,14 @@ import 'package:mindmeld/social/social_models.dart';
 import 'package:mindmeld/social/unposted_results.dart';
 
 export 'package:mindmeld/social/name_sanitizer.dart' show NameRejectionReason, NameSanitizeResult;
+
+/// What the player reads when a limit per account stops a create or a join.
+const String kGroupLimitJoinMessage =
+    'You can be in $kMaxGroupsPerAccount groups at a time. Leave one to join another.';
+const String kGroupLimitCreateMessage =
+    'You can be in $kMaxGroupsPerAccount groups at a time. Leave one to create another.';
+const String kCreatedLimitMessage =
+    'You have created $kMaxGroupsPerAccount groups, the most one account can create.';
 
 const String _kDisplayNamePrefsKey = 'social_display_name';
 
@@ -92,6 +101,9 @@ enum JoinCodeStatus {
 
   /// The display name failed sanitization/moderation (see [validateName]).
   rejectedName,
+
+  /// The account is in as many groups as it can be.
+  tooManyGroups,
 }
 
 class JoinCodeResult {
@@ -133,6 +145,12 @@ enum CreateGroupStatus {
 
   /// Could not reach Firebase (offline / misconfigured) — degrade gently.
   offline,
+
+  /// The account is in as many groups as it can be.
+  tooManyGroups,
+
+  /// The account has created as many groups as it can.
+  tooManyCreated,
 }
 
 class CreateGroupResult {
@@ -382,6 +400,12 @@ class SocialService {
           .timeout(_kSocialOpTimeout);
       debugPrint('SocialService: [4/4] group created (id=${group.id}, code=${group.code}).');
       return CreateGroupResult(status: CreateGroupStatus.success, group: group);
+    } on GroupLimitException catch (e) {
+      return CreateGroupResult(
+        status: e.limit == GroupLimit.created
+            ? CreateGroupStatus.tooManyCreated
+            : CreateGroupStatus.tooManyGroups,
+      );
     } catch (e) {
       debugPrint('SocialService: [4/4] createGroup FAILED: $e');
       return const CreateGroupResult(status: CreateGroupStatus.offline);
@@ -452,6 +476,8 @@ class SocialService {
           .timeout(_kSocialOpTimeout);
       final group = await _client.getGroup(groupId).timeout(_kSocialOpTimeout);
       return JoinCodeResult(status: JoinCodeStatus.success, group: group);
+    } on GroupLimitException {
+      return const JoinCodeResult(status: JoinCodeStatus.tooManyGroups);
     } catch (e) {
       debugPrint('SocialService: joinByCode failed: $e');
       return const JoinCodeResult(status: JoinCodeStatus.offline);

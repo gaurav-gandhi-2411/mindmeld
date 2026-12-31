@@ -20,6 +20,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart' show debugPrint;
 
+import 'package:mindmeld/social/group_quota.dart';
 import 'package:mindmeld/social/social_models.dart';
 
 /// Alphabet for join codes — excludes visually-ambiguous characters
@@ -194,16 +195,21 @@ class _LiveSocialClient implements SocialClient {
       final code = _generateCode(_random);
       final groupRef = _db.collection('groups').doc();
 
-      // Group write: any failure here is a real error (bad data, auth),
+      // Group write: any failure here is a real error (bad data, auth, a limit),
       // never a code collision, so it propagates immediately — no retry.
       debugPrint('SocialClient: groups/${groupRef.id} write starting…');
-      await groupRef.set({
-        'name': name,
-        'code': code,
-        'createdBy': uid,
-        'memberUids': [uid],
-        'createdAt': FieldValue.serverTimestamp(),
-      });
+      await _addGroup(
+        uid: uid,
+        groupId: groupRef.id,
+        creating: true,
+        writes: (batch) => batch.set(groupRef, {
+          'name': name,
+          'code': code,
+          'createdBy': uid,
+          'memberUids': [uid],
+          'createdAt': FieldValue.serverTimestamp(),
+        }),
+      );
       debugPrint('SocialClient: groups/${groupRef.id} write done.');
 
       try {
@@ -300,12 +306,16 @@ class _LiveSocialClient implements SocialClient {
     }
 
     // One batch, so joining always clears the proof too.
-    final batch = _db.batch()
-      ..update(groupRef, {
-        'memberUids': FieldValue.arrayUnion([uid]),
-      })
-      ..delete(proof);
-    await batch.commit();
+    await _addGroup(
+      uid: uid,
+      groupId: groupId,
+      creating: false,
+      writes: (batch) => batch
+        ..update(groupRef, {
+          'memberUids': FieldValue.arrayUnion([uid]),
+        })
+        ..delete(proof),
+    );
     // Best-effort convenience index on the user's own profile; not the
     // source of truth for membership (that's groups/{id}.memberUids).
     await _db.collection('users').doc(uid).set(
@@ -400,6 +410,13 @@ class _LiveSocialClient implements SocialClient {
     await _db.collection('groups').doc(groupId).update({
       'memberUids': FieldValue.arrayRemove([uid]),
     });
+    // Separate and best effort: leaving must work with no quota document, or under rules that do
+    // not know it. A place left behind is freed later (see addGroup).
+    try {
+      await _forgetGroup(uid, groupId).timeout(const Duration(seconds: 5));
+    } catch (e) {
+      debugPrint('SocialClient: could not update the group list: $e');
+    }
   }
 
   @override
@@ -417,6 +434,46 @@ class _LiveSocialClient implements SocialClient {
       await batch.commit();
     }
   }
+
+  /// Commits [writes], which make [uid] a member of [groupId], within the limits per account.
+  Future<void> _addGroup({
+    required String uid,
+    required String groupId,
+    required bool creating,
+    required void Function(WriteBatch batch) writes,
+  }) {
+    Future<void> commit({required bool withQuota}) {
+      final batch = _db.batch();
+      writes(batch);
+      if (withQuota) {
+        batch.set(
+          _quota(uid),
+          {
+            'groups': FieldValue.arrayUnion([groupId]),
+            'created': FieldValue.increment(creating ? 1 : 0),
+          },
+          SetOptions(merge: true),
+        );
+      }
+      return batch.commit();
+    }
+
+    return addGroup(
+      groupId: groupId,
+      creating: creating,
+      withQuota: () => commit(withQuota: true),
+      withoutQuota: () => commit(withQuota: false),
+      readQuota: () async => (await _quota(uid).get(const GetOptions(source: Source.server))).data(),
+      memberGroupIds: () async => {for (final group in await myGroups(uid)) group.id},
+      forget: (id) => _forgetGroup(uid, id),
+    );
+  }
+
+  Future<void> _forgetGroup(String uid, String groupId) => _quota(uid).update({
+        'groups': FieldValue.arrayRemove([groupId]),
+      });
+
+  DocumentReference<Map<String, dynamic>> _quota(String uid) => _db.collection('quota').doc(uid);
 
   DocumentReference<Map<String, dynamic>> _inviteProof(String groupId, String uid) =>
       _db.collection('groups').doc(groupId).collection('joins').doc(uid);

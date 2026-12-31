@@ -31,7 +31,7 @@ class JoinFlowScreen extends StatefulWidget {
   State<JoinFlowScreen> createState() => _JoinFlowScreenState();
 }
 
-enum _JoinFlowState { loading, notFound, offline, confirm, joining }
+enum _JoinFlowState { loading, notFound, offline, confirm, joining, full }
 
 class _JoinFlowScreenState extends State<JoinFlowScreen> {
   late final SocialService _service = widget.socialService ?? buildSocialService();
@@ -66,8 +66,9 @@ class _JoinFlowScreenState extends State<JoinFlowScreen> {
           case JoinCodeStatus.offline:
             _state = _JoinFlowState.offline;
           case JoinCodeStatus.rejectedName:
-            // previewGroupForCode never sets a display name, so this status
-            // never actually occurs here — included only for switch
+          case JoinCodeStatus.tooManyGroups:
+            // previewGroupForCode neither sets a display name nor joins, so
+            // these never occur here — included only for switch
             // exhaustiveness over the shared JoinCodeStatus enum.
             _state = _JoinFlowState.offline;
         }
@@ -104,6 +105,11 @@ class _JoinFlowScreenState extends State<JoinFlowScreen> {
           const SnackBar(content: Text(kNameRejectedMessage)),
         );
         setState(() => _state = _JoinFlowState.confirm);
+        return;
+      }
+
+      if (result.status == JoinCodeStatus.tooManyGroups) {
+        setState(() => _state = _JoinFlowState.full);
         return;
       }
 
@@ -176,6 +182,20 @@ class _JoinFlowScreenState extends State<JoinFlowScreen> {
         );
       case _JoinFlowState.joining:
         return const CircularProgressIndicator();
+      case _JoinFlowState.full:
+        return Padding(
+          padding: const EdgeInsets.all(WarmerSpacing.xl),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.groups, size: 64, color: tokens.text3),
+              const SizedBox(height: WarmerSpacing.lg),
+              const Text(kGroupLimitJoinMessage, textAlign: TextAlign.center),
+              const SizedBox(height: WarmerSpacing.lg),
+              FilledButton(onPressed: widget.onDone, child: const Text('Back to Warmer')),
+            ],
+          ),
+        );
       case _JoinFlowState.confirm:
         final group = _preview!;
         return Padding(
