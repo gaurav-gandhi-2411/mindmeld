@@ -230,6 +230,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   bool _showOnboardingPuzzle = false;
   String _lang = 'en';
   int _navIndex = 0;
+
+  /// The bot opponent setting; held here so that a change in Settings shows at once everywhere.
+  bool _rivalEnabled = true;
   bool _won = false;
   String? _wonSecret;
   DailyPayload? _wonPayload;
@@ -337,6 +340,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       setState(() {
         _showOnboardingPuzzle = showOnboardingPuzzle;
         _lang = lang;
+        _rivalEnabled = prefs.getBool('rival_enabled') ?? true;
         _pendingJoinCode = joinCode;
         _initialised = true;
       });
@@ -485,6 +489,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         date: _today,
         secret: _wonSecret ?? '',
         payload: _wonPayload,
+        rivalEnabled: _rivalEnabled,
         exporter: _exporter,
         onClose: () => setState(() {
           _won = false;
@@ -498,6 +503,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         date: _today,
         secret: _lostSecret ?? '',
         payload: _lostPayload,
+        rivalEnabled: _rivalEnabled,
         exporter: _exporter,
         onClose: () => setState(() {
           _lost = false;
@@ -516,6 +522,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         payloadClient: widget.overrides?.payloadClient,
         hintGate: widget.overrides?.hintGate,
         exporter: _exporter,
+        rivalEnabled: _rivalEnabled,
       );
     }
 
@@ -534,6 +541,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
             currentLang: _lang,
             onLangChanged: _onLangChanged,
             onReplayOnboarding: () => setState(() => _showOnboarding = true),
+            onRivalEnabledChanged: (on) => setState(() => _rivalEnabled = on),
           ),
           SocialHomeScreen(date: _today, lang: _lang, active: _navIndex == 4),
         ],
@@ -561,6 +569,7 @@ class _WinShell extends StatefulWidget {
     required this.date,
     required this.secret,
     required this.onClose,
+    required this.rivalEnabled,
     this.payload,
     this.exporter,
   });
@@ -569,6 +578,7 @@ class _WinShell extends StatefulWidget {
   final String date;
   final String secret;
   final VoidCallback onClose;
+  final bool rivalEnabled;
   final DailyPayload? payload;
   final AnalyticsExporter? exporter;
 
@@ -634,7 +644,7 @@ class _WinShellState extends State<_WinShell> {
       onPlayAgain: widget.onClose,
       parGuesses: payload?.parGuesses,
       maxGuesses: payload?.maxGuesses,
-      rivalSolveAt: rivalData?.solveAt,
+      rivalSolveAt: widget.rivalEnabled ? rivalData?.solveAt : null,
       hintsUsed: _dayState!.hintsUsed,
       currentStreak: _stats?.currentStreak ?? 0,
       exporter: widget.exporter,
@@ -652,6 +662,7 @@ class _LossShell extends StatefulWidget {
     required this.date,
     required this.secret,
     required this.onClose,
+    required this.rivalEnabled,
     this.payload,
     this.exporter,
   });
@@ -660,6 +671,7 @@ class _LossShell extends StatefulWidget {
   final String date;
   final String secret;
   final VoidCallback onClose;
+  final bool rivalEnabled;
   final DailyPayload? payload;
   final AnalyticsExporter? exporter;
 
@@ -670,6 +682,7 @@ class _LossShell extends StatefulWidget {
 class _LossShellState extends State<_LossShell> {
   DayState? _dayState;
   String _rivalTier = 'even';
+  bool _streakEnded = false;
 
   @override
   void initState() {
@@ -680,12 +693,15 @@ class _LossShellState extends State<_LossShell> {
   Future<void> _load() async {
     final state = await AppPersistence.instance
         .loadDayState(widget.date, widget.lang);
+    final streakEnded =
+        await AppPersistence.instance.streakEndedOn(widget.lang, widget.date);
     final prefs = await SharedPreferences.getInstance();
     final rivalTier = prefs.getString('rival_tier') ?? 'even';
     if (mounted) {
       setState(() {
         _dayState = state;
         _rivalTier = rivalTier;
+        _streakEnded = streakEnded;
       });
       signalAppReady();
     }
@@ -712,8 +728,7 @@ class _LossShellState extends State<_LossShell> {
     }
     final payload = widget.payload;
     final rivalData = payload?.rival?.forTier(_rivalTier);
-    // Determine display reason: gaveUp=true from explicit give-up; budget
-    // exhaustion also sets gaveUp=true in the DB so we use it for both.
+    // Budget exhaustion also saves gaveUp=true; LossScreen tells the two apart.
     final gaveUp = _dayState!.gaveUp;
     return LossScreen(
       secret: widget.secret,
@@ -723,9 +738,10 @@ class _LossShellState extends State<_LossShell> {
       onClose: widget.onClose,
       parGuesses: payload?.parGuesses,
       maxGuesses: payload?.maxGuesses,
-      rivalSolveAt: rivalData?.solveAt,
+      rivalSolveAt: widget.rivalEnabled ? rivalData?.solveAt : null,
       hintsUsed: _dayState!.hintsUsed,
       gaveUp: gaveUp,
+      streakEnded: _streakEnded,
       exporter: widget.exporter,
       onChallengeGroup: () => Navigator.of(context).push(MaterialPageRoute<void>(
         builder: (_) => SocialHomeScreen(date: widget.date, lang: widget.lang),
