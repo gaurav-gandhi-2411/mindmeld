@@ -1016,13 +1016,14 @@ class _SharePreviewCard extends StatelessWidget {
                 ),
           ),
           const SizedBox(height: 10),
-          Row(
+          Wrap(
+            spacing: WarmerSpacing.xs,
+            runSpacing: WarmerSpacing.xs,
             children: [
               for (var i = 0; i < guesses.length; i++)
                 Container(
                   width: 16,
                   height: 16,
-                  margin: const EdgeInsets.only(right: WarmerSpacing.xs),
                   decoration: BoxDecoration(
                     color: i == guesses.length - 1
                         ? (won ? tokens.accent : tokens.text3)
