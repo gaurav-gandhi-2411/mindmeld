@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: subosito/flutter-action@v2
         with:
@@ -23,15 +25,21 @@ jobs:
       - name: Build and record
         run: |
           set -euo pipefail
-          (cd app && flutter build web --release --no-web-resources-cdn --wasm)
-          python3 scripts/make_web_sw.py --build-dir app/build/web
-          node firebase-tests/perf/static_server.js app/build/web 8401 &
-          curl -sf --retry 30 --retry-delay 1 --retry-connrefused -o /dev/null http://127.0.0.1:8401/
           npm install --prefix "$RUNNER_TEMP/driver" --no-audit --no-fund puppeteer-core@25.13.0
           export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
           CHROME_PATH=$(command -v google-chrome); export CHROME_PATH
-          node firebase-tests/perf/handover_frames.js http://127.0.0.1:8401/ frames/motion no-preference
-          node firebase-tests/perf/handover_frames.js http://127.0.0.1:8401/ frames/reduced reduce
+          port=8401
+          for version in 44f01af 7a30131 9bc097c; do
+            git worktree add --detach "$RUNNER_TEMP/$version" "$version"
+            (cd "$RUNNER_TEMP/$version/app" && flutter build web --release --no-web-resources-cdn --wasm)
+            python3 "$RUNNER_TEMP/$version/scripts/make_web_sw.py" --build-dir "$RUNNER_TEMP/$version/app/build/web"
+            node firebase-tests/perf/static_server.js "$RUNNER_TEMP/$version/app/build/web" "$port" &
+            curl -sf --retry 30 --retry-delay 1 --retry-connrefused -o /dev/null "http://127.0.0.1:$port/"
+            for i in $(seq 8); do
+              node firebase-tests/perf/handover_frames.js "http://127.0.0.1:$port/" "frames/$version/$i" no-preference
+            done
+            port=$((port + 1))
+          done
 
       - uses: actions/upload-artifact@v4
         with:
