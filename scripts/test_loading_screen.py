@@ -44,8 +44,15 @@ def test_makes_no_request() -> None:
 def test_stops_moving_for_reduced_motion() -> None:
     rule = _BLOCK.split("@media (prefers-reduced-motion: reduce) {")[1].split("</style>")[0]
     assert ".wl-bar { display: none; }" in rule
-    assert "transition: none" in rule
     assert ">Loading</p>" in _BLOCK
+
+
+def test_goes_without_a_fade_after_the_game_is_on_screen() -> None:
+    """A fade delays the guess box by as long as it lasts, for every player."""
+    assert "transition" not in _BLOCK
+    script = _BLOCK.split("function remove() {")[1].split("function offerReload")[0]
+    assert script.count("requestAnimationFrame(") == 2
+    assert "setTimeout" not in script
 
 
 def test_a_bootstrap_that_fails_to_load_is_reported() -> None:
@@ -58,7 +65,7 @@ def test_a_bootstrap_that_fails_to_load_is_reported() -> None:
 def test_colours_are_the_design_tokens() -> None:
     light_css, dark_css = _BLOCK.split("@media (prefers-color-scheme: dark)")
     light = _declared(light_css)
-    dark = _declared(dark_css.split("#warmer-loading.wl-done")[0])
+    dark = _declared(dark_css.split("#warmer-loading [hidden]")[0])
     assert light, "no light colours found"
     assert {n for n in light if not n.startswith("ring-")} == set(dark)
     for theme, colours in (("light", light), ("dark", dark)):
