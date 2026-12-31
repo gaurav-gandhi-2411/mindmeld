@@ -1,5 +1,7 @@
 """The loading screen in app/web/index.html must stay free of requests and match the app's look.
 
+Also the page as search engines see it: one address everywhere, and nothing blocked by mistake.
+
 Run with:
     uv run pytest scripts/test_loading_screen.py
 """
@@ -78,6 +80,23 @@ def test_page_waits_for_the_events_that_are_sent() -> None:
     assert "web.Event('warmer-ready')" in ready
     assert "addEventListener('warmer-failed'" in page
     assert "new Event('warmer-failed')" in bootstrap
+
+
+def test_search_engines_are_told_one_address() -> None:
+    canonical = re.findall(r'<link rel="canonical" href="([^"]+)">', _INDEX)
+    shared = re.findall(r'property="og:url" content="([^"]+)"', _INDEX)
+    listed = re.findall(
+        r"<loc>([^<]+)</loc>", (_ROOT / "app/web/sitemap.xml").read_text(encoding="utf-8")
+    )
+    assert len(canonical) == 1
+    assert canonical == shared == listed
+    robots = (_ROOT / "app/web/robots.txt").read_text(encoding="utf-8")
+    assert f"Sitemap: {canonical[0]}sitemap.xml" in robots
+
+
+def test_nothing_is_disallowed() -> None:
+    # Disallowing /join/ would also stop X from showing a preview of an invite link.
+    assert "disallow" not in (_ROOT / "app/web/robots.txt").read_text(encoding="utf-8").lower()
 
 
 if __name__ == "__main__":
