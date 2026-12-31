@@ -6,7 +6,7 @@ from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
-from config import SECRETS_V2_SUFFIX, START_DATE, VOCAB_DIR
+from config import START_DATE, VOCAB_DIR
 
 
 def load_clues(lang: str, path: Path | None = None) -> list[str]:
@@ -23,14 +23,14 @@ def load_clues(lang: str, path: Path | None = None) -> list[str]:
     return clues
 
 
-def v2_clues_path(lang: str) -> Path:
-    """Epoch-2 clue file, keyed line-by-line to secrets_{lang}_v2.txt."""
-    return VOCAB_DIR / f"clues-{lang}{SECRETS_V2_SUFFIX.replace('_', '-')}.txt"
+def clues_path(lang: str, epoch: int) -> Path:
+    """Clue file of an epoch, keyed line-by-line to schedule.schedule_path(lang, epoch)."""
+    return VOCAB_DIR / f"clues-{lang}{f'-v{epoch}' if epoch > 1 else ''}.txt"
 
 
 @lru_cache(maxsize=8)
 def _cached_clues(lang: str, epoch: int) -> tuple[str, ...]:
-    return tuple(load_clues(lang, v2_clues_path(lang) if epoch == 2 else None))
+    return tuple(load_clues(lang, clues_path(lang, epoch)))
 
 
 def clue_for_date(puzzle_date: date, lang: str, clues: list[str] | None = None) -> str:
@@ -38,8 +38,8 @@ def clue_for_date(puzzle_date: date, lang: str, clues: list[str] | None = None) 
 
     Uses the same modular arithmetic as secret_for_date so clue[i] always
     pairs with schedule[i]. Same epoch rule too: an explicit `clues` list is indexed
-    from START_DATE as before; `clues=None` picks epoch 1 or epoch 2 by date (see
-    schedule.secret_for_date and config.EPOCH2_START).
+    from START_DATE as before; `clues=None` picks the epoch by date (see
+    schedule.secret_for_date and config.EPOCH_STARTS).
     """
     if clues is None:
         from schedule import epoch_for_date  # local import: schedule imports profanity, not clues

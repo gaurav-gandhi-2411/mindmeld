@@ -1,0 +1,182 @@
+# Hinglish clues, keyed line-by-line to secrets_hi-en_v3.txt
+# MODEL-WRITTEN (Claude, 2026-12-30), NOT human-reviewed; see evals/secrets_v3/README.md
+Subah subah paudhon aur gamlon ki dekhbhaal karne wale bhaiya
+Isi par sabzi, golgappe aur chaat gali gali ghoomte hain
+Lambi khadi cheez, sadak par bijli ke taar isi se jude hain
+Bachche isse khelte hain, gudiya ho ya gaadi
+Rang birange pankhon wala bada pakshi, baarish mein naachta hai
+Mitti ke bartan aur diye banane wala aadmi
+Mulayam chamakta kapda, keede se banta hai, Banarasi saree wala
+Zameen par bichhane wali cheez, baithne ya sone ke liye
+Aasmaan mein tairta hai, kaala ho toh baarish laata hai
+Raat ko gali mein bhaunkne wala wafadaar
+Mehendi, ghoonghat aur vidaai ke din ki star
+Chai garam! Coolie, bheed aur announcement wali jagah
+Chhota udne wala keeda, shahad banata hai
+Doosre ki kamyaabi dekhkar hone wala bura ehsaas
+Kisaan ise mitti mein daalta hai, phir paudha nikalta hai
+Teacher class mein yahi padhate hain, zindagi bhi deti hai
+Pant ya shirt ka hissa, jismein paise rakhte hain
+Munh ke andar ka ang, jisse swaad aata hai
+Mehman ke aate hi sabse pehle yahi poochha jaata hai
+Lori sunate hue isi mein bachche ko jhulate hain
+Shareer ka hissa, isi se chalte hain
+Geeli gandi mitti, baarish ke baad sadak par
+Chhat par kaay kaay karne wala pakshi
+Chhoti nukeeli cheez, kapde silne ke kaam aati hai
+Court mein order order bolne wala
+Diwali par jalate hain, zor ki aawaaz karta hai
+Sunday ko milti hai, boss se maangni padti hai
+Baal kaatne wala aadmi
+Hara phal, andar chhote beej, namak mirch ke saath khaate hain
+Saawan mein ped par daala jaata hai
+Patang isi ke bharose udti hai
+Meethi cheez, birthday par kaatte hain
+Keel thokne wala bhaari auzaar
+Purane ghar ke beech ki khuli jagah, jahan tulsi lagti hai
+Darwaza band karne ki cheez, chaabi se khulta hai
+Bahut saare mehmaanon ke liye bada khaana
+Kitaab ka ek kaagaz
+Jab kaanpne lagte ho aur sweater chahiye
+Sabse bada jaanwar, lambi soond wala
+Mazboot dhaatu, jismein zang lagta hai
+Jab bina chaahe kuch bura ho jaaye, phir sorry bolte hain
+Sabun ke paani se bani hawa ki gol cheez, chhoote hi phoot jaati hai
+Premchand yahi the, kalam hi inki pehchaan
+Tees din ka samay
+Paani bharne ka bada bartan, nahane ke kaam aata hai
+Raat ko ghar mein ghuskar saamaan le jaane wala
+Shaant sleti pakshi, pehle chitthi le jaata tha
+Safar mein saath le jaane wale bag aur suitcase
+Jagah jahan sher, bandar aur bhaalu pinjre mein dekhte hain
+Hara pakshi jo insaan ki nakal karke bolta hai
+Jismein hum baat karte hain, har rajya ki alag
+Nadi ya samundar ke paas ki zameen
+Udne ke liye pakshi inhe failata hai
+Din ka beech ka samay, lunch ka waqt
+Bank se liya hua paisa, jo wapas karna hai
+Drawing room ki shaan, mehman aane par cover hatta hai
+Ghar ghar chitthi pahunchane wala aadmi
+Aata, chawal ya cement ismein bharkar aata hai, kandhe par uthate hain
+Mard ke chehre ke baal
+Akshar milkar ise banate hain, dictionary mein lakhon milenge
+Sheher ki tez train, Dilli mein bahut chalti hai
+Safed phool jaisi sabzi, aloo ke saath banti hai
+Aankhein band karke dil se kuch maangna
+Ghoomne jao toh raat yahin rukte ho, room service ke saath
+Doodh ubaalo toh upar jam jaati hai, kofte mein bhi padti hai
+Khidki ke upar tangta hai, cinema hall mein bhi
+Sabzi mandi mein isi par mol bhaav hota hai
+Hari lambi sabzi, salad mein kachchi khaate hain
+Kaagaz ya kapda kaatne ka auzaar
+Shareer ki baahari parat, dhoop mein kaali hoti hai
+Garam roti par dadi do chammach zyada hi lagati hain
+Hal, fasal, aur DDLJ mein sarson wala
+Hawa bharkar phulaate hain, birthday par sajaate hain
+Punjab ka sona, chakki mein piskar aata banta hai
+School ya college mein padhne wala
+Paaltu jaanwar, doodh peeti hai aur chuhe pakadti hai
+Dilli mein laal wala, Rajasthan mein pahadi par
+Dost ka ulta
+Lohe ka chhota ghar, jismein pakshi band rehta hai
+Chot lagne par khoon nikalta hai, patti baandhte hain
+Filmon mein kaam karne wala aadmi
+Registan ka lamba jaanwar, peeth par kubad
+Sharbat ya chaach isi mein milta hai, steel ka bhi hota hai
+Laal ya jaamuni khatta meetha phal, pahadon mein ugta hai
+Gir ke jungle ka maalik, Durga ka vaahan
+Moze mein ho jaaye toh ungli bahar aa jaati hai
+Aankhon par lagate hain, saaf dekhne ke liye
+Chhota hara jaanwar, talaab mein koodta hai aur tarr tarr karta hai
+Santa Banta, WhatsApp group, aur Kapil Sharma
+Cheese kheenchte hue photo, delivery tees minute mein
+Poorab ya paschim, compass yahi batata hai
+Kapde silne wala aadmi
+Bada makaan jahan mazdoor machine se saamaan banate hain
+Gale ki bimaari, isme khau khau karte hain
+Laal chaukor cheez, deewar isi se banti hai
+Samundar mein chalne wali bahut badi naav
+Garmi mein shareer se nikalne wala paani
+Lakdi ka furniture, is par khaana ya kitaab rakhte hain
+Meetha ka ulta, karele ka swaad
+Ped par tinkon se bana chidiya ka ghar
+Sui mein daalte hain, kapde silne ke liye
+Paani mein tairne wala pakshi, quack quack karta hai
+Desh, rajya aur sadkein ek kaagaz par, ab Google ke paas
+Kamre mein jahan do deewarein milti hain
+Oon dene wala jaanwar
+Ped ka hissa, jis par patte aur phal lagte hain
+Ped ka zameen ke neeche wala hissa
+Khadaan se nikalne wala patthar, jalaane ke kaam aata hai
+Isse chawal, daal ya kheer khaate hain
+Bhoora sookha meva, raat ko bhigokar khaate hain
+Chaukor cheez, jismein mithai ya joote pack hote hain
+Kaagaz par chhapi khabrein, roz subah aata hai
+Thermometer, Crocin aur maathe par geeli patti
+Aag bujhne ke baad bachti hai, bartan bhi maanjte the
+Mahal mein rehne wala, mukut pehenta hai
+Mandir mein bajao, ya school mein chhutti ka signal
+Kameez se toot jaaye toh mummy ko yaad karte ho
+Ek saath paida hue do bachche
+Dukhi insaan ko dekhkar dil mein aane wali achhi bhaavna
+Laal bhoori dhaatu, taar aur lote isi se bante hain
+Ghodi par baithkar aata hai, saaliyan joote churati hain
+Har janamdin pe ek badh jaati hai
+Shaadi ke mandap aur puja ki maala, peela narangi phool
+Kamar se pair tak pehenne ka kapda, purana naam
+Hare chhote daane, khaane ke baad chabaate hain
+Passbook, loan aur lunch ke baad aana
+Gol cheez, cricket mein bat se maarte hain
+Chaalaak jungli jaanwar, laal bhoora rang
+Work from home ka saathi, charger dhoondte raho
+Gandhi ji ke naam wali safed, sir par pehente hain
+Doodh dene wala bada paaltu jaanwar
+Bachchi ka khilona, chhoti ladki jaisa dikhta hai
+Mahal ke naam mein bhi hai, badshah ke sir par bhi
+Puja ki thaali aur purane lote isi ke, Moradabad mashhoor hai
+Jhansi wali sabse mashhoor hain
+Chhoti cheez jismein paise aur card rakhte hain
+Pen ke andar ka neela paani
+Sardi ki subah ka safed dhuaan, kuch dikhta nahi
+Neem, aam aur bargad, teeno yahi hain
+Bada kaala jungli jaanwar, shahad khaata hai
+Khaana banane wala aadmi
+Chhota chaukor kapda, naak ya munh ponchhne ke liye
+Lambe kaan wala chhota safed jaanwar, gaajar khaata hai
+Bagal wale ghar mein rehne wala
+Zyada baarish se nadi ka paani gaon mein ghus jaata hai
+Raat ko jaagne wala pakshi, badi gol aankhein
+Jai jawan, jai yeh
+Conductor, khidki wali seat aur aage badho bhai
+Aath pair wala keeda, jaala bunta hai
+Bahut kaam ke baad shareer ka ehsaas, aaram chahiye
+Panda ka khaana, aur chhat par chadhne ki seedhi bhi
+Bahut tez hawa aur baarish, ped gir jaate hain
+Birthday par dost ko dete hain, chamkeele kaagaz mein
+Naya hota hai toh 31 December ko party hoti hai
+Machhli jal ki, school ki stage par sunani padti thi
+Sar par baandhne wala lamba kapda
+Nadi ka khatarnak jaanwar, bade daant, jhoothe aansoo
+Kitaabon aur pankhe par jam jaati hai, jhaadu se udti hai
+Oonchi, kai manzil wali, sheher mein bahut dikhti hain
+Gol hari sabzi, momo aur chowmein mein baareek kaatkar daalte hain
+Saal ka woh mausam jab gajar ka halwa banta hai
+Chhota udne wala keeda, khoon peeta hai aur dengue failata hai
+Pahadon par girne wali safed thandi cheez, Manali trip ki wajah
+Laal gol sabzi, chatni aur ketchup isi se
+Chhoti bhoori chidiya, ghar ke aangan mein aati thi
+Kishore, Arijit aur Sonu Nigam ka pesha
+Meethi sunehri cheez, madhumakkhi banati hai
+Dhaatu ka gol paisa, toss mein uchhaalte hain
+Gulab ke paudhe ki nukeeli cheez, haath mein chubhti hai
+Mitti ka, lakdi se jalta hai, gaon ki roti ka swaad
+Angoor sukhao toh yeh, kheer aur halwe mein daalo
+Koi Mil Gaya ka neela dost, topi se khargosh bhi
+Gaadi ka gol hissa jo ghoomta hai
+Phoonk se bajne wala baaja, Krishna ji bajaate the
+Shareer ke andar ki sakht safed cheez, kutte ko pasand
+Raja ke baithne ki shaahi kursi
+Ghar par milne aane wala, jise chai pilaate hain
+Kisi ko batana mat, bolkar sabko bata dete hain
+Maidan mein hari hari, gaay isi ko charti hai
+Thali mein dal aur sabzi isi mein aati hai

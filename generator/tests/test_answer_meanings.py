@@ -12,7 +12,7 @@ import build
 import embeddings
 import publish
 from payload import _word_hash, build_payload, dequantize
-from schedule import load_schedule, secret_for_date, v2_schedule_path
+from schedule import load_schedule, schedule_path, secret_for_date
 from vocab import load_answer_meanings
 
 _DAY = date(2027, 1, 1)
@@ -45,7 +45,8 @@ def test_only_the_answer_shows_full_similarity() -> None:
 
 def test_every_scheduled_answer_has_a_meaning() -> None:
     meanings = load_answer_meanings("hi-en")
-    assert set(load_schedule("hi-en", v2_schedule_path("hi-en"))) == set(meanings)
+    answers = {a for epoch in (2, 3) for a in load_schedule("hi-en", schedule_path("hi-en", epoch))}
+    assert answers == set(meanings)
     assert all(m.strip() for m in meanings.values())
     assert load_answer_meanings("en") == {}
 

@@ -19,7 +19,7 @@ from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
-from config import EPOCH2_START, SECRETS_V2_SUFFIX, START_DATE, VOCAB_DIR
+from config import EPOCH_STARTS, START_DATE, VOCAB_DIR
 from profanity import load_en_profanity, load_hi_profanity, load_identity_words
 
 
@@ -39,18 +39,20 @@ def load_schedule(lang: str, path: Path | None = None) -> list[str]:
     return words
 
 
-def v2_schedule_path(lang: str) -> Path:
-    return VOCAB_DIR / f"secrets_{lang}{SECRETS_V2_SUFFIX}.txt"
+def schedule_path(lang: str, epoch: int) -> Path:
+    """secrets_{lang}.txt for epoch 1, secrets_{lang}_v{epoch}.txt after it."""
+    return VOCAB_DIR / f"secrets_{lang}{f'_v{epoch}' if epoch > 1 else ''}.txt"
 
 
 @lru_cache(maxsize=8)
 def _cached_schedule(lang: str, epoch: int) -> tuple[str, ...]:
-    return tuple(load_schedule(lang, v2_schedule_path(lang) if epoch == 2 else None))
+    return tuple(load_schedule(lang, schedule_path(lang, epoch)))
 
 
 def epoch_for_date(puzzle_date: date) -> tuple[int, date]:
     """Return (epoch number, epoch start date) for `puzzle_date`."""
-    return (2, EPOCH2_START) if puzzle_date >= EPOCH2_START else (1, START_DATE)
+    started = [(n, start) for n, start in EPOCH_STARTS.items() if puzzle_date >= start]
+    return max(started, default=(1, START_DATE))
 
 
 def secret_for_date(puzzle_date: date, lang: str, schedule: list[str] | None = None) -> str:
@@ -62,9 +64,8 @@ def secret_for_date(puzzle_date: date, lang: str, schedule: list[str] | None = N
 
     With an explicit `schedule`, that list is indexed from START_DATE exactly as before
     (callers that pass their own list keep their old meaning). With `schedule=None`, the
-    real files are used and the date picks the epoch: epoch 1 (secrets_{lang}.txt, from
-    START_DATE) before EPOCH2_START, epoch 2 (secrets_{lang}_v2.txt, from EPOCH2_START) on
-    and after it. build.py/publish.py use the None form.
+    real files are used and the date picks the epoch (config.EPOCH_STARTS), indexed from that
+    epoch's first day. build.py/publish.py use the None form.
     """
     if schedule is None:
         epoch, epoch_start = epoch_for_date(puzzle_date)

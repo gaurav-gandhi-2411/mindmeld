@@ -115,11 +115,14 @@ START_DATE = date(2026, 6, 12)
 # From EPOCH2_START the schedule reads secrets_{lang}_v2.txt / clues-{lang}-v2.txt
 # (180 MODEL-GENERATED pairs judged by Claude with a permissive qwen2.5:7b second check,
 # not human-curated -- see
-# evals/secrets_v2/README.md), indexed from EPOCH2_START. Epoch 2 cycles after 180 days
-# (EPOCH2_START + 180 = 2027-06-16), which would repeat a secret within 365 days: add an
-# epoch 3 before that date.
+# evals/secrets_v2/README.md), indexed from EPOCH2_START.
+# Each set holds 180 pairs and cycles after them, which would repeat a secret within 365 days.
+# So the next set starts exactly there: epoch 3 on 2027-06-16 (evals/secrets_v3/README.md).
+# Epoch 3 ends on 2027-12-12: add an epoch 4 before 2027-12-13.
 EPOCH2_START = date(2026, 12, 18)
-SECRETS_V2_SUFFIX = "_v2"
+EPOCH3_START = date(2027, 6, 16)
+# To add a set: put its start date here and add secrets_{lang}_vN.txt and clues-{lang}-vN.txt.
+EPOCH_STARTS = {1: START_DATE, 2: EPOCH2_START, 3: EPOCH3_START}
 
 # ---------------------------------------------------------------------------
 # Par and guess limit (GG decision 2026-12-27): one value per language, not per puzzle. The old

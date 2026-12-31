@@ -16,7 +16,7 @@ from normalize import LOOSE_PREFIX, load_alias_map, loose_fold, normalize
 from payload import _word_hash, build_pack_payload
 from profanity import load_en_profanity, load_hi_profanity, load_hint_blocklist
 from romanize import romanize
-from schedule import load_schedule, v2_schedule_path
+from schedule import load_schedule, schedule_path
 from vocab import (
     VOCAB_DIR,
     _filter_en_for_hien,
@@ -190,7 +190,10 @@ def test_a_spelling_that_folds_to_a_blocked_word_finds_nothing(
 
 
 # English words close enough to an answer to count as a spelling of it.
-_RESPELLINGS = {"allo", "alo", "atta", "az", "baalcony", "dup", "fal", "mu", "mun", "peeta"}
+_RESPELLINGS = {
+    *("allo", "alo", "atta", "az", "baalcony", "dup", "fal", "mu", "mun", "peeta"),
+    *("buss", "gass", "glas", "gobi", "killa", "nay", "rajah"),
+}
 
 
 def test_no_unrelated_english_word_wins_through_a_loose_spelling() -> None:
@@ -198,7 +201,9 @@ def test_no_unrelated_english_word_wins_through_a_loose_spelling() -> None:
     known = set(load_hien_vocab()) | set(load_alias_map())
     blocked = load_en_profanity() | load_hi_profanity()
     answers: dict[str, set[str]] = {}
-    for answer in load_schedule("hi-en", v2_schedule_path("hi-en")):
+    paths = [schedule_path("hi-en", epoch) for epoch in (2, 3)]
+    scheduled = [answer for path in paths for answer in load_schedule("hi-en", path)]
+    for answer in scheduled:
         for form in (answer, *load_answer_forms("hi-en").get(answer, [])):
             answers.setdefault(loose_fold(form), set()).add(normalize(form))
     winners = {
