@@ -2,7 +2,7 @@
 /// the rewarded-ad modal entirely.
 ///
 /// Verifies:
-///   1. Tapping the hint button does NOT show the "Watching ad…" dialog.
+///   1. Tapping the hint button does NOT call the hint gate.
 ///   2. The hint tile appears immediately after tapping (no ad delay).
 ///   3. The daily cap is still enforced even when removeAds is active.
 library;
@@ -11,8 +11,10 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/gestures.dart' show kDoubleTapTimeout;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mindmeld/ads/rewarded_ad_service.dart';
 import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/payload_client.dart';
 import 'package:mindmeld/core/payload_codec.dart';
@@ -99,6 +101,17 @@ class _PreloadedClient extends PayloadClient {
 // Helpers
 // ---------------------------------------------------------------------------
 
+/// A gate that must never be reached when removeAds is owned.
+class _UnreachableGate implements HintGate {
+  int calls = 0;
+
+  @override
+  Future<HintGateResult> requestHint(BuildContext context) async {
+    calls++;
+    return const HintGateResult(granted: false, fallback: true);
+  }
+}
+
 Future<void> _pumpUntilLoaded(WidgetTester tester) async {
   await pumpUntilLoaded(tester);
 }
@@ -137,6 +150,7 @@ void main() {
   testWidgets(
     'with removeAds entitlement, tapping hint shows tile without ad modal',
     (tester) async {
+      final gate = _UnreachableGate();
       await tester.pumpWidget(
         MaterialApp(
           home: PuzzleScreen(
@@ -146,6 +160,7 @@ void main() {
             onLoss: () {},
             payloadClient: _PreloadedClient(hintPayload),
             iapGateway: const _RemoveAdsGateway(),
+            hintGate: gate,
           ),
         ),
       );
@@ -157,22 +172,16 @@ void main() {
       // Tap hint button.
       await tester.tap(find.widgetWithText(OutlinedButton, 'Hint (2 left)'));
 
-      // One pump — should NOT show ad dialog.
-      await tester.pump();
-      expect(
-        find.text('Watching ad…'),
-        findsNothing,
-        reason: 'removeAds entitlement must bypass the ad modal',
-      );
-
       // Allow async continuation (saveDayState etc.) to complete.
       await pumpUntil(tester, () => find.byType(HintTile).evaluate().length == 1, 'hint 1 to be saved and shown');
+
+      expect(gate.calls, 0, reason: 'removeAds must bypass the hint gate');
 
       // Hint tile must appear.
       expect(
         find.byKey(const HintTileKey('wave')),
         findsOneWidget,
-        reason: 'Hint tile must appear without going through ad modal',
+        reason: 'Hint tile must appear without going through the gate',
       );
     },
   );
@@ -206,7 +215,8 @@ void main() {
       await tester.pump();
       await pumpUntil(tester, () => find.byType(HintTile).evaluate().length == 1, 'hint 1 to be saved and shown');
 
-      // Tap hint 2.
+      // Tap hint 2, once the double-tap lock has expired.
+      await tester.pump(kDoubleTapTimeout);
       await tester.tap(find.widgetWithText(OutlinedButton, 'Hint (1 left)'));
       await tester.pump();
       await pumpUntil(tester, () => find.byType(HintTile).evaluate().length == 2, 'hint 2 to be saved and shown');
@@ -217,9 +227,6 @@ void main() {
       // Both tiles must be visible.
       expect(find.byKey(const HintTileKey('wave')), findsOneWidget);
       expect(find.byKey(const HintTileKey('shore')), findsOneWidget);
-
-      // No ad dialog was shown at any point.
-      expect(find.text('Watching ad…'), findsNothing);
     },
   );
 }

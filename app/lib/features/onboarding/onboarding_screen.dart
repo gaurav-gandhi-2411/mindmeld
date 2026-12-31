@@ -65,7 +65,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       icon: Icons.lightbulb_outline,
       title: 'Hints & Streaks',
       body: 'Stuck? Use a hint — it reveals a word at a known rank. '
-          'Watch a short ad to unlock each hint.\n\n'
+          'Each hint uses one of your guesses.\n\n'
           'Play every day to build your streak. '
           'Good luck! 🧠',
     ),
