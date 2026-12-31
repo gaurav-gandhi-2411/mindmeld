@@ -11,7 +11,7 @@ Latin letters). All model work happens before play, so a guess is a lookup in a 
 - One puzzle per language per day, with a clue.
 - 15 guesses for puzzles dated 2026-12-31 onwards (12 to 15 before that). A word that is not in
   the list costs nothing.
-- Up to 5 hints a day per language. A hint uses one of your guesses.
+- Up to 5 hints per puzzle. A hint uses one of your guesses.
 - A tutorial, an archive, themed packs, stats, streaks, a share card, and private Friends groups.
 
 The repository is called `mindmeld`, the game's earlier name.
@@ -60,7 +60,7 @@ similarity to the answer and writes a compressed JSON file. The same machine bui
 
 | Edition | Embedding model (revision pinned in `generator/config.py`) | Words per day |
 |---|---|---|
-| English | `sentence-transformers/all-MiniLM-L6-v2` | 54,409 to 54,410 |
+| English | `sentence-transformers/all-MiniLM-L6-v2` | 54,407 to 54,410 |
 | Hinglish | [`gauravgandhi2411/hinglish-relatedness-sbert`](https://huggingface.co/gauravgandhi2411/hinglish-relatedness-sbert), fine-tuned from `l3cube-pune/indic-sentence-bert-nli` | 19,713 to 19,717 |
 
 Hinglish days are ranked against the answer's English meaning, and frequent Hindi words are
@@ -81,7 +81,8 @@ The answer is not stored as readable text. That stops casual peeking, not a dete
 **App** ([`app/`](app/)). Flutter, built to WebAssembly. A loading screen written in plain HTML
 shows before the engine arrives. A service worker keeps the files the page loaded and today's
 puzzle, so the game opens offline afterwards. Progress is stored on the device. Firebase
-(anonymous sign-in and Firestore) starts only when Friends is opened.
+(anonymous sign-in and Firestore) is used only for Friends: when it is opened, or when someone who
+has used it finishes a daily puzzle.
 
 **Switched off today**
 
@@ -139,9 +140,13 @@ waits.** The loading screen made the first paint much earlier. Time to playable 
 and was 0.3 to 0.5 s higher in these runs. Earlier size work is in the
 [load report](reports/web-load-2026-12-29.md).
 
+Budgets set on 2026-07-30: own-domain download at most 3,000 KB, first paint 1.8 s, blocking time
+200 ms, layout shift 0.1. Only first paint has been measured since, by the table above.
+
 ### Hinglish model
 
-Spearman correlation between the model's ranking and hand-written near, middle and far tiers, on
+Spearman correlation between the model's ranking and near, middle and far words. A model wrote the
+near and middle words and the far words were drawn at random; people have not labelled the set independently. Measured on
 secrets kept out of training: 73 scenarios from 8 secrets.
 
 | Model | Spearman | 95% interval |
@@ -213,5 +218,5 @@ Much of the content is model-made and **has not been reviewed by a person**:
 - The added Hinglish vocabulary, the English meanings, and the safety screen of it.
 - The list of English names, judged by three models.
 
-The first 68 word pairs were curated by hand. Difficulty figures come from models playing, not
+The first 68 word pairs are an earlier fixed list; the repo has no record of a person reviewing it. Difficulty figures come from models playing, not
 people.
