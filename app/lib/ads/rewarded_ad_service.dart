@@ -1,15 +1,15 @@
 /// Rewarded-ad gate abstraction used by the puzzle screen.
 ///
-/// [HintGate] is the single interface both the stub and the real AdMob
-/// implementation satisfy.  [buildHintGate] is the factory the puzzle screen
-/// calls — it routes to [AdMobRewardedGate] when [AppConfig.adsEnabled] is
-/// true, otherwise to a [_StubGate] wrapping [RewardedAdStub].
+/// [HintGate] is the single interface both gates satisfy.  [buildHintGate] is
+/// the factory the puzzle screen calls — it routes to [AdMobRewardedGate] when
+/// [AppConfig.adsEnabledEffective] is true, otherwise to a [_NoAdGate] that
+/// grants the hint at once.
 ///
 /// ## Test injection
 ///
 /// [AdMobRewardedGate] accepts an [AdLoader] function that production code
 /// supplies as [defaultAdLoader].  Tests replace it with a lambda that either
-/// throws (simulating load failure → fallback) or returns a [FakeLoadedAd]
+/// throws (simulating load failure → free hint) or returns a [FakeLoadedAd]
 /// (simulating successful load + reward).  This keeps google_mobile_ads
 /// platform channels completely out of host tests.
 library;
@@ -21,7 +21,6 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/persistence.dart';
 import 'package:mindmeld/stubs/analytics_stub.dart';
-import 'package:mindmeld/stubs/rewarded_ad_stub.dart';
 
 // ---------------------------------------------------------------------------
 // Result type
@@ -31,10 +30,10 @@ import 'package:mindmeld/stubs/rewarded_ad_stub.dart';
 class HintGateResult {
   const HintGateResult({required this.granted, required this.fallback});
 
-  /// True if the player is entitled to a hint (reward earned or stub ran).
+  /// True if the player is entitled to a hint (reward earned, or no ad to show).
   final bool granted;
 
-  /// True when the result came from the stub fallback rather than a live ad.
+  /// True when the hint was granted without a rewarded live ad.
   final bool fallback;
 }
 
@@ -42,11 +41,11 @@ class HintGateResult {
 // Abstract interface
 // ---------------------------------------------------------------------------
 
-/// Contract that both the stub gate and real AdMob gate satisfy.
+/// Contract that both the no-ad gate and real AdMob gate satisfy.
 ///
 /// Puzzle screen calls [requestHint] and acts on [HintGateResult.granted].
 abstract class HintGate {
-  /// Show a rewarded ad (or stub) and resolve with the grant outcome.
+  /// Show a rewarded ad, if any, and resolve with the grant outcome.
   ///
   /// Implementors MUST NOT throw — catch failures internally and return
   /// `granted: true, fallback: true` so the player always gets their hint.
@@ -137,7 +136,7 @@ Future<LoadedAdHandle> defaultAdLoader(String adUnitId) {
 // AdMobRewardedGate
 // ---------------------------------------------------------------------------
 
-/// Timeout before falling back to the stub if the ad has not loaded.
+/// Timeout before granting the hint anyway if the ad has not loaded.
 const Duration _kAdLoadTimeout = Duration(seconds: 8);
 
 /// Implements [HintGate] using the real AdMob rewarded-ad SDK.
@@ -145,7 +144,7 @@ const Duration _kAdLoadTimeout = Duration(seconds: 8);
 /// ## Fallback behaviour
 ///
 /// If the ad fails to load, times out (> 8 s), or fails to show, the gate
-/// falls back to [RewardedAdStub] so the player still gets their hint.
+/// grants the hint without one.
 /// [HintGateResult.fallback] is true in that case and an `ad_watched`
 /// analytics event is logged with `{fallback: true}`.
 ///
@@ -160,14 +159,9 @@ const Duration _kAdLoadTimeout = Duration(seconds: 8);
 /// AdMobRewardedGate(adLoader: (_) async => FakeLoadedAd(rewarded: true));
 /// ```
 class AdMobRewardedGate implements HintGate {
-  AdMobRewardedGate({
-    AdLoader? adLoader,
-    RewardedAdStub? fallbackStub,
-  })  : _adLoader = adLoader ?? defaultAdLoader,
-        _fallbackStub = fallbackStub ?? const RewardedAdStub();
+  AdMobRewardedGate({AdLoader? adLoader}) : _adLoader = adLoader ?? defaultAdLoader;
 
   final AdLoader _adLoader;
-  final RewardedAdStub _fallbackStub;
 
   AnalyticsStub get _analytics => AnalyticsStub(AppPersistence.instance);
 
@@ -179,11 +173,11 @@ class AdMobRewardedGate implements HintGate {
       handle = await _adLoader(AppConfig.admobRewardedAdUnitId)
           .timeout(_kAdLoadTimeout);
     } catch (_) {
-      // Load failed or timed out — fall back to stub.
+      // Load failed or timed out — the player gets the hint.
       if (!context.mounted) {
         return const HintGateResult(granted: false, fallback: true);
       }
-      return _fallback(context);
+      return _fallback();
     }
 
     try {
@@ -192,8 +186,8 @@ class AdMobRewardedGate implements HintGate {
         return const HintGateResult(granted: false, fallback: true);
       }
       if (!rewarded) {
-        // Dismissed without reward — still give the hint via stub flow.
-        return _fallback(context);
+        // Dismissed without reward — still give the hint.
+        return _fallback();
       }
       await _logAdWatched(fallback: false);
       return const HintGateResult(granted: true, fallback: false);
@@ -201,15 +195,13 @@ class AdMobRewardedGate implements HintGate {
       if (!context.mounted) {
         return const HintGateResult(granted: false, fallback: true);
       }
-      return _fallback(context);
+      return _fallback();
     }
   }
 
-  Future<HintGateResult> _fallback(BuildContext context) async {
-    // context.mounted is guaranteed by callers before this is called.
-    final granted = await _fallbackStub.show(context);
+  Future<HintGateResult> _fallback() async {
     await _logAdWatched(fallback: true);
-    return HintGateResult(granted: granted, fallback: true);
+    return const HintGateResult(granted: true, fallback: true);
   }
 
   Future<void> _logAdWatched({required bool fallback}) async {
@@ -218,20 +210,16 @@ class AdMobRewardedGate implements HintGate {
 }
 
 // ---------------------------------------------------------------------------
-// Stub gate
+// No-ad gate
 // ---------------------------------------------------------------------------
 
-/// Wraps [RewardedAdStub] to satisfy the [HintGate] interface.
-class _StubGate implements HintGate {
-  const _StubGate(this._stub);
-
-  final RewardedAdStub _stub;
+/// Used when ads are off: the hint is granted at once, with no UI.
+class _NoAdGate implements HintGate {
+  const _NoAdGate();
 
   @override
-  Future<HintGateResult> requestHint(BuildContext context) async {
-    final granted = await _stub.show(context);
-    return HintGateResult(granted: granted, fallback: true);
-  }
+  Future<HintGateResult> requestHint(BuildContext context) async =>
+      const HintGateResult(granted: true, fallback: true);
 }
 
 // ---------------------------------------------------------------------------
@@ -240,21 +228,18 @@ class _StubGate implements HintGate {
 
 /// Construct the appropriate [HintGate] for the current build configuration.
 ///
-/// - [AppConfig.adsEnabled] = true  → [AdMobRewardedGate]
-/// - [AppConfig.adsEnabled] = false → [_StubGate] wrapping [RewardedAdStub]
+/// - [AppConfig.adsEnabledEffective] = true  → [AdMobRewardedGate]
+/// - [AppConfig.adsEnabledEffective] = false → [_NoAdGate]
 ///
-/// The optional [adStub] and [adLoader] parameters allow tests to inject
-/// fakes without touching dart-defines.
-HintGate buildHintGate({
-  RewardedAdStub? adStub,
-  AdLoader? adLoader,
-}) {
-  // adsEnabledEffective is false on web — web always gets the stub gate.
+/// The optional [adLoader] lets tests inject a fake without touching
+/// dart-defines.
+HintGate buildHintGate({AdLoader? adLoader}) {
+  // adsEnabledEffective is false on web — web always gets the no-ad gate.
   // google_mobile_ads is a native-only plugin; it must not be invoked on web.
   if (AppConfig.adsEnabledEffective) {
     return AdMobRewardedGate(adLoader: adLoader);
   }
-  return _StubGate(adStub ?? const RewardedAdStub());
+  return const _NoAdGate();
 }
 
 // ---------------------------------------------------------------------------

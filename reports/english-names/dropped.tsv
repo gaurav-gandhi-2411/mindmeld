@@ -1,18 +1,16 @@
 answer	name	reason
 pagdi	turban	also a Hindi word: our lists, gemma2
-bori	gunny	not an exact name: Claude
-lehnga	skirt	not an exact name: Claude
-battakh	duck	not an exact name: gemma2
-jad	root	not an exact name: gemma2
-ghonsla	nest	not an exact name: gemma2
+bori	gunny	refused by two or more judges: Claude, llama3.1
+jad	root	refused by two or more judges: gemma2, llama3.1
 chane	chickpea	also a Hindi word: our lists
 chamdi	skin	also a Hindi word: our lists
 dahi	curd	also a Hindi word: gemma2
 murgi	hen	also a Hindi word: our lists
 haddi	bone	also a Hindi word: Claude
-dhoop	sun	not an exact name: Claude; also a Hindi word: our lists, Claude, gemma2
-sabak	moral	not an exact name: both
+dhoop	sun	also a Hindi word: our lists, Claude, gemma2
+sabak	moral	refused by two or more judges: Claude, gemma2, llama3.1
 kangan	bangle	also a Hindi word: gemma2
+sharbat	squash	dropped by the owner
 jeera	cumin	also a Hindi word: gemma2
 kela	banana	also a Hindi word: our lists
 ladai	war	also a Hindi word: Claude
@@ -20,51 +18,43 @@ darwaza	door	also a Hindi word: our lists, Claude, gemma2
 roti	chapati	also a Hindi word: our lists, gemma2
 almirah	cupboard	also a Hindi word: our lists
 raakh	ash	also a Hindi word: gemma2
-kurta	shirt	not an exact name: Claude
-chidiyaghar	zoo	not an exact name: gemma2
+chidiyaghar	zoo	refused by two or more judges: gemma2, llama3.1
 imli	tamarind	also a Hindi word: gemma2
 khargosh	hare	also a Hindi word: our lists, Claude, gemma2
-kheer	pudding	not an exact name: gemma2
 topi	hat	also a Hindi word: Claude
 chaabi	key	also a Hindi word: gemma2
-sharbat	juice	not an exact name: both
-mithai	dessert	not an exact name: Claude
-gosht	mutton	not an exact name: Claude
+sharbat	juice	refused by two or more judges: Claude, gemma2, llama3.1
 kinara	bank	also a Hindi word: our lists
 chane	gram	also a Hindi word: Claude, gemma2
-lomdi	fox	not an exact name: gemma2
 aam	mango	also a Hindi word: our lists, Claude
 mitti	mud	also a Hindi word: Claude
 dard	ache	also a Hindi word: our lists, gemma2
-gend	ball	not an exact name: gemma2
 khamba	pole	also a Hindi word: gemma2
-aloobukhara	plum	not an exact name: gemma2
+aloobukhara	plum	refused by two or more judges: gemma2, llama3.1
 gaay	cow	also a Hindi word: gemma2
 aadmi	man	also a Hindi word: our lists, Claude, gemma2
 keechad	mud	also a Hindi word: Claude
-bartan	pot	not an exact name: Claude; also a Hindi word: Claude
-kadhai	pan	not an exact name: gemma2; also a Hindi word: Claude, gemma2
-pahiya	tyre	not an exact name: Claude
+bartan	pot	also a Hindi word: Claude
+kadhai	pan	also a Hindi word: Claude, gemma2
 chimni	chimney	also a Hindi word: our lists
 laung	clove	also a Hindi word: our lists
 maa	mom	also a Hindi word: Claude
 malai	cream	also a Hindi word: our lists
+mann	heart	dropped by the owner
 achaar	pickle	also a Hindi word: our lists
 chulha	stove	also a Hindi word: our lists
 dopahar	noon	also a Hindi word: Claude
 kahani	tale	also a Hindi word: Claude
 honth	lip	also a Hindi word: gemma2
-chatai	mat	not an exact name: gemma2; also a Hindi word: our lists, Claude, gemma2
+chatai	mat	refused by two or more judges: gemma2, llama3.1; also a Hindi word: our lists, Claude, gemma2
 dalchini	cinnamon	also a Hindi word: our lists
 rishtedaar	kin	also a Hindi word: Claude, gemma2
-hathauda	hammer	not an exact name: gemma2
+hathauda	hammer	refused by two or more judges: gemma2, llama3.1
 beta	son	also a Hindi word: Claude, gemma2
 daam	rate	also a Hindi word: Claude
 kismat	fate	also a Hindi word: Claude
-aurat	lady	not an exact name: gemma2
-bistar	bedding	not an exact name: gemma2
-mez	desk	not an exact name: gemma2
-almirah	almirah	not an exact name: gemma2; also a Hindi word: our lists, gemma2; same as the answer
+aurat	lady	refused by two or more judges: gemma2, llama3.1
+almirah	almirah	also a Hindi word: our lists, gemma2; same as the answer
 chappal	sandal	also a Hindi word: Claude, gemma2
 chane	chana	also a Hindi word: our lists, Claude, gemma2
 dawa	drug	blocklisted

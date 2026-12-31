@@ -1,821 +1,821 @@
-answer	word	kind	claude	gemma2
-daawat	banquet	name	Y	Y
-pagdi	turban	name	Y	Y
-vaada	request	control	N	N
-bori	gunny	name	N	Y
-raakh	smoke	control	N	Y
-dulha	bridegroom	name	Y	Y
-taaj	crown	name	Y	Y
-namak	sugar	control	N	N
-aankhein	ears	control	N	N
-roti	bread	name	Y	Y
-taang	arm	control	N	N
-lehnga	skirt	name	N	Y
-pyaar	friendship	control	N	N
-saunf	aniseed	name	Y	Y
-kishmish	raisins	name	Y	Y
-dimag	brain	name	Y	Y
-daya	pity	name	Y	Y
-oont	camel	name	Y	Y
-battakh	duck	name	Y	N
-jad	root	name	Y	N
-thakan	tiredness	name	Y	Y
-ghonsla	nest	name	Y	N
-khamba	column	name	Y	Y
-baans	bamboo	name	Y	Y
-thela	cart	name	Y	Y
-dada	grandpa	name	Y	Y
-chane	chickpea	name	Y	Y
-ghar	hotel	control	N	N
-chamdi	skin	name	Y	Y
-pattagobhi	cauliflower	control	N	Y
-ungli	nail	control	N	Y
-kainchi	scissors	name	Y	Y
-mitti	soil	name	Y	Y
-amrood	papaya	control	N	Y
-eent	cement	control	N	Y
-sabzi	fruit	control	N	N
-chulha	oven	control	N	N
-shahad	honey	name	Y	Y
-resham	cotton	control	N	N
-dahi	curd	name	Y	Y
-ummeed	hope	name	Y	Y
-saunf	cumin	control	N	N
-murgi	hen	name	Y	Y
-haddi	bone	name	Y	Y
-saamaan	ticket	control	N	N
-mor	peacock	name	Y	Y
-dukaan	shop	name	Y	Y
-jeera	coriander	control	N	N
-bulbula	balloon	control	N	Y
-chawal	rice	name	Y	Y
-behen	sister	name	Y	Y
-amrood	guava	name	Y	Y
-naach	dance	name	Y	Y
-cheeni	salt	control	N	N
-rumal	towel	control	N	Y
-chhed	hole	name	Y	Y
-khilona	toy	name	Y	Y
-aaj	today	name	Y	Y
-seb	apple	name	Y	Y
-daya	mercy	name	Y	Y
-khamba	tower	control	N	Y
-dhoop	sun	name	N	Y
-bhed	sheep	name	Y	Y
-jharu	broom	name	Y	Y
-dukaan	office	control	N	N
-tamatar	onion	control	N	N
-mendhak	frog	name	Y	Y
-thand	chill	name	Y	Y
-haath	hand	name	Y	Y
-sabak	moral	name	N	N
-kangan	bangle	name	Y	Y
-rishtedaar	relative	name	Y	Y
-natak	drama	name	Y	Y
-lahsun	onion	control	N	N
-kandha	wrist	control	N	N
-ande	eggs	name	Y	Y
-ladka	girl	control	N	N
-safed	black	control	N	N
-sharbat	squash	name	Y	Y
-palna	cradle	name	Y	Y
-kaam	task	name	Y	Y
-kona	centre	control	N	N
-chamdi	bone	control	N	N
-qurbani	sacrifice	name	Y	Y
-samay	place	control	N	N
-khaansi	sneeze	control	N	Y
-sitara	moon	control	N	Y
-sabun	towel	control	N	N
-mooli	radish	name	Y	Y
-sher	leopard	control	N	N
-gussa	anger	name	Y	Y
-aadmi	person	name	Y	Y
-oont	donkey	control	N	N
-machli	crab	control	N	N
-geet	song	name	Y	Y
-naksha	globe	control	N	N
-patthar	stone	name	Y	Y
-aurat	woman	name	Y	Y
-ladai	peace	control	N	N
-darzi	tailor	name	Y	Y
-jawaani	childhood	control	N	N
-sukoon	peace	name	Y	Y
-chammach	fork	control	N	Y
-balti	pail	name	Y	Y
-kainchi	knife	control	N	Y
-jheel	river	control	N	N
-jalan	jealousy	name	Y	Y
-jeera	cumin	name	Y	Y
-machhar	fly	control	N	N
-khilona	game	control	N	N
-roti	flatbread	name	Y	Y
-baadh	drought	control	N	Y
-daadhi	moustache	control	N	Y
-makdi	ant	control	N	Y
-kangan	bracelet	name	Y	Y
-kela	banana	name	Y	Y
-koyla	ash	control	N	Y
-dushman	foe	name	Y	Y
-bori	box	control	N	Y
-pinjra	cage	name	Y	Y
-dulhan	groom	control	N	N
-saunf	fennel	name	Y	Y
-bori	sack	name	Y	Y
-gham	grief	name	Y	Y
-judwaa	cousins	control	N	N
-daali	leaf	control	N	Y
-kinara	centre	control	N	N
-dil	heart	name	Y	Y
-kharbooze	cantaloupe	name	Y	Y
-dibba	box	name	Y	Y
-maali	gardener	name	Y	Y
-panna	emerald	name	Y	Y
-kavita	novel	control	N	N
-maa	mother	name	Y	Y
-zakhm	bandage	control	N	N
-chor	police	control	N	N
-shabd	word	name	Y	Y
-rishtedaar	relatives	name	Y	Y
-katori	bowl	name	Y	Y
-kishmish	almond	control	N	Y
-thakan	exhaustion	name	Y	Y
-chhed	needle	control	N	N
-ladka	boy	name	Y	Y
-chitra	drawing	name	Y	Y
-tohfa	present	name	Y	Y
-ande	egg	name	Y	Y
-ladki	girl	name	Y	Y
-chashma	mirror	control	N	N
-gobhi	carrot	control	N	N
-gehoon	barley	control	N	Y
-ladai	war	name	Y	Y
-sher	tiger	name	Y	Y
-angoor	grape	name	Y	Y
-kurta	trousers	control	N	N
-pita	dad	name	Y	Y
-dakiya	milkman	control	N	Y
-gajar	carrot	name	Y	Y
-darwaza	door	name	Y	Y
-aata	dough	name	Y	Y
-thela	truck	control	N	N
-bhed	goat	control	N	Y
-takiya	mattress	control	N	Y
-galti	habit	control	N	N
-patthar	rock	name	Y	Y
-honth	cheek	control	N	Y
-bistar	bed	name	Y	Y
-roti	chapati	name	Y	Y
-ghaas	bush	control	N	Y
-toofan	earthquake	control	N	N
-kumhar	carpenter	control	N	N
-daam	price	name	Y	Y
-jalan	envy	name	Y	Y
-pocha	mop	name	Y	Y
-jeb	sleeve	control	N	N
-shaam	evening	name	Y	Y
-sabak	lesson	name	Y	Y
-takleef	trouble	name	Y	Y
-saans	cough	control	N	N
-palna	crib	name	Y	Y
-kaddu	potato	control	N	N
-dhania	cilantro	name	Y	Y
-gham	sadness	name	Y	Y
-mitti	sand	control	N	N
-daadhi	beard	name	Y	Y
-kursi	chair	name	Y	Y
-dard	medicine	control	N	N
-gajar	beetroot	control	N	Y
-almirah	cupboard	name	Y	Y
-shaam	dusk	name	Y	Y
-raakh	ashes	name	Y	Y
-gobhi	cauliflower	name	Y	Y
-kisan	labourer	control	N	N
-raakh	ash	name	Y	Y
-patta	root	control	N	N
-patloon	shirt	control	N	N
-galti	error	name	Y	Y
-tota	parrot	name	Y	Y
-maidan	forest	control	N	N
-izzat	money	control	N	N
-bhai	brother	name	Y	Y
-khargosh	squirrel	control	N	N
-hara	green	name	Y	Y
-kinara	shore	name	Y	Y
-genda	rose	control	N	Y
-bhanji	niece	name	Y	Y
-maa	sister	control	N	N
-chatai	bedsheet	control	N	N
-balti	bucket	name	Y	Y
-baans	sugarcane	control	N	Y
-pankh	feather	name	Y	Y
-chitra	painting	name	Y	Y
-chinta	concern	name	Y	Y
-din	night	control	N	N
-jalan	burning	name	Y	Y
-naai	barber	name	Y	Y
-anand	bliss	name	Y	Y
-kaam	job	name	Y	Y
-patthar	sand	control	N	N
-gauraiya	sparrow	name	Y	Y
-kurta	shirt	name	N	Y
-bartan	vessel	name	Y	Y
-dushman	enemy	name	Y	Y
-phal	fruit	name	Y	Y
-khet	farm	name	Y	Y
-chidiyaghar	museum	control	N	N
-pahiya	engine	control	N	N
-gosht	egg	control	N	N
-ladai	battle	name	Y	Y
-murgi	duck	control	N	N
-chidiyaghar	zoo	name	Y	N
-naak	ear	control	N	N
-syaahi	ink	name	Y	Y
-saamaan	luggage	name	Y	Y
-jharu	brush	control	N	Y
-dahi	yogurt	name	Y	Y
-gaadi	road	control	N	N
-imli	tamarind	name	Y	Y
-khargosh	hare	name	Y	Y
-jahaaz	train	control	N	N
-thaali	plate	name	Y	Y
-tokri	basket	name	Y	Y
-bukhar	fever	name	Y	Y
-angoor	cherry	control	N	Y
-mehman	guest	name	Y	Y
-thela	handcart	name	Y	Y
-dulha	bride	control	N	N
-saamaan	goods	name	Y	Y
-bartan	utensil	name	Y	Y
-kahani	poem	control	N	N
-kutta	dog	name	Y	Y
-maidan	ground	name	Y	Y
-bhanja	niece	control	N	Y
-keechad	dust	control	N	N
-dopahar	midday	name	Y	Y
-kurta	tunic	name	Y	Y
-jaadu	trick	control	N	Y
-gubbara	kite	control	N	Y
-gudiya	puppet	control	N	Y
-samay	time	name	Y	Y
-kavita	poem	name	Y	Y
-sardi	summer	control	N	N
-sher	lion	name	Y	Y
-hawa	wind	name	Y	Y
-chane	chickpeas	name	Y	Y
-eent	brick	name	Y	Y
-ghar	house	name	Y	Y
-kismat	fortune	name	Y	Y
-dawa	doctor	control	N	N
-pyaaz	garlic	control	N	N
-pocha	bucket	control	N	N
-madhumakkhi	honeybee	name	Y	Y
-elaichi	saffron	control	N	N
-seb	pear	control	N	Y
-jhoola	swing	name	Y	Y
-chitra	image	name	Y	Y
-shaam	morning	control	N	N
-dhaga	thread	name	Y	Y
-dopahar	afternoon	name	Y	Y
-taala	lock	name	Y	Y
-daawat	breakfast	control	N	N
-kumhar	potter	name	Y	Y
-tohfa	prize	control	N	Y
-aurat	girl	control	N	N
-kursi	table	control	N	N
-dard	pain	name	Y	Y
-peetal	silver	control	N	N
-andhera	dark	name	Y	Y
-hawa	storm	control	N	N
-chappal	slippers	name	Y	Y
-rahat	worry	control	N	N
-chhutti	leave	name	Y	Y
-badla	revenge	name	Y	Y
-karz	salary	control	N	N
-talab	well	control	N	Y
-chhaatra	student	name	Y	Y
-tohfa	gift	name	Y	Y
-paani	milk	control	N	N
-roti	rice	control	N	N
-tota	peacock	control	N	N
-padosi	relative	control	N	N
-mithai	sweets	name	Y	Y
-dakiya	postman	name	Y	Y
-aangan	balcony	control	N	N
-kauwa	crow	name	Y	Y
-sabzi	veggie	name	Y	Y
-ghanti	drum	control	N	N
-khaansi	cough	name	Y	Y
-loha	gold	control	N	N
-batua	suitcase	control	N	N
-sharm	shyness	name	Y	Y
-khet	village	control	N	N
-rani	queen	name	Y	Y
-dahi	yoghurt	name	Y	Y
-koyla	coal	name	Y	Y
-bhaalu	bear	name	Y	Y
-kutta	wolf	control	N	N
-anand	happiness	name	Y	Y
-beti	niece	control	N	N
-gham	joy	control	N	N
-angoor	grapes	name	Y	Y
-pataakha	candle	control	N	N
-kheer	curry	control	N	N
-darr	courage	control	N	N
-raaz	mystery	name	Y	Y
-dibba	bag	control	N	Y
-dhania	coriander	name	Y	Y
-karz	debt	name	Y	Y
-akhbaar	newspaper	name	Y	Y
-daam	profit	control	N	N
-awaaz	sound	name	Y	Y
-jalan	hatred	control	N	N
-beta	father	control	N	N
-angutha	thumb	name	Y	Y
-dulha	groom	name	Y	Y
-topi	scarf	control	N	N
-sharbat	tea	control	N	N
-mez	chair	control	N	N
-ped	tree	name	Y	Y
-disha	direction	name	Y	Y
-kheer	pudding	name	Y	N
-patta	leaf	name	Y	Y
-khamba	pillar	name	Y	Y
-sikka	coin	name	Y	Y
-karkhana	shop	control	N	Y
-taaj	throne	control	N	Y
-shabd	sentence	control	N	N
-aloo	tomato	control	N	N
-kismat	destiny	name	Y	Y
-kadhai	wok	name	Y	Y
-angutha	toe	control	N	Y
-dhool	dust	name	Y	Y
-gaadi	car	name	Y	Y
-dhool	mud	control	N	Y
-machli	fish	name	Y	Y
-topi	hat	name	Y	Y
-insaaf	justice	name	Y	Y
-dawa	medicine	name	Y	Y
-rumal	handkerchief	name	Y	Y
-daali	twig	name	Y	Y
-bartan	utensils	name	Y	Y
-billi	mouse	control	N	Y
-awaaz	voice	name	Y	Y
-saal	year	name	Y	Y
-dupatta	sari	control	N	N
-chaabi	key	name	Y	Y
-lekhak	writer	name	Y	Y
-mithai	sweet	name	Y	Y
-hawa	air	name	Y	Y
-ghutna	elbow	control	N	N
-sharbat	juice	name	N	N
-mithai	snack	control	N	N
-ghutna	knee	name	Y	Y
-kamra	roof	control	N	N
-izzat	respect	name	Y	Y
-paani	water	name	Y	Y
-kabootar	dove	name	Y	Y
-mithai	dessert	name	N	Y
-juta	shoe	name	Y	Y
-chacha	uncle	name	Y	Y
-natak	film	control	N	N
-sui	scissors	control	N	N
-sardi	winter	name	Y	Y
-chinta	anxiety	name	Y	Y
-jeb	pocket	name	Y	Y
-kaam	work	name	Y	Y
-kabootar	eagle	control	N	N
-kaam	rest	control	N	N
-sarson	mustard	name	Y	Y
-chutkula	story	control	N	N
-disha	distance	control	N	N
-sikka	note	control	N	N
-daant	tooth	name	Y	Y
-batua	purse	name	Y	Y
-dua	temple	control	N	N
-baansuri	flute	name	Y	Y
-nila	blue	name	Y	Y
-chappal	slipper	name	Y	Y
-daant	teeth	name	Y	Y
-gosht	mutton	name	N	Y
-kaddu	pumpkin	name	Y	Y
-rasoiya	chef	name	Y	Y
-pataakha	firecracker	name	Y	Y
-juta	shoes	name	Y	Y
-mez	table	name	Y	Y
-awaaz	silence	control	N	N
-chappal	sandals	name	Y	Y
-sabun	soap	name	Y	Y
-thakan	sleep	control	N	Y
-kinara	bank	name	Y	Y
-dupatta	scarf	name	Y	Y
-maidan	playground	name	Y	Y
-aansoo	tear	name	Y	Y
-taamba	iron	control	N	N
-malai	cheese	control	N	Y
-lal	pink	control	N	Y
-chachi	cousin	control	N	Y
-gend	bat	control	N	N
-jad	stem	control	N	N
-beej	seed	name	Y	Y
-thaali	spoon	control	N	N
-chane	gram	name	Y	Y
-ghonsla	cage	control	N	N
-baadh	flood	name	Y	Y
-peela	yellow	name	Y	Y
-taang	leg	name	Y	Y
-maidan	field	name	Y	Y
-chinta	tension	name	Y	Y
-lekhak	author	name	Y	Y
-ullu	owl	name	Y	Y
-gauraiya	pigeon	control	N	Y
-takleef	discomfort	name	Y	Y
-darr	fear	name	Y	Y
-chhat	floor	control	N	Y
-din	day	name	Y	Y
-haath	foot	control	N	N
-kauwa	sparrow	control	N	N
-rishtedaar	neighbour	control	N	N
-dadi	grandma	name	Y	Y
-dopahar	evening	control	N	N
-aangan	courtyard	name	Y	Y
-aansoo	sweat	control	N	N
-dadi	grandmother	name	Y	Y
-kadhai	plate	control	N	N
-haathi	horse	control	N	N
-chappal	boot	control	N	N
-madhumakkhi	bee	name	Y	Y
-dimag	mind	name	Y	Y
-mahina	month	name	Y	Y
-tamatar	tomato	name	Y	Y
-bhai	father	control	N	N
-badal	rain	control	N	Y
-ande	milk	control	N	N
-andhera	darkness	name	Y	Y
-awaaz	noise	name	Y	Y
-mooli	turnip	control	N	Y
-beej	leaf	control	N	N
-lomdi	fox	name	Y	N
-battakh	hen	control	N	N
-honth	lips	name	Y	Y
-aadmi	woman	control	N	N
-aam	mango	name	Y	Y
-chhutti	holiday	name	Y	Y
-dada	grandfather	name	Y	Y
-chhutti	vacation	name	Y	Y
-dhania	mint	control	N	N
-zakhm	injury	name	Y	Y
-kadwa	sour	control	N	N
-peela	orange	control	N	Y
-takleef	pain	name	Y	Y
-sawaal	answer	control	N	Y
-thand	cold	name	Y	Y
-pankh	beak	control	N	Y
-juta	sock	control	N	N
-mitti	mud	name	Y	Y
-haathi	elephant	name	Y	Y
-mann	body	control	N	N
-dada	uncle	control	N	Y
-dard	ache	name	Y	Y
-panna	book	control	N	N
-mahina	week	control	N	N
-chashma	glasses	name	Y	Y
-phal	flower	control	N	N
-sach	truth	name	Y	Y
-haldi	turmeric	name	Y	Y
-kohra	snow	control	N	Y
-chawal	wheat	control	N	N
-abhineta	director	control	N	N
-izzat	honour	name	Y	Y
-nimboo	lime	name	Y	Y
-deewar	wall	name	Y	Y
-dimag	stomach	control	N	N
-shahad	jam	control	N	Y
-imli	lemon	control	N	N
-qila	fort	name	Y	Y
-mehman	host	control	N	Y
-dahi	butter	control	N	N
-pita	father	name	Y	Y
-bhanja	nephew	name	Y	Y
-gussa	sadness	control	N	N
-thakan	fatigue	name	Y	Y
-chitra	picture	name	Y	Y
-mitti	earth	name	Y	Y
-chachi	aunt	name	Y	Y
-sukoon	noise	control	N	N
-machhar	mosquito	name	Y	Y
-palak	spinach	name	Y	Y
-pita	brother	control	N	N
-naai	tailor	control	N	N
-loha	iron	name	Y	Y
-bachcha	adult	control	N	N
-rahat	comfort	name	Y	Y
-dukaan	store	name	Y	Y
-kahani	story	name	Y	Y
-dibba	container	name	Y	Y
-kandha	shoulder	name	Y	Y
-kamra	room	name	Y	Y
-gend	ball	name	Y	N
-daya	kindness	name	Y	Y
-kinara	edge	name	Y	Y
-bulbula	bubble	name	Y	Y
-daam	cost	name	Y	Y
-bachcha	child	name	Y	Y
-matar	peas	name	Y	Y
-ghaas	grass	name	Y	Y
-kona	corner	name	Y	Y
-almirah	closet	name	Y	Y
-sukoon	calm	name	Y	Y
-gubbara	balloon	name	Y	Y
-sarson	sesame	control	N	N
-chor	thief	name	Y	Y
-qila	temple	control	N	N
-gham	sorrow	name	Y	Y
-hathauda	axe	control	N	Y
-mehman	visitor	name	Y	Y
-khamba	pole	name	Y	Y
-mann	mind	name	Y	Y
-pagdi	crown	control	N	N
-muh	face	name	Y	Y
-chashma	eyeglasses	name	Y	Y
-ped	flower	control	N	N
-mohalla	locality	name	Y	Y
-lekhak	reader	control	N	N
-aloobukhara	plum	name	Y	N
-zakhm	wound	name	Y	Y
-elaichi	cardamom	name	Y	Y
-chandi	silver	name	Y	Y
-raaz	lie	control	N	Y
-saans	breath	name	Y	Y
-natak	play	name	Y	Y
-gaay	cow	name	Y	Y
-chhutti	work	control	N	N
-daant	tongue	control	N	N
-pyaas	hunger	control	N	N
-padosi	neighbour	name	Y	Y
-aloobukhara	peach	control	N	Y
-aadmi	man	name	Y	Y
-genda	marigold	name	Y	Y
-chhat	ceiling	name	Y	Y
-pahiya	wheel	name	Y	Y
-makdi	spider	name	Y	Y
-pinjra	nest	control	N	Y
-magarmachh	crocodile	name	Y	Y
-pyaas	thirst	name	Y	Y
-naach	dancing	name	Y	Y
-darwaza	window	control	N	N
-badal	cloud	name	Y	Y
-sabzi	vegetable	name	Y	Y
-kismat	luck	name	Y	Y
-dadi	mother	control	N	N
-thand	coldness	name	Y	Y
-madhumakkhi	butterfly	control	N	N
-paseena	tears	control	N	N
-angoothi	ring	name	Y	Y
-keechad	mud	name	Y	Y
-gayak	singer	name	Y	Y
-beti	daughter	name	Y	Y
-bartan	pot	name	N	Y
-dulhan	bride	name	Y	Y
-naksha	map	name	Y	Y
-takiya	pillow	name	Y	Y
-galti	mistake	name	Y	Y
-dupatta	stole	name	Y	Y
-paseena	sweat	name	Y	Y
-mohalla	city	control	N	N
-dhaga	cloth	control	N	N
-gardan	chest	control	N	N
-chandi	copper	control	N	N
-karz	loan	name	Y	Y
-chashma	specs	name	Y	Y
-kadhai	pan	name	Y	N
-bhaalu	monkey	control	N	N
-sehat	health	name	Y	Y
-rasoiya	cook	name	Y	Y
-bachcha	baby	name	Y	Y
-kitaab	pen	control	N	N
-jheel	lake	name	Y	Y
-pahiya	tyre	name	N	Y
-aankhein	eye	name	Y	Y
-billi	cat	name	Y	Y
-chachi	aunty	name	Y	Y
-darwaza	gate	name	Y	Y
-umar	age	name	Y	Y
-lahsun	garlic	name	Y	Y
-chimni	chimney	name	Y	Y
-izzat	honor	name	Y	Y
-hawa	breeze	name	Y	Y
-dakiya	mailman	name	Y	Y
-pataakha	cracker	name	Y	Y
-kavita	poetry	name	Y	Y
-topi	cap	name	Y	Y
-mitti	clay	name	Y	Y
-rahat	relief	name	Y	Y
-akhbaar	magazine	control	N	N
-kohra	mist	name	Y	Y
-jeebh	teeth	control	N	N
-dua	prayer	name	Y	Y
-peetal	brass	name	Y	Y
-muh	nose	control	N	N
-gehoon	wheat	name	Y	Y
-galti	fault	name	Y	Y
-anand	anger	control	N	N
-anand	joy	name	Y	Y
-parda	curtain	name	Y	Y
-sehat	wealth	control	N	N
-balti	mug	control	N	Y
-laung	clove	name	Y	Y
-pattagobhi	cabbage	name	Y	Y
-kohra	fog	name	Y	Y
-maa	mum	name	Y	Y
-bachcha	kid	name	Y	Y
-maa	mom	name	Y	Y
-pyaar	love	name	Y	Y
-kharbooze	muskmelon	name	Y	Y
-judwaa	twin	name	Y	Y
-nila	green	control	N	N
-kabootar	pigeon	name	Y	Y
-sach	true	name	Y	Y
-paseena	perspiration	name	Y	Y
-lal	red	name	Y	Y
-malai	cream	name	Y	Y
-kheera	pumpkin	control	N	N
-adrak	ginger	name	Y	Y
-chaabi	lock	control	N	N
-patloon	pants	name	Y	Y
-takht	throne	name	Y	Y
-kisan	farmer	name	Y	Y
-ullu	bat	control	N	Y
-cheeni	sugar	name	Y	Y
-chammach	spoon	name	Y	Y
-takleef	difficulty	name	Y	Y
-pankh	wings	name	Y	Y
-chacha	brother	control	N	N
-bhasha	grammar	control	N	N
-gaay	goat	control	N	Y
-mann	heart	name	Y	Y
-toofan	hurricane	name	Y	Y
-nimboo	orange	control	N	N
-sui	needle	name	Y	Y
-badla	forgiveness	control	N	N
-jawaani	youth	name	Y	Y
-kaanta	petal	control	N	N
-ghanti	bell	name	Y	Y
-haddi	muscle	control	N	N
-sardi	cold	name	Y	Y
-gaadi	vehicle	name	Y	Y
-kangan	necklace	control	N	N
-chhaatra	teacher	control	N	Y
-hara	yellow	control	N	N
-dua	blessing	name	Y	Y
-thand	heat	control	N	N
-umar	height	control	N	N
-ghar	home	name	Y	Y
-maali	farmer	control	N	N
-achaar	pickle	name	Y	Y
-jahaaz	ship	name	Y	Y
-chulha	stove	name	Y	Y
-kishmish	raisin	name	Y	Y
-badam	almond	name	Y	Y
-andhera	light	control	N	N
-naach	song	control	N	N
-namak	salt	name	Y	Y
-lehnga	shirt	control	N	N
-saamaan	stuff	name	Y	Y
-dopahar	noon	name	Y	Y
-chhat	roof	name	Y	Y
-rumal	hanky	name	Y	Y
-magarmachh	tortoise	control	N	Y
-resham	silk	name	Y	Y
-mendhak	lizard	control	N	N
-palna	bed	control	N	Y
-chutkula	joke	name	Y	Y
-ladki	woman	control	N	Y
-kheera	cucumber	name	Y	Y
-takht	crown	control	N	Y
-aata	sugar	control	N	N
-kahani	tale	name	Y	Y
-dhoop	sunshine	name	Y	Y
-honth	lip	name	Y	Y
-taala	key	control	N	Y
-judwaa	twins	name	Y	Y
-mor	parrot	control	N	N
-bhasha	language	name	Y	Y
-taamba	copper	name	Y	Y
-mohalla	neighbourhood	name	Y	Y
-matar	pea	name	Y	Y
-abhineta	actor	name	Y	Y
-mohalla	neighborhood	name	Y	Y
-aansoo	tears	name	Y	Y
-sawaal	question	name	Y	Y
-chatai	mat	name	Y	N
-matar	beans	control	N	Y
-geet	poem	control	N	Y
-aankhein	eyes	name	Y	Y
-tokri	bottle	control	N	N
-sach	lie	control	N	N
-batua	wallet	name	Y	Y
-pati	husband	name	Y	Y
-qila	castle	name	Y	Y
-syaahi	pencil	control	N	N
-raja	queen	control	N	N
-dalchini	cinnamon	name	Y	Y
-sharm	embarrassment	name	Y	Y
-panna	page	name	Y	Y
-muh	mouth	name	Y	Y
-ladai	fight	name	Y	Y
-parda	carpet	control	N	N
-aaj	tomorrow	control	N	N
-toofan	storm	name	Y	Y
-dhaga	string	name	Y	Y
-safed	white	name	Y	Y
-daya	compassion	name	Y	Y
-rani	princess	control	N	Y
-baansuri	guitar	control	N	N
-dhoop	shade	control	N	Y
-lomdi	wolf	control	N	N
-talab	pond	name	Y	Y
-angoothi	earring	control	N	N
-rishtedaar	kin	name	Y	Y
-adrak	garlic	control	N	N
-kharbooze	watermelon	control	N	Y
-bukhar	headache	control	N	N
-hathauda	hammer	name	Y	N
-kaanta	fork	name	Y	Y
-gayak	dancer	control	N	N
-insaaf	crime	control	N	N
-raaz	secret	name	Y	Y
-zindagi	death	control	N	N
-beta	son	name	Y	Y
-bhanji	nephew	control	N	Y
-patloon	trousers	name	Y	Y
-thaali	dish	name	Y	Y
-kitaab	book	name	Y	Y
-padosi	neighbor	name	Y	Y
-bartan	stove	control	N	N
-chashma	spectacles	name	Y	Y
-kharbooze	melon	name	Y	Y
-daali	branch	name	Y	Y
-badam	cashew	control	N	N
-pyaaz	onion	name	Y	Y
-chhaatra	pupil	name	Y	Y
-zindagi	life	name	Y	Y
-sharm	shame	name	Y	Y
-palak	cabbage	control	N	N
-daam	rate	name	Y	Y
-daawat	feast	name	Y	Y
-saal	month	control	N	N
-thaali	platter	name	Y	Y
-dhoop	sunlight	name	Y	Y
-kadwa	bitter	name	Y	Y
-gosht	meat	name	Y	Y
-deewar	roof	control	N	N
-kismat	fate	name	Y	Y
-sharm	pride	control	N	N
-patni	wife	name	Y	Y
-qurbani	victory	control	N	N
-haldi	ginger	control	N	N
-almirah	wardrobe	name	Y	Y
-nimboo	lemon	name	Y	Y
-jaadu	magic	name	Y	Y
-chinta	worry	name	Y	Y
-vaada	promise	name	Y	Y
-rasoiya	waiter	control	N	N
-aurat	lady	name	Y	N
-kaanta	thorn	name	Y	Y
-bistar	bedding	name	Y	N
-gardan	neck	name	Y	Y
-darzi	barber	control	N	N
-jhoola	slide	control	N	N
-pati	son	control	N	N
-sabak	exam	control	N	N
-badla	vengeance	name	Y	Y
-khargosh	rabbit	name	Y	Y
-daya	cruelty	control	N	N
-katori	glass	control	N	N
-aloo	potato	name	Y	Y
-dushman	friend	control	N	N
-chane	lentils	control	N	Y
-mez	desk	name	Y	N
-pankh	wing	name	Y	Y
-dil	lung	control	N	N
-almirah	almirah	name	Y	N
-patni	husband	control	N	N
-naak	nose	name	Y	Y
-murgi	chicken	name	Y	Y
-jeebh	tongue	name	Y	Y
-karkhana	factory	name	Y	Y
-behen	daughter	control	N	N
-khet	field	name	Y	Y
-imaarat	building	name	Y	Y
-gudiya	doll	name	Y	Y
-ungli	finger	name	Y	Y
-magarmachh	alligator	name	Y	Y
-chhat	terrace	name	Y	Y
-sitara	star	name	Y	Y
-aata	flour	name	Y	Y
-chappal	sandal	name	Y	Y
-imaarat	bridge	control	N	N
-chane	chana	name	Y	Y
-dawa	drug	name	Y	Y
-raja	king	name	Y	Y
+answer	word	kind	claude	gemma2	llama3.1
+daawat	banquet	name	Y	Y	Y
+pagdi	turban	name	Y	Y	Y
+vaada	request	control	N	N	N
+bori	gunny	name	N	Y	N
+raakh	smoke	control	N	Y	N
+dulha	bridegroom	name	Y	Y	Y
+taaj	crown	name	Y	Y	Y
+namak	sugar	control	N	N	N
+aankhein	ears	control	N	N	N
+roti	bread	name	Y	Y	N
+taang	arm	control	N	N	N
+lehnga	skirt	name	N	Y	Y
+pyaar	friendship	control	N	N	N
+saunf	aniseed	name	Y	Y	Y
+kishmish	raisins	name	Y	Y	Y
+dimag	brain	name	Y	Y	Y
+daya	pity	name	Y	Y	Y
+oont	camel	name	Y	Y	Y
+battakh	duck	name	Y	N	Y
+jad	root	name	Y	N	N
+thakan	tiredness	name	Y	Y	Y
+ghonsla	nest	name	Y	N	Y
+khamba	column	name	Y	Y	N
+baans	bamboo	name	Y	Y	Y
+thela	cart	name	Y	Y	Y
+dada	grandpa	name	Y	Y	Y
+chane	chickpea	name	Y	Y	Y
+ghar	hotel	control	N	N	N
+chamdi	skin	name	Y	Y	N
+pattagobhi	cauliflower	control	N	Y	Y
+ungli	nail	control	N	Y	N
+kainchi	scissors	name	Y	Y	N
+mitti	soil	name	Y	Y	Y
+amrood	papaya	control	N	Y	N
+eent	cement	control	N	Y	N
+sabzi	fruit	control	N	N	N
+chulha	oven	control	N	N	N
+shahad	honey	name	Y	Y	N
+resham	cotton	control	N	N	N
+dahi	curd	name	Y	Y	Y
+ummeed	hope	name	Y	Y	Y
+saunf	cumin	control	N	N	N
+murgi	hen	name	Y	Y	Y
+haddi	bone	name	Y	Y	Y
+saamaan	ticket	control	N	N	N
+mor	peacock	name	Y	Y	N
+dukaan	shop	name	Y	Y	Y
+jeera	coriander	control	N	N	N
+bulbula	balloon	control	N	Y	Y
+chawal	rice	name	Y	Y	Y
+behen	sister	name	Y	Y	Y
+amrood	guava	name	Y	Y	N
+naach	dance	name	Y	Y	Y
+cheeni	salt	control	N	N	N
+rumal	towel	control	N	Y	N
+chhed	hole	name	Y	Y	N
+khilona	toy	name	Y	Y	Y
+aaj	today	name	Y	Y	Y
+seb	apple	name	Y	Y	N
+daya	mercy	name	Y	Y	Y
+khamba	tower	control	N	Y	N
+dhoop	sun	name	N	Y	Y
+bhed	sheep	name	Y	Y	N
+jharu	broom	name	Y	Y	Y
+dukaan	office	control	N	N	N
+tamatar	onion	control	N	N	N
+mendhak	frog	name	Y	Y	N
+thand	chill	name	Y	Y	Y
+haath	hand	name	Y	Y	Y
+sabak	moral	name	N	N	N
+kangan	bangle	name	Y	Y	Y
+rishtedaar	relative	name	Y	Y	Y
+natak	drama	name	Y	Y	Y
+lahsun	onion	control	N	N	N
+kandha	wrist	control	N	N	N
+ande	eggs	name	Y	Y	Y
+ladka	girl	control	N	N	N
+safed	black	control	N	N	N
+sharbat	squash	name	Y	Y	Y
+palna	cradle	name	Y	Y	Y
+kaam	task	name	Y	Y	N
+kona	centre	control	N	N	N
+chamdi	bone	control	N	N	N
+qurbani	sacrifice	name	Y	Y	Y
+samay	place	control	N	N	N
+khaansi	sneeze	control	N	Y	N
+sitara	moon	control	N	Y	N
+sabun	towel	control	N	N	N
+mooli	radish	name	Y	Y	Y
+sher	leopard	control	N	N	N
+gussa	anger	name	Y	Y	Y
+aadmi	person	name	Y	Y	Y
+oont	donkey	control	N	N	Y
+machli	crab	control	N	N	N
+geet	song	name	Y	Y	Y
+naksha	globe	control	N	N	N
+patthar	stone	name	Y	Y	Y
+aurat	woman	name	Y	Y	Y
+ladai	peace	control	N	N	N
+darzi	tailor	name	Y	Y	Y
+jawaani	childhood	control	N	N	N
+sukoon	peace	name	Y	Y	Y
+chammach	fork	control	N	Y	N
+balti	pail	name	Y	Y	Y
+kainchi	knife	control	N	Y	N
+jheel	river	control	N	N	N
+jalan	jealousy	name	Y	Y	N
+jeera	cumin	name	Y	Y	Y
+machhar	fly	control	N	N	N
+khilona	game	control	N	N	N
+roti	flatbread	name	Y	Y	Y
+baadh	drought	control	N	Y	N
+daadhi	moustache	control	N	Y	N
+makdi	ant	control	N	Y	Y
+kangan	bracelet	name	Y	Y	Y
+kela	banana	name	Y	Y	N
+koyla	ash	control	N	Y	N
+dushman	foe	name	Y	Y	Y
+bori	box	control	N	Y	N
+pinjra	cage	name	Y	Y	Y
+dulhan	groom	control	N	N	N
+saunf	fennel	name	Y	Y	Y
+bori	sack	name	Y	Y	N
+gham	grief	name	Y	Y	Y
+judwaa	cousins	control	N	N	N
+daali	leaf	control	N	Y	N
+kinara	centre	control	N	N	N
+dil	heart	name	Y	Y	Y
+kharbooze	cantaloupe	name	Y	Y	N
+dibba	box	name	Y	Y	Y
+maali	gardener	name	Y	Y	Y
+panna	emerald	name	Y	Y	N
+kavita	novel	control	N	N	N
+maa	mother	name	Y	Y	Y
+zakhm	bandage	control	N	N	N
+chor	police	control	N	N	N
+shabd	word	name	Y	Y	Y
+rishtedaar	relatives	name	Y	Y	Y
+katori	bowl	name	Y	Y	Y
+kishmish	almond	control	N	Y	N
+thakan	exhaustion	name	Y	Y	Y
+chhed	needle	control	N	N	N
+ladka	boy	name	Y	Y	Y
+chitra	drawing	name	Y	Y	Y
+tohfa	present	name	Y	Y	Y
+ande	egg	name	Y	Y	Y
+ladki	girl	name	Y	Y	Y
+chashma	mirror	control	N	N	N
+gobhi	carrot	control	N	N	N
+gehoon	barley	control	N	Y	N
+ladai	war	name	Y	Y	N
+sher	tiger	name	Y	Y	N
+angoor	grape	name	Y	Y	N
+kurta	trousers	control	N	N	N
+pita	dad	name	Y	Y	Y
+dakiya	milkman	control	N	Y	N
+gajar	carrot	name	Y	Y	Y
+darwaza	door	name	Y	Y	Y
+aata	dough	name	Y	Y	Y
+thela	truck	control	N	N	N
+bhed	goat	control	N	Y	N
+takiya	mattress	control	N	Y	N
+galti	habit	control	N	N	N
+patthar	rock	name	Y	Y	Y
+honth	cheek	control	N	Y	N
+bistar	bed	name	Y	Y	Y
+roti	chapati	name	Y	Y	Y
+ghaas	bush	control	N	Y	N
+toofan	earthquake	control	N	N	N
+kumhar	carpenter	control	N	N	N
+daam	price	name	Y	Y	Y
+jalan	envy	name	Y	Y	N
+pocha	mop	name	Y	Y	Y
+jeb	sleeve	control	N	N	N
+shaam	evening	name	Y	Y	Y
+sabak	lesson	name	Y	Y	Y
+takleef	trouble	name	Y	Y	N
+saans	cough	control	N	N	N
+palna	crib	name	Y	Y	Y
+kaddu	potato	control	N	N	N
+dhania	cilantro	name	Y	Y	Y
+gham	sadness	name	Y	Y	Y
+mitti	sand	control	N	N	N
+daadhi	beard	name	Y	Y	N
+kursi	chair	name	Y	Y	Y
+dard	medicine	control	N	N	N
+gajar	beetroot	control	N	Y	N
+almirah	cupboard	name	Y	Y	Y
+shaam	dusk	name	Y	Y	N
+raakh	ashes	name	Y	Y	N
+gobhi	cauliflower	name	Y	Y	Y
+kisan	labourer	control	N	N	N
+raakh	ash	name	Y	Y	N
+patta	root	control	N	N	N
+patloon	shirt	control	N	N	N
+galti	error	name	Y	Y	Y
+tota	parrot	name	Y	Y	Y
+maidan	forest	control	N	N	N
+izzat	money	control	N	N	N
+bhai	brother	name	Y	Y	Y
+khargosh	squirrel	control	N	N	N
+hara	green	name	Y	Y	Y
+kinara	shore	name	Y	Y	Y
+genda	rose	control	N	Y	N
+bhanji	niece	name	Y	Y	N
+maa	sister	control	N	N	N
+chatai	bedsheet	control	N	N	N
+balti	bucket	name	Y	Y	N
+baans	sugarcane	control	N	Y	N
+pankh	feather	name	Y	Y	Y
+chitra	painting	name	Y	Y	Y
+chinta	concern	name	Y	Y	Y
+din	night	control	N	N	N
+jalan	burning	name	Y	Y	N
+naai	barber	name	Y	Y	Y
+anand	bliss	name	Y	Y	Y
+kaam	job	name	Y	Y	N
+patthar	sand	control	N	N	N
+gauraiya	sparrow	name	Y	Y	Y
+kurta	shirt	name	N	Y	Y
+bartan	vessel	name	Y	Y	N
+dushman	enemy	name	Y	Y	Y
+phal	fruit	name	Y	Y	Y
+khet	farm	name	Y	Y	N
+chidiyaghar	museum	control	N	N	N
+pahiya	engine	control	N	N	Y
+gosht	egg	control	N	N	N
+ladai	battle	name	Y	Y	N
+murgi	duck	control	N	N	N
+chidiyaghar	zoo	name	Y	N	N
+naak	ear	control	N	N	N
+syaahi	ink	name	Y	Y	N
+saamaan	luggage	name	Y	Y	Y
+jharu	brush	control	N	Y	Y
+dahi	yogurt	name	Y	Y	N
+gaadi	road	control	N	N	N
+imli	tamarind	name	Y	Y	Y
+khargosh	hare	name	Y	Y	Y
+jahaaz	train	control	N	N	N
+thaali	plate	name	Y	Y	Y
+tokri	basket	name	Y	Y	Y
+bukhar	fever	name	Y	Y	Y
+angoor	cherry	control	N	Y	N
+mehman	guest	name	Y	Y	Y
+thela	handcart	name	Y	Y	Y
+dulha	bride	control	N	N	N
+saamaan	goods	name	Y	Y	Y
+bartan	utensil	name	Y	Y	N
+kahani	poem	control	N	N	N
+kutta	dog	name	Y	Y	Y
+maidan	ground	name	Y	Y	Y
+bhanja	niece	control	N	Y	N
+keechad	dust	control	N	N	N
+dopahar	midday	name	Y	Y	N
+kurta	tunic	name	Y	Y	Y
+jaadu	trick	control	N	Y	N
+gubbara	kite	control	N	Y	Y
+gudiya	puppet	control	N	Y	Y
+samay	time	name	Y	Y	Y
+kavita	poem	name	Y	Y	Y
+sardi	summer	control	N	N	N
+sher	lion	name	Y	Y	Y
+hawa	wind	name	Y	Y	Y
+chane	chickpeas	name	Y	Y	N
+eent	brick	name	Y	Y	N
+ghar	house	name	Y	Y	Y
+kismat	fortune	name	Y	Y	Y
+dawa	doctor	control	N	N	N
+pyaaz	garlic	control	N	N	N
+pocha	bucket	control	N	N	Y
+madhumakkhi	honeybee	name	Y	Y	Y
+elaichi	saffron	control	N	N	N
+seb	pear	control	N	Y	N
+jhoola	swing	name	Y	Y	Y
+chitra	image	name	Y	Y	N
+shaam	morning	control	N	N	N
+dhaga	thread	name	Y	Y	Y
+dopahar	afternoon	name	Y	Y	Y
+taala	lock	name	Y	Y	N
+daawat	breakfast	control	N	N	N
+kumhar	potter	name	Y	Y	Y
+tohfa	prize	control	N	Y	N
+aurat	girl	control	N	N	N
+kursi	table	control	N	N	N
+dard	pain	name	Y	Y	Y
+peetal	silver	control	N	N	N
+andhera	dark	name	Y	Y	Y
+hawa	storm	control	N	N	N
+chappal	slippers	name	Y	Y	Y
+rahat	worry	control	N	N	N
+chhutti	leave	name	Y	Y	Y
+badla	revenge	name	Y	Y	Y
+karz	salary	control	N	N	N
+talab	well	control	N	Y	N
+chhaatra	student	name	Y	Y	Y
+tohfa	gift	name	Y	Y	Y
+paani	milk	control	N	N	N
+roti	rice	control	N	N	N
+tota	peacock	control	N	N	N
+padosi	relative	control	N	N	N
+mithai	sweets	name	Y	Y	Y
+dakiya	postman	name	Y	Y	N
+aangan	balcony	control	N	N	N
+kauwa	crow	name	Y	Y	N
+sabzi	veggie	name	Y	Y	Y
+ghanti	drum	control	N	N	Y
+khaansi	cough	name	Y	Y	N
+loha	gold	control	N	N	N
+batua	suitcase	control	N	N	N
+sharm	shyness	name	Y	Y	Y
+khet	village	control	N	N	N
+rani	queen	name	Y	Y	Y
+dahi	yoghurt	name	Y	Y	Y
+koyla	coal	name	Y	Y	Y
+bhaalu	bear	name	Y	Y	N
+kutta	wolf	control	N	N	N
+anand	happiness	name	Y	Y	N
+beti	niece	control	N	N	N
+gham	joy	control	N	N	N
+angoor	grapes	name	Y	Y	Y
+pataakha	candle	control	N	N	N
+kheer	curry	control	N	N	N
+darr	courage	control	N	N	N
+raaz	mystery	name	Y	Y	Y
+dibba	bag	control	N	Y	N
+dhania	coriander	name	Y	Y	Y
+karz	debt	name	Y	Y	Y
+akhbaar	newspaper	name	Y	Y	Y
+daam	profit	control	N	N	N
+awaaz	sound	name	Y	Y	Y
+jalan	hatred	control	N	N	N
+beta	father	control	N	N	N
+angutha	thumb	name	Y	Y	Y
+dulha	groom	name	Y	Y	Y
+topi	scarf	control	N	N	N
+sharbat	tea	control	N	N	N
+mez	chair	control	N	N	Y
+ped	tree	name	Y	Y	Y
+disha	direction	name	Y	Y	Y
+kheer	pudding	name	Y	N	Y
+patta	leaf	name	Y	Y	N
+khamba	pillar	name	Y	Y	N
+sikka	coin	name	Y	Y	Y
+karkhana	shop	control	N	Y	N
+taaj	throne	control	N	Y	N
+shabd	sentence	control	N	N	N
+aloo	tomato	control	N	N	N
+kismat	destiny	name	Y	Y	Y
+kadhai	wok	name	Y	Y	Y
+angutha	toe	control	N	Y	N
+dhool	dust	name	Y	Y	Y
+gaadi	car	name	Y	Y	Y
+dhool	mud	control	N	Y	Y
+machli	fish	name	Y	Y	Y
+topi	hat	name	Y	Y	Y
+insaaf	justice	name	Y	Y	Y
+dawa	medicine	name	Y	Y	Y
+rumal	handkerchief	name	Y	Y	Y
+daali	twig	name	Y	Y	N
+bartan	utensils	name	Y	Y	N
+billi	mouse	control	N	Y	N
+awaaz	voice	name	Y	Y	Y
+saal	year	name	Y	Y	Y
+dupatta	sari	control	N	N	N
+chaabi	key	name	Y	Y	Y
+lekhak	writer	name	Y	Y	Y
+mithai	sweet	name	Y	Y	Y
+hawa	air	name	Y	Y	Y
+ghutna	elbow	control	N	N	Y
+sharbat	juice	name	N	N	N
+mithai	snack	control	N	N	N
+ghutna	knee	name	Y	Y	Y
+kamra	roof	control	N	N	N
+izzat	respect	name	Y	Y	Y
+paani	water	name	Y	Y	Y
+kabootar	dove	name	Y	Y	N
+mithai	dessert	name	N	Y	Y
+juta	shoe	name	Y	Y	Y
+chacha	uncle	name	Y	Y	Y
+natak	film	control	N	N	N
+sui	scissors	control	N	N	N
+sardi	winter	name	Y	Y	N
+chinta	anxiety	name	Y	Y	Y
+jeb	pocket	name	Y	Y	Y
+kaam	work	name	Y	Y	Y
+kabootar	eagle	control	N	N	N
+kaam	rest	control	N	N	N
+sarson	mustard	name	Y	Y	Y
+chutkula	story	control	N	N	Y
+disha	distance	control	N	N	N
+sikka	note	control	N	N	N
+daant	tooth	name	Y	Y	Y
+batua	purse	name	Y	Y	N
+dua	temple	control	N	N	N
+baansuri	flute	name	Y	Y	Y
+nila	blue	name	Y	Y	N
+chappal	slipper	name	Y	Y	Y
+daant	teeth	name	Y	Y	Y
+gosht	mutton	name	N	Y	Y
+kaddu	pumpkin	name	Y	Y	Y
+rasoiya	chef	name	Y	Y	N
+pataakha	firecracker	name	Y	Y	Y
+juta	shoes	name	Y	Y	Y
+mez	table	name	Y	Y	N
+awaaz	silence	control	N	N	N
+chappal	sandals	name	Y	Y	Y
+sabun	soap	name	Y	Y	Y
+thakan	sleep	control	N	Y	N
+kinara	bank	name	Y	Y	N
+dupatta	scarf	name	Y	Y	Y
+maidan	playground	name	Y	Y	Y
+aansoo	tear	name	Y	Y	Y
+taamba	iron	control	N	N	N
+malai	cheese	control	N	Y	N
+lal	pink	control	N	Y	N
+chachi	cousin	control	N	Y	N
+gend	bat	control	N	N	Y
+jad	stem	control	N	N	N
+beej	seed	name	Y	Y	Y
+thaali	spoon	control	N	N	N
+chane	gram	name	Y	Y	Y
+ghonsla	cage	control	N	N	Y
+baadh	flood	name	Y	Y	Y
+peela	yellow	name	Y	Y	Y
+taang	leg	name	Y	Y	Y
+maidan	field	name	Y	Y	Y
+chinta	tension	name	Y	Y	Y
+lekhak	author	name	Y	Y	Y
+ullu	owl	name	Y	Y	N
+gauraiya	pigeon	control	N	Y	Y
+takleef	discomfort	name	Y	Y	Y
+darr	fear	name	Y	Y	Y
+chhat	floor	control	N	Y	N
+din	day	name	Y	Y	Y
+haath	foot	control	N	N	N
+kauwa	sparrow	control	N	N	N
+rishtedaar	neighbour	control	N	N	N
+dadi	grandma	name	Y	Y	Y
+dopahar	evening	control	N	N	N
+aangan	courtyard	name	Y	Y	Y
+aansoo	sweat	control	N	N	N
+dadi	grandmother	name	Y	Y	Y
+kadhai	plate	control	N	N	N
+haathi	horse	control	N	N	N
+chappal	boot	control	N	N	N
+madhumakkhi	bee	name	Y	Y	N
+dimag	mind	name	Y	Y	Y
+mahina	month	name	Y	Y	Y
+tamatar	tomato	name	Y	Y	Y
+bhai	father	control	N	N	N
+badal	rain	control	N	Y	N
+ande	milk	control	N	N	N
+andhera	darkness	name	Y	Y	Y
+awaaz	noise	name	Y	Y	Y
+mooli	turnip	control	N	Y	N
+beej	leaf	control	N	N	N
+lomdi	fox	name	Y	N	Y
+battakh	hen	control	N	N	Y
+honth	lips	name	Y	Y	N
+aadmi	woman	control	N	N	N
+aam	mango	name	Y	Y	Y
+chhutti	holiday	name	Y	Y	Y
+dada	grandfather	name	Y	Y	N
+chhutti	vacation	name	Y	Y	N
+dhania	mint	control	N	N	N
+zakhm	injury	name	Y	Y	Y
+kadwa	sour	control	N	N	Y
+peela	orange	control	N	Y	N
+takleef	pain	name	Y	Y	Y
+sawaal	answer	control	N	Y	N
+thand	cold	name	Y	Y	Y
+pankh	beak	control	N	Y	N
+juta	sock	control	N	N	N
+mitti	mud	name	Y	Y	Y
+haathi	elephant	name	Y	Y	Y
+mann	body	control	N	N	N
+dada	uncle	control	N	Y	N
+dard	ache	name	Y	Y	Y
+panna	book	control	N	N	N
+mahina	week	control	N	N	N
+chashma	glasses	name	Y	Y	Y
+phal	flower	control	N	N	N
+sach	truth	name	Y	Y	Y
+haldi	turmeric	name	Y	Y	Y
+kohra	snow	control	N	Y	N
+chawal	wheat	control	N	N	N
+abhineta	director	control	N	N	N
+izzat	honour	name	Y	Y	Y
+nimboo	lime	name	Y	Y	N
+deewar	wall	name	Y	Y	Y
+dimag	stomach	control	N	N	N
+shahad	jam	control	N	Y	N
+imli	lemon	control	N	N	N
+qila	fort	name	Y	Y	Y
+mehman	host	control	N	Y	N
+dahi	butter	control	N	N	N
+pita	father	name	Y	Y	Y
+bhanja	nephew	name	Y	Y	N
+gussa	sadness	control	N	N	N
+thakan	fatigue	name	Y	Y	Y
+chitra	picture	name	Y	Y	Y
+mitti	earth	name	Y	Y	Y
+chachi	aunt	name	Y	Y	Y
+sukoon	noise	control	N	N	N
+machhar	mosquito	name	Y	Y	Y
+palak	spinach	name	Y	Y	Y
+pita	brother	control	N	N	N
+naai	tailor	control	N	N	N
+loha	iron	name	Y	Y	Y
+bachcha	adult	control	N	N	N
+rahat	comfort	name	Y	Y	Y
+dukaan	store	name	Y	Y	Y
+kahani	story	name	Y	Y	Y
+dibba	container	name	Y	Y	Y
+kandha	shoulder	name	Y	Y	N
+kamra	room	name	Y	Y	Y
+gend	ball	name	Y	N	Y
+daya	kindness	name	Y	Y	Y
+kinara	edge	name	Y	Y	Y
+bulbula	bubble	name	Y	Y	Y
+daam	cost	name	Y	Y	Y
+bachcha	child	name	Y	Y	Y
+matar	peas	name	Y	Y	Y
+ghaas	grass	name	Y	Y	Y
+kona	corner	name	Y	Y	Y
+almirah	closet	name	Y	Y	Y
+sukoon	calm	name	Y	Y	Y
+gubbara	balloon	name	Y	Y	Y
+sarson	sesame	control	N	N	N
+chor	thief	name	Y	Y	Y
+qila	temple	control	N	N	N
+gham	sorrow	name	Y	Y	Y
+hathauda	axe	control	N	Y	N
+mehman	visitor	name	Y	Y	Y
+khamba	pole	name	Y	Y	Y
+mann	mind	name	Y	Y	Y
+pagdi	crown	control	N	N	N
+muh	face	name	Y	Y	N
+chashma	eyeglasses	name	Y	Y	Y
+ped	flower	control	N	N	N
+mohalla	locality	name	Y	Y	Y
+lekhak	reader	control	N	N	N
+aloobukhara	plum	name	Y	N	N
+zakhm	wound	name	Y	Y	Y
+elaichi	cardamom	name	Y	Y	Y
+chandi	silver	name	Y	Y	Y
+raaz	lie	control	N	Y	N
+saans	breath	name	Y	Y	Y
+natak	play	name	Y	Y	Y
+gaay	cow	name	Y	Y	Y
+chhutti	work	control	N	N	N
+daant	tongue	control	N	N	N
+pyaas	hunger	control	N	N	N
+padosi	neighbour	name	Y	Y	Y
+aloobukhara	peach	control	N	Y	N
+aadmi	man	name	Y	Y	Y
+genda	marigold	name	Y	Y	Y
+chhat	ceiling	name	Y	Y	N
+pahiya	wheel	name	Y	Y	Y
+makdi	spider	name	Y	Y	Y
+pinjra	nest	control	N	Y	Y
+magarmachh	crocodile	name	Y	Y	Y
+pyaas	thirst	name	Y	Y	Y
+naach	dancing	name	Y	Y	Y
+darwaza	window	control	N	N	N
+badal	cloud	name	Y	Y	N
+sabzi	vegetable	name	Y	Y	Y
+kismat	luck	name	Y	Y	Y
+dadi	mother	control	N	N	N
+thand	coldness	name	Y	Y	N
+madhumakkhi	butterfly	control	N	N	N
+paseena	tears	control	N	N	N
+angoothi	ring	name	Y	Y	N
+keechad	mud	name	Y	Y	Y
+gayak	singer	name	Y	Y	Y
+beti	daughter	name	Y	Y	Y
+bartan	pot	name	N	Y	Y
+dulhan	bride	name	Y	Y	Y
+naksha	map	name	Y	Y	Y
+takiya	pillow	name	Y	Y	N
+galti	mistake	name	Y	Y	Y
+dupatta	stole	name	Y	Y	N
+paseena	sweat	name	Y	Y	N
+mohalla	city	control	N	N	N
+dhaga	cloth	control	N	N	N
+gardan	chest	control	N	N	N
+chandi	copper	control	N	N	N
+karz	loan	name	Y	Y	Y
+chashma	specs	name	Y	Y	Y
+kadhai	pan	name	Y	N	Y
+bhaalu	monkey	control	N	N	Y
+sehat	health	name	Y	Y	Y
+rasoiya	cook	name	Y	Y	Y
+bachcha	baby	name	Y	Y	N
+kitaab	pen	control	N	N	N
+jheel	lake	name	Y	Y	Y
+pahiya	tyre	name	N	Y	Y
+aankhein	eye	name	Y	Y	Y
+billi	cat	name	Y	Y	Y
+chachi	aunty	name	Y	Y	Y
+darwaza	gate	name	Y	Y	Y
+umar	age	name	Y	Y	Y
+lahsun	garlic	name	Y	Y	Y
+chimni	chimney	name	Y	Y	Y
+izzat	honor	name	Y	Y	Y
+hawa	breeze	name	Y	Y	N
+dakiya	mailman	name	Y	Y	N
+pataakha	cracker	name	Y	Y	Y
+kavita	poetry	name	Y	Y	Y
+topi	cap	name	Y	Y	Y
+mitti	clay	name	Y	Y	Y
+rahat	relief	name	Y	Y	Y
+akhbaar	magazine	control	N	N	N
+kohra	mist	name	Y	Y	Y
+jeebh	teeth	control	N	N	Y
+dua	prayer	name	Y	Y	Y
+peetal	brass	name	Y	Y	Y
+muh	nose	control	N	N	N
+gehoon	wheat	name	Y	Y	Y
+galti	fault	name	Y	Y	N
+anand	anger	control	N	N	N
+anand	joy	name	Y	Y	Y
+parda	curtain	name	Y	Y	Y
+sehat	wealth	control	N	N	N
+balti	mug	control	N	Y	N
+laung	clove	name	Y	Y	Y
+pattagobhi	cabbage	name	Y	Y	Y
+kohra	fog	name	Y	Y	N
+maa	mum	name	Y	Y	Y
+bachcha	kid	name	Y	Y	Y
+maa	mom	name	Y	Y	Y
+pyaar	love	name	Y	Y	Y
+kharbooze	muskmelon	name	Y	Y	N
+judwaa	twin	name	Y	Y	Y
+nila	green	control	N	N	N
+kabootar	pigeon	name	Y	Y	Y
+sach	true	name	Y	Y	Y
+paseena	perspiration	name	Y	Y	N
+lal	red	name	Y	Y	Y
+malai	cream	name	Y	Y	Y
+kheera	pumpkin	control	N	N	N
+adrak	ginger	name	Y	Y	Y
+chaabi	lock	control	N	N	N
+patloon	pants	name	Y	Y	Y
+takht	throne	name	Y	Y	Y
+kisan	farmer	name	Y	Y	Y
+ullu	bat	control	N	Y	N
+cheeni	sugar	name	Y	Y	N
+chammach	spoon	name	Y	Y	Y
+takleef	difficulty	name	Y	Y	Y
+pankh	wings	name	Y	Y	Y
+chacha	brother	control	N	N	N
+bhasha	grammar	control	N	N	N
+gaay	goat	control	N	Y	N
+mann	heart	name	Y	Y	N
+toofan	hurricane	name	Y	Y	N
+nimboo	orange	control	N	N	N
+sui	needle	name	Y	Y	N
+badla	forgiveness	control	N	N	N
+jawaani	youth	name	Y	Y	Y
+kaanta	petal	control	N	N	N
+ghanti	bell	name	Y	Y	Y
+haddi	muscle	control	N	N	N
+sardi	cold	name	Y	Y	Y
+gaadi	vehicle	name	Y	Y	Y
+kangan	necklace	control	N	N	Y
+chhaatra	teacher	control	N	Y	N
+hara	yellow	control	N	N	N
+dua	blessing	name	Y	Y	N
+thand	heat	control	N	N	N
+umar	height	control	N	N	N
+ghar	home	name	Y	Y	Y
+maali	farmer	control	N	N	N
+achaar	pickle	name	Y	Y	Y
+jahaaz	ship	name	Y	Y	N
+chulha	stove	name	Y	Y	Y
+kishmish	raisin	name	Y	Y	Y
+badam	almond	name	Y	Y	Y
+andhera	light	control	N	N	N
+naach	song	control	N	N	N
+namak	salt	name	Y	Y	Y
+lehnga	shirt	control	N	N	N
+saamaan	stuff	name	Y	Y	N
+dopahar	noon	name	Y	Y	N
+chhat	roof	name	Y	Y	Y
+rumal	hanky	name	Y	Y	Y
+magarmachh	tortoise	control	N	Y	Y
+resham	silk	name	Y	Y	Y
+mendhak	lizard	control	N	N	N
+palna	bed	control	N	Y	N
+chutkula	joke	name	Y	Y	Y
+ladki	woman	control	N	Y	N
+kheera	cucumber	name	Y	Y	Y
+takht	crown	control	N	Y	N
+aata	sugar	control	N	N	N
+kahani	tale	name	Y	Y	Y
+dhoop	sunshine	name	Y	Y	Y
+honth	lip	name	Y	Y	N
+taala	key	control	N	Y	N
+judwaa	twins	name	Y	Y	Y
+mor	parrot	control	N	N	N
+bhasha	language	name	Y	Y	Y
+taamba	copper	name	Y	Y	N
+mohalla	neighbourhood	name	Y	Y	Y
+matar	pea	name	Y	Y	Y
+abhineta	actor	name	Y	Y	Y
+mohalla	neighborhood	name	Y	Y	Y
+aansoo	tears	name	Y	Y	Y
+sawaal	question	name	Y	Y	Y
+chatai	mat	name	Y	N	N
+matar	beans	control	N	Y	N
+geet	poem	control	N	Y	N
+aankhein	eyes	name	Y	Y	Y
+tokri	bottle	control	N	N	N
+sach	lie	control	N	N	N
+batua	wallet	name	Y	Y	N
+pati	husband	name	Y	Y	Y
+qila	castle	name	Y	Y	Y
+syaahi	pencil	control	N	N	N
+raja	queen	control	N	N	N
+dalchini	cinnamon	name	Y	Y	Y
+sharm	embarrassment	name	Y	Y	Y
+panna	page	name	Y	Y	Y
+muh	mouth	name	Y	Y	N
+ladai	fight	name	Y	Y	Y
+parda	carpet	control	N	N	N
+aaj	tomorrow	control	N	N	N
+toofan	storm	name	Y	Y	Y
+dhaga	string	name	Y	Y	Y
+safed	white	name	Y	Y	Y
+daya	compassion	name	Y	Y	Y
+rani	princess	control	N	Y	N
+baansuri	guitar	control	N	N	N
+dhoop	shade	control	N	Y	N
+lomdi	wolf	control	N	N	Y
+talab	pond	name	Y	Y	Y
+angoothi	earring	control	N	N	N
+rishtedaar	kin	name	Y	Y	Y
+adrak	garlic	control	N	N	N
+kharbooze	watermelon	control	N	Y	N
+bukhar	headache	control	N	N	N
+hathauda	hammer	name	Y	N	N
+kaanta	fork	name	Y	Y	N
+gayak	dancer	control	N	N	N
+insaaf	crime	control	N	N	N
+raaz	secret	name	Y	Y	Y
+zindagi	death	control	N	N	N
+beta	son	name	Y	Y	Y
+bhanji	nephew	control	N	Y	N
+patloon	trousers	name	Y	Y	Y
+thaali	dish	name	Y	Y	Y
+kitaab	book	name	Y	Y	Y
+padosi	neighbor	name	Y	Y	Y
+bartan	stove	control	N	N	N
+chashma	spectacles	name	Y	Y	Y
+kharbooze	melon	name	Y	Y	N
+daali	branch	name	Y	Y	N
+badam	cashew	control	N	N	N
+pyaaz	onion	name	Y	Y	Y
+chhaatra	pupil	name	Y	Y	N
+zindagi	life	name	Y	Y	Y
+sharm	shame	name	Y	Y	Y
+palak	cabbage	control	N	N	N
+daam	rate	name	Y	Y	N
+daawat	feast	name	Y	Y	N
+saal	month	control	N	N	N
+thaali	platter	name	Y	Y	Y
+dhoop	sunlight	name	Y	Y	Y
+kadwa	bitter	name	Y	Y	Y
+gosht	meat	name	Y	Y	Y
+deewar	roof	control	N	N	N
+kismat	fate	name	Y	Y	Y
+sharm	pride	control	N	N	N
+patni	wife	name	Y	Y	Y
+qurbani	victory	control	N	N	N
+haldi	ginger	control	N	N	N
+almirah	wardrobe	name	Y	Y	Y
+nimboo	lemon	name	Y	Y	Y
+jaadu	magic	name	Y	Y	Y
+chinta	worry	name	Y	Y	Y
+vaada	promise	name	Y	Y	Y
+rasoiya	waiter	control	N	N	N
+aurat	lady	name	Y	N	N
+kaanta	thorn	name	Y	Y	Y
+bistar	bedding	name	Y	N	Y
+gardan	neck	name	Y	Y	Y
+darzi	barber	control	N	N	N
+jhoola	slide	control	N	N	N
+pati	son	control	N	N	N
+sabak	exam	control	N	N	N
+badla	vengeance	name	Y	Y	Y
+khargosh	rabbit	name	Y	Y	Y
+daya	cruelty	control	N	N	N
+katori	glass	control	N	N	N
+aloo	potato	name	Y	Y	Y
+dushman	friend	control	N	N	N
+chane	lentils	control	N	Y	N
+mez	desk	name	Y	N	Y
+pankh	wing	name	Y	Y	Y
+dil	lung	control	N	N	N
+almirah	almirah	name	Y	N	Y
+patni	husband	control	N	N	N
+naak	nose	name	Y	Y	Y
+murgi	chicken	name	Y	Y	Y
+jeebh	tongue	name	Y	Y	Y
+karkhana	factory	name	Y	Y	Y
+behen	daughter	control	N	N	N
+khet	field	name	Y	Y	Y
+imaarat	building	name	Y	Y	Y
+gudiya	doll	name	Y	Y	Y
+ungli	finger	name	Y	Y	N
+magarmachh	alligator	name	Y	Y	Y
+chhat	terrace	name	Y	Y	Y
+sitara	star	name	Y	Y	Y
+aata	flour	name	Y	Y	Y
+chappal	sandal	name	Y	Y	Y
+imaarat	bridge	control	N	N	N
+chane	chana	name	Y	Y	Y
+dawa	drug	name	Y	Y	Y
+raja	king	name	Y	Y	Y
