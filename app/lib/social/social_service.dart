@@ -158,6 +158,17 @@ class CreateGroupResult {
   final SocialGroup? group;
 }
 
+/// Outcome of leaving a group (see [SocialService.leaveGroup]).
+enum LeaveGroupStatus {
+  left,
+
+  /// The request was sent and nothing has come back: it can still take effect later.
+  noAnswer,
+
+  /// Failed, or the answer was lost.
+  unconfirmed,
+}
+
 /// Outcome of a "delete my data" attempt (see [SocialService.deleteMyData]).
 enum DeleteMyDataStatus {
   /// Deleted (see [SocialService.deleteMyData]'s doc comment for exactly
@@ -498,6 +509,36 @@ class SocialService {
     }
   }
 
+  /// Takes the player out of one group, deleting their results there. Everything on the device
+  /// stays. The group stays too, even with no members left.
+  ///
+  /// Calling it again is safe, whatever it returned.
+  Future<LeaveGroupStatus> leaveGroup(String groupId) async {
+    final uid = await ensureSignedIn();
+    if (uid == null) return LeaveGroupStatus.unconfirmed;
+    _leaving.add(groupId);
+    try {
+      // A result still being posted would land after the group was cleaned.
+      // Bounded, because going back is blocked while this runs.
+      await Future.wait([..._posting]).timeout(_kSocialOpTimeout);
+      final groups = await _client.myGroups(uid).timeout(_kSocialOpTimeout);
+      // Not listed: an earlier attempt got through.
+      if (groups.any((g) => g.id == groupId)) {
+        try {
+          await _client.leaveGroup(groupId: groupId, uid: uid);
+        } on TimeoutException {
+          return LeaveGroupStatus.noAnswer;
+        }
+      }
+      return LeaveGroupStatus.left;
+    } catch (e) {
+      debugPrint('SocialService: leaveGroup FAILED: $e');
+      return LeaveGroupStatus.unconfirmed;
+    } finally {
+      _leaving.remove(groupId);
+    }
+  }
+
   // ---------------------------------------------------------------------------
   // Results + leaderboard
   // ---------------------------------------------------------------------------
@@ -540,6 +581,7 @@ class SocialService {
   // Shared by every instance, because screens build their own [SocialService].
   static bool _deleting = false;
   static final Set<Future<void>> _posting = {};
+  static final Set<String> _leaving = {};
 
   /// Posts every saved result to [groups]. A result stays saved until all of them have it.
   Future<void> _postUnposted(List<SocialGroup> groups) async {
@@ -577,6 +619,8 @@ class SocialService {
 
   /// True if [groupId] now has a result from this player for that day.
   Future<bool> _post(UnpostedResult result, String groupId, String uid, String displayName) async {
+    // Not posted, so the result stays saved in case the leave fails.
+    if (_leaving.contains(groupId)) return false;
     try {
       await _client.writeResult(
         groupId: groupId,
