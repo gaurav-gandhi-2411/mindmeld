@@ -11,7 +11,7 @@ Canonical flow: `./deploy-warmer.ps1` (repo root) — build (`--wasm`) → guard
 Auth authorized domains) → generate service worker → **guard: verify `web-dist/` is linked
 to the real `playwarmer` Vercel project, not a stray one (see Gotcha 1 below)** → stage into
 `web-dist/` → `vercel deploy --prod` → post-deploy smoke check (`firebase-tests/smoke_check.js`).
-The script is the only full description of the sequence.
+Mirrors README.md's "Web / PWA" section exactly — keep both in sync if either changes.
 
 A deploy is not "done" until the smoke check passes (200, Flutter engine actually booted,
 zero pageerror/requestfailed). If it fails: check `vercel inspect <url>` / build logs first;
@@ -134,8 +134,8 @@ exact path, so no Firestore index is needed. See `docs/known-limitations.md` ent
 ### 5. Payload repo sync (`mindmeld-payloads`)
 
 Payloads publish to a **separate sibling repo** (`mindmeld-payloads`, GitHub Pages), not
-this one — see README.md's "Payload hosting" section, and the docstring of
-`generator/publish.py` for the older local command. Key trap already documented in PLAN.md: `build-packs.py` does NOT get invoked by
+this one — see README.md's "Payload hosting" section for the exact `uv run publish`
+commands. Key trap already documented in PLAN.md: `build-packs.py` does NOT get invoked by
 `publish` automatically — pack payloads and daily payloads are two separate build+publish
 steps; running only `--packs <one-pack>` instead of `--packs all` silently drops every other
 pack from the published manifest. Always verify the full manifest after any partial pack
