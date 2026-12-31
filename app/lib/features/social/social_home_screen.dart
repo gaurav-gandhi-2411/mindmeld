@@ -125,6 +125,14 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
             ),
           );
           return;
+        case CreateGroupStatus.tooManyGroups:
+          ScaffoldMessenger.of(context)
+              .showSnackBar(const SnackBar(content: Text(kGroupLimitMessage)));
+          return;
+        case CreateGroupStatus.tooManyCreated:
+          ScaffoldMessenger.of(context)
+              .showSnackBar(const SnackBar(content: Text(kCreatedLimitMessage)));
+          return;
       }
       final group = result.group;
       if (group == null) return; // unreachable given success above, but keeps this null-safe.
@@ -200,6 +208,10 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text("Couldn't join — check your connection and try again.")),
           );
+          break;
+        case JoinCodeStatus.tooManyGroups:
+          ScaffoldMessenger.of(context)
+              .showSnackBar(const SnackBar(content: Text(kGroupLimitMessage)));
           break;
       }
     } catch (e) {
