@@ -87,7 +87,7 @@ puzzle, so the game opens offline afterwards. Progress is stored on the device. 
 
 | Feature | State |
 |---|---|
-| Ads | No ads. Asking for a hint shows a 3-second "simulated ad" placeholder |
+| Ads | No ads. Hints are free of charge, but each one uses a guess |
 | In-app purchases | Off. No purchase SDK is installed |
 | Analytics | Off. No site code is set, so nothing is sent ([details](docs/analytics.md)). Firebase Analytics and Crashlytics are not started |
 | Reminders and notifications | Off. Nothing sends them |
