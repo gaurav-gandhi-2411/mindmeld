@@ -100,7 +100,8 @@ the app.
 
 ## 4. Before the cutover: what must be true
 
-Check every line on the day. `NEW` is the `Live on` address. If one is not true, do not start.
+Check each group at the point its heading names. `NEW` is the `Live on` address. If a line is not
+true, stop there.
 
 **Before step 1**
 
@@ -201,7 +202,7 @@ Links shared at this point still say vercel.app.
 `GAME` in `mindmeld-payloads/scripts/monitor.py`. Then run `git grep playwarmer.vercel.app` for
 anything added since. `play/index.html` in `mindmeld-payloads` points to `playmindmeld.vercel.app`;
 change it too. Also
-`docs/firebase-setup.md`, `docs/drafts/how-warmer-works.md`, `docs/known-limitations.md`, and the examples in
+`docs/firebase-setup.md`, `ops/runbooks/clean-break-migration.md`, `docs/drafts/how-warmer-works.md`, `docs/known-limitations.md`, and the examples in
 `scripts/check_authorized_domains.py`, `e2e-web.yml` and `uptime-check.yml`. Leave dated records
 (`PLAN.md`, `spec-*.md`, `reports/`, `generator/evals/`) as they are.
 
