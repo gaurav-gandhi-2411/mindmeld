@@ -1,0 +1,3 @@
+# The /join/{code} rewrite of app/web/vercel.json. The target is "/" because Pages strips
+# "index.html" and would turn a rewrite to /index.html into a redirect.
+/join/* / 200

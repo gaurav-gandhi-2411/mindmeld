@@ -24,7 +24,6 @@ import 'package:mindmeld/core/payload_client.dart';
 import 'package:mindmeld/core/payload_codec.dart';
 import 'package:mindmeld/core/persistence.dart';
 import 'package:mindmeld/features/puzzle/puzzle_screen.dart';
-import 'package:mindmeld/stubs/rewarded_ad_stub.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -102,10 +101,6 @@ Future<void> _pumpPuzzleScreen(
         onWin: () {},
         onLoss: () {},
         payloadClient: _PreloadedClient(payload),
-        // Stub with short non-zero delay; Duration.zero can cause fakeAsync
-        // timing issues. This stub is only triggered if the cap is NOT reached
-        // (it won't be triggered in the cap tests).
-        adStub: const RewardedAdStub(simulatedDelay: Duration(milliseconds: 1)),
       ),
     ),
   );
