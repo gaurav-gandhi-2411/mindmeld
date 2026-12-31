@@ -41,6 +41,7 @@ class PuzzleScreen extends StatefulWidget {
     required this.date,
     required this.onWin,
     required this.onLoss,
+    this.onPayloadLoaded,
     this.payloadClient,
     this.hintGate,
     this.iapGateway,
@@ -62,6 +63,10 @@ class PuzzleScreen extends StatefulWidget {
 
   /// Called when the player exhausts the guess budget or gives up.
   final VoidCallback onLoss;
+
+  /// Hands over the puzzle once it has loaded, before [onWin] or [onLoss] can fire, so that the
+  /// result screen needs no second download.
+  final ValueChanged<DailyPayload>? onPayloadLoaded;
 
   /// When true, wins and losses are not recorded to persistent stats.
   final bool isPractice;
@@ -247,6 +252,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       final entitlements = await entitlementsFuture;
       final existing = await _loadState();
       if (mounted) {
+        widget.onPayloadLoaded?.call(payloadResult.payload);
         setState(() {
           _payload = payloadResult.payload;
           _fallbackDate = (!_isPackMode &&

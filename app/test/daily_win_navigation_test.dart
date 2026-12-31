@@ -231,7 +231,7 @@ void main() {
 
   for (final win in [true, false]) {
     testWidgets(
-        'a ${win ? 'win' : 'loss'} is kept for Friends even if the connection drops before the result screen',
+        'a ${win ? 'win' : 'loss'} shows its answer and is kept for Friends when the connection drops during the game',
         (tester) async {
       SharedPreferences.setMockInitialValues({'social_display_name': 'Alice'});
       await tester.pumpWidget(WarmerApp(
@@ -249,12 +249,14 @@ void main() {
       List<UnpostedResult> kept = [];
       await pumpUntil(tester, () {
         UnpostedResults.load().then((r) => kept = r);
-        return kept.isNotEmpty && find.textContaining('(LOADING…)').evaluate().isNotEmpty;
-      }, 'the result screen without a puzzle, and a saved result');
+        return kept.isNotEmpty && find.text('OCEAN').evaluate().isNotEmpty;
+      }, 'the result screen, with its answer, and a saved result');
       expect(kept.single.toJson(), {
         'date': '2099-01-01', 'outcome': win ? 'win' : 'loss', 'guessesUsed': 1,
         'par': 4, 'scoreVsPar': -3, 'lang': 'en',
       });
+      // The result screen now has the puzzle, so it tries the groups too: let that time out.
+      await tester.pump(const Duration(seconds: 30));
     });
   }
 
