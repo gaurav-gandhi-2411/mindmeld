@@ -59,19 +59,56 @@ void main() {
     testWidgets('leaving returns to the list, reloaded without the group', (tester) async {
       await open(tester);
       await ask(tester);
-      await tester.tap(find.widgetWithText(FilledButton, 'Leave'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Leave group'));
       await tester.pumpAndSettle();
       expect(find.text('You left "Crew".'), findsOneWidget);
+      expect(tester.widget<SnackBar>(find.byType(SnackBar)).duration, const Duration(seconds: 4));
       expect(find.text('Play with friends'), findsOneWidget);
       expect(find.text('Crew'), findsNothing);
       expect(find.text('Office'), findsOneWidget);
+    });
+
+    testWidgets('coming back without leaving reloads the list, with no spinner', (tester) async {
+      await open(tester);
+      client.groups['g3'] = ['me'];
+      client.names['g3'] = 'Cousins';
+      client.slowRead = Completer();
+      await tester.tap(find.byType(BackButton));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text('Office'), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+
+      client.slowRead!.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('Cousins'), findsOneWidget);
+    });
+
+    testWidgets('a failed reload on coming back keeps the list', (tester) async {
+      await open(tester);
+      client.offline = true;
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.text('Crew'), findsOneWidget);
+      expect(find.text('Office'), findsOneWidget);
+    });
+
+    testWidgets('a leaderboard that fails to load still offers leaving', (tester) async {
+      client.resultsFail = true;
+      await open(tester);
+      expect(find.text('Could not load the leaderboard.'), findsOneWidget);
+      await ask(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'Leave group'));
+      await tester.pumpAndSettle();
+      expect(find.text('You left "Crew".'), findsOneWidget);
+      expect(client.writes, ['leave g1']);
     });
 
     testWidgets('a failure says so, stays on the group and can be retried', (tester) async {
       client.leaveFails = true;
       await open(tester);
       await ask(tester);
-      await tester.tap(find.widgetWithText(FilledButton, 'Leave'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Leave group'));
       await tester.pumpAndSettle();
       expect(find.text(_failed), findsOneWidget);
       expect(find.text('Leave group'), findsOneWidget);
@@ -80,7 +117,7 @@ void main() {
       ScaffoldMessenger.of(tester.element(find.text('Leave group'))).removeCurrentSnackBar();
       await tester.pumpAndSettle();
       await ask(tester);
-      await tester.tap(find.widgetWithText(FilledButton, 'Leave'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Leave group'));
       await tester.pumpAndSettle();
       expect(find.text('You left "Crew".'), findsOneWidget);
     });
@@ -89,7 +126,7 @@ void main() {
       client.slowLeave = Completer();
       await open(tester);
       await ask(tester);
-      final confirm = find.widgetWithText(FilledButton, 'Leave');
+      final confirm = find.widgetWithText(FilledButton, 'Leave group');
       await tester.tap(confirm);
       await tester.tap(confirm, warnIfMissed: false);
       await tester.pump(const Duration(seconds: 1));
@@ -110,9 +147,10 @@ void main() {
       client.noAnswer = true;
       await open(tester);
       await ask(tester);
-      await tester.tap(find.widgetWithText(FilledButton, 'Leave'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Leave group'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('You may still leave this group'), findsOneWidget);
+      expect(find.textContaining('You may still leave this group once'), findsOneWidget);
+      expect(tester.widget<SnackBar>(find.byType(SnackBar)).duration, const Duration(seconds: 10));
       expect(find.text('Leave group'), findsOneWidget);
     });
 
@@ -131,7 +169,7 @@ void main() {
       }
       await open(tester);
       await ask(tester);
-      await tester.tap(find.widgetWithText(FilledButton, 'Leave'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Leave group'));
       await tester.pump();
       await tester.pump(const Duration(seconds: 21));
       expect(find.text(_failed), findsOneWidget);
@@ -161,7 +199,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       await ask(tester);
-      expect(find.widgetWithText(FilledButton, 'Leave'), findsOneWidget);
+      expect(find.widgetWithText(FilledButton, 'Leave group'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });

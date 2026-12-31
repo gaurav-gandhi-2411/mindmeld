@@ -92,9 +92,10 @@ class _GroupLeaderboardScreenState extends State<GroupLeaderboardScreen> {
         scrollable: true,
         title: Text('Leave "${group.name}"?'),
         content: Text(
-          'Your results in this group are deleted from our servers and you are removed from its '
-          'leaderboard. The group stays, even if you are its last member. To come back, use invite '
-          'code ${group.code}. Your guesses, streaks and stats stay on this device.',
+          'Your results in this group are deleted from our servers. This cannot be undone.\n\n'
+          'Your guesses, streaks and stats stay on this device.\n\n'
+          'The group stays, even if you are its last member. To come back, use invite code '
+          '${group.code}.',
         ),
         actions: [
           TextButton(
@@ -103,7 +104,11 @@ class _GroupLeaderboardScreenState extends State<GroupLeaderboardScreen> {
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Leave'),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(ctx).colorScheme.error,
+              foregroundColor: Theme.of(ctx).colorScheme.onError,
+            ),
+            child: const Text('Leave group'),
           ),
         ],
       ),
@@ -116,13 +121,36 @@ class _GroupLeaderboardScreenState extends State<GroupLeaderboardScreen> {
     setState(() => _leaving = false);
     final message = switch (status) {
       LeaveGroupStatus.left => 'You left "${group.name}".',
-      LeaveGroupStatus.noAnswer => 'No answer yet. You may still leave this group when the server '
-          'gets your request — check Friends again later.',
+      LeaveGroupStatus.noAnswer => 'No answer yet. You may still leave this group once the server '
+          'gets your request. Check Friends again later.',
       LeaveGroupStatus.unconfirmed =>
         "Couldn't confirm that you left the group — check your connection and try again.",
     };
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
-    if (status == LeaveGroupStatus.left) Navigator.of(context).pop(true);
+    final left = status == LeaveGroupStatus.left;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message), duration: Duration(seconds: left ? 4 : 10)),
+    );
+    if (left) Navigator.of(context).pop(true);
+  }
+
+  Widget _leaveButton(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Center(
+      child: TextButton.icon(
+        onPressed: _leaving ? null : _leave,
+        style: TextButton.styleFrom(
+          foregroundColor: colors.error,
+          disabledForegroundColor: colors.onSurfaceVariant,
+        ),
+        icon: _leaving
+            ? const SizedBox.square(
+                dimension: WarmerSpacing.lg,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : const Icon(Icons.logout),
+        label: Text(_leaving ? 'Leaving…' : 'Leave group'),
+      ),
+    );
   }
 
   @override
@@ -158,6 +186,8 @@ class _GroupLeaderboardScreenState extends State<GroupLeaderboardScreen> {
           Center(
             child: TextButton(onPressed: _load, child: const Text('Retry')),
           ),
+          const SizedBox(height: WarmerSpacing.xl),
+          _leaveButton(context),
         ],
       );
     }
@@ -214,19 +244,7 @@ class _GroupLeaderboardScreenState extends State<GroupLeaderboardScreen> {
           ),
         ),
         const SizedBox(height: WarmerSpacing.md),
-        Center(
-          child: TextButton.icon(
-            onPressed: _leaving ? null : _leave,
-            style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
-            icon: _leaving
-                ? const SizedBox.square(
-                    dimension: WarmerSpacing.lg,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.logout),
-            label: Text(_leaving ? 'Leaving…' : 'Leave group'),
-          ),
-        ),
+        _leaveButton(context),
       ],
     );
   }

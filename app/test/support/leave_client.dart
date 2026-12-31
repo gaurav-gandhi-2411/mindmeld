@@ -28,9 +28,15 @@ class LeaveClient extends Fake implements SocialClient {
   /// The server does the leave, but its answer is lost.
   bool answerLost = false;
 
+  /// The leaderboard cannot be read.
+  bool resultsFail = false;
+
   /// If set, a leave or a write waits for it.
   Completer<void>? slowLeave;
   Completer<void>? slowWrite;
+
+  /// If set, a read of the groups waits for it.
+  Completer<void>? slowRead;
 
   @override
   String? get currentUid => 'me';
@@ -40,6 +46,7 @@ class LeaveClient extends Fake implements SocialClient {
 
   @override
   Future<List<SocialGroup>> myGroups(String uid) async {
+    await slowRead?.future;
     if (offline) throw StateError('unavailable');
     calls.add('read');
     return [
@@ -100,7 +107,7 @@ class LeaveClient extends Fake implements SocialClient {
     required String groupId,
     required String date,
   }) async =>
-      {};
+      resultsFail ? throw StateError('unavailable') : {};
 
   @override
   Future<String?> getDisplayName(String uid) async => uid == 'me' ? 'Me' : 'Bo';
