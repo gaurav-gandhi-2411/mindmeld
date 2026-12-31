@@ -1,17 +1,103 @@
 name: Web speed
 
-# Temporary (branch investigate/playable only): frames of the hand-over from the loading screen.
+# How long a first visit takes with an empty browser, and how much it downloads.
+#
+# - Run by hand ("Run workflow"): measures the deployed site on three profiles.
+# - Run by hand with "versions": builds those commits and measures them in turns on one runner.
+# - On a pull request that changes the app or how it is deployed: builds main and the PR, measures
+#   both on this same runner in turns on the slow and the mid profile, and fails if the PR is
+#   more than 15% worse in bytes downloaded, or later to playable by more than 15% on slow or
+#   10% on mid. First paint, which is short enough for 15% to be noise, fails only when it is
+#   also more than 0.5 s slower, or when it goes over 3 s on the slow profile while main was at
+#   or under 3 s. A missing measurement fails. Other pull requests pass in seconds.
+#
+#   Why 10% on mid: with the same build measured again and again on one runner, the median of 3
+#   visits stayed within a few percent of the median of all of them, while 15% of 6 s would have
+#   let 0.9 s through.
+#
+# "Playable" is the moment the guess box exists and the loading screen is gone, so a covered game
+# never counts.
+#
+# A runner's CPU is not a phone's, so these numbers compare versions of Warmer. They are not the
+# time a player waits.
+#
+# All of the browser's traffic, on every host and including the offline cache's background
+# downloads, goes through link_proxy.js on one shared, slowed-down link. Chrome's own throttling
+# misses the background downloads.
 
 on:
   workflow_dispatch:
+    inputs:
+      url:
+        description: "Site to measure"
+        type: string
+        default: "https://playwarmer.vercel.app/"
+      versions:
+        description: "Commits to build and compare on mid and desktop, space-separated (empty: measure the site)"
+        type: string
+        default: ""
+      runs:
+        description: "Cold visits per version and profile"
+        type: string
+        default: "3"
+  pull_request:
 
 permissions:
   contents: read
 
+concurrency:
+  group: web-speed-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+env:
+  RUNS: ${{ inputs.runs || 3 }}
+  # name : Mbps (0 = no limit) : added delay in ms : CPU slowdown : viewport
+  SLOW: "slow:1.6:150:4:mobile"
+  MID: "mid:9:60:4:mobile"
+  DESKTOP: "desktop:0:0:1:desktop"
+  PUPPETEER: puppeteer-core@25.13.0
+
 jobs:
-  frames:
+  live-site:
+    if: github.event_name == 'workflow_dispatch' && inputs.versions == ''
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up the browser and check that the link delivers its stated speed
+        run: |
+          npm install --prefix "$RUNNER_TEMP/driver" --no-audit --no-fund "$PUPPETEER"
+          echo "NODE_PATH=$RUNNER_TEMP/driver/node_modules" >> "$GITHUB_ENV"
+          echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          google-chrome --version; nproc; grep -m1 'model name' /proc/cpuinfo
+          node firebase-tests/perf/link_proxy.js
+
+      # One browser at a time: each run starts after the previous browser has closed.
+      - name: Measure
+        env:
+          URL: ${{ inputs.url }}
+        run: |
+          set -euo pipefail
+          for profile in "$SLOW" "$MID" "$DESKTOP"; do
+            node firebase-tests/perf/link_perf.js "$URL" "$RUNS" "$profile" | tee -a live.jsonl
+          done
+
+      - name: Report
+        if: always()
+        env:
+          URL: ${{ inputs.url }}
+        run: |
+          set -o pipefail
+          { echo "## First visit to $URL"; echo
+            echo "Settings: \`$SLOW\`, \`$MID\`, \`$DESKTOP\` (name : Mbps : delay ms : CPU slowdown : viewport)"; echo
+            node firebase-tests/perf/report.js "$RUNS" live.jsonl; } | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # Comparable with each other only: one runner, taking turns, in the order given.
+  compare-versions:
+    if: github.event_name == 'workflow_dispatch' && inputs.versions != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
         with:
@@ -22,27 +108,112 @@ jobs:
           channel: 'stable'
           flutter-version: '3.44.2'
 
-      - name: Build and record
+      - name: Build and measure each version
+        env:
+          VERSIONS: ${{ inputs.versions }}
         run: |
           set -euo pipefail
-          npm install --prefix "$RUNNER_TEMP/driver" --no-audit --no-fund puppeteer-core@25.13.0
-          export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
-          CHROME_PATH=$(command -v google-chrome); export CHROME_PATH
           port=8401
-          for version in 44f01af 7a30131 9bc097c; do
+          for version in $VERSIONS; do
             git worktree add --detach "$RUNNER_TEMP/$version" "$version"
             (cd "$RUNNER_TEMP/$version/app" && flutter build web --release --no-web-resources-cdn --wasm)
             python3 "$RUNNER_TEMP/$version/scripts/make_web_sw.py" --build-dir "$RUNNER_TEMP/$version/app/build/web"
             node firebase-tests/perf/static_server.js "$RUNNER_TEMP/$version/app/build/web" "$port" &
             curl -sf --retry 30 --retry-delay 1 --retry-connrefused -o /dev/null "http://127.0.0.1:$port/"
-            for i in $(seq 8); do
-              node firebase-tests/perf/handover_frames.js "http://127.0.0.1:$port/" "frames/$version/$i" no-preference
-            done
             port=$((port + 1))
           done
+          npm install --prefix "$RUNNER_TEMP/driver" --no-audit --no-fund "$PUPPETEER"
+          export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
+          CHROME_PATH=$(command -v google-chrome); export CHROME_PATH
+          google-chrome --version; nproc; grep -m1 'model name' /proc/cpuinfo
+          node firebase-tests/perf/link_proxy.js
+          for turn in $(seq "$RUNS"); do
+            for profile in "$SLOW" "$MID" "$DESKTOP"; do
+              port=8401
+              for version in $VERSIONS; do
+                echo "turn $turn $version:"
+                node firebase-tests/perf/link_perf.js "http://127.0.0.1:$port/" 1 "$profile" | tee -a "$version.jsonl"
+                port=$((port + 1))
+              done
+            done
+          done
+          files=()
+          for version in $VERSIONS; do files+=("$version.jsonl"); done
+          { echo "## Versions on one runner, taking turns"; echo
+            echo "Settings: \`$MID\`, \`$DESKTOP\` (name : Mbps : delay ms : CPU slowdown : viewport)"; echo
+            node firebase-tests/perf/report.js "$RUNS" --versions "${files[@]}"; } | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-artifact@v4
+  compare-with-main:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      # The PR merged into main; its first parent is main itself.
+      - uses: actions/checkout@v7
         with:
-          name: frames
-          path: frames
-          retention-days: 3
+          path: pr
+          fetch-depth: 2
+
+      - name: Does this PR change what players download?
+        id: scope
+        run: |
+          set -euo pipefail
+          changed=$(git -C pr diff --name-only HEAD^1 HEAD)
+          if grep -E '^(app/|scripts/make_web_sw\.py$|scripts/web_sw/|deploy-warmer\.ps1$|firebase-tests/perf/|\.github/workflows/web-speed\.yml$)' <<< "$changed" \
+              | grep -vE '^app/(test|integration_test|test_driver)/'; then
+            echo "measure=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nothing here changes the app or how it is deployed. Not measured." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: subosito/flutter-action@v2
+        if: steps.scope.outputs.measure == 'true'
+        with:
+          channel: 'stable'
+          flutter-version: '3.44.2'
+
+      # The same commands as deploy-warmer.ps1.
+      - name: Build main and the PR
+        if: steps.scope.outputs.measure == 'true'
+        run: |
+          set -euo pipefail
+          git -C pr worktree add --detach ../main HEAD^1
+          for side in main pr; do
+            (cd "$side/app" && flutter build web --release --no-web-resources-cdn --wasm)
+            python3 "$side/scripts/make_web_sw.py" --build-dir "$side/app/build/web"
+          done
+
+      - name: Set up the browser and check that the link delivers its stated speed
+        if: steps.scope.outputs.measure == 'true'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/driver" --no-audit --no-fund "$PUPPETEER"
+          echo "NODE_PATH=$RUNNER_TEMP/driver/node_modules" >> "$GITHUB_ENV"
+          echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          google-chrome --version; nproc; grep -m1 'model name' /proc/cpuinfo
+          node --test pr/firebase-tests/perf/report_test.js
+          node pr/firebase-tests/perf/link_proxy.js
+
+      # One browser at a time, taking turns, so that a busy moment on the runner hits both sides.
+      - name: Measure main and the PR
+        if: steps.scope.outputs.measure == 'true'
+        run: |
+          set -euo pipefail
+          node pr/firebase-tests/perf/static_server.js main/app/build/web 8401 &
+          node pr/firebase-tests/perf/static_server.js pr/app/build/web 8402 &
+          for port in 8401 8402; do
+            curl -sf --retry 30 --retry-delay 1 --retry-connrefused -o /dev/null "http://127.0.0.1:$port/"
+          done
+          for _ in $(seq "$RUNS"); do
+            for profile in "$SLOW" "$MID"; do
+              echo "main:"; node pr/firebase-tests/perf/link_perf.js http://127.0.0.1:8401/ 1 "$profile" | tee -a main.jsonl
+              echo "PR:"; node pr/firebase-tests/perf/link_perf.js http://127.0.0.1:8402/ 1 "$profile" | tee -a pr.jsonl
+            done
+          done
+
+      - name: Compare
+        if: steps.scope.outputs.measure == 'true'
+        run: |
+          set -o pipefail
+          { echo "## First visit, this PR against main"; echo
+            echo "Settings: \`$SLOW\`, \`$MID\` (name : Mbps : delay ms : CPU slowdown : viewport)"; echo
+            node pr/firebase-tests/perf/report.js "$RUNS" main.jsonl pr.jsonl; } | tee -a "$GITHUB_STEP_SUMMARY"
