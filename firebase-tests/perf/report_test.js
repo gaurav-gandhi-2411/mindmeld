@@ -4,10 +4,12 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { test } = require('node:test');
-const { read, compare } = require('./report.js');
+const { read, compare, versions } = require('./report.js');
 
 const run = (playable_s, kb_total, profile = 'slow') => ({ profile, first_paint_s: 10, playable_s, kb_total });
-const side = (...runs) => ({ slow: runs });
+// The same quiet mid runs on both sides; the mid tests build their own.
+const side = (...runs) => ({ slow: runs, mid: [run(20, 3000, 'mid')] });
+const both = (slow, mid) => ({ slow: [slow], mid: [mid] });
 
 test('passes up to 15% worse and fails above it, for time and for bytes', () => {
   const main = side(run(20, 3000), run(20, 3000), run(20, 3000));
@@ -42,12 +44,32 @@ test('the table says which column failed', () => {
   const { text } = compare(painted(1), painted(4));
   assert.match(text, /First paint \(s\) \| 1 \| 4 \| 300\.0% \| \+15% and \+0\.5 s, or newly over 3 s \| FAIL \|/);
   assert.match(text, /Playable \(s\) \| 20 \| 20 \| 0\.0% \| \+15% \| ok \|/);
+  assert.match(text, /\| mid \| Playable \(s\) \| 20 \| 20 \| 0\.0% \| \+10% \| ok \|/);
+});
+
+test('mid allows 10% more time to playable, 15% more bytes, and has no 3 s line', () => {
+  const main = both(run(20, 3000), run(6, 3000, 'mid'));
+  const mid = (change) => compare(main, both(run(20, 3000), { ...run(6, 3000, 'mid'), ...change })).ok;
+  assert.equal(mid({ playable_s: 6.6 }), true);
+  assert.equal(mid({ playable_s: 6.61 }), false);
+  assert.equal(mid({ kb_total: 3450 }), true);
+  assert.equal(mid({ kb_total: 3451 }), false);
+  const painted = (first_paint_s) => both(run(20, 3000), { ...run(6, 3000, 'mid'), first_paint_s });
+  assert.equal(compare(painted(2.9), painted(3.1)).ok, true); // over 3 s, but only 0.2 s slower
+  assert.equal(compare(painted(0.14), painted(0.64)).ok, true); // exactly 0.5 s slower
+  assert.equal(compare(painted(0.14), painted(0.7)).ok, false);
 });
 
 test('one odd run does not decide', () => {
   const main = side(run(20, 3000), run(20, 3000), run(20, 3000));
   assert.equal(compare(main, side(run(20, 3000), run(60, 3000), run(20, 3000))).ok, true);
   assert.equal(compare(main, side(run(30, 3000), run(20, 3000), run(30, 3000))).ok, false);
+});
+
+test('the versions table gives median, range and every run, and "-" for a missing moment', () => {
+  const at = (done_ms) => ({ ...run(2, 3000, 'mid'), done_ms });
+  const text = versions(['old', 'new'], [{ mid: [at(), at(), at()] }, { mid: [at(900), at(700), at(800)] }]);
+  assert.match(text, /\| done_ms \| - \| \*\*800\*\* 700-900 \(900, 700, 800\) \|/);
 });
 
 test('missing or incomplete measurements are errors', () => {
@@ -61,6 +83,12 @@ test('missing or incomplete measurements are errors', () => {
   assert.throws(() => read(file, 1), /no playable_s/);
   write(run(20, 3000));
   assert.equal(read(file, 1).slow.length, 1);
-  assert.throws(() => compare(read(file, 1), { mid: [run(1, 1, 'mid')] }), /slow profile/);
+  const slowOnly = read(file, 1);
+  const whole = side(run(20, 3000));
+  assert.throws(() => compare(slowOnly, whole), /both sides need the mid profile/);
+  assert.throws(() => compare(whole, slowOnly), /both sides need the mid profile/);
+  assert.throws(() => compare(whole, { mid: whole.mid }), /both sides need the slow profile/);
+  write(run(20, 3000), run(6, 3000, 'mid'), run(null, 3000, 'mid'));
+  assert.throws(() => read(file, 1), /a mid run has no playable_s/);
   fs.rmSync(path.dirname(file), { recursive: true });
 });
