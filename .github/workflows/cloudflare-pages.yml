@@ -1,0 +1,174 @@
+name: Cloudflare Pages
+
+# Builds the game for Cloudflare Pages and, once the two repository secrets exist, deploys it
+# (docs/cloudflare.md). Without them the build still runs and the deploy job says it skipped.
+# Production is still Vercel (deploy-warmer.ps1) until the cutover.
+#
+# - Pull request: a preview deployment and a smoke test. Forks and Dependabot get no secrets.
+# - main: a preview and smoke test first, then production and another smoke test. If that fails,
+#   the previous production deployment is put back and the run still fails.
+#
+# The build runs here and wrangler uploads the result (Direct Upload), so it uses none of the
+# 500 builds a month that Cloudflare's free plan counts for its own build system.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "app/**"
+      - "!app/test/**"
+      - "!app/integration_test/**"
+      - "!app/test_driver/**"
+      - "scripts/make_web_sw.py"
+      - "scripts/web_sw/**"
+      - "scripts/cloudflare_*"
+      - "firebase-tests/play_check.js"
+      - "deploy-warmer.ps1"
+      - ".github/workflows/cloudflare-pages.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+# A newer push replaces a pull request's run. A run on a branch is never cancelled once it has
+# started: it may be halfway through a production deploy.
+concurrency:
+  group: cloudflare-pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          flutter-version: '3.44.2'
+
+      # The same commands as deploy-warmer.ps1. Then Cloudflare's files go in, and vercel.json,
+      # which Vercel reads and does not serve, comes out.
+      - name: Build
+        run: |
+          (cd app && flutter build web --release --no-web-resources-cdn --wasm)
+          python3 scripts/check_web_plugin_registrant.py --project-dir app
+          python3 scripts/make_web_sw.py --build-dir app/build/web
+          cp app/cloudflare/* app/build/web/
+          rm app/build/web/vercel.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cloudflare-site
+          path: app/build/web
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 70 # more than the steps' own limits together, so it never cuts off a rollback
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      # `secrets` cannot be used in `if`, so one step looks and the others ask it.
+      - name: Are the Cloudflare secrets set?
+        id: secrets
+        env:
+          HAVE_BOTH: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: |
+          echo "set=$HAVE_BOTH" >> "$GITHUB_OUTPUT"
+          if [ "$HAVE_BOTH" != true ]; then
+            echo "Not deployed: CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is not available to this run. See docs/cloudflare.md." |
+              tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/checkout@v7
+        if: steps.secrets.outputs.set == 'true'
+        timeout-minutes: 3
+
+      - uses: actions/download-artifact@v8
+        if: steps.secrets.outputs.set == 'true'
+        timeout-minutes: 3
+        with:
+          name: cloudflare-site
+          path: site
+
+      - uses: actions/setup-node@v7
+        if: steps.secrets.outputs.set == 'true'
+        timeout-minutes: 3
+        with:
+          node-version: '24.15.0'
+
+      - name: Install wrangler and the browser driver
+        if: steps.secrets.outputs.set == 'true'
+        timeout-minutes: 5
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund wrangler@4.177.0 puppeteer-core@25.13.0
+          echo "$RUNNER_TEMP/tools/node_modules/.bin" >> "$GITHUB_PATH"
+          echo "NODE_PATH=$RUNNER_TEMP/tools/node_modules" >> "$GITHUB_ENV"
+          echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+
+      - name: Find the project, or create it
+        id: project
+        if: steps.secrets.outputs.set == 'true'
+        timeout-minutes: 2
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 scripts/cloudflare_pages.py project
+
+      # Never a branch name taken from git: a preview must not be able to call itself "main".
+      - name: Deploy a preview
+        id: preview
+        if: steps.secrets.outputs.set == 'true'
+        timeout-minutes: 5
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/preview.ndjson
+          BRANCH: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'check' }}
+        run: |
+          wrangler pages deploy site --project-name playwarmer --branch "$BRANCH"
+          python3 scripts/cloudflare_pages.py url "$WRANGLER_OUTPUT_FILE_PATH"
+
+      - name: Smoke test the preview
+        if: steps.secrets.outputs.set == 'true'
+        timeout-minutes: 15
+        env:
+          URL: ${{ steps.preview.outputs.url }}
+        run: |
+          echo "Preview: $URL" >> "$GITHUB_STEP_SUMMARY"
+          bash scripts/cloudflare_smoke.sh "$URL" site
+
+      - name: Deploy to production
+        id: production
+        if: steps.secrets.outputs.set == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        timeout-minutes: 5
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: wrangler pages deploy site --project-name playwarmer --branch main
+
+      - name: Smoke test production
+        if: steps.production.outcome == 'success'
+        timeout-minutes: 15
+        env:
+          URL: ${{ steps.project.outputs.address }}
+        run: |
+          bash scripts/cloudflare_smoke.sh "$URL" site
+          echo "Live on $URL" >> "$GITHUB_STEP_SUMMARY"
+
+      # Also when the deploy step itself failed, or the run was cancelled: the script does nothing
+      # if production did not change.
+      - name: Roll back
+        if: (failure() || cancelled()) && steps.production.outcome != '' && steps.production.outcome != 'skipped'
+        timeout-minutes: 3
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PREVIOUS: ${{ steps.project.outputs.previous }}
+        run: python3 scripts/cloudflare_pages.py rollback "$PREVIOUS"
