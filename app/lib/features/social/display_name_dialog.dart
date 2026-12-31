@@ -35,7 +35,7 @@ Future<String?> promptDisplayName(
           hintText: forGroup ? 'e.g. Family' : 'e.g. WordWizard',
           labelText: forGroup ? 'Group name' : 'Display name',
           errorText: errorText,
-          errorMaxLines: 2,
+          errorMaxLines: 3,
         ),
         onSubmitted: (v) {
           final trimmed = v.trim();

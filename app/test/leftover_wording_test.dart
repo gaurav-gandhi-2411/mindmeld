@@ -104,7 +104,7 @@ void main() {
     final packs = (manifest['packs'] as List).cast<Map<String, dynamic>>();
     final names = [for (final pack in packs) (pack['title'] as Map)['en'] as String];
     expect(
-      find.text('${names.take(names.length - 1).join(', ')} and ${names.last}'),
+      find.text('${names.take(names.length - 1).join(', ')} & ${names.last}'),
       findsOneWidget,
     );
   });
@@ -129,7 +129,7 @@ void main() {
         maxLength: kGroupNameMaxLength, errorText: kNameRejectedMessage);
 
     final field = tester.widget<TextField>(find.byType(TextField));
-    expect(field.decoration!.errorMaxLines, 2);
+    expect(field.decoration!.errorMaxLines, 3);
   });
 
   testWidgets('Stats after only a loss says "No wins yet" and nothing more', (tester) async {

@@ -458,7 +458,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ListTile(
             title: Text(IapStub.productNames[IapProduct.themedPacks] ?? 'Themed Packs'),
-            subtitle: const Text('Bollywood, Cricket and Indian Kitchen'),
+            subtitle: const Text('Bollywood, Cricket & Indian Kitchen'),
             trailing: const Icon(Icons.chevron_right),
             onTap: _openPacks,
           ),
