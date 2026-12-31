@@ -716,8 +716,7 @@ class _LossShellState extends State<_LossShell> {
     }
     final payload = widget.payload;
     final rivalData = payload?.rival?.forTier(_rivalTier);
-    // Determine display reason: gaveUp=true from explicit give-up; budget
-    // exhaustion also sets gaveUp=true in the DB so we use it for both.
+    // Budget exhaustion also saves gaveUp=true; LossScreen tells the two apart.
     final gaveUp = _dayState!.gaveUp;
     return LossScreen(
       secret: widget.secret,

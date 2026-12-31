@@ -576,7 +576,8 @@ class LossScreen extends StatefulWidget {
   /// Hints used in this session.
   final int hintsUsed;
 
-  /// True when the player explicitly chose to give up (vs budget exhaustion).
+  /// The saved loss flag. It is also set when the budget runs out, so the screen says "You gave up"
+  /// only when guesses and hints are still under [maxGuesses].
   final bool gaveUp;
 
   /// Optional analytics exporter override.
@@ -727,7 +728,13 @@ class _LossScreenState extends State<LossScreen> {
     final bestGuess = sorted.isEmpty ? null : sorted.first;
 
     final langLabel = widget.lang == 'hi-en' ? 'Hinglish' : 'English';
-    final reasonText = widget.gaveUp ? 'You gave up' : 'Budget exhausted';
+    final maxGuesses = widget.maxGuesses;
+    final outOfGuesses =
+        maxGuesses != null && widget.guesses.length + widget.hintsUsed >= maxGuesses;
+    final reasonText = outOfGuesses || !widget.gaveUp ? 'Out of guesses' : 'You gave up';
+    // Turns as the board's bot strip counts them: guesses only, without hints.
+    final rivalSolveAt = widget.rivalSolveAt;
+    final rivalGotThere = rivalSolveAt != null && rivalSolveAt <= widget.guesses.length;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Better luck next time 🌙')),
@@ -792,7 +799,7 @@ class _LossScreenState extends State<LossScreen> {
             ],
             // "Loss" reaction: rival solved this puzzle and the player didn't.
             // Light-only, per spec-warmer-closeout.md WORKSTREAM 2c.
-            if (widget.rivalSolveAt != null) ...[
+            if (rivalGotThere) ...[
               const SizedBox(height: WarmerSpacing.sm),
               Builder(builder: (ctx) {
                 final tokens =
