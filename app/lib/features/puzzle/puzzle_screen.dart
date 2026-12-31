@@ -574,6 +574,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       await _logRivalOutcome(payload, newGuesses, state.hintsUsed, won: false);
     }
 
+    // The player may have left while this was saving. Everything is stored by now.
+    if (!mounted) return;
     setState(() {
       _dayState = newState;
       _inputError = null;
@@ -583,10 +585,10 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     if (won) {
       // Brief delay so the user sees the win flash before navigating.
       await Future<void>.delayed(const Duration(milliseconds: 600));
-      widget.onWin();
+      if (mounted) widget.onWin();
     } else if (budgetExhausted) {
       await Future<void>.delayed(const Duration(milliseconds: 400));
-      widget.onLoss();
+      if (mounted) widget.onLoss();
     }
   }
 
@@ -731,9 +733,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       await _logPuzzleCompleted('loss_gave_up');
       await _logRivalOutcome(payload, state.guesses, state.hintsUsed, won: false);
     }
-    if (mounted) {
-      setState(() => _dayState = newState);
-    }
+    if (!mounted) return;
+    setState(() => _dayState = newState);
     widget.onLoss();
   }
 

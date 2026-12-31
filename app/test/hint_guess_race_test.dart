@@ -218,4 +218,18 @@ void main() {
     final stats = await tester.runAsync(() => AppPersistence.instance.loadStats('en'));
     expect((stats!.played, stats.wins), (1, 1));
   });
+
+  testWidgets('leaving while the winning guess is saving still records the win', (tester) async {
+    await pump(tester);
+    await tapGuess(tester, 'ocean');
+    await tester.pumpWidget(const SizedBox());
+    await settle(tester);
+
+    expect(tester.takeException(), isNull);
+    final (guesses, _, won, _) = await saved(tester);
+    expect((guesses.single, won), ('ocean', true));
+    expect(ended, isEmpty);
+    final stats = await tester.runAsync(() => AppPersistence.instance.loadStats('en'));
+    expect(stats!.wins, 1);
+  });
 }
