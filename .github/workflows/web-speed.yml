@@ -5,10 +5,18 @@ name: Web speed
 # - Run by hand ("Run workflow"): measures the deployed site on three profiles.
 # - Run by hand with "versions": builds those commits and measures them in turns on one runner.
 # - On a pull request that changes the app or how it is deployed: builds main and the PR, measures
-#   both on this same runner in turns, and fails if the PR is more than 15% worse on the slow
-#   profile, in time to playable or in bytes downloaded. First paint, which is short enough for
-#   15% to be noise, fails only when it is also more than 0.5 s slower, or when it goes over 3 s
-#   on the slow profile while main was at or under 3 s. Other pull requests pass in seconds.
+#   both on this same runner in turns on the slow and the mid profile, and fails if the PR is
+#   more than 15% worse in bytes downloaded, or later to playable by more than 15% on slow or
+#   10% on mid. First paint, which is short enough for 15% to be noise, fails only when it is
+#   also more than 0.5 s slower, or when it goes over 3 s on the slow profile while main was at
+#   or under 3 s. A missing measurement fails. Other pull requests pass in seconds.
+#
+#   Why 10% on mid: with the same build measured again and again on one runner, the median of 3
+#   visits stayed within a few percent of the median of all of them, while 15% of 6 s would have
+#   let 0.9 s through.
+#
+# "Playable" is the moment the guess box exists and the loading screen is gone, so a covered game
+# never counts.
 #
 # A runner's CPU is not a phone's, so these numbers compare versions of Warmer. They are not the
 # time a player waits.
@@ -196,8 +204,10 @@ jobs:
             curl -sf --retry 30 --retry-delay 1 --retry-connrefused -o /dev/null "http://127.0.0.1:$port/"
           done
           for _ in $(seq "$RUNS"); do
-            echo "main:"; node pr/firebase-tests/perf/link_perf.js http://127.0.0.1:8401/ 1 "$SLOW" | tee -a main.jsonl
-            echo "PR:"; node pr/firebase-tests/perf/link_perf.js http://127.0.0.1:8402/ 1 "$SLOW" | tee -a pr.jsonl
+            for profile in "$SLOW" "$MID"; do
+              echo "main:"; node pr/firebase-tests/perf/link_perf.js http://127.0.0.1:8401/ 1 "$profile" | tee -a main.jsonl
+              echo "PR:"; node pr/firebase-tests/perf/link_perf.js http://127.0.0.1:8402/ 1 "$profile" | tee -a pr.jsonl
+            done
           done
 
       - name: Compare
@@ -205,5 +215,5 @@ jobs:
         run: |
           set -o pipefail
           { echo "## First visit, this PR against main"; echo
-            echo "Settings: \`$SLOW\` (name : Mbps : delay ms : CPU slowdown : viewport)"; echo
+            echo "Settings: \`$SLOW\`, \`$MID\` (name : Mbps : delay ms : CPU slowdown : viewport)"; echo
             node pr/firebase-tests/perf/report.js "$RUNS" main.jsonl pr.jsonl; } | tee -a "$GITHUB_STEP_SUMMARY"
