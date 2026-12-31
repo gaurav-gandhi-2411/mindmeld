@@ -61,6 +61,7 @@ class AppOverrides {
   const AppOverrides({
     this.payloadClient,
     this.fixedDate,
+    this.now,
     this.skipOnboarding = false,
     this.lang,
     this.dbPath,
@@ -74,6 +75,9 @@ class AppOverrides {
   /// If non-null, the app treats this as "today" instead of [DateTime.now()].
   /// Format: "yyyy-MM-dd".
   final String? fixedDate;
+
+  /// If non-null, the clock to read instead of [DateTime.now], for tests in which the day changes.
+  final DateTime Function()? now;
 
   /// When true the onboarding gate is bypassed on first launch.
   final bool skipOnboarding;
@@ -240,6 +244,13 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   String? _lostSecret;
   DailyPayload? _lostPayload;
 
+  /// The day being played: the board, its result, the streak and group results all belong to it.
+  /// Not [_today], which moves on at midnight while a game may still be going.
+  late String _day = _today;
+
+  /// When the app was last left; null while it is in front.
+  DateTime? _leftAt;
+
   /// The daily puzzle the board has loaded, with the language and day it was loaded for.
   ({String lang, String date, DailyPayload payload})? _board;
 
@@ -269,7 +280,41 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     if (state == AppLifecycleState.resumed) {
       // Flush queued events whenever the app returns to foreground.
       _exporter.onResume();
+      final leftAt = _leftAt;
+      _leftAt = null;
+      if (_initialised && leftAt != null) unawaited(_startNewDay(_now().difference(leftAt)));
+    } else {
+      _leftAt ??= _now();
     }
+  }
+
+  /// Moves on to today's puzzle if the date has changed. A game that is going is kept through a
+  /// break of less than an hour, so that looking away just after midnight does not end it; its
+  /// guesses stay saved and it can be finished under Practice.
+  Future<void> _startNewDay(Duration away) async {
+    if (_day == _today) return;
+    if (away < const Duration(hours: 1)) {
+      final state = await AppPersistence.instance.loadDayState(_day, _lang);
+      final going = state != null &&
+          !state.isFinished &&
+          (state.guesses.isNotEmpty || state.hintsUsed > 0);
+      if (going || !mounted) return;
+    }
+    setState(() {
+      _day = _today;
+      _clearResult();
+    });
+    await _deriveResultRouting(_lang);
+  }
+
+  /// Call inside setState: back from a result screen to the board.
+  void _clearResult() {
+    _won = false;
+    _wonSecret = null;
+    _wonPayload = null;
+    _lost = false;
+    _lostSecret = null;
+    _lostPayload = null;
   }
 
   Future<void> _init() async {
@@ -354,14 +399,14 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     await _deriveResultRouting(lang);
   }
 
-  /// Loads today's persisted day state for [lang] and, if the puzzle is
+  /// Loads [_day]'s persisted state for [lang] and, if the puzzle is
   /// already finished, transitions `_won`/`_lost` via [_handleWin]/
   /// [_handleLoss]. No-op if the puzzle is still in progress or unstarted.
   ///
   /// Shared by [_init] (cold-start/restart routing) and [_onLangChanged]
   /// (re-deriving routing for the newly selected language).
   Future<void> _deriveResultRouting(String lang) async {
-    final state = await AppPersistence.instance.loadDayState(_today, lang);
+    final state = await AppPersistence.instance.loadDayState(_day, lang);
     if (!mounted || state == null) return;
     if (state.won) {
       await _handleWin();
@@ -373,7 +418,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   /// Returns today's date as "yyyy-MM-dd", honouring [AppOverrides.fixedDate].
   String get _today =>
       widget.overrides?.fixedDate ??
-      DateFormat('yyyy-MM-dd').format(DateTime.now());
+      DateFormat('yyyy-MM-dd').format(_now());
+
+  DateTime _now() => (widget.overrides?.now ?? DateTime.now)();
 
   Future<void> _handleWin() async {
     final payload = await _resultPayload();
@@ -395,15 +442,15 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     });
   }
 
-  /// Today's puzzle for the result screen: the one the board has loaded, else a fresh download
+  /// The puzzle of [_day] for the result screen: the one the board has loaded, else a fresh download
   /// (at start-up, before the board has it). Null when there is none to show: the player then
   /// stays on the board, which offers Retry and then "View result".
   Future<DailyPayload?> _resultPayload() async {
     final board = _board;
-    if (board != null && board.lang == _lang && board.date == _today) return board.payload;
+    if (board != null && board.lang == _lang && board.date == _day) return board.payload;
     try {
       final client = widget.overrides?.payloadClient ?? PayloadClient();
-      return (await client.fetch(_lang, _today)).payload;
+      return (await client.fetch(_lang, _day)).payload;
     } catch (e, stack) {
       dev.log('Result puzzle load failed: $e', name: 'AppShell', error: e, stackTrace: stack);
       // A finished board leaves the loading screen up for the result screen, which is not coming.
@@ -415,12 +462,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   Future<void> _onLangChanged(String lang) async {
     setState(() {
       _lang = lang;
-      _won = false;
-      _wonSecret = null;
-      _wonPayload = null;
-      _lost = false;
-      _lostSecret = null;
-      _lostPayload = null;
+      _clearResult();
     });
     // Re-derive routing for the new lang: if its daily is already finished,
     // land on that lang's result screen; otherwise the live puzzle board
@@ -463,7 +505,10 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         exporter: _exporter,
         onLangChanged: (lang) => setState(() => _lang = lang),
         onDone: () {
-          setState(() => _showOnboardingPuzzle = false);
+          setState(() {
+            _showOnboardingPuzzle = false;
+            _day = _today;
+          });
           // Fire-and-forget: today's daily may already be finished (unlikely
           // for a brand-new player, but harmless/idempotent if so).
           _deriveResultRouting(_lang);
@@ -486,7 +531,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     if (_won) {
       puzzleTab = _WinShell(
         lang: _lang,
-        date: _today,
+        date: _day,
         secret: _wonSecret ?? '',
         payload: _wonPayload,
         rivalEnabled: _rivalEnabled,
@@ -500,7 +545,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     } else if (_lost) {
       puzzleTab = _LossShell(
         lang: _lang,
-        date: _today,
+        date: _day,
         secret: _lostSecret ?? '',
         payload: _lostPayload,
         rivalEnabled: _rivalEnabled,
@@ -513,10 +558,10 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       );
     } else {
       puzzleTab = PuzzleScreen(
-        key: ValueKey('puzzle-$_lang'),
+        key: ValueKey('puzzle-$_lang-$_day'),
         lang: _lang,
-        onPayloadLoaded: (payload) => _board = (lang: _lang, date: _today, payload: payload),
-        date: _today,
+        onPayloadLoaded: (payload) => _board = (lang: _lang, date: _day, payload: payload),
+        date: _day,
         onWin: _handleWin,
         onLoss: _handleLoss,
         payloadClient: widget.overrides?.payloadClient,
