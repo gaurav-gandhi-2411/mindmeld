@@ -30,6 +30,8 @@ import 'package:mindmeld/stubs/analytics_stub.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'support/pump_until.dart';
+
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
@@ -87,18 +89,20 @@ void main() {
       );
       await tester.pump();
 
-      late HintGateResult result;
-      await tester.runAsync(() async {
-        result = await gate.requestHint(capturedCtx);
-        await Future<void>.delayed(const Duration(milliseconds: 200));
-      });
+      HintGateResult? result;
+      unawaited(gate.requestHint(capturedCtx).then((r) => result = r));
+      // The first pump delivers the load error, the second builds anything the gate pushed.
+      await tester.pump();
       await tester.pump();
 
+      // Checked while the request is in flight: nothing is put in front of the player.
       expect(find.byType(Dialog), findsNothing);
 
+      await pumpUntil(tester, () => result != null, 'the gate to answer');
+
       // Gate must report: hint granted, came from fallback.
-      expect(result.granted, isTrue);
-      expect(result.fallback, isTrue);
+      expect(result!.granted, isTrue);
+      expect(result!.fallback, isTrue);
 
       // Analytics ring buffer must contain an ad_watched event with fallback=true.
       final events = await tester.runAsync(() async {
