@@ -1151,7 +1151,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _isPackMode ? 'CLUE' : "TODAY'S CLUE",
+                      _isPackMode || widget.isPractice ? 'CLUE' : "TODAY'S CLUE",
                       style: microLabel(tokens),
                     ),
                     const SizedBox(height: 6),
@@ -1234,7 +1234,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                     icon: const Icon(Icons.lightbulb_outline, size: 18),
                     label: Text(
                       dailyCapReached
-                          ? 'No more hints today'
+                          // The cap is per puzzle, so only the daily one is about today.
+                          ? (_skipStatsWrites ? 'No more hints' : 'No more hints today')
                           : hintsLeft > 0
                               ? 'Hint ($hintsLeft left)'
                               : 'No hints left',
