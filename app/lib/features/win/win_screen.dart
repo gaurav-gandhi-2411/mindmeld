@@ -859,7 +859,7 @@ class _LossScreenState extends State<LossScreen> {
                 final tokens =
                     Theme.of(ctx).extension<WarmerTokens>() ?? WarmerTokens.light;
                 return Text(
-                  'Your guesses this round:',
+                  'Your closest guesses:',
                   style: microLabel(tokens),
                 );
               }),
