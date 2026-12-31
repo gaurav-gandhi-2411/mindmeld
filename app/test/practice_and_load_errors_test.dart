@@ -186,7 +186,7 @@ void main() {
   for (final won in [true, false]) {
     testWidgets('a practice ${won ? 'win' : 'loss'} shows its result and counts towards nothing',
         (tester) async {
-      await pump(tester, ArchiveScreen(lang: 'en', payloadClient: _Client()));
+      await pump(tester, ArchiveScreen(lang: 'en', today: DateTime.now(), payloadClient: _Client()));
       await open(tester, 'Puzzle #1');
       won ? await win(tester) : await giveUp(tester);
 

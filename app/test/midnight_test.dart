@@ -13,6 +13,7 @@ import 'package:mindmeld/core/payload_client.dart';
 import 'package:mindmeld/core/payload_codec.dart';
 import 'package:mindmeld/core/persistence.dart';
 import 'package:mindmeld/main.dart';
+import 'package:mindmeld/features/social/social_home_screen.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -249,6 +250,52 @@ void main() {
     await tester.tap(find.text('Puzzle'));
     await waitFor(tester, winScreen, 'the Hinglish result');
     expect(find.text('OCEAN'), findsOneWidget);
+  });
+
+  testWidgets('a win reported after the new day has started is ignored', (tester) async {
+    await open(tester);
+    await guess(tester, 'ocean');
+    // The board shows the win for 600 ms before it reports it; leave and return in between.
+    for (var i = 0; i < 200 && find.text('View result').evaluate().isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pump(const Duration(milliseconds: 1));
+    }
+    expect(find.text('View result'), findsOneWidget);
+    expect(winScreen, findsNothing);
+    await leave(tester, const Duration(minutes: 5));
+    await tester.pump(const Duration(seconds: 1));
+    await pumpUntilLoaded(tester);
+    expect(winScreen, findsNothing);
+    expect(find.text('Clue of $_second'), findsOneWidget);
+  });
+
+  testWidgets('a short break keeps a game going in the other language', (tester) async {
+    await tester.runAsync(() => AppPersistence.instance.saveDayState(DayState(
+          date: _first,
+          lang: 'hi-en',
+          guesses: [Guess(word: 'sea', rank: 2, similarity: 0.8, band: TemperatureBand.hot)],
+          hintsUsed: 0,
+          won: false,
+          gaveUp: false,
+        )));
+    await open(tester);
+    await leave(tester, const Duration(minutes: 5));
+    expect(find.text('Clue of $_first'), findsOneWidget);
+  });
+
+  testWidgets('Friends shows the day being played', (tester) async {
+    String friendsDay() => tester
+        .widget<SocialHomeScreen>(find.byType(SocialHomeScreen, skipOffstage: false))
+        .date;
+    await open(tester);
+    await guess(tester, 'sea');
+    await waitFor(tester, find.text('Give up'), 'the first guess');
+    now = DateTime(2099, 1, 2, 0, 3);
+    await tester.tap(find.text('Stats'));
+    await tester.pump();
+    expect(friendsDay(), _first);
+    await leave(tester, const Duration(hours: 8));
+    expect(friendsDay(), _second);
   });
 
   testWidgets('coming back on the same day changes nothing', (tester) async {

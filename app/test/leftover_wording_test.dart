@@ -135,7 +135,7 @@ void main() {
   testWidgets('Stats after only a loss says "No wins yet" and nothing more', (tester) async {
     await tester.runAsync(
         () => AppPersistence.instance.recordLoss(lang: 'en'));
-    await tester.pumpWidget(const MaterialApp(home: StatsScreen(lang: 'en', active: true)));
+    await tester.pumpWidget(MaterialApp(home: StatsScreen(lang: 'en', today: DateTime.now())));
     await pumpUntilLoaded(tester);
 
     expect(find.text('No wins yet'), findsOneWidget);

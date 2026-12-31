@@ -11,14 +11,14 @@ class StatsScreen extends StatefulWidget {
   const StatsScreen({
     super.key,
     required this.lang,
-    this.today,
+    required this.today,
     this.active = true,
   });
 
   final String lang;
 
-  /// The day being played, which the streak is checked against. Defaults to the clock's date.
-  final DateTime? today;
+  /// The day being played, which the streak is checked against.
+  final DateTime today;
 
   /// Whether this tab is the currently-selected destination in the app
   /// shell's [IndexedStack].
@@ -64,13 +64,14 @@ class _StatsScreenState extends State<StatsScreen> {
     // change.
     final becameActive = widget.active && !oldWidget.active;
     final langChanged = widget.lang != oldWidget.lang;
-    if (becameActive || langChanged) {
+    final dayChanged = widget.active && widget.today != oldWidget.today;
+    if (becameActive || langChanged || dayChanged) {
       _load();
     }
   }
 
   Future<void> _load() async {
-    final today = widget.today ?? DateTime.now();
+    final today = widget.today;
     var s = await AppPersistence.instance.loadStats(widget.lang);
     var justRescued = false;
 

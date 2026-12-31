@@ -38,15 +38,15 @@ class ArchiveScreen extends StatefulWidget {
   const ArchiveScreen({
     super.key,
     required this.lang,
-    this.today,
+    required this.today,
     this.active = true,
     this.payloadClient,
   });
 
   final String lang;
 
-  /// The day being played; earlier days are listed. Defaults to the clock's date.
-  final DateTime? today;
+  /// The day being played; earlier days are listed.
+  final DateTime today;
 
   /// Test override; defaults to the live [PayloadClient].
   final PayloadClient? payloadClient;
@@ -113,7 +113,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
     final lang = widget.lang;
     final today = widget.today;
     final dates = archiveDates(
-      today ?? DateTime.now(),
+      today,
       await _client.publishedDates(lang, forArchive: true),
     );
     // Parallel, not sequential — the date range only grows over the game's

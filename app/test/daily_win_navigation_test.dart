@@ -698,8 +698,8 @@ void main() {
     testWidgets(
       'reloads when active flips false→true after stats changed while inactive',
       (tester) async {
-        await tester.pumpWidget(const MaterialApp(
-          home: StatsScreen(lang: 'en', active: false),
+        await tester.pumpWidget(MaterialApp(
+          home: StatsScreen(lang: 'en', today: DateTime.now(), active: false),
         ));
         await _settle(tester);
 
@@ -717,8 +717,8 @@ void main() {
 
         // Flip active: false → true — must reload and show the new numbers,
         // not the stale ones captured at initState.
-        await tester.pumpWidget(const MaterialApp(
-          home: StatsScreen(lang: 'en', active: true),
+        await tester.pumpWidget(MaterialApp(
+          home: StatsScreen(lang: 'en', today: DateTime.now(), active: true),
         ));
         // A refresh keeps the old numbers on screen, so there is no spinner to wait for.
         await pumpUntil(tester, () => _hasStatValue('Played', '1'), 'the refreshed stats');
