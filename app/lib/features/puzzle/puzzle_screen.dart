@@ -626,11 +626,6 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       'max_guesses': payload.maxGuesses ?? 0,
       'par': payload.parGuesses ?? 0,
     });
-    await _analytics.logEvent(AnalyticsEvent.adWatched, {
-      'fallback': result.fallback,
-      'lang': widget.lang,
-      'day': widget.date,
-    });
 
     if (mounted) {
       setState(() => _dayState = newState);

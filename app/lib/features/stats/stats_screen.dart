@@ -156,7 +156,7 @@ class _StatsScreenState extends State<StatsScreen> {
 
             if (stats.guessDistribution.isEmpty)
               Text(
-                'No wins yet — play a puzzle!',
+                'No wins yet',
                 style: TextStyle(
                   color: (Theme.of(context).extension<WarmerTokens>() ?? WarmerTokens.light).text2,
                 ),

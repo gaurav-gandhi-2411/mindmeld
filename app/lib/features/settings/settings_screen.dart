@@ -415,9 +415,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
           const Divider(),
 
-          // IAP section
+          // Packs and purchases
           const ListTile(
-            title: Text('In-App Purchases'),
+            title: Text('Puzzle packs'),
             dense: true,
             enabled: false,
           ),
@@ -463,7 +463,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ListTile(
             title: Text(IapStub.productNames[IapProduct.themedPacks] ?? 'Themed Packs'),
-            subtitle: const Text('Bollywood, Cricket, Food & more'),
+            subtitle: const Text('Bollywood, Cricket & Indian Kitchen'),
             trailing: const Icon(Icons.chevron_right),
             onTap: _openPacks,
           ),

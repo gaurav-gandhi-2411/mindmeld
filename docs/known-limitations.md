@@ -12,17 +12,20 @@ behind each one.
 
 ### 1. Hinglish semantic ranking quality — SHIPPED fine-tune, near EN parity (2026-07-18)
 
-**Current state** (`generator/evals/reports/baseline_report.md`, regenerated after the
-v3 fine-tune shipped): hi-en Spearman correlation **0.800** vs EN **0.837** — up from
-0.639 at the last off-the-shelf baseline, and from the original broken starting point
-of -0.003. hi-en band-accuracy 73.1% vs EN 74.9%; near-tier split translation 100%
-(n=20, was 85.0%) / associate 86.7% (n=30, was 56.7%); dim2 cross-language pass rate
-**78.0%** (was 54.2%). The 5 previously-worst-diverging pairs (titli, khamoshi, rasoi,
-samunder, bachpan) are no longer in the top-10 divergent list at all except khamoshi
-(now 8.4th percentile, was 78.8th) and rasoi (now 1.7th percentile, was 61.1th) — both
-now solidly in-band rather than near the bottom of the vocab.
+**Model alone** (`generator/evals/reports/baseline_report.md` as of `16f35d1`): hi-en
+Spearman correlation **0.813** vs EN **0.842**, up from 0.639 at the last off-the-shelf
+baseline and -0.003 at the original broken starting point. Band accuracy 75.3% vs EN
+78.0%; near-tier split translation 100% (n=20) / associate 86.7% (n=30); dim2
+cross-language pass rate **78.0%** (was 54.2%). Middle-tier band accuracy is weak in both
+languages (hi-en 1.9%, EN 7.7%).
 
-Note on this number vs the fine-tune's own reported result: 0.800 is the FULL
+**What players get is not measured by that report.** Puzzle files now rank Hinglish days
+against the answer's English meaning and embed frequent Hindi words from their Devanagari
+spelling, both to work around the model reading Latin-script Hindi partly by spelling (see
+README.md). Model-played difficulty tests still find Hinglish harder than its target
+([difficulty report](difficulty-report.md)). No person has been measured.
+
+Note on this number vs the fine-tune's own reported result: 0.813 is the FULL
 25-secret production scenario set, which — unlike every prior off-the-shelf baseline —
 now includes secrets the model was directly fine-tuned on (33 train + 11 dev of the
 60-secret schedule), so it is not a fair apples-to-apples generalization number against
@@ -32,10 +35,8 @@ the old 0.639 off-the-shelf figure. The honest, held-out generalization claim is
 ("how good is production today" vs "does this generalize to secrets never trained on").
 
 **Why accepted:** every off-the-shelf multilingual/code-mixed embedding model tested
-(9 candidates) underperforms EN parity on romanized Hindi. Closing the gap needs a
-Warmer-specific fine-tune on Hinglish similarity pairs — a real ML project (data
-collection, fine-tuning, eval-gated bake-off against the current champion), not a
-config change or a bug fix.
+(9 candidates) underperformed EN parity on romanized Hindi. The fine-tune below (v3)
+shipped and narrowed the gap; the rest is worked around when puzzle files are built.
 
 **Fine-tune attempted 2026-07-17 (v1), did not ship** (`reports/spec-hinglish-finetune.md`,
 `generator/evals/finetune/data/ship_decision_report.md`): SBERT contrastive fine-tune of
@@ -106,7 +107,7 @@ AND this session's "it was a method problem" finding were each partially right.
 training-sample leak scrubbed before publish — see model card / `publish_to_hf.py`),
 loaded with zero runtime auth since it's public. `config.MODELS["hi-en"]` flipped;
 `baseline_report.md` regenerated (full-set hi-en Spearman 0.639 -> **0.800**, EN is
-0.837 — see top of this entry); all hi-en daily + Bollywood + Cricket pack payloads
+0.837 at the time; current figures at the top of this entry); all hi-en daily + Bollywood + Cricket pack payloads
 regenerated and deployed to the payloads GitHub Pages site, byte-verified (all 111
 `.gz` files confirmed byte-identical between the git commit and the live served
 content). Live spot-check results below.
@@ -143,13 +144,14 @@ solvability check instead of an absolute score).
 
 ### 3. Themed packs are online-only (no offline bundling)
 
-Pack payloads (`packs/{packId}/{lang}/{NNN}.json.gz`) are fetched from the CDN at
-play time; only the daily puzzle has a bundled offline fallback
-(`app/assets/payloads/{en,hi-en}/`).
+Pack puzzles (`packs/{packId}/{lang}/{NNN}.json.gz`) are fetched when played; the app
+bundles only the pack list. Offline, a browser that has visited before can play today's
+daily puzzle if it loaded it while online (the service worker keeps it, see
+`scripts/web_sw/`). The puzzles bundled in `app/assets/payloads/{en,hi-en}/` cover only
+2026-06-12 to 2026-06-18 and the tutorial, so they do not help on other days.
 
-**Why accepted:** bundling all packs (currently Bollywood + Cricket live, 2 more
-stubbed) would grow the web bundle for a feature most sessions don't touch on their
-first visit. Keeps the initial web payload lean.
+**Why accepted:** bundling the three live packs (Bollywood, Cricket, Indian Kitchen) would
+grow the download for a feature most sessions do not touch on their first visit.
 
 **Revisit if:** offline/airplane-mode play becomes a stated product requirement, or
 pack catalog growth makes the CDN round-trip a measured friction point (no such
@@ -299,81 +301,31 @@ results stayed while the app reported success. A missing index was wrongly blame
 deletes each result by its path and reports a failure if any step fails. Anyone who used the
 button before this fix still has old results in their former groups; those need an admin delete.
 
-### 13. Published privacy page still needs updating
+### 13. The published privacy page is a separate copy
 
-`docs/privacy-policy.md` has the real contact address. The page players open, `privacy.html` in
-mindmeld-payloads, is a separate copy and must be republished whenever this file changes.
+The page players open, `privacy.html` in mindmeld-payloads, is not generated from
+`docs/privacy-policy.md` and must be republished by hand whenever that file changes. Checked
+2027-01-01: both are dated 2026-12-30 and give the same contact address; one sentence about
+results waiting to be sent is worded differently. The wording for analytics is not published
+yet (`mindmeld-payloads` PR #29, see `docs/analytics.md`); merge it before switching
+analytics on.
+
+**Revisit if:** the two drift in meaning, or the page gets generated from the file.
 
 ## Performance
 
-### 14. Flutter-web cold-boot latency, and analytics' real perf cost (updated launch-1 wave)
+### 14. Flutter-web first visit is slow on a slow phone
 
-Original baseline (`reports/performance-baseline-2026-07-12.md`, pre-wave):
-LCP 2864ms, TBT 221ms, total weight 2,838 KB, score 0.69. Launch-1 wave adopted
-`--wasm` (see `reports/renderer-decision-2026-07-12.md`) and enabled Firebase
-Analytics in production for the first time (see entry above on D1-retention
-instrumentation) — both landed together, so the full before/after story has
-three data points, all Lighthouse 13.4.0/desktop-preset, same caveat as before
-(`LanternError: NO_LCP` against this canvas-rendered app — treat LCP as
-directional, not precise):
+On the slow test profile (1.6 Mbps, 4x slower CPU) the guess box appears after about 25
+seconds and about 4.3 MB is downloaded; on the mid profile after about 6.6 seconds. The
+table, the runs and the commit they measured are in README.md under "Load time". A loading
+screen is painted within a second, and was later changed to leave at once (`63bf639`, not in
+that table).
 
-| state | LCP | TBT | total weight | score | artifact |
-|---|---|---|---|---|---|
-| baseline (JS, no analytics) | 2864ms | 221ms | 2838 KB | 0.69 | `lighthouse-playwarmer-baseline.report.{html,json}` |
-| `--wasm` only, sandbox (no analytics) | 2635ms | 13.5ms | 2421 KB | 0.79 | `lighthouse-wasm-experiment.report.{html,json}` |
-| `--wasm` + analytics, production (uncertain provenance — see below) | 3173ms | 90.5ms | 2990 KB | 0.73 | `lighthouse-playwarmer-launch1-final.report.{html,json}` |
-| **`--wasm` + analytics + deferred-init, production (verified, authoritative)** | **3082ms** | **26ms** | **2990 KB** | **0.76** | `lighthouse-playwarmer-launch1-verified.report.{html,json}` |
-
-**Deployment incident discovered mid-wave, affecting the third row above:**
-while capturing screenshots for the design-reviewer gate, a shipped UI fix
-wasn't appearing on production despite a successful deploy. Root-caused to two
-compounding issues: (1) `vercel.json` had a `Cache-Control` rule for
-`main.dart.js` but none for `main.dart.wasm`/`.mjs` (new files this wave never
-added), and (2) more seriously, `vercel deploy --prod` had silently stopped
-updating the `playwarmer.vercel.app` alias partway through the wave — it kept
-aliasing to a longer auto-generated `*-gaurav-gandhi-2411s-projects.vercel.app`
-form instead, with zero errors, so every prior smoke check/Lighthouse run/
-screenshot kept "passing" while possibly checking stale content (they only
-proved *some* build boots, not *this* one). Root cause of the alias drift
-itself not fully determined. Fixed: `vercel.json` now has explicit cache rules
-for the wasm/mjs files, and `deploy-warmer.ps1` now (a) explicitly runs
-`vercel alias set` after every deploy instead of trusting automatic aliasing,
-and (b) fetches the live `main.dart.wasm` and byte-compares it against the
-local build, purging the CDN cache and re-checking once before failing loudly
-on any mismatch — both steps verified working end-to-end. The third table row
-above (measured before this was caught) has uncertain provenance as a result;
-the fourth row was re-measured immediately after the fix, with the deploy
-script's own new guard confirming byte-for-byte that production matched the
-local build at measurement time — that row is the authoritative one.
-
-**Root cause of the production regression vs. the sandbox measurement (measured,
-not guessed):** enabling `ANALYTICS_ENABLED=true` doesn't load *just* Analytics
-— `Firebase.initializeApp()` is a single shared call, and Flutter web's plugin
-registrant eagerly loads the JS SDK for every registered Firebase plugin
-(`firebase-app.js`, `firebase-firestore.js`, `firebase-auth.js`,
-`firebase-analytics.js`, `firebase-messaging.js`, `firebase-app-check.js` — confirmed
-via the Lighthouse network-requests audit, ~211KB combined), not just the one
-product actually needed for the retention metric. Tried the obvious cheap fix
-— deferred `main()`'s `await Firebase.initializeApp()` (and AdMob/UMP init) to
-run *after* `runApp()` instead of blocking the first frame on it (see the
-`perf: defer Firebase/AdMob init` commit) — real but small win (LCP
-3240ms->3173ms, ~67ms). Confirmed via the same network-requests audit *why*
-it's small: the browser fetches all these `<script>` resources in parallel at
-HTML-parse time regardless of when the Dart code inside main.dart.wasm awaits
-Firebase's init promise — reordering Dart-level awaits changes execution/
-blocking order, not the underlying resource-fetch timing. A real fix would
-need to stop loading Firestore/Auth/Messaging/AppCheck's JS eagerly when only
-Analytics/Crashlytics are needed for the metric — that's a bigger, riskier
-change (splitting one shared `Firebase.initializeApp()` call and its plugin
-registration) than fits this wave's "paint and gates only" scope.
-
-**Net honest result:** LCP is currently 3082ms (verified row above), over the
-3000ms tracked ceiling by 82ms, directly because analytics instrumentation
-(an explicit requirement of this wave — "measurement must exist before
-launch, or the success metric is fiction") has a real, measured cost that the
-cheap lever only partially offsets. This is a genuine tension between two of
-this wave's own requirements, not an oversight — flagged here rather than
-silently picking one side.
+Analytics is off, and Firebase loads only for Friends (`9839992`), which also removed the
+unused purchase and Google tag scripts. So the July figures and their explanation
+(`reports/performance-baseline-2026-07-12.md`, the `lighthouse-playwarmer-*` reports) no
+longer describe the app.
 
 **Why CanvasKit is still accepted:** gives pixel-perfect cross-browser
 rendering parity (matches the identical native look on Android/iOS), which
@@ -381,23 +333,11 @@ matters for a visually-branded word game. HTML renderer is not available on
 this toolchain at all (Flutter 3.44.2; removed in 3.29) — see the renderer
 decision doc.
 
-**Budgets (rule 15e, ratified this pass):** initial own-domain JS bundle
-(`main.dart.wasm` + `.mjs` + `flutter_bootstrap.js`) ≤ 1000 KB (current ~972 KB
-combined; third-party CanvasKit/Firebase/RevenueCat CDN assets tracked
-separately, not counted against this budget — still passing); LCP ≤ 2500ms
-target / ≤ 3000ms tracked ceiling (current 3082ms, verified — **failing the
-tracked ceiling** by 82ms, see above); TBT ≤ 200ms (current 26ms — passing);
-CLS ≤ 0.1 (current 0).
+**Budgets:** see README.md under "Load time". Only first paint has been measured since they
+were set.
 
-**Revisit if:** a future pass has budget for splitting Firebase's eager
-plugin-JS loading (load Analytics/Crashlytics eagerly, defer
-Firestore/Auth/Messaging/AppCheck until first actual social-feature use,
-mirroring `social_service.dart`'s existing lazy-init pattern) — the concrete,
-scoped next lever, not attempted here. Also revisit the RevenueCat script
-(187KB, pre-existing before this wave) loading unconditionally on web despite
-IAP being force-disabled there (`iapEnabledEffective` always false on web) —
-a second, independent bundle-size finding from this pass's network audit, not
-yet investigated further.
+**Revisit if:** time to playable on a slow phone costs players, or a smaller Flutter web
+renderer or deferred loading becomes practical.
 
 ## Native app release readiness (web-only launch; not currently player-visible)
 

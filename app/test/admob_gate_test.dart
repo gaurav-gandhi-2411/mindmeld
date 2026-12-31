@@ -6,12 +6,14 @@
 /// real ad infrastructure.
 ///
 ///   Test 1 — loader throws → gate grants the hint → resolves granted=true,
-///             fallback=true; analytics ring buffer contains an ad_watched event
-///             with fallback=true.
+///             fallback=true; no ad_watched event, since no ad was shown.
 ///
 ///   Test 2 — loader returns [FakeLoadedAd(rewarded: true)] → gate resolves
 ///             granted=true, fallback=false; analytics contains ad_watched
 ///             with fallback=false.
+///
+///   An ad closed before the reward logs fallback=true; one that fails to
+///   show logs nothing.
 ///
 /// Both tests use `testWidgets` because [AdMobRewardedGate.requestHint]
 /// requires a [BuildContext]. A minimal [MaterialApp] is pumped to supply the
@@ -37,6 +39,14 @@ import 'support/pump_until.dart';
 // ---------------------------------------------------------------------------
 
 late Directory _tmpDir;
+
+/// A loaded ad that cannot be put on screen.
+class _UnshowableAd implements LoadedAdHandle {
+  const _UnshowableAd();
+
+  @override
+  Future<bool> show() async => throw Exception('show failed');
+}
 
 // ---------------------------------------------------------------------------
 // Tests
@@ -68,7 +78,7 @@ void main() {
 
   testWidgets(
     'AdMobRewardedGate: loader throws → grants the hint with no dialog, '
-    'resolves granted=true fallback=true, logs ad_watched with fallback=true',
+    'resolves granted=true fallback=true, logs no ad_watched',
     (tester) async {
       // Inject a loader that always throws (simulates "no fill" / timeout).
       final gate = AdMobRewardedGate(
@@ -104,23 +114,12 @@ void main() {
       expect(result!.granted, isTrue);
       expect(result!.fallback, isTrue);
 
-      // Analytics ring buffer must contain an ad_watched event with fallback=true.
       final events = await tester.runAsync(() async {
         return AppPersistence.instance.exportAnalyticsBuffer();
       }) ?? [];
 
-      final adWatchedEvents = events
-          .where((e) => e['event_name'] == AnalyticsEvent.adWatched)
-          .toList();
-
-      expect(adWatchedEvents, isNotEmpty,
-          reason: 'ad_watched must be logged after fallback gate pass');
-
-      final props = jsonDecode(
-        adWatchedEvents.first['props_json'] as String,
-      ) as Map<String, dynamic>;
-      expect(props['fallback'], isTrue,
-          reason: 'fallback=true expected when loader throws');
+      expect(events.where((e) => e['event_name'] == AnalyticsEvent.adWatched), isEmpty,
+          reason: 'no ad was shown');
     },
   );
 
@@ -182,6 +181,37 @@ void main() {
           reason: 'fallback=false expected when ad loads and rewards');
     },
   );
+
+  for (final (name, handle, logged) in [
+    ('closed before the reward', const FakeLoadedAd(rewarded: false), [true]),
+    ('that fails to show', const _UnshowableAd(), <bool>[]),
+  ]) {
+    testWidgets('an ad $name still grants the hint; ad_watched fallback: $logged',
+        (tester) async {
+      final gate = AdMobRewardedGate(adLoader: (_) async => handle);
+      late BuildContext capturedCtx;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(builder: (ctx) {
+            capturedCtx = ctx;
+            return const SizedBox.shrink();
+          }),
+        ),
+      );
+
+      final result = await tester.runAsync(() => gate.requestHint(capturedCtx));
+      final events =
+          await tester.runAsync(AppPersistence.instance.exportAnalyticsBuffer) ?? [];
+
+      expect(result!.granted, isTrue);
+      expect(result.fallback, isTrue);
+      expect([
+        for (final e in events)
+          if (e['event_name'] == AnalyticsEvent.adWatched)
+            (jsonDecode(e['props_json'] as String) as Map)['fallback'],
+      ], logged);
+    });
+  }
 
   // -------------------------------------------------------------------------
   // Factory: ads off → hint granted at once

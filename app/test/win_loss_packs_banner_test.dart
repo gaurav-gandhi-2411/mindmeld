@@ -179,7 +179,7 @@ void main() {
       await _settle(tester);
       await _settle(tester);
 
-      expect(_appBarTitle('Better luck next time 🌙'), findsOneWidget,
+      expect(_appBarTitle('Better luck next time'), findsOneWidget,
           reason: 'sanity: must land directly on the loss screen');
       expect(find.byType(PacksEntryBanner), findsOneWidget,
           reason: 'packs must be discoverable directly from the loss screen, '
