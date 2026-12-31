@@ -34,6 +34,7 @@ const {
   deleteDoc,
   writeBatch,
   serverTimestamp,
+  increment,
 } = require('firebase/firestore');
 const { initializeTestEnvironment } = require('@firebase/rules-unit-testing');
 
@@ -65,12 +66,24 @@ function makeClient(appName) {
   return { app, auth, db };
 }
 
-/** Mirrors _LiveSocialClient.createGroup's sequential (non-batched) write. */
+/** The quota write that goes in the same batch as creating (step 1) or joining (step 0) a group. */
+function counted(batch, db, uid, groupId, step) {
+  batch.set(
+    doc(db, 'quota', uid),
+    { groups: arrayUnion(groupId), created: increment(step) },
+    { merge: true },
+  );
+}
+
+/** Mirrors _LiveSocialClient.createGroup: group + quota batch, then the code. */
 async function createGroupSequential(db, uid, name, code) {
   const groupRef = doc(collection(db, 'groups'));
-  await setDoc(groupRef, {
+  const batch = writeBatch(db);
+  batch.set(groupRef, {
     name, code, createdBy: uid, memberUids: [uid], createdAt: serverTimestamp(),
   });
+  counted(batch, db, uid, groupRef.id, 1);
+  await batch.commit();
   await setDoc(doc(db, 'codes', code), { groupId: groupRef.id });
   return groupRef.id;
 }
@@ -113,6 +126,7 @@ async function joinGroupLikeClient(db, groupId, uid, code) {
   const batch = writeBatch(db);
   batch.update(groupRef, { memberUids: arrayUnion(uid) });
   batch.delete(proof);
+  counted(batch, db, uid, groupId, 0);
   await batch.commit();
   await setDoc(doc(db, 'users', uid), { groupIds: arrayUnion(groupId) }, { merge: true });
 }

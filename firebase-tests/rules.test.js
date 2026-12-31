@@ -33,6 +33,7 @@ const {
   serverTimestamp,
   arrayUnion,
   arrayRemove,
+  increment,
 } = require('firebase/firestore');
 
 let passed = 0;
@@ -49,6 +50,30 @@ async function check(name, fn) {
     console.error(`    ${e.message}`);
   }
 }
+
+/** The quota write that goes in the same batch as creating (step 1) or joining (step 0) a group. */
+const counted = (batch, db, uid, groupId, step) =>
+  batch.set(
+    doc(db, 'quota', uid),
+    { groups: arrayUnion(groupId), created: increment(step) },
+    { merge: true },
+  );
+
+/** Creates a group the way the app does. */
+const createGroup = (db, uid, groupId, data) => {
+  const batch = writeBatch(db);
+  batch.set(doc(db, 'groups', groupId), data);
+  counted(batch, db, uid, groupId, 1);
+  return batch.commit();
+};
+
+/** Changes a group as a join does, counted on the caller's quota. */
+const joinWith = (db, uid, groupId, patch) => {
+  const batch = writeBatch(db);
+  batch.update(doc(db, 'groups', groupId), patch);
+  counted(batch, db, uid, groupId, 0);
+  return batch.commit();
+};
 
 async function main() {
   const testEnv = await initializeTestEnvironment({
@@ -169,56 +194,56 @@ async function main() {
   // ---- groups/{groupId} create ----
   await check('unauthenticated cannot create a group', async () => {
     await assertFails(
-      setDoc(doc(anon, 'groups/g1'), {
+      createGroup(anon, 'alice', 'g1', {
         name: 'G', code: 'ABC123', createdBy: 'alice', memberUids: ['alice'], createdAt: serverTimestamp(),
       }),
     );
   });
   await check('creator can create a group with memberUids=[self]', async () => {
     await assertSucceeds(
-      setDoc(doc(alice, 'groups/g1'), {
+      createGroup(alice, 'alice', 'g1', {
         name: 'G', code: 'ABC123', createdBy: 'alice', memberUids: ['alice'], createdAt: serverTimestamp(),
       }),
     );
   });
   await check('cannot create a group claiming someone else as creator', async () => {
     await assertFails(
-      setDoc(doc(bob, 'groups/g2'), {
+      createGroup(bob, 'bob', 'g2', {
         name: 'G2', code: 'ZZZ999', createdBy: 'alice', memberUids: ['bob'], createdAt: serverTimestamp(),
       }),
     );
   });
   await check("cannot create a group whose memberUids isn't just yourself", async () => {
     await assertFails(
-      setDoc(doc(bob, 'groups/g3'), {
+      createGroup(bob, 'bob', 'g3', {
         name: 'G3', code: 'YYY888', createdBy: 'bob', memberUids: ['bob', 'alice'], createdAt: serverTimestamp(),
       }),
     );
   });
   await check('a group name containing a control character is rejected', async () => {
     await assertFails(
-      setDoc(doc(bob, 'groups/gBadName1'), {
+      createGroup(bob, 'bob', 'gBadName1', {
         name: 'Fun​ Group', code: 'BAD001', createdBy: 'bob', memberUids: ['bob'], createdAt: serverTimestamp(),
       }),
     );
   });
   await check('a group name containing a bidi-override character is rejected', async () => {
     await assertFails(
-      setDoc(doc(bob, 'groups/gBadName2'), {
+      createGroup(bob, 'bob', 'gBadName2', {
         name: 'Fun‮ Group', code: 'BAD002', createdBy: 'bob', memberUids: ['bob'], createdAt: serverTimestamp(),
       }),
     );
   });
   await check('a legitimate Devanagari group name is still accepted', async () => {
     await assertSucceeds(
-      setDoc(doc(bob, 'groups/gGoodName1'), {
+      createGroup(bob, 'bob', 'gGoodName1', {
         name: 'दोस्त गैंग', code: 'GOOD001', createdBy: 'bob', memberUids: ['bob'], createdAt: serverTimestamp(),
       }),
     );
   });
   await check('a group create with an unlisted extra top-level field is rejected', async () => {
     await assertFails(
-      setDoc(doc(bob, 'groups/gExtra1'), {
+      createGroup(bob, 'bob', 'gExtra1', {
         name: 'G', code: 'EXTRA01', createdBy: 'bob', memberUids: ['bob'], createdAt: serverTimestamp(),
         evilField: 'payload',
       }),
@@ -252,7 +277,7 @@ async function main() {
 
   // ---- join flow ----
   const join = (db, uid, group, members) =>
-    updateDoc(doc(db, `groups/${group}`), { memberUids: [...members, uid] });
+    joinWith(db, uid, group, { memberUids: [...members, uid] });
   const prove = (db, uid, group, code) => setDoc(doc(db, `groups/${group}/joins/${uid}`), { code });
 
   await check('joining without a code fails', async () => {
@@ -271,11 +296,12 @@ async function main() {
     const batch = writeBatch(bob);
     batch.set(doc(bob, 'groups/g1/joins/bob'), { code: 'WRONG1' });
     batch.update(doc(bob, 'groups/g1'), { memberUids: ['alice', 'bob'] });
+    counted(batch, bob, 'bob', 'g1', 0);
     await assertFails(batch.commit());
   });
   await check('putting a code on the group document itself does not allow joining', async () => {
     await assertFails(
-      updateDoc(doc(bob, 'groups/g1'), { memberUids: ['alice', 'bob'], joinCode: 'ABC123' }),
+      joinWith(bob, 'bob', 'g1', { memberUids: ['alice', 'bob'], joinCode: 'ABC123' }),
     );
   });
   await check('malformed proofs are refused', async () => {
@@ -309,6 +335,7 @@ async function main() {
     const batch = writeBatch(bob);
     batch.update(doc(bob, 'groups/g1'), { memberUids: ['alice', 'bob'] });
     batch.delete(doc(bob, 'groups/g1/joins/bob'));
+    counted(batch, bob, 'bob', 'g1', 0);
     await assertSucceeds(batch.commit());
     await assertSucceeds(getDoc(doc(bob, 'groups/g1')));
   });
@@ -330,7 +357,7 @@ async function main() {
       });
       await setDoc(doc(ctx.firestore(), 'groups/g4/joins/bob'), { code: 'JJJ111' });
     });
-    await assertFails(updateDoc(doc(bob, 'groups/g4'), { memberUids: ['alice', 'bob', 'carol'] }));
+    await assertFails(joinWith(bob, 'bob', 'g4', { memberUids: ['alice', 'bob', 'carol'] }));
   });
   await check('a member cannot remove another member while joining', async () => {
     await testEnv.withSecurityRulesDisabled(async (ctx) => {
@@ -339,7 +366,7 @@ async function main() {
       });
       await setDoc(doc(ctx.firestore(), 'groups/g5/joins/bob'), { code: 'KKK222' });
     });
-    await assertFails(updateDoc(doc(bob, 'groups/g5'), { memberUids: ['bob'] }));
+    await assertFails(joinWith(bob, 'bob', 'g5', { memberUids: ['bob'] }));
   });
 
   // ---- self-removal / leave-group flow (2026-07-11 data-deletion re-audit) ----
@@ -375,11 +402,11 @@ async function main() {
       });
       await setDoc(doc(ctx.firestore(), 'groups/gField/joins/bob'), { code: 'FLD001' });
     });
-    const ref = doc(bob, 'groups/gField');
-    await assertFails(updateDoc(ref, { memberUids: ['alice', 'bob'], extra: 'x' }));
-    await assertFails(updateDoc(ref, { memberUids: ['alice', 'bob'], createdAt: new Date(0) }));
-    await assertFails(updateDoc(ref, { memberUids: ['alice', 'alice', 'bob'] }));
-    await assertSucceeds(updateDoc(ref, { memberUids: arrayUnion('bob') }));
+    const attempt = (patch) => joinWith(bob, 'bob', 'gField', patch);
+    await assertFails(attempt({ memberUids: ['alice', 'bob'], extra: 'x' }));
+    await assertFails(attempt({ memberUids: ['alice', 'bob'], createdAt: new Date(0) }));
+    await assertFails(attempt({ memberUids: ['alice', 'alice', 'bob'] }));
+    await assertSucceeds(attempt({ memberUids: arrayUnion('bob') }));
   });
   await check('self-removal cannot also change the group name/code/createdBy', async () => {
     await testEnv.withSecurityRulesDisabled(async (ctx) => {
@@ -515,6 +542,160 @@ async function main() {
   });
   await check('the group itself still cannot be deleted (only self-removal from memberUids is allowed)', async () => {
     await assertFails(deleteDoc(doc(alice, 'groups/g1')));
+  });
+
+  // ---- limits per account ----
+  const ids = (n) => Array.from({ length: n }, (_, i) => `x${i}`);
+  const group = (uid, extra = {}) => ({
+    name: 'G', code: 'LIM001', createdBy: uid, memberUids: [uid], createdAt: serverTimestamp(), ...extra,
+  });
+  const seed = (docs) =>
+    testEnv.withSecurityRulesDisabled(async (ctx) => {
+      for (const [p, data] of Object.entries(docs)) await setDoc(doc(ctx.firestore(), p), data);
+    });
+  const as = (uid) => testEnv.authenticatedContext(uid).firestore();
+  /** A group owned by alice with these members, and a join proof for each name in `proved`. */
+  const seedGroup = async (gid, members, proved = []) => {
+    await seed({ [`groups/${gid}`]: group('alice', { memberUids: members }) });
+    await seed(Object.fromEntries(proved.map((u) => [`groups/${gid}/joins/${u}`, { code: 'LIM001' }])));
+  };
+  const setQuota = (uid, data) => setDoc(doc(as(uid), 'quota', uid), data);
+
+  await check('the old app\'s writes cannot create or join a group', async () => {
+    await seedGroup('old1', ['alice'], ['ola']);
+    const ola = as('ola');
+    await assertFails(setDoc(doc(ola, 'groups/old2'), group('ola')));
+    const batch = writeBatch(ola);
+    batch.update(doc(ola, 'groups/old1'), { memberUids: arrayUnion('ola') });
+    batch.delete(doc(ola, 'groups/old1/joins/ola'));
+    await assertFails(batch.commit());
+  });
+  await check('a create must list exactly this group and count it once', async () => {
+    const cy = as('cy');
+    const attempt = (quota, gid = 'c1') => {
+      const batch = writeBatch(cy);
+      batch.set(doc(cy, 'groups', gid), group('cy'));
+      batch.set(doc(cy, 'quota/cy'), quota);
+      return batch.commit();
+    };
+    await assertFails(attempt({ groups: ['c1'], created: 0 }));
+    await assertFails(attempt({ groups: ['c1'], created: 2 }));
+    await assertFails(attempt({ groups: [], created: 1 }));
+    await assertSucceeds(attempt({ groups: ['c1'], created: 1 }));
+  });
+  await check('one count cannot cover two new groups in one batch', async () => {
+    const di = as('di');
+    const batch = writeBatch(di);
+    for (const gid of ['d1', 'd2']) {
+      batch.set(doc(di, 'groups', gid), group('di'));
+      batch.set(doc(di, 'quota/di'), { groups: arrayUnion(gid), created: 1 }, { merge: true });
+    }
+    await assertFails(batch.commit());
+  });
+  await check('one count covers one group, even when another id is already listed', async () => {
+    await seed({ 'quota/dee': { groups: ['was'], created: 0 } });
+    const dee = as('dee');
+    const batch = writeBatch(dee);
+    batch.set(doc(dee, 'groups/was'), group('dee'));
+    batch.set(doc(dee, 'groups/new'), group('dee'));
+    batch.set(doc(dee, 'quota/dee'), { groups: ['was', 'new'], created: 1 });
+    await assertFails(batch.commit());
+  });
+  await check('an account creates its 20th group, not its 21st', async () => {
+    await seed({ 'quota/ed': { groups: [], created: 19 } });
+    await assertSucceeds(createGroup(as('ed'), 'ed', 'e20', group('ed')));
+    await assertFails(createGroup(as('ed'), 'ed', 'e21', group('ed')));
+  });
+  await check('an account joins its 20th group, not its 21st, and cannot create one either', async () => {
+    await seed({ 'quota/fi': { groups: ids(19), created: 0 } });
+    await seedGroup('f20', ['alice'], ['fi']);
+    await seedGroup('f21', ['alice'], ['fi']);
+    const fi = as('fi');
+    await assertSucceeds(joinWith(fi, 'fi', 'f20', { memberUids: arrayUnion('fi') }));
+    await assertFails(joinWith(fi, 'fi', 'f21', { memberUids: arrayUnion('fi') }));
+    await assertFails(createGroup(fi, 'fi', 'f22', group('fi')));
+  });
+  await check('a join needs the group on the list; a listed one can be rejoined when full', async () => {
+    await seed({ 'quota/gu': { groups: ids(19), created: 0 } });
+    await seedGroup('j1', ['alice'], ['gu']);
+    const gu = as('gu');
+    await assertFails(updateDoc(doc(gu, 'groups/j1'), { memberUids: arrayUnion('gu') }));
+    await seed({ 'quota/gu': { groups: [...ids(19), 'j1'], created: 0 } });
+    await assertSucceeds(updateDoc(doc(gu, 'groups/j1'), { memberUids: arrayUnion('gu') }));
+  });
+
+  await check('only the owner reads the quota document; nobody lists or deletes it', async () => {
+    await seed({ 'quota/hal': { groups: [], created: 3 } });
+    await assertSucceeds(getDoc(doc(as('hal'), 'quota/hal')));
+    await assertFails(getDoc(doc(bob, 'quota/hal')));
+    await assertFails(getDoc(doc(anon, 'quota/hal')));
+    await assertFails(getDocs(collection(as('hal'), 'quota')));
+    await assertFails(deleteDoc(doc(as('hal'), 'quota/hal')));
+  });
+  await check('nobody writes another account\'s quota', async () => {
+    await assertFails(setDoc(doc(bob, 'quota/ivy'), { groups: [], created: 0 }));
+    await seed({ 'quota/ivy': { groups: [], created: 0 } });
+    await assertFails(setDoc(doc(bob, 'quota/ivy'), { groups: [], created: 1 }));
+  });
+  await check('the quota document keeps its shape and bounds', async () => {
+    await assertFails(setQuota('jo', { groups: [], created: -1 }));
+    await assertFails(setQuota('jo', { groups: [], created: 0.5 }));
+    await assertFails(setQuota('jo', { groups: [], created: 21 }));
+    await assertFails(setQuota('jo', { groups: [], created: 0, extra: 1 }));
+    await assertSucceeds(setQuota('jo', { groups: [], created: 2 }));
+    await assertFails(setQuota('jo', { groups: [], created: 1 }));
+    await seed({ 'quota/jo': { groups: ids(21), created: 2 } });
+    await assertFails(setQuota('jo', { groups: ids(21), created: 3 }));
+  });
+  await check('the list gains only a group the account is in, one at a time', async () => {
+    await seedGroup('k1', ['alice', 'kit']);
+    await seedGroup('k2', ['alice', 'kit']);
+    await seedGroup('k3', ['alice']);
+    await assertFails(setQuota('kit', { groups: ['k3'], created: 0 }));
+    await assertFails(setQuota('kit', { groups: ['nothing'], created: 0 }));
+    await assertFails(setQuota('kit', { groups: ['k1', 'k3'], created: 0 }));
+    await assertSucceeds(setQuota('kit', { groups: ['k1'], created: 0 }));
+    await assertFails(setQuota('kit', { groups: ['k1', 'k3'], created: 0 }));
+    await assertSucceeds(setQuota('kit', { groups: ['k1', 'k2'], created: 0 }));
+  });
+  await check('the list loses only a group the account has left, one at a time', async () => {
+    await seedGroup('l1', ['alice', 'lou']);
+    await seedGroup('l2', ['alice']);
+    await seed({ 'quota/lou': { groups: ['l1', 'l2', 'gone'], created: 0 } });
+    await assertFails(setQuota('lou', { groups: ['l2', 'gone'], created: 0 }));
+    await assertFails(setQuota('lou', { groups: ['l1'], created: 0 }));
+    await assertFails(setQuota('lou', { groups: ['gone'], created: 0 }));
+    await assertSucceeds(setQuota('lou', { groups: ['l1', 'gone'], created: 0 }));
+    await assertSucceeds(setQuota('lou', { groups: ['l1'], created: 0 }));
+    const lou = as('lou');
+    const batch = writeBatch(lou);
+    batch.update(doc(lou, 'groups/l1'), { memberUids: arrayRemove('lou') });
+    batch.update(doc(lou, 'quota/lou'), { groups: arrayRemove('l1') });
+    await assertSucceeds(batch.commit());
+  });
+
+  await check('existing members keep everything, with no or a full quota document', async () => {
+    const day = 'groups/m0/days/2026-07-06/results';
+    for (let i = 0; i < 25; i++) await seedGroup(`m${i}`, ['alice', 'mo', 'nia']);
+    await seed({
+      'users/mo': { displayName: 'Mo', createdAt: new Date(), groupIds: [] },
+      'quota/nia': { groups: ids(20), created: 20 },
+    });
+    const mo = as('mo');
+    await assertSucceeds(getDoc(doc(mo, 'groups/m0')));
+    const mine = query(collection(mo, 'groups'), where('memberUids', 'array-contains', 'mo'));
+    assert.equal((await assertSucceeds(getDocs(mine))).size, 25);
+    await assertSucceeds(setDoc(doc(mo, `${day}/mo`), {
+      uid: 'mo', displayName: 'Mo', outcome: 'win', guessesUsed: 5, par: 6,
+      scoreVsPar: -1, lang: 'en', finishedAt: serverTimestamp(),
+    }));
+    await assertSucceeds(getDocs(collection(mo, day)));
+    // Delete my data, as the old app does it.
+    await assertSucceeds(deleteDoc(doc(mo, `${day}/mo`)));
+    await assertSucceeds(updateDoc(doc(mo, 'groups/m0'), { memberUids: arrayRemove('mo') }));
+    await assertSucceeds(deleteDoc(doc(mo, 'users/mo')));
+    await assertSucceeds(updateDoc(doc(as('nia'), 'groups/m0'), { memberUids: arrayRemove('nia') }));
+    await assertSucceeds(createGroup(mo, 'mo', 'mNew', group('mo')));
   });
 
   // ---- default deny ----
