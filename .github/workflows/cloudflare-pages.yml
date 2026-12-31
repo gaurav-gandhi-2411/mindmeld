@@ -166,7 +166,7 @@ jobs:
       # if production did not change.
       - name: Roll back
         if: (failure() || cancelled()) && steps.production.outcome != '' && steps.production.outcome != 'skipped'
-        timeout-minutes: 3
+        timeout-minutes: 8 # it retries for a few minutes
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
