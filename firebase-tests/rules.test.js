@@ -34,6 +34,7 @@ const {
   arrayUnion,
   arrayRemove,
   increment,
+  runTransaction,
 } = require('firebase/firestore');
 
 let passed = 0;
@@ -696,6 +697,103 @@ async function main() {
     await assertSucceeds(deleteDoc(doc(mo, 'users/mo')));
     await assertSucceeds(updateDoc(doc(as('nia'), 'groups/m0'), { memberUids: arrayRemove('nia') }));
     await assertSucceeds(createGroup(mo, 'mo', 'mNew', group('mo')));
+  });
+
+  // ---- "Leave group" ----
+  // Already covered above: a member removes only their own uid (g6); removing someone else (g7);
+  // changing another field while leaving (g8); freeing a quota place while still a member (l1).
+
+  /** The app's one transaction for leaving: own results, and the membership unless `member` is null. */
+  const leaveWrites = (db, uid, gid, dates, member = uid) =>
+    runTransaction(
+      db,
+      async (tx) => {
+        for (const d of dates) tx.delete(doc(db, `groups/${gid}/days/${d}/results/${uid}`));
+        if (member) tx.update(doc(db, 'groups', gid), { memberUids: arrayRemove(member) });
+      },
+      { maxAttempts: 1 },
+    );
+  /** Leaves as the app does: that transaction, then the two lists. */
+  const leave = async (db, uid, gid) => {
+    await leaveWrites(db, uid, gid, ['2026-06-12', today]);
+    await updateDoc(doc(db, 'quota', uid), { groups: arrayRemove(gid) });
+    await updateDoc(doc(db, 'users', uid), { groupIds: arrayRemove(gid) });
+  };
+  const seedPlayer = (uid, quota) =>
+    seed({
+      [`users/${uid}`]: { displayName: uid, createdAt: new Date(), groupIds: Object.values(quota.groups) },
+      [`quota/${uid}`]: quota,
+    });
+  const read = async (path) => {
+    let data;
+    await testEnv.withSecurityRulesDisabled(async (ctx) => {
+      data = (await getDoc(doc(ctx.firestore(), path))).data();
+    });
+    return data;
+  };
+  const myGroups = (uid) =>
+    getDocs(query(collection(as(uid), 'groups'), where('memberUids', 'array-contains', uid)));
+
+  await check('leaving deletes own results, the membership and both list entries', async () => {
+    await seedGroup('v1', ['alice', 'val']);
+    await seedPlayer('val', { groups: ['v1'], created: 3 });
+    await seed({ [`groups/v1/days/${today}/results/val`]: { uid: 'val' } });
+    await assertSucceeds(leave(as('val'), 'val', 'v1'));
+    assert.equal(await read(`groups/v1/days/${today}/results/val`), undefined);
+    assert.deepEqual((await read('groups/v1')).memberUids, ['alice']);
+    assert.deepEqual(await read('quota/val'), { groups: [], created: 3 });
+    assert.deepEqual((await read('users/val')).groupIds, []);
+    await assertFails(getDocs(collection(as('val'), `groups/v1/days/${today}/results`)));
+  });
+  await check('the creator can leave, and the group carries on for the others', async () => {
+    await seedGroup('v2', ['alice', 'wes']);
+    await seedPlayer('alice', { groups: ['v2'], created: 1 });
+    await assertSucceeds(leave(alice, 'alice', 'v2'));
+    await assertSucceeds(getDoc(doc(as('wes'), 'groups/v2')));
+    await assertSucceeds(getDocs(collection(as('wes'), `groups/v2/days/${today}/results`)));
+  });
+  await check('the last member can leave, and can come back with the code', async () => {
+    await seedGroup('v3', ['xan']);
+    await seed({ 'codes/LIM001': { groupId: 'v3' } });
+    await seedPlayer('xan', { groups: ['v3'], created: 1 });
+    const xan = as('xan');
+    await assertSucceeds(leave(xan, 'xan', 'v3'));
+    assert.deepEqual((await read('groups/v3')).memberUids, []);
+    assert.equal((await assertSucceeds(myGroups('xan'))).size, 0);
+    await assertFails(getDoc(doc(xan, 'groups/v3')));
+    await assertSucceeds(prove(xan, 'xan', 'v3', 'LIM001'));
+    await assertSucceeds(join(xan, 'xan', 'v3', []));
+    assert.equal((await assertSucceeds(myGroups('xan'))).size, 1);
+  });
+  await check('at 20 groups, leaving one lets another be joined', async () => {
+    const twenty = [...ids(19), 'v4'];
+    await seedGroup('v4', ['alice', 'yan']);
+    await seedGroup('v5', ['alice'], ['yan']);
+    await seedPlayer('yan', { groups: twenty, created: 0 });
+    const yan = as('yan');
+    await assertFails(join(yan, 'yan', 'v5', ['alice']));
+    await assertSucceeds(leave(yan, 'yan', 'v4'));
+    await assertSucceeds(join(yan, 'yan', 'v5', ['alice']));
+  });
+  await check('nobody leaves a group they are not in, or takes another member with them', async () => {
+    await seedGroup('v6', ['alice', 'zed', 'bob']);
+    await assertFails(updateDoc(doc(as('carol'), 'groups/v6'), { memberUids: arrayRemove('carol') }));
+    await assertFails(updateDoc(doc(bob, 'groups/v6'), { memberUids: arrayRemove('bob', 'zed') }));
+  });
+
+  await check('a full-size leave stays within the limits on rule lookups', async () => {
+    await seedGroup('v7', ['alice', 'max']);
+    const dates = Array.from({ length: 500 }, (_, i) =>
+      new Date(Date.UTC(2026, 5, 12 + i)).toISOString().slice(0, 10));
+    await assertSucceeds(leaveWrites(as('max'), 'max', 'v7', dates, null));
+    await assertSucceeds(leaveWrites(as('max'), 'max', 'v7', dates.slice(1)));
+    assert.deepEqual((await read('groups/v7')).memberUids, ['alice']);
+  });
+  await check('a refused leave deletes nothing', async () => {
+    await seedGroup('v8', ['alice', 'ned']);
+    await seed({ [`groups/v8/days/${today}/results/ned`]: { uid: 'ned' } });
+    await assertFails(leaveWrites(as('ned'), 'ned', 'v8', [today], 'alice'));
+    assert.deepEqual(await read(`groups/v8/days/${today}/results/ned`), { uid: 'ned' });
   });
 
   // ---- default deny ----

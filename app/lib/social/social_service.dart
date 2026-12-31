@@ -637,8 +637,8 @@ class SocialService {
   /// "Delete my data": removes the player's server-side social identity.
   ///
   /// Deletes, in this order:
-  ///   1. For each group the player is in: their past results, then their membership. Results go
-  ///      first because the membership is how a retry finds the group again.
+  ///   1. For each group the player is in: their past results and their membership, together (see
+  ///      [SocialClient.leaveGroup]).
   ///   2. The `users/{uid}` profile doc (display name, notification fields).
   ///   3. The locally cached display name, reminder state and results waiting to be posted.
   ///
@@ -679,8 +679,7 @@ class SocialService {
       await Future.wait([..._posting]);
       final groups = await _client.myGroups(uid).timeout(_kSocialOpTimeout);
       for (final group in groups) {
-        await _client.deleteOwnResults(groupId: group.id, uid: uid).timeout(_kSocialOpTimeout);
-        await _client.removeSelfFromGroup(groupId: group.id, uid: uid).timeout(_kSocialOpTimeout);
+        await _client.leaveGroup(groupId: group.id, uid: uid);
       }
       await _client.deleteOwnProfile(uid).timeout(_kSocialOpTimeout);
       await prefs.remove(_kDisplayNamePrefsKey);
