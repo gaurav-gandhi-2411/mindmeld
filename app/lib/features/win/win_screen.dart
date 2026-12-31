@@ -1037,8 +1037,9 @@ class _SharePreviewCard extends StatelessWidget {
             children: [
               for (var i = 0; i < guesses.length; i++)
                 Container(
-                  width: 16,
-                  height: 16,
+                  // 15 of them fit on one row of a 360 px phone.
+                  width: 14,
+                  height: 14,
                   decoration: BoxDecoration(
                     color: i == guesses.length - 1
                         ? (won ? tokens.accent : tokens.text3)

@@ -282,22 +282,26 @@ void main() {
     });
   });
 
-  testWidgets('15 squares wrap inside the result card on a 320 px screen', (tester) async {
-    tester.view.physicalSize = const Size(320, 2000);
-    tester.view.devicePixelRatio = 1;
-    // The test font is far wider than the real one; shrink text so only the squares are on trial.
-    tester.platformDispatcher.textScaleFactorTestValue = 0.5;
-    addTearDown(tester.view.reset);
-    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    await _pumpLoss(tester, guesses: 15, gaveUp: false);
+  for (final (width, rows) in [(320.0, 2), (360.0, 1)]) {
+    testWidgets('15 squares stay inside the result card at $width px, in $rows row(s)', (tester) async {
+      tester.view.physicalSize = Size(width, 2000);
+      tester.view.devicePixelRatio = 1;
+      // The test font is far wider than the real one; shrink text so only the squares are on trial.
+      tester.platformDispatcher.textScaleFactorTestValue = 0.5;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await _pumpLoss(tester, guesses: 15, gaveUp: false);
 
-    expect(tester.takeException(), isNull);
-    final squares = find.byWidgetPredicate((w) =>
-        w is Container && w.constraints == BoxConstraints.tight(const Size(16, 16)));
-    expect(squares, findsNWidgets(15));
-    for (final element in squares.evaluate()) {
-      final box = element.renderObject! as RenderBox;
-      expect(box.localToGlobal(Offset(box.size.width, 0)).dx, lessThanOrEqualTo(320 - 24));
-    }
-  });
+      expect(tester.takeException(), isNull);
+      final squares = find.byWidgetPredicate((w) =>
+          w is Container && w.constraints == BoxConstraints.tight(const Size(14, 14)));
+      expect(squares, findsNWidgets(15));
+      for (final element in squares.evaluate()) {
+        final box = element.renderObject! as RenderBox;
+        expect(box.localToGlobal(Offset(box.size.width, 0)).dx, lessThanOrEqualTo(width - 24));
+      }
+      final tops = {for (final e in squares.evaluate()) (e.renderObject! as RenderBox).localToGlobal(Offset.zero).dy};
+      expect(tops, hasLength(rows));
+    });
+  }
 }
