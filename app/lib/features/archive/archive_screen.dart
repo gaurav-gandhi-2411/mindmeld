@@ -2,13 +2,16 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/payload_client.dart';
+import 'package:mindmeld/core/payload_codec.dart';
 import 'package:mindmeld/core/persistence.dart';
 import 'package:mindmeld/features/packs/pack_selector_screen.dart';
 import 'package:mindmeld/features/packs/packs_entry_banner.dart';
 import 'package:mindmeld/features/puzzle/puzzle_screen.dart';
+import 'package:mindmeld/features/win/win_screen.dart';
 
 /// Past puzzle dates to list, newest first: the first puzzle day up to the day before [now].
 ///
@@ -120,20 +123,66 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
   }
 
   Future<void> _playDate(BuildContext context, String date) async {
+    DailyPayload? played;
     await Navigator.push(
       context,
       MaterialPageRoute<void>(
-        builder: (_) => PuzzleScreen(
+        builder: (routeContext) => PuzzleScreen(
           lang: widget.lang,
           date: date,
           isPractice: true,
-          onWin: () => Navigator.pop(context),
-          onLoss: () => Navigator.pop(context),
+          payloadClient: _client,
+          onPayloadLoaded: (payload) => played = payload,
+          onWin: () => _showResult(routeContext, date, played!, won: true),
+          onLoss: () => _showResult(routeContext, date, played!, won: false),
         ),
       ),
     );
     // Refresh solved-state after returning, in case this date was just played.
     unawaited(_loadSolvedStates());
+  }
+
+  /// Replaces the puzzle route with the win or loss screen, so that Back leads to the list. No
+  /// streak, bot or group is passed in: a replayed day counts towards none of them.
+  Future<void> _showResult(
+    BuildContext routeContext,
+    String date,
+    DailyPayload payload, {
+    required bool won,
+  }) async {
+    final lang = widget.lang;
+    final state = await AppPersistence.instance.loadDayState(date, lang);
+    // The player may have gone back while the win was flashing.
+    if (state == null || !routeContext.mounted || !ModalRoute.of(routeContext)!.isCurrent) return;
+    final secret = PayloadCodec.decodeSecret(payload);
+    Navigator.of(routeContext).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (screenContext) => won
+            ? WinScreen(
+                secret: secret,
+                guesses: state.guesses,
+                lang: lang,
+                date: date,
+                onPlayAgain: () => Navigator.of(screenContext).pop(),
+                parGuesses: payload.parGuesses,
+                maxGuesses: payload.maxGuesses,
+                hintsUsed: state.hintsUsed,
+                packName: AppConfig.practiceLabel,
+              )
+            : LossScreen(
+                secret: secret,
+                guesses: state.guesses,
+                lang: lang,
+                date: date,
+                onClose: () => Navigator.of(screenContext).pop(),
+                parGuesses: payload.parGuesses,
+                maxGuesses: payload.maxGuesses,
+                hintsUsed: state.hintsUsed,
+                gaveUp: state.gaveUp,
+                packName: AppConfig.practiceLabel,
+              ),
+      ),
+    );
   }
 
   void _openPacks(BuildContext context) {
