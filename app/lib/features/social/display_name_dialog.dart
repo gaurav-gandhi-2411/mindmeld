@@ -22,6 +22,7 @@ Future<String?> promptDisplayName(
   String? errorText,
 }) {
   final controller = TextEditingController(text: initial ?? '');
+  final forGroup = maxLength == kGroupNameMaxLength;
   return showDialog<String>(
     context: context,
     builder: (ctx) => AlertDialog(
@@ -31,9 +32,10 @@ Future<String?> promptDisplayName(
         autofocus: true,
         maxLength: maxLength,
         decoration: InputDecoration(
-          hintText: 'e.g. Gaurav',
-          labelText: 'Display name',
+          hintText: forGroup ? 'e.g. Family' : 'e.g. WordWizard',
+          labelText: forGroup ? 'Group name' : 'Display name',
           errorText: errorText,
+          errorMaxLines: 2,
         ),
         onSubmitted: (v) {
           final trimmed = v.trim();
