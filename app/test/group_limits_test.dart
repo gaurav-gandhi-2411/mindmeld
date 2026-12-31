@@ -108,10 +108,15 @@ void main() {
       expect(older.calls, ['quota', 'plain']);
     });
 
-    test('does not fall back on any other error', () async {
+    test('passes any other error through, from either write', () async {
       final server = _Server()..withQuota.add('unavailable');
       await expectLater(server.add(), _code('unavailable'));
       expect(server.calls, ['quota']);
+      final older = _Server()
+        ..withQuota.add('permission-denied')
+        ..withoutQuota.add('unavailable');
+      await expectLater(older.add(), _code('unavailable'));
+      expect(older.calls, ['quota', 'plain']);
     });
 
     test('a refusal that is not a limit stays that refusal', () async {
@@ -119,6 +124,9 @@ void main() {
       await expectLater(oldRules.add(creating: true), _code('permission-denied'));
       final room = _Server.refusing({'groups': _twenty.sublist(1), 'created': 19});
       await expectLater(room.add(creating: true), _code('permission-denied'));
+      final listed = _Server.refusing({'groups': [..._twenty.sublist(1), 'new']})
+        ..memberOf = _twenty.toSet();
+      await expectLater(listed.add(), _code('permission-denied'));
     });
 
     test('reports a full list of groups', () async {
