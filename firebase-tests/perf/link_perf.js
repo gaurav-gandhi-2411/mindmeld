@@ -12,7 +12,8 @@ if (!URL_ || !(P.mbps >= 0 && P.rtt >= 0 && P.cpu >= 1) || !['mobile', 'desktop'
   process.exit(2);
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const secs = (ms) => ms && +(ms / 1000).toFixed(1);
+// Two decimals: with one, a first paint under 50 ms read as 0, which the report counts as missing.
+const secs = (ms) => ms && +(ms / 1000).toFixed(2);
 const INPUT = 'flt-semantics input, flt-semantics-host input, input[aria-label]';
 
 // Runs in the page before its own scripts. Each time is in ms since navigation and is taken as the
