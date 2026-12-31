@@ -5,7 +5,7 @@
 /// [AdLoader] injection point so tests can exercise both paths without any
 /// real ad infrastructure.
 ///
-///   Test 1 — loader throws → gate falls back to stub → resolves granted=true,
+///   Test 1 — loader throws → gate grants the hint → resolves granted=true,
 ///             fallback=true; analytics ring buffer contains an ad_watched event
 ///             with fallback=true.
 ///
@@ -15,10 +15,10 @@
 ///
 /// Both tests use `testWidgets` because [AdMobRewardedGate.requestHint]
 /// requires a [BuildContext]. A minimal [MaterialApp] is pumped to supply the
-/// context. The fallback stub is given [simulatedDelay: Duration(seconds: 1)]
-/// so the widget pump can advance past it cleanly.
+/// context.
 library;
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -27,18 +27,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mindmeld/ads/rewarded_ad_service.dart';
 import 'package:mindmeld/core/persistence.dart';
 import 'package:mindmeld/stubs/analytics_stub.dart';
-import 'package:mindmeld/stubs/rewarded_ad_stub.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+import 'support/pump_until.dart';
 
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
 
 late Directory _tmpDir;
-
-// Short delay for the fallback stub so fake-async pump can advance past it.
-const _kStubDelay = Duration(seconds: 1);
 
 // ---------------------------------------------------------------------------
 // Tests
@@ -65,17 +63,16 @@ void main() {
   });
 
   // -------------------------------------------------------------------------
-  // Test 1: loader throws → fallback path
+  // Test 1: loader throws → free hint
   // -------------------------------------------------------------------------
 
   testWidgets(
-    'AdMobRewardedGate: loader throws → falls back to stub, '
+    'AdMobRewardedGate: loader throws → grants the hint with no dialog, '
     'resolves granted=true fallback=true, logs ad_watched with fallback=true',
     (tester) async {
       // Inject a loader that always throws (simulates "no fill" / timeout).
       final gate = AdMobRewardedGate(
         adLoader: (_) async => throw Exception('no fill'),
-        fallbackStub: const RewardedAdStub(simulatedDelay: _kStubDelay),
       );
 
       // Pump a minimal app to obtain a BuildContext.
@@ -92,27 +89,20 @@ void main() {
       );
       await tester.pump();
 
-      // Start the hint request — loader throws immediately, so fallback stub
-      // is invoked synchronously before the first await.
-      final future = gate.requestHint(capturedCtx);
-
-      // One pump: showDialog() inside RewardedAdStub._showSimulated fires.
+      HintGateResult? result;
+      unawaited(gate.requestHint(capturedCtx).then((r) => result = r));
+      // The first pump delivers the load error, the second builds anything the gate pushed.
+      await tester.pump();
       await tester.pump();
 
-      // Advance past the stub delay.
-      await tester.pump(const Duration(seconds: 4));
+      // Checked while the request is in flight: nothing is put in front of the player.
+      expect(find.byType(Dialog), findsNothing);
 
-      // Allow DB writes (analytics logEvent) to complete on OS threads.
-      late HintGateResult result;
-      await tester.runAsync(() async {
-        result = await future;
-        await Future<void>.delayed(const Duration(milliseconds: 200));
-      });
-      await tester.pump();
+      await pumpUntil(tester, () => result != null, 'the gate to answer');
 
       // Gate must report: hint granted, came from fallback.
-      expect(result.granted, isTrue);
-      expect(result.fallback, isTrue);
+      expect(result!.granted, isTrue);
+      expect(result!.fallback, isTrue);
 
       // Analytics ring buffer must contain an ad_watched event with fallback=true.
       final events = await tester.runAsync(() async {
@@ -161,7 +151,7 @@ void main() {
       );
       await tester.pump();
 
-      // No dialog is shown for a successful real ad — just await the result.
+      // The gate shows no UI of its own — just await the result.
       late HintGateResult result;
       await tester.runAsync(() async {
         result = await gate.requestHint(capturedCtx);
@@ -194,13 +184,30 @@ void main() {
   );
 
   // -------------------------------------------------------------------------
-  // Factory smoke: adsEnabled=false → stub gate
+  // Factory: ads off → hint granted at once
   // -------------------------------------------------------------------------
 
-  test('buildHintGate with adsEnabled=false returns a non-AdMob gate', () {
+  testWidgets('buildHintGate with ads off grants at once with no dialog', (tester) async {
     // AppConfig.adsEnabled is false in test builds (no dart-define).
-    // buildHintGate must return _StubGate (not AdMobRewardedGate).
     final gate = buildHintGate();
     expect(gate, isNot(isA<AdMobRewardedGate>()));
+
+    late BuildContext capturedCtx;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(builder: (ctx) {
+          capturedCtx = ctx;
+          return const SizedBox.shrink();
+        }),
+      ),
+    );
+
+    // Resolves without the fake clock being advanced.
+    HintGateResult? result;
+    unawaited(gate.requestHint(capturedCtx).then((r) => result = r));
+    await tester.pump();
+
+    expect(result?.granted, isTrue);
+    expect(find.byType(Dialog), findsNothing);
   });
 }
