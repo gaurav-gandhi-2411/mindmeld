@@ -119,7 +119,7 @@ Do the steps in order. `NEW` is the `Live on` address.
 Preview addresses are not added, so Friends does not work on previews.
 
 **2. Friends.** Open `NEW`, go to Friends, create a test group, enter its code on a second device
-(also on `NEW`), finish a puzzle and see it on the leaderboard. Then leave the group on both.
+(also on `NEW`), finish a puzzle and see it on the leaderboard. Then use **Delete my data** in Settings on both.
 Links shared at this point still say vercel.app.
 
 **4. Address change.** Replace `playwarmer.vercel.app` in:
