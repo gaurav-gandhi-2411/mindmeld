@@ -72,7 +72,7 @@ never added for you** and must be added manually — or via:
 `scripts/check_authorized_domains.py` calls the same Identity Toolkit Admin
 API endpoint below to read the *live* authorized-domains list and fails loudly
 (non-zero exit, remediation command printed) if a required production domain
-is missing. It's wired into the README's canonical deploy flow, right after
+is missing. It's wired into `deploy-warmer.ps1`, right after
 `check_web_plugin_registrant.py` — so a new deploy domain can no longer go
 live without this being caught before `vercel deploy --prod`. Run it manually
 with:
@@ -84,7 +84,7 @@ uv run python scripts/check_authorized_domains.py \
 ```
 
 When adding a new production domain, add it to both this command's `--domain`
-flags (in the README deploy block) and the project's authorized domains
+flags (in `deploy-warmer.ps1`) and the project's authorized domains
 (via the console or the `curl` below) — one without the other means either a
 false failure or a silent gap.
 
