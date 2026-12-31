@@ -167,6 +167,26 @@ void main() {
     });
   }
 
+  testWidgets('the loss title and its moon need no downloaded font', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      home: LossScreen(
+        secret: 'ocean',
+        guesses: const [],
+        lang: 'en',
+        date: '2099-01-01',
+        onClose: () {},
+      ),
+    ));
+    await tester.pump();
+
+    final bar = find.byType(AppBar);
+    expect(find.descendant(of: bar, matching: find.text('Better luck next time')), findsOneWidget);
+    expect(
+      find.descendant(of: bar, matching: find.byIcon(Icons.nightlight_round)),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('the packs banner does not say "all live"', (tester) async {
     await tester.pumpWidget(MaterialApp(
       home: Scaffold(body: PacksEntryBanner(onTap: () {}, compact: true)),

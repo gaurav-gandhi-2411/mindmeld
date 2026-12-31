@@ -748,7 +748,18 @@ class _LossScreenState extends State<LossScreen> {
     final reasonText = widget.gaveUp ? 'You gave up' : 'Budget exhausted';
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Better luck next time 🌙')),
+      // App icons, not emoji, for what first appears with a result: an emoji's font is
+      // downloaded on first use, so offline the moon showed as an empty box.
+      appBar: AppBar(
+        title: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(child: Text('Better luck next time')),
+            SizedBox(width: WarmerSpacing.sm),
+            Icon(Icons.nightlight_round),
+          ],
+        ),
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(WarmerSpacing.xl),
         child: Column(

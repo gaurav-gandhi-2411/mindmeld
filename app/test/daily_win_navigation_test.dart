@@ -449,7 +449,7 @@ void main() {
       await _settle(tester);
       await _settle(tester);
 
-      expect(_appBarTitle('Better luck next time 🌙'), findsNothing,
+      expect(_appBarTitle('Better luck next time'), findsNothing,
           reason: 'sanity: Back must dismiss the loss screen first');
       final viewResult = find.widgetWithText(OutlinedButton, 'View result');
       expect(viewResult, findsOneWidget,
@@ -461,7 +461,7 @@ void main() {
       await _settle(tester);
       await _settle(tester);
 
-      expect(_appBarTitle('Better luck next time 🌙'), findsOneWidget,
+      expect(_appBarTitle('Better luck next time'), findsOneWidget,
           reason: 'tapping "View result" must re-show the loss screen');
     },
   );
@@ -635,7 +635,7 @@ void main() {
       await _settle(tester);
       await _settle(tester);
 
-      expect(_appBarTitle('Better luck next time 🌙'), findsOneWidget,
+      expect(_appBarTitle('Better luck next time'), findsOneWidget,
           reason: 'restarting on an already-lost day must route to the loss screen');
       expect(find.byType(NavigationBar), findsOneWidget,
           reason: 'the bottom nav must stay mounted for the loss shell too');
