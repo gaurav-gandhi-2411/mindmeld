@@ -107,7 +107,7 @@ AND this session's "it was a method problem" finding were each partially right.
 training-sample leak scrubbed before publish — see model card / `publish_to_hf.py`),
 loaded with zero runtime auth since it's public. `config.MODELS["hi-en"]` flipped;
 `baseline_report.md` regenerated (full-set hi-en Spearman 0.639 -> **0.800**, EN is
-0.837 — see top of this entry); all hi-en daily + Bollywood + Cricket pack payloads
+0.837 at the time; current figures at the top of this entry); all hi-en daily + Bollywood + Cricket pack payloads
 regenerated and deployed to the payloads GitHub Pages site, byte-verified (all 111
 `.gz` files confirmed byte-identical between the git commit and the live served
 content). Live spot-check results below.
