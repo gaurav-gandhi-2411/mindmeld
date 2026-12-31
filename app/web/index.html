@@ -120,7 +120,6 @@
       color: var(--wl-text1);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       text-align: center;
-      transition: opacity 0.2s;
     }
     @media (prefers-color-scheme: dark) {
       #warmer-loading {
@@ -132,7 +131,6 @@
         --wl-accent-ink: #171614;
       }
     }
-    #warmer-loading.wl-done { opacity: 0; pointer-events: none; }
     #warmer-loading [hidden] { display: none; }
     .wl-body { margin: auto; padding: 24px; max-width: 320px; }
     .wl-name { margin: 0 0 8px; font-size: 32px; font-weight: 700; }
@@ -159,7 +157,6 @@
       to { transform: translateX(250%); }
     }
     @media (prefers-reduced-motion: reduce) {
-      #warmer-loading { transition: none; }
       .wl-bar { display: none; }
     }
   </style>
@@ -201,12 +198,9 @@
         screen = null;
         clearTimeout(giveUp);
         clearTimeout(fallback);
-        el.classList.add('wl-done');
-        var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        setTimeout(function () {
-          el.remove();
-          document.getElementById('warmer-loading-style').remove();
-        }, still ? 0 : 200);
+        // At once: a fade, or waiting for another frame, is time the player cannot see the game.
+        el.remove();
+        document.getElementById('warmer-loading-style').remove();
       }
       function offerReload(message, label, loading) {
         if (!screen) return;
