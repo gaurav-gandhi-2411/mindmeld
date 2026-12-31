@@ -73,7 +73,7 @@ jobs:
       - name: Offline worker and its build script
         run: |
           node --test scripts/web_sw/worker_test.js
-          uv run --frozen --project generator pytest -q -p no:cacheprovider scripts/test_make_web_sw.py scripts/test_loading_screen.py scripts/test_cloudflare_files.py
+          uv run --frozen --project generator pytest -q -p no:cacheprovider scripts/test_make_web_sw.py scripts/test_loading_screen.py scripts/test_cloudflare_files.py scripts/test_cloudflare_pages.py
 
       - name: Test counts to job summary
         if: always()
