@@ -1,6 +1,7 @@
 // Turns link_perf.js output (one JSON object per line) into a Markdown table.
 //   node report.js RUNS live.jsonl             one table row per profile
 //   node report.js RUNS main.jsonl pr.jsonl    compares medians; exit 1 if the PR is over a limit
+//   node report.js RUNS --versions a.jsonl ... one table per profile, a column per file
 // A missing or incomplete measurement is a failure, never a pass.
 const fs = require('fs');
 
@@ -72,11 +73,34 @@ function compare(main, pr) {
   return { ok, text };
 }
 
-module.exports = { read, table, compare };
+const VERSION_ROWS = ['first_paint_s', 'first_frame_ms', 'box_ms', 'ready_ms', 'done_ms', 'usable_ms', 'gone_ms', 'playable_s', 'kb_total'];
+
+/** Median, min-max and every run of each measure; "-" where a version has no such moment. */
+function versions(names, sides) {
+  const cell = (list, key) => {
+    const values = list.map((r) => r[key]).filter((v) => v !== undefined);
+    if (!values.length) return '-';
+    return `**${median(values)}** ${Math.min(...values)}-${Math.max(...values)} (${values.join(', ')})`;
+  };
+  return Object.keys(sides[0]).map((profile) => [
+    `### ${profile}`, '',
+    `| Measure | ${names.join(' | ')} |`,
+    `|---|${names.map(() => '---|').join('')}`,
+    ...VERSION_ROWS.map((key) => `| ${key} | ${sides.map((side) => cell(side[profile], key)).join(' | ')} |`),
+  ].join('\n')).join('\n\n');
+}
+
+module.exports = { read, table, compare, versions };
 
 if (require.main === module) {
   const [, , runs, first, second] = process.argv;
   try {
+    if (first === '--versions') {
+      const files = process.argv.slice(4);
+      const names = files.map((f) => f.replace(/\.jsonl$/, ''));
+      console.log(`${versions(names, files.map((f) => read(f, Number(runs))))}\n\n${NOTE}`);
+      return;
+    }
     const a = read(first, Number(runs));
     if (second) {
       const { ok, text } = compare(a, read(second, Number(runs)));

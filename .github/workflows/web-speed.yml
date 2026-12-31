@@ -3,6 +3,7 @@ name: Web speed
 # How long a first visit takes with an empty browser, and how much it downloads.
 #
 # - Run by hand ("Run workflow"): measures the deployed site on three profiles.
+# - Run by hand with "versions": builds those commits and measures them in turns on one runner.
 # - On a pull request that changes the app or how it is deployed: builds main and the PR, measures
 #   both on this same runner in turns, and fails if the PR is more than 15% worse on the slow
 #   profile, in time to playable or in bytes downloaded. First paint, which is short enough for
@@ -23,6 +24,14 @@ on:
         description: "Site to measure"
         type: string
         default: "https://playwarmer.vercel.app/"
+      versions:
+        description: "Commits to build and compare on mid and desktop, space-separated (empty: measure the site)"
+        type: string
+        default: ""
+      runs:
+        description: "Cold visits per version and profile"
+        type: string
+        default: "3"
   pull_request:
 
 permissions:
@@ -33,7 +42,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  RUNS: 3
+  RUNS: ${{ inputs.runs || 3 }}
   # name : Mbps (0 = no limit) : added delay in ms : CPU slowdown : viewport
   SLOW: "slow:1.6:150:4:mobile"
   MID: "mid:9:60:4:mobile"
@@ -42,7 +51,7 @@ env:
 
 jobs:
   live-site:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.versions == ''
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -75,6 +84,56 @@ jobs:
           { echo "## First visit to $URL"; echo
             echo "Settings: \`$SLOW\`, \`$MID\`, \`$DESKTOP\` (name : Mbps : delay ms : CPU slowdown : viewport)"; echo
             node firebase-tests/perf/report.js "$RUNS" live.jsonl; } | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # Comparable with each other only: one runner, taking turns, in the order given.
+  compare-versions:
+    if: github.event_name == 'workflow_dispatch' && inputs.versions != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          flutter-version: '3.44.2'
+
+      - name: Build and measure each version
+        env:
+          VERSIONS: ${{ inputs.versions }}
+        run: |
+          set -euo pipefail
+          port=8401
+          for version in $VERSIONS; do
+            git worktree add --detach "$RUNNER_TEMP/$version" "$version"
+            (cd "$RUNNER_TEMP/$version/app" && flutter build web --release --no-web-resources-cdn --wasm)
+            python3 "$RUNNER_TEMP/$version/scripts/make_web_sw.py" --build-dir "$RUNNER_TEMP/$version/app/build/web"
+            node firebase-tests/perf/static_server.js "$RUNNER_TEMP/$version/app/build/web" "$port" &
+            curl -sf --retry 30 --retry-delay 1 --retry-connrefused -o /dev/null "http://127.0.0.1:$port/"
+            port=$((port + 1))
+          done
+          npm install --prefix "$RUNNER_TEMP/driver" --no-audit --no-fund "$PUPPETEER"
+          export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
+          CHROME_PATH=$(command -v google-chrome); export CHROME_PATH
+          google-chrome --version; nproc; grep -m1 'model name' /proc/cpuinfo
+          node firebase-tests/perf/link_proxy.js
+          for turn in $(seq "$RUNS"); do
+            for profile in "$MID" "$DESKTOP"; do
+              port=8401
+              for version in $VERSIONS; do
+                echo "turn $turn $version:"
+                node firebase-tests/perf/link_perf.js "http://127.0.0.1:$port/" 1 "$profile" | tee -a "$version.jsonl"
+                port=$((port + 1))
+              done
+            done
+          done
+          files=()
+          for version in $VERSIONS; do files+=("$version.jsonl"); done
+          { echo "## Versions on one runner, taking turns"; echo
+            echo "Settings: \`$MID\`, \`$DESKTOP\` (name : Mbps : delay ms : CPU slowdown : viewport)"; echo
+            node firebase-tests/perf/report.js "$RUNS" --versions "${files[@]}"; } | tee -a "$GITHUB_STEP_SUMMARY"
 
   compare-with-main:
     if: github.event_name == 'pull_request'

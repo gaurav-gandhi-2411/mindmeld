@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { test } = require('node:test');
-const { read, compare } = require('./report.js');
+const { read, compare, versions } = require('./report.js');
 
 const run = (playable_s, kb_total, profile = 'slow') => ({ profile, first_paint_s: 10, playable_s, kb_total });
 const side = (...runs) => ({ slow: runs });
@@ -48,6 +48,12 @@ test('one odd run does not decide', () => {
   const main = side(run(20, 3000), run(20, 3000), run(20, 3000));
   assert.equal(compare(main, side(run(20, 3000), run(60, 3000), run(20, 3000))).ok, true);
   assert.equal(compare(main, side(run(30, 3000), run(20, 3000), run(30, 3000))).ok, false);
+});
+
+test('the versions table gives median, range and every run, and "-" for a missing moment', () => {
+  const at = (done_ms) => ({ ...run(2, 3000, 'mid'), done_ms });
+  const text = versions(['old', 'new'], [{ mid: [at(), at(), at()] }, { mid: [at(900), at(700), at(800)] }]);
+  assert.match(text, /\| done_ms \| - \| \*\*800\*\* 700-900 \(900, 700, 800\) \|/);
 });
 
 test('missing or incomplete measurements are errors', () => {
