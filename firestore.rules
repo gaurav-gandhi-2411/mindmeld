@@ -11,6 +11,7 @@ rules_version = '2';
 //                                                    par, scoreVsPar, lang, finishedAt }
 //   groups/{groupId}/joins/{uid}                  { code }      // short-lived proof of the invite code
 //   codes/{code}                                  { groupId }   // join-by-code lookup
+//   quota/{uid}                                   { groups[], created }  // limits per account
 //
 // Posture: friend-group social trust (spec's "Anti-cheat posture" section). Rules stop
 // tampering with OTHERS' data and bound your OWN result to sane ranges; a user forging
@@ -117,6 +118,74 @@ service cloud.firestore {
     }
 
     // -------------------------------------------------------------------
+    // quota/{uid} — limits per account: the groups it is in (at most 20) and
+    // how many it has created (at most 20, never goes down). Creating or
+    // joining a group writes this in the same batch (see groups/{groupId}).
+    // -------------------------------------------------------------------
+    function quotaPath(uid) {
+      return /databases/$(database)/documents/quota/$(uid);
+    }
+
+    // The caller's quota as it was before this write.
+    function quotaBefore() {
+      return exists(quotaPath(request.auth.uid))
+        ? get(quotaPath(request.auth.uid)).data
+        : {'groups': [], 'created': 0};
+    }
+
+    // True when this write leaves groupId on the caller's list, adds no other
+    // group to it, and raises `created` by exactly createdStep.
+    function isCounted(groupId, createdStep) {
+      let before = quotaBefore();
+      let after = getAfter(quotaPath(request.auth.uid)).data;
+      return groupId in after.groups
+        && after.groups.removeAll(before.groups).removeAll([groupId]).size() == 0
+        && after.created == before.created + createdStep;
+    }
+
+    match /quota/{uid} {
+      allow get: if isSignedIn() && request.auth.uid == uid;
+      allow list: if false;
+
+      function isShaped() {
+        return request.resource.data.keys().hasOnly(['groups', 'created'])
+          && request.resource.data.groups.size() <= 20
+          && request.resource.data.created is int
+          && request.resource.data.created <= 20;
+      }
+
+      function isMemberAfter(groupId) {
+        let group = /databases/$(database)/documents/groups/$(groupId);
+        return existsAfter(group) && uid in getAfter(group).data.memberUids;
+      }
+
+      // One group at a time: the list only gains a group the caller is in
+      // after this write, and only loses one the caller is no longer in.
+      function isListChange(before) {
+        let added = request.resource.data.groups.removeAll(before);
+        let removed = before.removeAll(request.resource.data.groups);
+        return added.size() <= 1
+          && (added.size() == 0 || isMemberAfter(added[0]))
+          && removed.size() <= 1
+          && (removed.size() == 0 || !isMemberAfter(removed[0]));
+      }
+
+      allow create: if isSignedIn()
+        && request.auth.uid == uid
+        && isShaped()
+        && request.resource.data.created >= 0
+        && isListChange([]);
+
+      allow update: if isSignedIn()
+        && request.auth.uid == uid
+        && isShaped()
+        && request.resource.data.created >= resource.data.created
+        && isListChange(resource.data.groups);
+
+      allow delete: if false;
+    }
+
+    // -------------------------------------------------------------------
     // codes/{code} — join-by-code lookup (code -> groupId)
     // -------------------------------------------------------------------
     match /codes/{code} {
@@ -159,7 +228,8 @@ service cloud.firestore {
         && request.resource.data.name.size() > 0
         && request.resource.data.name.size() <= 60
         && isValidNameCharset(request.resource.data.name)
-        && request.resource.data.code is string;
+        && request.resource.data.code is string
+        && isCounted(groupId, 1);
 
       // True when the caller has a joins/{uid} document, which can only be
       // written with a code that points at this group.
@@ -175,7 +245,8 @@ service cloud.firestore {
       function isJoinUpdate() {
         return holdsInviteCode()
           && !(request.auth.uid in resource.data.memberUids)
-          && request.resource.data.memberUids == resource.data.memberUids.concat([request.auth.uid]);
+          && request.resource.data.memberUids == resource.data.memberUids.concat([request.auth.uid])
+          && isCounted(groupId, 0);
       }
 
       // Data-deletion (Play/GDPR) / "leave group" flow: the symmetric
