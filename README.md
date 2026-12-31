@@ -1,258 +1,217 @@
-# Warmer — Semantic Daily Word Game
+# Warmer
 
-A daily word-guessing game: players guess a secret word and an embedding model scores how
-semantically close each guess is (rank + temperature feedback). English + Hinglish editions.
-All ML is offline — payloads are precomputed, so marginal cost per DAU is ~$0.
+[![Unit tests](https://github.com/gaurav-gandhi-2411/mindmeld/actions/workflows/unit-tests.yml/badge.svg?branch=main)](https://github.com/gaurav-gandhi-2411/mindmeld/actions/workflows/unit-tests.yml)
 
-The payload CDN path (`mindmeld-payloads`) is unchanged internal infrastructure. The Firebase
-project was originally kept as `mindmeld-c4bba` when the app was rebranded (see
-[spec-warmer-rename.md](spec-warmer-rename.md)), then moved to `warmer-prod-260813` on
-2026-08-13 as part of the estate-wide GCP sole-identity migration (`.firebaserc`'s `default`
-is the source of truth for which project is live).
+A daily word game. You guess a hidden word, and each guess shows how close it is in meaning: a
+rank, a heat label and a percentage. There is an English edition and a Hinglish edition (Hindi in
+Latin letters). All model work happens before play, so a guess is a lookup in a file.
 
-Phase 1 build: playable Flutter app (Android-first) + Python payload generator. Ads and IAP
-are **stubs behind config flags** (`ads_enabled=false`, `iap_enabled=false`) — no SDK
-dependencies. See [spec.md](spec.md) for full scope.
+**Play: <https://playwarmer.vercel.app/>** (browser, installable as an app)
 
-## Quick start — generator
+- One puzzle per language per day, with a clue.
+- 15 guesses for puzzles dated 2026-12-31 onwards (12 to 15 before that). A word that is not in
+  the list costs nothing.
+- Up to 5 hints a day per language. A hint uses one of your guesses.
+- A tutorial, an archive, themed packs, stats, streaks, a share card, and private Friends groups.
 
-```powershell
-cd generator
-uv sync
-uv run python build.py --days 14 --langs en,hi-en --out ..\payloads
-```
+The repository is called `mindmeld`, the game's earlier name.
 
-First run downloads two sentence-transformers models (~90 MB en, ~470 MB multilingual) and
-embeds both vocabs (cached to `generator/.model-cache/`, so subsequent builds take seconds).
-Output: `payloads/{lang}/{yyyy-mm-dd}.json.gz` + `payloads/manifest.json`.
+## Run it
 
-```powershell
-uv run pytest            # unit tests + Hinglish eval gate (counts: see Results > Tests)
-uv run python evals/run_evals.py   # eval fixtures standalone
-```
+You need [uv](https://docs.astral.sh/uv/). The app also needs Flutter 3.44.2, the version CI uses.
 
-## Payload format
-
-Gzipped JSON per day per language. Anti-cheat design: the words map is keyed by
-`sha1(word + salt)[:12]`, so the secret never appears in plaintext at a guessable key; the
-reveal field `s` is XOR-obfuscated and decoded only on win/give-up. Similarities are
-quantized to uint16 (round-trip error < 1e-4). Hint words exclude morphological variants of
-the secret. Gzip is written with `mtime=0` so identical content produces identical bytes.
-
-## Payload hosting
-
-Payloads are published to the sibling repo
-[mindmeld-payloads](https://github.com/gaurav-gandhi-2411/mindmeld-payloads), served via
-GitHub Pages at `https://gaurav-gandhi-2411.github.io/mindmeld-payloads`. Any static host
-works — the base URL lives in `app/lib/core/config.dart` (`payloadBaseUrl`).
+Build one day of puzzles (PowerShell; the first run downloads two embedding models):
 
 ```powershell
 cd generator
-uv run publish --days 30                        # build + commit + push (live)
-uv run publish --days 30 --dry-run             # read-only: print what would happen
-uv run publish --days 30 --langs en            # English only
-uv run publish --days 30 --payloads-repo C:\other\path\mindmeld-payloads
+uv sync --frozen
+$env:PYTHONUTF8 = "1"
+uv run --frozen python build.py --days 1 --langs en,hi-en --out ..\payloads
 ```
 
-The `publish` command:
-1. Runs the build internally (no subprocess) into a temp directory.
-2. Copies `en/`, `hi-en/`, and `manifest.json` into the payloads repo (overwrite; preserves
-   `README.md`, `.nojekyll`, and any other unrelated files).
-3. `git add -A` → commit (`chore: payload drop <first>..<last> (<langs>) [skip ci]`) →
-   `git push origin main`. Skips commit/push if nothing changed.
-
-The app bundles 7 days of payloads as assets (`app/assets/payloads/`). They cover a failed fetch
-only for those same dates. When a day was never published, the app serves the latest earlier
-published puzzle and labels it with its date.
-
-## Quick start — app
-
-Requires Flutter ≥ 3.44 and an Android SDK.
+Test and build the app:
 
 ```powershell
 cd app
 flutter pub get
-flutter test --concurrency=1      # widget/unit tests
-flutter build apk --debug
-flutter test integration_test/app_test.dart -d <device>   # full guess→win loop, en + hi-en
-```
-
-## Web / PWA
-
-Play in the browser: **https://playwarmer.vercel.app/**
-(installable PWA; hosted on Vercel). The old `/play/` path on GitHub Pages now serves a
-redirect to the Vercel URL.
-
-Scripted as `./deploy-warmer.ps1` (repo root) — mirrors the commands below exactly;
-keep both in sync if either changes. Also used by `docs/runbook.md`'s deploy/
-rollback procedure.
-
-```powershell
-# Build and deploy to Vercel (canonical production flow):
-cd app
-# --wasm: adopted 2026-07-12 (launch-1 wave) after measuring a real Lighthouse
-# improvement (TBT 221ms->13.5ms, LCP 2864ms->2635ms, -417KB) — see
-# reports/renderer-decision-2026-07-12.md for the full before/after evidence.
-# No ANALYTICS_ENABLED: it would load Firebase and the Google tag on every visit
-# (docs/spec-phase-c.md, W3 and W5).
+flutter analyze
+flutter test
 flutter build web --release --no-web-resources-cdn --wasm
-# Guard: fails loudly if a Firebase web plugin (auth/firestore/analytics/core)
-# didn't register — see scripts/check_web_plugin_registrant.py docstring for why.
 cd ..
-uv run python scripts\check_web_plugin_registrant.py --project-dir app
-# Guard: fails loudly if the deploy domain isn't in Firebase Auth's authorized
-# domains — see scripts/check_authorized_domains.py docstring and the
-# "Authorized domains" section in docs/firebase-setup.md.
-uv run python scripts\check_authorized_domains.py --project-id warmer-prod-260813 --domain playwarmer.vercel.app
-# Adds offline support: a service worker that keeps the files the page loaded and today's puzzle.
-# This also copies the tracked app/web/vercel.json (rewrites + Cache-Control
-# headers) into the build dir — web-dist/ is gitignored deploy staging only,
-# never the source of truth for vercel.json. It also copies+templates the
-# tracked app/web/firebase-messaging-sw.js (FCM background messaging) with
-# the real Firebase web config values.
-uv run python scripts\make_web_sw.py --build-dir app\build\web
-Copy-Item app\build\web\* web-dist\ -Recurse -Force
-
-# Guard: local pre-promotion boot check (required — see the 2026-07-30 incident
-# in docs/known-limitations.md entry 23). Serves the exact freshly-staged
-# web-dist/ locally and requires a clean boot BEFORE anything is uploaded to
-# Vercel, let alone promoted — reuses smoke_check.js's own boot detection
-# against a local URL instead of production, so there's one implementation.
-uv run python -m http.server 8322 --directory web-dist
-# (in a second terminal, or after backgrounding the server above)
-node firebase-tests\smoke_check.js http://localhost:8322/
-
-cd web-dist
-npx vercel deploy --prod --yes
-cd ..
-
-# Post-deploy smoke check (required — see the 2026-07-12 incident below):
-# fails loudly (non-zero exit) unless the live URL returns 200 AND the
-# Flutter engine actually booted. A deploy is NOT done until this passes —
-# if it fails, check `vercel inspect`/build logs and re-deploy or roll back
-# before doing anything else.
-node firebase-tests\smoke_check.js https://playwarmer.vercel.app/
-
-# Publish payloads (unchanged — Pages repo, /play/ is now redirect-only):
-cd generator
-uv run publish --days 30
+node firebase-tests/perf/static_server.js app/build/web 8401
 ```
 
-**Uptime monitoring.** The hourly `Payload monitor` workflow in
-[mindmeld-payloads](https://github.com/gaurav-gandhi-2411/mindmeld-payloads/blob/main/.github/workflows/monitor.yml)
-checks that the UTC yesterday/today/tomorrow payloads for both languages return 200 and
-decode, that the live app serves its shell, and warns when fewer than 14 future days are
-published. It keeps one `payload-alert` issue (edited in place, auto-closed on recovery).
-It replaced this repo's 15-minute `uptime-check.yml` (now disabled), which never tested
-today's date and missed the 2026-08-19 outage when the payload schedule ran out. The
-original motivation still holds: on 2026-07-12 the `playwarmer` Vercel project was deleted
-and both production domains 404'd before anyone noticed. **You will only receive the alert if
-GitHub email notifications for "Issues" are enabled on your account**
-(github.com → Settings → Notifications) — verify this once; a check that
-alerts nobody is a check that "logs," not one that "alerts."
+The last command serves the build at `http://127.0.0.1:8401/`. It reads the published puzzles.
 
-**Deploying to a new/changed domain?** Firebase Auth only allows sign-in from
-domains in the project's *Authorized domains* list (Authentication → Settings
-→ Authorized domains in the Firebase console; `localhost` and the default
-`*.firebaseapp.com`/`*.web.app` domains are the only ones added automatically —
-a custom domain like `playwarmer.vercel.app` is NOT added for you). Forgetting
-this step makes `signInAnonymously()` fail with a `[firebase_auth/channel-error]`
-that looks like a plugin-registration bug but isn't — see the 2026-07-07 incident
-note in `docs/firebase-setup.md`. `scripts/check_authorized_domains.py` (wired
-into the deploy flow above) checks this automatically and fails loudly instead
-of letting it happen silently again — add any new domain to the `--domain`
-flags in the README deploy block when it's added to the project.
+## How it works
 
-Payloads remain on GitHub Pages (`https://gaurav-gandhi-2411.github.io/mindmeld-payloads/`).
-The Vercel app fetches them from there; CORS is confirmed open on the Pages origin.
+```mermaid
+flowchart LR
+  G["Python generator<br/>(embeddings, offline)"] -->|pull request| P["mindmeld-payloads<br/>static files on GitHub Pages"]
+  P -->|one file per day and language| A["Flutter web app<br/>on Vercel"]
+  A --> W["Offline worker"]
+  A -. only for Friends .-> F["Firebase<br/>sign-in and Firestore"]
+  M["Scheduled checks<br/>on GitHub Actions"] -.-> A
+  M -.-> P
+```
 
-Web specifics: storage tries WASM sqlite (`sqflite_common_ffi_web`, IndexedDB) and falls
-back to a `shared_preferences`-backed store on older browsers so the app never fails to
-render; ads/IAP are force-disabled on web (`*EnabledEffective` getters); share uses the Web
-Share API with clipboard fallback. Rewarded web ads via Google's Ad Placement API are a
-Phase 4 item (`docs/web-monetization.md`).
+**Generator** ([`generator/`](generator/)). For each day it ranks every word in the list by
+similarity to the answer and writes a compressed JSON file. The same machine builds the same bytes.
 
-### Performance budgets (playwarmer.vercel.app)
-
-Per-product numeric performance budgets (rule 15e). Re-measured 2026-07-30 against the live,
-`--wasm`-primary production build — the 2026-07-12 baseline this section previously cited
-(`reports/performance-baseline-2026-07-12.md`) predates WASM adoption and no longer describes
-what's actually served; kept for historical reference only, not as the current budget basis.
-
-| Budget | Value | Measured (2026-07-30, live) |
+| Edition | Embedding model (revision pinned in `generator/config.py`) | Words per day |
 |---|---|---|
-| Initial download (own-domain: `main.dart.wasm` + `flutter_bootstrap.js`) | ≤ 3000 KB | ~2745 KB (2,803,451 + 10,248 bytes, uncompressed — `content-encoding` absent on the wasm response) |
-| FCP | ≤ 1800 ms | 992 ms |
-| TBT | ≤ 200 ms | 26 ms (`reports/lighthouse-playwarmer-launch1-verified.report.json`, latest reliable reading) |
-| CLS | ≤ 0.1 | 0 |
+| English | `sentence-transformers/all-MiniLM-L6-v2` | 54,409 to 54,410 |
+| Hinglish | [`gauravgandhi2411/hinglish-relatedness-sbert`](https://huggingface.co/gauravgandhi2411/hinglish-relatedness-sbert), fine-tuned from `l3cube-pune/indic-sentence-bert-nli` | 19,713 to 19,717 |
 
-**LCP is intentionally not budgeted.** Confirmed empirically (2026-07-30, live
-`PerformanceObserver`/`performance.getEntriesByType('largest-contentful-paint')` against
-production): zero LCP entries ever fire on this page. This isn't a measurement gap — a
-CanvasKit-rendered app has no traditional "largest contentful DOM element" for the Paint Timing
-API to key off (matches Lighthouse's own `NO_LCP` Lantern error on this app, previously
-documented here). FCP is the tracked load-speed proxy instead. CanvasKit/RevenueCat CDN assets
-(~1.6 MB, gstatic/jsdelivr, likely cross-site cached) are
-tracked separately, not counted against the own-domain bundle budget.
+Hinglish days are ranked against the answer's English meaning, and frequent Hindi words are
+embedded from their Devanagari spelling. Both changes work around the model reading Latin-script
+Hindi partly by spelling.
 
-## Results (honest numbers)
+| Published puzzle files, 2026-12-31 to 2027-06-15 | Size (gzipped, 1 KB = 1,000 bytes) | Limit |
+|---|---|---|
+| English | 655 to 770 KB | 1,500 KB |
+| Hinglish | 358 to 404 KB | 420 KB |
 
-- **Payload sizes (gzipped):** en 774–778 KB/day (target < 1.5 MB); hi-en 153–154 KB/day
-  (target < 400 KB). Measured over the published 2026-10-31..11-30 files
-  (`mindmeld-payloads` @ `35cd2d2`).
-- **Vocab (the payload's `n`):** en 54,878 words (wordfreq-derived, blocklist-filtered,
-  capped per spec); hi-en 10,509 (curated romanized Hinglish seeds + top English words).
-  Dates published before 2026-08-19 carry en 55,000 / hi-en 10,495, before the expanded
-  blocklist.
-- **Hinglish model:** hi-en uses
-  [`gauravgandhi2411/hinglish-relatedness-sbert`](https://huggingface.co/gauravgandhi2411/hinglish-relatedness-sbert),
-  fine-tuned from `l3cube-pune/indic-sentence-bert-nli`. Like-for-like held-out result
-  (dim1 Spearman, 8 held-out secrets / 73 scenarios, same test set for both): base
-  **0.435 → fine-tuned 0.704**, paired-CI [+0.130, +0.412]
-  (`generator/evals/finetune/data/ship_decision_report_v3.md`). The first model shipped,
-  `paraphrase-multilingual-MiniLM-L12-v2`, scored ~random on romanized Hinglish (it
-  clusters by script, not meaning) and was replaced; its old figures are not comparable to
-  the held-out number above. See `docs/known-limitations.md` for the residual gaps.
-- **Tests** (CI, main at `3e9a896`, [Unit tests run 51981916077](https://github.com/gaurav-gandhi-2411/mindmeld/actions/runs/51981916077)):
-  generator 834 passed, 0 failed, 5 skipped; app 544 passed, 0 failed, 0 skipped, with
-  `flutter analyze` clean. The 5 generator skips need a locally warmed embedding cache or the
-  local Ollama judge. Integration tests `app_test.dart` (full guess→win loop in both languages)
-  and `first_session_test.dart` (onboarding) run on every PR in the `e2e-web` and
-  `e2e-web-wasm` jobs. Counts come from each run's job summary; update this line from a newer main run.
+Word counts and sizes were measured on the 167 files per language in `mindmeld-payloads` at
+`a670842`. Earlier days used longer English and shorter Hinglish lists (about 10,500 words).
 
-## Repo layout
+The answer is not stored as readable text. That stops casual peeking, not a determined person
+([known limitations](docs/known-limitations.md)).
 
-```
-generator/   Python: vocab build, embeddings, payload emit, eval fixtures (uv project)
-  vocab/     en.txt (generated), hinglish.txt (curated seed), profanity lists, secret schedules
-  evals/     Hinglish ordering fixtures + runner (pytest-gated)
-app/         Flutter: lib/core (config, codec, client, persistence), lib/features, lib/stubs
-payloads/    generated output (gitignored except samples/)
-```
+**App** ([`app/`](app/)). Flutter, built to WebAssembly. A loading screen written in plain HTML
+shows before the engine arrives. A service worker keeps the files the page loaded and today's
+puzzle, so the game opens offline afterwards. Progress is stored on the device. Firebase
+(anonymous sign-in and Firestore) starts only when Friends is opened.
 
-## Developer reset hook
+**Switched off today**
 
-Browse to `https://playwarmer.vercel.app/?reset=1` to wipe all local
-state (today's puzzle for both languages, streaks, stats, hints,
-onboarding flag) and reload as a first-time user.
+| Feature | State |
+|---|---|
+| Ads | No ads. Asking for a hint shows a 3-second "simulated ad" placeholder |
+| In-app purchases | Off. No purchase SDK is installed |
+| Analytics | Off. No site code is set, so nothing is sent ([details](docs/analytics.md)). Firebase Analytics and Crashlytics are not started |
+| Reminders and notifications | Off. Nothing sends them |
 
-**Web only.** The `?reset=1` parameter is stripped from the URL after the
-reset so normal navigation is not affected. In a normal session the
-parameter is never present, so the hook cannot fire accidentally.
+**Monitors**
 
-Useful for:
-- Testing the onboarding flow end-to-end
-- Simulating a first-time user on a device that has prior play history
-- Verifying that win/loss screens survive app reopen
+| Check | When | What it does |
+|---|---|---|
+| [Payload monitor](https://github.com/gaurav-gandhi-2411/mindmeld-payloads/blob/main/.github/workflows/monitor.yml) | Hourly | Yesterday's, today's and tomorrow's files load and decode; warns under 14 future days; opens an issue |
+| [Daily play check](.github/workflows/daily-play-check.yml) | Daily | Opens the live site in a browser and plays one guess; opens an issue on failure |
+| [Puzzle-set reminder](.github/workflows/epoch-runway-reminder.yml) | Daily | Opens one issue before the current puzzle set runs out |
+
+GitHub can run scheduled jobs late. An alert reaches the owner only if GitHub email for issues
+is on.
+
+### Payload hosting
+
+Puzzles are served from
+[mindmeld-payloads](https://github.com/gaurav-gandhi-2411/mindmeld-payloads) on GitHub Pages
+(`payloadBaseUrl` in `app/lib/core/config.dart`). Changes there land by pull request, and its CI
+rejects a change to any day a player could already have loaded. New sets are built by its
+"Generate puzzle set" workflow. `generator/publish.py` is the older local script, which pushes
+straight to `main`.
+
+### Web / PWA
+
+Production is deployed with `./deploy-warmer.ps1`. It builds, runs its checks, boots the build
+locally, deploys to Vercel and checks the live site. Rollback and past traps are in the
+[runbook](docs/runbook.md). A new domain must be added to Firebase Auth's authorised domains, or
+sign-in fails ([setup notes](docs/firebase-setup.md)).
+
+## Results
+
+### Load time
+
+First visit to the live site, measured by the Web speed workflow on a GitHub runner. Medians of
+three runs. "Before" is [run 52790413069](https://github.com/gaurav-gandhi-2411/mindmeld/actions/runs/52790413069);
+"after" is [run 52881470389](https://github.com/gaurav-gandhi-2411/mindmeld/actions/runs/52881470389),
+site built from `a9ebbce`.
+
+| Profile | First paint (s), before / after | Playable (s), before / after | Downloaded (KB of 1,024 bytes), before / after |
+|---|---|---|---|
+| Slow: 1.6 Mbps, 150 ms, 4x CPU, mobile | 21.0 / 0.8 | 25.2 / 25.6 | 4,326 / 4,330 |
+| Mid: 9 Mbps, 60 ms, 4x CPU, mobile | 4.7 / 0.3 | 6.1 / 6.6 | 4,322 / 4,330 |
+| Desktop: no throttling | 0.9 / 0.1 | 1.1 / 1.4 | 4,323 / 4,335 |
+
+**A runner's CPU is not a phone's, so these numbers compare versions and are not what a player
+waits.** The loading screen made the first paint much earlier. Time to playable did not improve,
+and was 0.3 to 0.5 s higher in these runs. Earlier size work is in the
+[load report](reports/web-load-2026-12-29.md).
+
+### Hinglish model
+
+Spearman correlation between the model's ranking and hand-written near, middle and far tiers, on
+secrets kept out of training: 73 scenarios from 8 secrets.
+
+| Model | Spearman | 95% interval |
+|---|---|---|
+| Base (`l3cube-pune/indic-sentence-bert-nli`) | 0.435 | 0.223 to 0.632 |
+| Fine-tuned | 0.704 | difference from base +0.130 to +0.412 (paired bootstrap) |
+
+Source: [ship report](generator/evals/finetune/data/ship_decision_report_v3.md).
+Read it with two limits. The shipped setup was chosen as the best of the runs scored on this same
+test set, so 0.704 is likely optimistic. It also measures the model alone, not today's ranking by
+English meaning.
+
+### How hard the puzzles are
+
+Only language models have played them for measurement, no person. In the drafted third set they
+met the target in English and missed it in Hinglish (58% and 35% solved, against 75%). See the
+[difficulty report](docs/difficulty-report.md).
+
+## Tests and CI
+
+[Unit tests run 52884649035](https://github.com/gaurav-gandhi-2411/mindmeld/actions/runs/52884649035),
+`main` at `a6a4258`:
+
+| Suite | Passed | Failed | Skipped |
+|---|---|---|---|
+| Generator (pytest) | 944 | 0 | 5 |
+| App (`flutter test`; `flutter analyze` clean) | 620 | 0 | 0 |
+
+The skips need a local embedding cache or a local judge model. Pull requests also run
+[browser tests](.github/workflows/e2e-web.yml) of the full game and the tutorial, in JavaScript
+and WebAssembly builds. A [speed check](.github/workflows/web-speed.yml) fails an app change that
+makes the first visit more than 15% slower or larger on the slow profile.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `generator/` | Vocabulary, embeddings, puzzle files, evaluation (`evals/`), tests |
+| `app/` | Flutter app |
+| `firebase-tests/` | Firestore rule tests, browser and speed checks |
+| `scripts/` | Deploy guards, offline worker build, CI helpers |
+| `docs/` | Runbook, limitations, specs, privacy |
+| `reports/` | Measurements and their data |
+| `payloads/` | Local build output (not committed, apart from samples) |
+
+## Documents
+
+- [Known limitations](docs/known-limitations.md)
+- [Difficulty report](docs/difficulty-report.md)
+- [Current plan and spec](docs/spec-phase-c.md), [original spec](spec.md)
+- [Runbook](docs/runbook.md), [analytics](docs/analytics.md), [privacy policy](docs/privacy-policy.md)
+- [How the third puzzle set was made](https://github.com/gaurav-gandhi-2411/mindmeld/pull/132) (open draft)
+- [How the English names list was checked](reports/english-names/README.md)
 
 ## Licence
 
-Code: MIT (`LICENSE`). Models and word lists keep their own licences — notably
-`generator/vocab/en.txt` is derived from wordfreq data and is CC-BY-SA-4.0. See
-`THIRD_PARTY.md`.
+Code: MIT ([`LICENSE`](LICENSE)). Models and word lists keep their own licences. In particular,
+`generator/vocab/en.txt` comes from wordfreq data and is CC-BY-SA-4.0. See
+[`THIRD_PARTY.md`](THIRD_PARTY.md).
 
 ## LLM usage
 
-Built with Claude Code orchestrating executor/verifier subagents; architecture decisions,
-spec, and curation reviewed by hand. Phase 2 (AdMob/RevenueCat, accounts, Devanagari
-edition) is out of scope here — see spec.md.
+I build this with Claude Code, which plans the work and runs separate agents to write code and to
+check it. I set the direction and make the product decisions.
+
+Much of the content is model-made and **has not been reviewed by a person**:
+
+- The words and clues of the set being played now and of the drafted third set.
+- The added Hinglish vocabulary, the English meanings, and the safety screen of it.
+- The list of English names, judged by three models.
+
+The first 68 word pairs were curated by hand. Difficulty figures come from models playing, not
+people.
