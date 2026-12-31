@@ -9,6 +9,7 @@ CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID come from the environment, never 
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import sys
@@ -25,8 +26,8 @@ PRODUCTION_BRANCH = "main"  # a deployment of any other branch is a preview
 def api(method: str, path: str, body: dict[str, str] | None = None) -> Any:
     """Call the account's Pages API and return ``result``; None if there is no such thing."""
     # A secret pasted with a line break would otherwise end up in an error message.
-    account = os.environ["CLOUDFLARE_ACCOUNT_ID"].strip()
-    token = os.environ["CLOUDFLARE_API_TOKEN"].strip()
+    account = "".join(os.environ["CLOUDFLARE_ACCOUNT_ID"].split())
+    token = "".join(os.environ["CLOUDFLARE_API_TOKEN"].split())
     request = urllib.request.Request(
         f"https://api.cloudflare.com/client/v4/accounts/{account}/pages/projects{path}",
         data=None if body is None else json.dumps(body).encode(),
@@ -47,7 +48,8 @@ def api(method: str, path: str, body: dict[str, str] | None = None) -> Any:
             problem = f"answered {error.code}: {error.read().decode(errors='replace')[:500]}"
             if error.code < 500 and error.code != 429:
                 break
-        except OSError as error:
+        # Also a reply that was cut off, or an error page instead of JSON.
+        except (OSError, http.client.HTTPException, ValueError) as error:
             problem = f"failed: {error}"
         if wait is not None:
             time.sleep(wait)
