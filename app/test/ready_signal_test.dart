@@ -72,7 +72,7 @@ void main() {
 
     client.answer.completeError(Exception('offline'));
     await pumpUntilLoaded(tester);
-    expect(find.textContaining('Failed to load puzzle'), findsOneWidget);
+    expect(find.textContaining("Couldn't load the puzzle"), findsOneWidget);
     expect(sent, 1);
 
     // A later screen (retry, another tab, a new puzzle) does not send it again.

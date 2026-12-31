@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer' as dev;
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart' show kDoubleTapTimeout;
@@ -144,7 +145,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   /// Set after the player typed the answer's English name; cleared by the next guess.
   String? _nudge;
   bool _loading = true;
-  String? _loadError;
+  bool _loadFailed = false;
 
   /// Date (yyyy-MM-dd) of the older puzzle being shown when today's payload
   /// was missing (B2 lookback); null when today's own puzzle is served.
@@ -314,10 +315,12 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
           }
         }
       }
-    } catch (e) {
+    } catch (e, stack) {
+      // The error can name files and addresses: the debug log gets it, the player does not.
+      dev.log('Puzzle load failed: $e', name: 'PuzzleScreen', error: e, stackTrace: stack);
       if (mounted) {
         setState(() {
-          _loadError = e.toString();
+          _loadFailed = true;
           _loading = false;
         });
         signalAppReady();
@@ -326,12 +329,12 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   }
 
   /// Re-attempts [_load] after a failed load — the "Retry" button's action.
-  /// Resets [_loadError]/[_loading] first so the build method falls back to
+  /// Resets [_loadFailed]/[_loading] first so the build method falls back to
   /// the loading spinner while the retry is in flight, mirroring the state
   /// [initState] starts in.
   Future<void> _retry() async {
     setState(() {
-      _loadError = null;
+      _loadFailed = false;
       _loading = true;
     });
     await _load();
@@ -990,7 +993,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
-    if (_loadError != null) {
+    if (_loadFailed) {
       return Scaffold(
         body: Center(
           child: Builder(builder: (ctx) {
@@ -1004,7 +1007,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                   Icon(Icons.cloud_off_outlined, size: 48, color: tokens.text3),
                   const SizedBox(height: WarmerSpacing.md),
                   Text(
-                    'Failed to load puzzle: $_loadError',
+                    "Couldn't load the puzzle. Check your connection and try again.",
                     textAlign: TextAlign.center,
                     style: TextStyle(color: tokens.text2),
                   ),
