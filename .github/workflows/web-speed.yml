@@ -11,9 +11,9 @@ name: Web speed
 #   also more than 0.5 s slower, or when it goes over 3 s on the slow profile while main was at
 #   or under 3 s. A missing measurement fails. Other pull requests pass in seconds.
 #
-#   Why 10% on mid: with the same build measured again and again on one runner, the median of 3
-#   visits stayed within a few percent of the median of all of them, while 15% of 6 s would have
-#   let 0.9 s through.
+#   Why 10% on mid: 13 sets of 9 visits to one build on one runner (2026-12-31) gave medians of 3
+#   that differed by at most 7.5%, and by over 5% in about 3 of 100 pairs. 15% of 6 s would let
+#   0.9 s through.
 #
 # "Playable" is the moment the guess box exists and the loading screen is gone, so a covered game
 # never counts.
