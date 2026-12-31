@@ -37,7 +37,11 @@ function setUp() {
     if (net.down) throw new TypeError('offline');
     const f = net.files[pathOf(r)] ?? 404;
     if (typeof f === 'number') return new Response('', { status: f });
-    if (f !== 'CUT') return new Response(f);
+    if (f !== 'CUT') {
+      const resp = new Response(f);
+      if (net.redirects?.includes(pathOf(r))) Object.defineProperty(resp, 'redirected', { value: true });
+      return resp;
+    }
     return new Response(new ReadableStream({ start: (c) => c.error(new TypeError('cut')) }));
   };
 
@@ -81,6 +85,17 @@ const A = ['A/index.html', 'A/main.dart.wasm'], B = ['B/index.html', 'B/main.dar
 
 test('after a visit the game works offline', async () => {
   const { net, a } = await withBuildA();
+  assert.deepEqual(await offline(net, a), A);
+});
+
+// Cloudflare Pages redirects /index.html to /, and a browser refuses a redirected answer for a page.
+test('a page the host redirects is saved without the redirect', async () => {
+  const { net, stores, worker } = setUp();
+  net.deploy('A');
+  net.redirects = ['/index.html'];
+  const a = worker('A');
+  await a.loaded();
+  assert.equal(stores.get('warmer-app-A').get('/index.html').redirected, false);
   assert.deepEqual(await offline(net, a), A);
 });
 
