@@ -75,12 +75,22 @@ def test_rollback(
     assert (("POST", "/playwarmer/deployments/old/rollback") in calls) is posted
 
 
+def test_a_reply_that_is_not_json_is_retried(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "account")
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "token")
+    replies = iter([b"<html>busy</html>", b'{"result": "done"}'])
+    monkeypatch.setattr(
+        cloudflare_pages.urllib.request, "urlopen", lambda *_a, **_k: io.BytesIO(next(replies))
+    )
+    assert cloudflare_pages.api("GET", "/x") == "done"
+
+
 @pytest.mark.parametrize(("codes", "tries"), [([503, 503], 3), ([503] * 3, 3), ([403], 1)])
 def test_outages_are_retried_and_refusals_are_not(
     monkeypatch: pytest.MonkeyPatch, codes: list[int], tries: int
 ) -> None:
     monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "account")
-    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "hidden-token\n")
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "hidden\n-token\n")
     seen: list[str] = []
 
     def urlopen(request: Any, timeout: int) -> io.BytesIO:
