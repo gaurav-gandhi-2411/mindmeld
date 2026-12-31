@@ -6,12 +6,19 @@ Run with:
 
 from __future__ import annotations
 
+import io
 import json
+import urllib.error
 from pathlib import Path
 from typing import Any
 
 import cloudflare_pages
 import pytest
+
+
+@pytest.fixture(autouse=True)
+def _no_waiting(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(cloudflare_pages.time, "sleep", lambda _seconds: None)
 
 
 def _project(live: str | None, branch: str = "main") -> dict[str, Any]:
@@ -66,6 +73,42 @@ def test_rollback(
     calls = _serve(monkeypatch, _project(live))
     assert said in cloudflare_pages.rollback(previous)
     assert (("POST", "/playwarmer/deployments/old/rollback") in calls) is posted
+
+
+@pytest.mark.parametrize(("codes", "tries"), [([503, 503], 3), ([503] * 3, 3), ([403], 1)])
+def test_outages_are_retried_and_refusals_are_not(
+    monkeypatch: pytest.MonkeyPatch, codes: list[int], tries: int
+) -> None:
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "account")
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "hidden-token\n")
+    seen: list[str] = []
+
+    def urlopen(request: Any, timeout: int) -> io.BytesIO:
+        seen.append(request.get_header("Authorization"))
+        if len(seen) <= len(codes):
+            raise urllib.error.HTTPError("", codes[len(seen) - 1], "", None, io.BytesIO(b"why"))  # type: ignore[arg-type]
+        return io.BytesIO(b'{"result": "done"}')
+
+    monkeypatch.setattr(cloudflare_pages.urllib.request, "urlopen", urlopen)
+    if len(codes) == 2:
+        assert cloudflare_pages.api("POST", "/x/rollback") == "done"
+    else:
+        with pytest.raises(SystemExit, match=f"answered {codes[0]}: why") as stopped:
+            cloudflare_pages.api("POST", "/x/rollback")
+        assert "hidden-token" not in str(stopped.value)
+    assert seen == ["Bearer hidden-token"] * tries
+
+
+def test_a_deploy_that_goes_live_late_is_rolled_back(monkeypatch: pytest.MonkeyPatch) -> None:
+    live = iter([_project("old"), _project("new")])
+    posted: list[str] = []
+
+    def api(method: str, path: str, body: dict[str, str] | None = None) -> Any:
+        return next(live) if method == "GET" else posted.append(path)
+
+    monkeypatch.setattr(cloudflare_pages, "api", api)
+    assert "Rolled production back" in cloudflare_pages.rollback("old")
+    assert posted == ["/playwarmer/deployments/old/rollback"]
 
 
 def test_url_comes_from_wranglers_output(tmp_path: Path) -> None:

@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -23,29 +24,40 @@ PRODUCTION_BRANCH = "main"  # a deployment of any other branch is a preview
 
 def api(method: str, path: str, body: dict[str, str] | None = None) -> Any:
     """Call the account's Pages API and return ``result``; None if there is no such thing."""
-    account = os.environ["CLOUDFLARE_ACCOUNT_ID"]
+    # A secret pasted with a line break would otherwise end up in an error message.
+    account = os.environ["CLOUDFLARE_ACCOUNT_ID"].strip()
+    token = os.environ["CLOUDFLARE_API_TOKEN"].strip()
     request = urllib.request.Request(
         f"https://api.cloudflare.com/client/v4/accounts/{account}/pages/projects{path}",
         data=None if body is None else json.dumps(body).encode(),
         method=method,
         headers={
-            "Authorization": f"Bearer {os.environ['CLOUDFLARE_API_TOKEN']}",
+            "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
             "User-Agent": "warmer-deploy/1",
         },
     )
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:  # noqa: S310
-            return json.load(response)["result"]
-    except urllib.error.HTTPError as error:
-        if method == "GET" and error.code == 404:
-            return None
-        detail = error.read().decode(errors="replace")[:500]
-        raise SystemExit(f"Cloudflare {method} {path} answered {error.code}: {detail}") from error
+    for wait in (5, 15, None):  # a rollback must survive a short outage
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:  # noqa: S310
+                return json.load(response)["result"]
+        except urllib.error.HTTPError as error:
+            if method == "GET" and error.code == 404:
+                return None
+            problem = f"answered {error.code}: {error.read().decode(errors='replace')[:500]}"
+            if error.code < 500 and error.code != 429:
+                break
+        except OSError as error:
+            problem = f"failed: {error}"
+        if wait is not None:
+            time.sleep(wait)
+    raise SystemExit(f"Cloudflare {method} {path} {problem}")
 
 
-def _live(project: dict[str, Any]) -> str:
+def _live(project: dict[str, Any] | None) -> str:
     """The id of the production deployment being served, or "" if there is none."""
+    if project is None:
+        raise SystemExit(f"There is no Pages project {PROJECT}.")
     return (project.get("canonical_deployment") or {}).get("id", "")
 
 
@@ -68,6 +80,8 @@ def rollback(previous: str) -> str:
     """Put *previous* back into production and say what happened."""
     if not previous:
         return "There was no previous production deployment, so there is nothing to roll back to."
+    if _live(api("GET", f"/{PROJECT}")) == previous:
+        time.sleep(60)  # a deploy that was cut off may still go live
     if _live(api("GET", f"/{PROJECT}")) == previous:
         return f"Production still serves the previous deployment {previous}; nothing to roll back."
     api("POST", f"/{PROJECT}/deployments/{previous}/rollback")
