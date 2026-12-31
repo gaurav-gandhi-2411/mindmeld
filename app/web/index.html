@@ -200,8 +200,10 @@
         clearTimeout(fallback);
         // No fade: the player would wait for as long as it lasts. Two frames, so that what the app
         // has just built is on the screen underneath before the cover goes.
-        el.remove();
-        document.getElementById('warmer-loading-style').remove();
+        requestAnimationFrame(function () {
+          el.remove();
+          document.getElementById('warmer-loading-style').remove();
+        });
       }
       function offerReload(message, label, loading) {
         if (!screen) return;
