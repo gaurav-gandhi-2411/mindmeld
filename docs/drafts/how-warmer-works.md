@@ -127,7 +127,8 @@ to one word per question.
 Removing was too blunt. It took out ordinary words with a second sense. So the rule became:
 
 - Slurs and sexual terms are blocked.
-- A word whose English meaning is on the English block list (murder, suicide, drugs) is blocked.
+- A removed word whose English meaning is on the English block list (murder, suicide, drugs) did not
+  come back.
 - A word whose main meaning is an ordinary animal or object is allowed, even if people also use it
   as an insult.
 - Ordinary words that the screen had doubts about can be guessed, but are never shown as hints.

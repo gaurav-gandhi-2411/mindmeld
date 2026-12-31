@@ -144,8 +144,7 @@ that change. Earlier size work is in the
 
 Budgets set on 2026-07-30: app code (`main.dart.wasm` and `flutter_bootstrap.js`) at most 3,000 KB,
 first paint 1.8 s, blocking time 200 ms, layout shift 0.1. The table above measures first paint and
-the whole download, about 4,300 KB. App code alone, blocking time and layout shift have not been
-measured since.
+the whole download, about 4,300 KB. Blocking time and layout shift have not been measured since.
 
 ### Hinglish model
 
@@ -182,8 +181,8 @@ met the target in English and missed it in Hinglish (58% and 35% solved, against
 The skips need a local embedding cache or a local judge model. Pull requests also run
 [browser tests](.github/workflows/e2e-web.yml) of the full game and the tutorial, in JavaScript
 and WebAssembly builds. A [speed check](.github/workflows/web-speed.yml) fails an app change that
-makes the first visit more than 15% slower or larger on the slow or the mid profile (10% for time
-to playable on mid).
+makes the first visit clearly slower or larger on the slow or the mid profile: over 15%, or 10% for
+time to playable on mid. First paint must also be at least 0.5 s slower, or newly over 3 s on slow.
 
 ## Repository layout
 
