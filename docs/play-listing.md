@@ -73,9 +73,8 @@ you protect a streak on a day you cannot play.
 
 HINTS
 -----
-Stuck? Watch a short rewarded ad to reveal a hint word closer to the answer.
-Up to five hints per puzzle. Players who remove ads get hints without watching
-anything.
+Stuck? Ask for a hint to reveal a word closer to the answer. Each hint uses one
+of your guesses. Up to five hints per puzzle.
 
 OFFLINE PLAY
 ------------
@@ -88,7 +87,6 @@ works at any connection speed.
 FREE WITH OPTIONAL UPGRADES
 ----------------------------
 Warmer is free to play. Optional one-time purchases:
-- Remove Ads: hints without rewarded ads, forever.
 - Archive Access: play any past puzzle you missed.
 - Streak Freeze Pack: protect your streak for a missed day.
 

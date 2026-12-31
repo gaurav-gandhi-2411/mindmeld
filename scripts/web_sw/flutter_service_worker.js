@@ -70,7 +70,8 @@ async function keepApp(urls) {
     const resp = await fetch(p, { cache: 'no-cache' }); // ask the server if the copy is current
     if (!resp.ok) throw new Error(p + ' ' + resp.status);
     await resp.clone().arrayBuffer(); // throws if the download is cut short
-    return [p, resp];
+    // Cloudflare Pages redirects /index.html to /. A browser refuses a redirected answer for a page.
+    return [p, resp.redirected ? new Response(resp.body, resp) : resp];
   }));
   // Another build may have been deployed since this worker was installed.
   const live = await (await fetch('/flutter_service_worker.js', { cache: 'no-cache' })).text();
