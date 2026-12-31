@@ -167,6 +167,9 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   bool _hintBusy = false;
   Timer? _hintCooldown;
   bool _submitting = false;
+
+  /// Completes when the guess, hint or give-up being saved is done; null when none is.
+  Future<void>? _turn;
   bool _rivalEnabled = true;
   String _rivalTier = 'even';
 
@@ -403,6 +406,24 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     });
   }
 
+  /// Runs [action] once no other guess, hint or give-up is being saved. Each reads the board,
+  /// saves for a moment and writes the board back, so two at once would undo one of them. An
+  /// [action] must read [_dayState] itself, and check that the game is not over.
+  Future<void> _inTurn(Future<void> Function() action) async {
+    while (_turn != null) {
+      await _turn;
+    }
+    if (!mounted) return;
+    final done = Completer<void>();
+    _turn = done.future;
+    try {
+      await action();
+    } finally {
+      _turn = null;
+      done.complete();
+    }
+  }
+
   Future<void> _submitGuess() async {
     // Before any await: a phone browser opens the keyboard only in response to a gesture.
     // With a screen reader on, the browser takes focus off the field itself; if Flutter held on to
@@ -421,150 +442,169 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       _nudge = null;
     });
     try {
-      final payload = _payload!;
-      final state = _dayState!;
-
-      if (state.isFinished) return;
-
-      // Vocab lookup first (needed for rank-based duplicate detection).
-      final entry = PayloadCodec.lookupWord(raw, payload);
-
-      // The answer's English name in the Hinglish edition: right idea, wrong language. Costs no
-      // guess. A word that wins is never turned away.
-      if (entry?.rank != 1 && PayloadCodec.isEnglishName(raw, payload)) {
-        var nudge = 'Right idea! Now say it in Hindi.';
-        if (previousNudge != null) {
-          nudge = '"$raw" is English too. Say it in Hindi.';
-          // A live region speaks only a change, so the same word again is worded differently.
-          if (nudge == previousNudge) nudge = '"$raw" is still English. Say it in Hindi.';
-        }
-        setState(() {
-          _nudge = nudge;
-          _inputError = null;
-          _controller.clear();
-        });
-        await _analytics.logEvent(AnalyticsEvent.nudgeShown, {'lang': widget.lang});
-        return;
-      }
-
-      if (entry == null) {
-        setState(() => _inputError = 'Not in word list');
-        await _analytics.logEvent(AnalyticsEvent.notInWordList, {'lang': widget.lang});
-        return;
-      }
-
-      // Duplicate check: compare by resolved rank, not raw string.
-      // A variant spelling that resolves to the same canonical word (same rank)
-      // counts as a duplicate — ranks belong to the canonical word, not the typed
-      // variant. This prevents e.g. 'gana' being accepted after 'gaana' was guessed.
-      if (state.guesses.any((g) => g.rank == entry.rank)) {
-        setState(() => _inputError = 'Already guessed that word');
-        return;
-      }
-
-      final band = bandForRank(entry.rank, payload.n);
-      // word records what the player typed (display fidelity); rank/similarity
-      // belong to the canonical word resolved by the lookup.
-      final guess = Guess(
-        word: raw,
-        rank: entry.rank,
-        similarity: entry.similarity,
-        band: band,
-      );
-
-      final newGuesses = [...state.guesses, guess];
-      final won = entry.rank == 1;
-
-      // Budget check: effective usage = guesses + hints already used (newState
-      // has same hintsUsed as state since this is a guess, not a hint).
-      final maxG = _payload!.maxGuesses;
-      final budgetExhausted =
-          !won && maxG != null && (newGuesses.length + state.hintsUsed) >= maxG;
-
-      final newState = state.copyWith(
-        guesses: newGuesses,
-        won: won,
-        gaveUp: budgetExhausted, // budget exhaustion treated as a loss
-      );
-
-      await _saveState(newState);
-      await _analytics.logEvent(AnalyticsEvent.guessMade, {
-        'lang': widget.lang,
-        'rank': entry.rank,
-        'guess_number': newGuesses.length,
-        'mode': widget.isOnboarding ? 'tutorial' : (_skipStatsWrites ? 'other' : 'daily'),
-      });
-
-      // Onboarding-only funnel events — fired alongside (not instead of) the
-      // generic guess_made above. Daily-only events (puzzleStarted etc.)
-      // already don't fire here since onboarding rides pack mode's
-      // _skipStatsWrites gate below.
-      if (widget.isOnboarding) {
-        if (newGuesses.length == 1) {
-          await _analytics.logEvent(AnalyticsEvent.onboardingFirstGuess, {
-            'lang': widget.lang,
-            'rank': entry.rank,
-            'band': band.label,
-          });
-        }
-        if (won) {
-          await _analytics.logEvent(AnalyticsEvent.onboardingWon, {
-            'lang': widget.lang,
-            'guesses_used': newGuesses.length,
-          });
-        }
-      }
-
-      if (won && !_skipStatsWrites) {
-        await AppPersistence.instance.recordWin(
-          lang: widget.lang,
-          guessCount: newGuesses.length,
-          today: DateTime.parse(widget.date),
-        );
-        await _analytics.logEvent(AnalyticsEvent.win, {
-          'lang': widget.lang,
-          'day': widget.date,
-          'guesses_used': newGuesses.length + state.hintsUsed,
-          'max_guesses': payload.maxGuesses ?? 0,
-          'par': payload.parGuesses ?? 0,
-        });
-        await _logPuzzleCompleted('win');
-        await _logRivalOutcome(payload, newGuesses, state.hintsUsed, won: true);
-      }
-
-      if (budgetExhausted && !_skipStatsWrites) {
-        await AppPersistence.instance.recordLoss(lang: widget.lang, date: widget.date);
-        await _analytics.logEvent(AnalyticsEvent.loss, {
-          'lang': widget.lang,
-          'day': widget.date,
-          'guesses_used': newGuesses.length + state.hintsUsed,
-          'max_guesses': payload.maxGuesses ?? 0,
-          'par': payload.parGuesses ?? 0,
-        });
-        await _logPuzzleCompleted('loss_budget');
-        await _logRivalOutcome(payload, newGuesses, state.hintsUsed, won: false);
-      }
-
-      setState(() {
-        _dayState = newState;
-        _inputError = null;
-        _controller.clear();
-      });
-
-      if (won) {
-        // Brief delay so the user sees the win flash before navigating.
-        await Future<void>.delayed(const Duration(milliseconds: 600));
-        widget.onWin();
-      } else if (budgetExhausted) {
-        await Future<void>.delayed(const Duration(milliseconds: 400));
-        widget.onLoss();
-      }
+      await _inTurn(() => _playGuess(raw, previousNudge));
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
   }
 
+  /// Only called by [_submitGuess], in turn.
+  Future<void> _playGuess(String raw, String? previousNudge) async {
+    final payload = _payload!;
+    final state = _dayState!;
+
+    if (state.isFinished) return;
+
+    // Vocab lookup first (needed for rank-based duplicate detection).
+    final entry = PayloadCodec.lookupWord(raw, payload);
+
+    // The answer's English name in the Hinglish edition: right idea, wrong language. Costs no
+    // guess. A word that wins is never turned away.
+    if (entry?.rank != 1 && PayloadCodec.isEnglishName(raw, payload)) {
+      var nudge = 'Right idea! Now say it in Hindi.';
+      if (previousNudge != null) {
+        nudge = '"$raw" is English too. Say it in Hindi.';
+        // A live region speaks only a change, so the same word again is worded differently.
+        if (nudge == previousNudge) nudge = '"$raw" is still English. Say it in Hindi.';
+      }
+      setState(() {
+        _nudge = nudge;
+        _inputError = null;
+        _controller.clear();
+      });
+      await _analytics.logEvent(AnalyticsEvent.nudgeShown, {'lang': widget.lang});
+      return;
+    }
+
+    if (entry == null) {
+      setState(() => _inputError = 'Not in word list');
+      await _analytics.logEvent(AnalyticsEvent.notInWordList, {'lang': widget.lang});
+      return;
+    }
+
+    // Duplicate check: compare by resolved rank, not raw string.
+    // A variant spelling that resolves to the same canonical word (same rank)
+    // counts as a duplicate — ranks belong to the canonical word, not the typed
+    // variant. This prevents e.g. 'gana' being accepted after 'gaana' was guessed.
+    if (state.guesses.any((g) => g.rank == entry.rank)) {
+      setState(() => _inputError = 'Already guessed that word');
+      return;
+    }
+
+    final band = bandForRank(entry.rank, payload.n);
+    // word records what the player typed (display fidelity); rank/similarity
+    // belong to the canonical word resolved by the lookup.
+    final guess = Guess(
+      word: raw,
+      rank: entry.rank,
+      similarity: entry.similarity,
+      band: band,
+    );
+
+    final newGuesses = [...state.guesses, guess];
+    final won = entry.rank == 1;
+
+    // Budget check: effective usage = guesses + hints already used (newState
+    // has same hintsUsed as state since this is a guess, not a hint).
+    final maxG = _payload!.maxGuesses;
+    final budgetExhausted =
+        !won && maxG != null && (newGuesses.length + state.hintsUsed) >= maxG;
+
+    final newState = state.copyWith(
+      guesses: newGuesses,
+      won: won,
+      gaveUp: budgetExhausted, // budget exhaustion treated as a loss
+    );
+
+    await _saveState(newState);
+    await _analytics.logEvent(AnalyticsEvent.guessMade, {
+      'lang': widget.lang,
+      'rank': entry.rank,
+      'guess_number': newGuesses.length,
+      'mode': widget.isOnboarding ? 'tutorial' : (_skipStatsWrites ? 'other' : 'daily'),
+    });
+
+    // Onboarding-only funnel events — fired alongside (not instead of) the
+    // generic guess_made above. Daily-only events (puzzleStarted etc.)
+    // already don't fire here since onboarding rides pack mode's
+    // _skipStatsWrites gate below.
+    if (widget.isOnboarding) {
+      if (newGuesses.length == 1) {
+        await _analytics.logEvent(AnalyticsEvent.onboardingFirstGuess, {
+          'lang': widget.lang,
+          'rank': entry.rank,
+          'band': band.label,
+        });
+      }
+      if (won) {
+        await _analytics.logEvent(AnalyticsEvent.onboardingWon, {
+          'lang': widget.lang,
+          'guesses_used': newGuesses.length,
+        });
+      }
+    }
+
+    if (won && !_skipStatsWrites) {
+      await AppPersistence.instance.recordWin(
+        lang: widget.lang,
+        guessCount: newGuesses.length,
+        today: DateTime.parse(widget.date),
+      );
+      await _analytics.logEvent(AnalyticsEvent.win, {
+        'lang': widget.lang,
+        'day': widget.date,
+        'guesses_used': newGuesses.length + state.hintsUsed,
+        'max_guesses': payload.maxGuesses ?? 0,
+        'par': payload.parGuesses ?? 0,
+      });
+      await _logPuzzleCompleted('win');
+      await _logRivalOutcome(payload, newGuesses, state.hintsUsed, won: true);
+    }
+
+    if (budgetExhausted && !_skipStatsWrites) {
+      await AppPersistence.instance.recordLoss(lang: widget.lang, date: widget.date);
+      await _analytics.logEvent(AnalyticsEvent.loss, {
+        'lang': widget.lang,
+        'day': widget.date,
+        'guesses_used': newGuesses.length + state.hintsUsed,
+        'max_guesses': payload.maxGuesses ?? 0,
+        'par': payload.parGuesses ?? 0,
+      });
+      await _logPuzzleCompleted('loss_budget');
+      await _logRivalOutcome(payload, newGuesses, state.hintsUsed, won: false);
+    }
+
+    setState(() {
+      _dayState = newState;
+      _inputError = null;
+      _controller.clear();
+    });
+
+    if (won) {
+      // Brief delay so the user sees the win flash before navigating.
+      await Future<void>.delayed(const Duration(milliseconds: 600));
+      widget.onWin();
+    } else if (budgetExhausted) {
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+      widget.onLoss();
+    }
+  }
+
   Future<void> _useHint() async {
+    if (_hintBusy) return;
+    setState(() => _hintBusy = true);
+    try {
+      await _inTurn(_grantHint);
+    } finally {
+      if (mounted) {
+        _hintCooldown = Timer(kDoubleTapTimeout, () => setState(() => _hintBusy = false));
+      }
+    }
+  }
+
+  /// Passes the hint gate, then reveals and saves the next hint. Only called by [_useHint], in
+  /// turn, which holds [_hintBusy] for the whole call.
+  Future<void> _grantHint() async {
     final payload = _payload!;
     final state = _dayState!;
 
@@ -578,22 +618,6 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
 
     // Guard: daily frequency cap — product rule, applies in all modes.
     if (state.revealedHints.length >= AppConfig.maxHintsPerDay) return;
-
-    if (_hintBusy) return;
-    setState(() => _hintBusy = true);
-    try {
-      await _grantHint(payload, state);
-    } finally {
-      if (mounted) {
-        _hintCooldown = Timer(kDoubleTapTimeout, () => setState(() => _hintBusy = false));
-      }
-    }
-  }
-
-  /// Passes the hint gate, then reveals and saves the next hint. Only called by
-  /// [_useHint], which holds [_hintBusy] for the whole call.
-  Future<void> _grantHint(DailyPayload payload, DayState state) async {
-    final hintsAvailable = payload.hints;
 
     // removeAds entitlement: skip the ad entirely — grant hint instantly
     // (still subject to the daily cap above).
@@ -661,8 +685,6 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   }
 
   Future<void> _giveUp() async {
-    final state = _dayState!;
-
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -684,6 +706,14 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     );
 
     if (confirmed != true) return;
+    await _inTurn(_recordGiveUp);
+  }
+
+  /// Only called by [_giveUp], in turn.
+  Future<void> _recordGiveUp() async {
+    final state = _dayState!;
+    // A guess that was still saving behind the dialog may have ended the game.
+    if (state.isFinished) return;
 
     final payload = _payload!;
     final newState = state.copyWith(gaveUp: true);
