@@ -5,7 +5,7 @@
  * smoke_check.js proves the engine started, and scripts/check_uptime.py proves the files are
  * served. Neither notices a page that opens but cannot be played; this does.
  *
- *   node firebase-tests/play_check.js [URL]     CHROME_PATH overrides the browser.
+ *   node firebase-tests/play_check.js [URL] [en|hi-en]     CHROME_PATH overrides the browser.
  *
  * Exit 0 = today's puzzle loaded and a guess got a rank. Exit 1 = it did not, twice in a row.
  */
@@ -14,7 +14,8 @@ const puppeteer = require('puppeteer-core');
 
 const TARGET = process.argv[2] || 'https://playwarmer.vercel.app/';
 const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const WORD = 'doorbell'; // in the word list, and not an answer
+const LANG = process.argv[3] || 'en';
+const WORD = { en: 'doorbell', 'hi-en': 'chashma' }[LANG]; // in the word list, and not an answer
 const ATTEMPT_MS = Number(process.env.ATTEMPT_MS || 120000); // a frozen page never answers
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -68,10 +69,11 @@ async function play(browser) {
   const page = await browser.newPage();
   await page.setViewport({ width: 390, height: 844 });
   const errors = [];
-  let puzzleDay = null; // resolves to the date in the last English puzzle loaded
+  let puzzleDay = null; // resolves to the date in the last puzzle loaded in this language
+  const puzzleUrl = new RegExp(`/${LANG}/\\d{4}-\\d{2}-\\d{2}\\.json\\.gz`);
   page.on('pageerror', (e) => errors.push(String(e.message).slice(0, 200)));
   page.on('response', (r) => {
-    if (/\/en\/\d{4}-\d{2}-\d{2}\.json\.gz/.test(r.url()) && r.ok()) {
+    if (puzzleUrl.test(r.url()) && r.ok()) {
       puzzleDay = r.buffer().then(dateInside).catch((e) => `unreadable (${e.message})`);
     }
   });
@@ -83,6 +85,11 @@ async function play(browser) {
   await sleep(1500);
   await page.evaluate(() => document.querySelector('flt-semantics-placeholder')?.click());
 
+  if (LANG === 'hi-en') {
+    const hinglish = await waitForLabel(page, /^Hinglish$/, 'The first-visit screen has no Hinglish button');
+    await page.mouse.click(hinglish.x, hinglish.y);
+    await sleep(1500);
+  }
   const skip = await waitForLabel(page, /^Skip to today/, 'The first-visit screen did not appear');
   await page.mouse.click(skip.x, skip.y);
   await waitForLabel(page, /^TODAY'S CLUE/, "Today's puzzle did not appear");
@@ -107,7 +114,7 @@ async function play(browser) {
 }
 
 (async () => {
-  console.log(`URL: ${TARGET}`);
+  console.log(`URL: ${TARGET} (${LANG})`);
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
       console.log(`PASS (attempt ${attempt}): ${await playOnce()}`);
