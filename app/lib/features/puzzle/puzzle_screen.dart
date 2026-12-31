@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer' as dev;
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart' show kDoubleTapTimeout;
@@ -40,6 +41,7 @@ class PuzzleScreen extends StatefulWidget {
     required this.date,
     required this.onWin,
     required this.onLoss,
+    this.onPayloadLoaded,
     this.payloadClient,
     this.hintGate,
     this.iapGateway,
@@ -50,6 +52,7 @@ class PuzzleScreen extends StatefulWidget {
     this.packTitle,
     this.isOnboarding = false,
     this.onSkip,
+    this.rivalEnabled,
   })  : assert(packId == null || packIdx != null,
             'packIdx is required when packId is set'),
         assert(!isOnboarding || onSkip != null,
@@ -61,6 +64,10 @@ class PuzzleScreen extends StatefulWidget {
 
   /// Called when the player exhausts the guess budget or gives up.
   final VoidCallback onLoss;
+
+  /// Hands over the puzzle once it has loaded, before [onWin] or [onLoss] can fire, so that the
+  /// result screen needs no second download.
+  final ValueChanged<DailyPayload>? onPayloadLoaded;
 
   /// When true, wins and losses are not recorded to persistent stats.
   final bool isPractice;
@@ -113,6 +120,10 @@ class PuzzleScreen extends StatefulWidget {
   /// exporter based on the ANALYTICS_ENABLED dart-define flag.
   final AnalyticsExporter? exporter;
 
+  /// Whether the bot opponent is on, from the app shell, which hears of a change in Settings at
+  /// once. Null (a pushed practice puzzle) reads the saved setting when the screen opens.
+  final bool? rivalEnabled;
+
   @override
   State<PuzzleScreen> createState() => _PuzzleScreenState();
 }
@@ -144,7 +155,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   /// Set after the player typed the answer's English name; cleared by the next guess.
   String? _nudge;
   bool _loading = true;
-  String? _loadError;
+  bool _loadFailed = false;
 
   /// Date (yyyy-MM-dd) of the older puzzle being shown when today's payload
   /// was missing (B2 lookback); null when today's own puzzle is served.
@@ -158,6 +169,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   bool _submitting = false;
   bool _rivalEnabled = true;
   String _rivalTier = 'even';
+
+  bool get _showRival => widget.rivalEnabled ?? _rivalEnabled;
 
   /// Whether the player has dismissed the onboarding-mode nudge shown under
   /// the input before their first guess. Local to this widget instance —
@@ -246,6 +259,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       final entitlements = await entitlementsFuture;
       final existing = await _loadState();
       if (mounted) {
+        widget.onPayloadLoaded?.call(payloadResult.payload);
         setState(() {
           _payload = payloadResult.payload;
           _fallbackDate = (!_isPackMode &&
@@ -314,10 +328,12 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
           }
         }
       }
-    } catch (e) {
+    } catch (e, stack) {
+      // The error can name files and addresses: the debug log gets it, the player does not.
+      dev.log('Puzzle load failed: $e', name: 'PuzzleScreen', error: e, stackTrace: stack);
       if (mounted) {
         setState(() {
-          _loadError = e.toString();
+          _loadFailed = true;
           _loading = false;
         });
         signalAppReady();
@@ -326,12 +342,12 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   }
 
   /// Re-attempts [_load] after a failed load — the "Retry" button's action.
-  /// Resets [_loadError]/[_loading] first so the build method falls back to
+  /// Resets [_loadFailed]/[_loading] first so the build method falls back to
   /// the loading spinner while the retry is in flight, mirroring the state
   /// [initState] starts in.
   Future<void> _retry() async {
     setState(() {
-      _loadError = null;
+      _loadFailed = false;
       _loading = true;
     });
     await _load();
@@ -364,7 +380,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     required bool won,
   }) async {
     final rivalD = payload.rival?.forTier(_rivalTier);
-    if (rivalD == null || !_rivalEnabled) return;
+    if (rivalD == null || !_showRival) return;
     final rivalS = RivalState.fromGuesses(
       guesses: guesses,
       tierData: rivalD,
@@ -517,7 +533,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       }
 
       if (budgetExhausted && !_skipStatsWrites) {
-        await AppPersistence.instance.recordLoss(lang: widget.lang);
+        await AppPersistence.instance.recordLoss(lang: widget.lang, date: widget.date);
         await _analytics.logEvent(AnalyticsEvent.loss, {
           'lang': widget.lang,
           'day': widget.date,
@@ -610,11 +626,6 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       'max_guesses': payload.maxGuesses ?? 0,
       'par': payload.parGuesses ?? 0,
     });
-    await _analytics.logEvent(AnalyticsEvent.adWatched, {
-      'fallback': result.fallback,
-      'lang': widget.lang,
-      'day': widget.date,
-    });
 
     if (mounted) {
       setState(() => _dayState = newState);
@@ -626,7 +637,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       final effective = newState.guesses.length + newState.hintsUsed;
       if (effective >= maxG) {
         if (!_skipStatsWrites) {
-          await AppPersistence.instance.recordLoss(lang: widget.lang);
+          await AppPersistence.instance.recordLoss(lang: widget.lang, date: widget.date);
           // Pre-existing gap (found during the launch-1 analytics audit): this
           // budget-exhausted-via-hint path recorded the loss to local stats
           // but never reported it to analytics — only the guess-exhaustion
@@ -656,7 +667,9 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Give up?'),
-        content: const Text('The word will be revealed. This counts as a loss.'),
+        content: Text(_skipStatsWrites
+            ? 'The word will be revealed.'
+            : 'The word will be revealed. This counts as a loss.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -676,7 +689,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     final newState = state.copyWith(gaveUp: true);
     await _saveState(newState);
     if (!_skipStatsWrites) {
-      await AppPersistence.instance.recordLoss(lang: widget.lang);
+      await AppPersistence.instance.recordLoss(lang: widget.lang, date: widget.date);
       await _analytics.logEvent(AnalyticsEvent.loss, {
         'lang': widget.lang,
         'day': widget.date,
@@ -735,7 +748,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   RivalState? get _rivalState {
     final payload = _payload;
     final state = _dayState;
-    if (payload == null || state == null || !_rivalEnabled) return null;
+    if (payload == null || state == null || !_showRival) return null;
     final rivalData = payload.rival;
     if (rivalData == null) return null;
     return RivalState.fromGuesses(
@@ -990,8 +1003,10 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
-    if (_loadError != null) {
+    if (_loadFailed) {
       return Scaffold(
+        // A practice or pack puzzle is a pushed page: without this, Retry was the only way on.
+        appBar: Navigator.of(context).canPop() ? AppBar() : null,
         body: Center(
           child: Builder(builder: (ctx) {
             final tokens =
@@ -1004,7 +1019,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                   Icon(Icons.cloud_off_outlined, size: 48, color: tokens.text3),
                   const SizedBox(height: WarmerSpacing.md),
                   Text(
-                    'Failed to load puzzle: $_loadError',
+                    "Couldn't load the puzzle. Check your connection and try again.",
                     textAlign: TextAlign.center,
                     style: TextStyle(color: tokens.text2),
                   ),
@@ -1148,7 +1163,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _isPackMode ? 'CLUE' : "TODAY'S CLUE",
+                      _isPackMode || widget.isPractice ? 'CLUE' : "TODAY'S CLUE",
                       style: microLabel(tokens),
                     ),
                     const SizedBox(height: 6),
@@ -1231,7 +1246,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                     icon: const Icon(Icons.lightbulb_outline, size: 18),
                     label: Text(
                       dailyCapReached
-                          ? 'No more hints today'
+                          // The cap is per puzzle, so only the daily one is about today.
+                          ? (_skipStatsWrites ? 'No more hints' : 'No more hints today')
                           : hintsLeft > 0
                               ? 'Hint ($hintsLeft left)'
                               : 'No hints left',

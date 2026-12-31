@@ -81,7 +81,7 @@ class PacksEntryBanner extends StatelessWidget {
                         ),
                       ] else
                         Text(
-                          'Bollywood, Cricket & Indian Kitchen — all live',
+                          'Bollywood, Cricket & Indian Kitchen',
                           style: TextStyle(color: tokens.text2, fontSize: 11),
                         ),
                     ],

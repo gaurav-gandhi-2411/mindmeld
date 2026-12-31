@@ -206,7 +206,7 @@ void main() {
       );
       await _settle(tester);
 
-      expect(find.textContaining('Failed to load puzzle'), findsOneWidget,
+      expect(find.textContaining("Couldn't load the puzzle"), findsOneWidget,
           reason: 'sanity: the simulated first-fetch failure must surface the error state');
       final retryButton = find.widgetWithText(FilledButton, 'Retry');
       expect(retryButton, findsOneWidget,
@@ -217,7 +217,7 @@ void main() {
 
       expect(client.callCount, equals(2),
           reason: 'tapping Retry must re-invoke the same load path');
-      expect(find.textContaining('Failed to load puzzle'), findsNothing);
+      expect(find.textContaining("Couldn't load the puzzle"), findsNothing);
       expect(find.text('Enter a word…'), findsOneWidget,
           reason: 'the second (successful) fetch must render the live puzzle board');
     },

@@ -26,6 +26,7 @@ class PackPuzzleListScreen extends StatefulWidget {
     required this.pack,
     required this.lang,
     this.iapGateway,
+    this.payloadClient,
   });
 
   final Pack pack;
@@ -35,6 +36,9 @@ class PackPuzzleListScreen extends StatefulWidget {
   /// directly by this screen but threaded through so a future re-lock check
   /// (e.g. subscription expiry) has a single injection point.
   final IapGateway? iapGateway;
+
+  /// Test override for the puzzle screen's client.
+  final PayloadClient? payloadClient;
 
   @override
   State<PackPuzzleListScreen> createState() => _PackPuzzleListScreenState();
@@ -64,6 +68,7 @@ class _PackPuzzleListScreenState extends State<PackPuzzleListScreen> {
   Map<int, PackPuzzleState> get _byIdx => {for (final s in _states) s.idx: s};
 
   Future<void> _play(int idx) async {
+    DailyPayload? played;
     await Navigator.push(
       context,
       MaterialPageRoute<void>(
@@ -76,8 +81,10 @@ class _PackPuzzleListScreenState extends State<PackPuzzleListScreen> {
             packId: widget.pack.id,
             packIdx: idx,
             packTitle: widget.pack.titleFor(widget.lang),
-            onWin: () => _finish(routeContext, idx, won: true),
-            onLoss: () => _finish(routeContext, idx, won: false),
+            payloadClient: widget.payloadClient,
+            onPayloadLoaded: (payload) => played = payload,
+            onWin: () => _finish(routeContext, idx, played!, won: true),
+            onLoss: () => _finish(routeContext, idx, played!, won: false),
           ),
         ),
       ),
@@ -85,15 +92,12 @@ class _PackPuzzleListScreenState extends State<PackPuzzleListScreen> {
     _load();
   }
 
-  /// Fetches the payload again (for the secret + par/budget) and the just-
-  /// saved [PackPuzzleState], then replaces the puzzle route with the
-  /// appropriate result screen — mirrors main.dart's daily win/loss flow but
+  /// Reads the just-saved [PackPuzzleState] and replaces the puzzle route with the result screen
+  /// for [payload], the puzzle already loaded (a second download could fail offline) — mirrors main.dart's daily win/loss flow but
   /// scoped to this screen's own Navigator stack (see spec-phase6c.md).
-  Future<void> _finish(BuildContext routeContext, int idx,
+  Future<void> _finish(BuildContext routeContext, int idx, DailyPayload payload,
       {required bool won}) async {
-    final client = PayloadClient();
-    final result = await client.fetchPack(widget.pack.id, idx, widget.lang);
-    final secret = PayloadCodec.decodeSecret(result.payload);
+    final secret = PayloadCodec.decodeSecret(payload);
     final state = await AppPersistence.instance
         .loadPackState(widget.pack.id, idx, widget.lang);
     if (!routeContext.mounted) return;
@@ -110,8 +114,8 @@ class _PackPuzzleListScreenState extends State<PackPuzzleListScreen> {
                 lang: widget.lang,
                 date: date,
                 onPlayAgain: () => Navigator.of(screenCtx).pop(),
-                parGuesses: result.payload.parGuesses,
-                maxGuesses: result.payload.maxGuesses,
+                parGuesses: payload.parGuesses,
+                maxGuesses: payload.maxGuesses,
                 hintsUsed: state?.hintsUsed ?? 0,
                 packName: packName,
                 packPuzzleNumber: idx,
@@ -122,8 +126,8 @@ class _PackPuzzleListScreenState extends State<PackPuzzleListScreen> {
                 lang: widget.lang,
                 date: date,
                 onClose: () => Navigator.of(screenCtx).pop(),
-                parGuesses: result.payload.parGuesses,
-                maxGuesses: result.payload.maxGuesses,
+                parGuesses: payload.parGuesses,
+                maxGuesses: payload.maxGuesses,
                 hintsUsed: state?.hintsUsed ?? 0,
                 gaveUp: state?.gaveUp ?? false,
                 packName: packName,

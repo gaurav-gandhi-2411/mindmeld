@@ -231,7 +231,7 @@ void main() {
 
   for (final win in [true, false]) {
     testWidgets(
-        'a ${win ? 'win' : 'loss'} is kept for Friends even if the connection drops before the result screen',
+        'a ${win ? 'win' : 'loss'} shows its answer and is kept for Friends when the connection drops during the game',
         (tester) async {
       SharedPreferences.setMockInitialValues({'social_display_name': 'Alice'});
       await tester.pumpWidget(WarmerApp(
@@ -249,12 +249,14 @@ void main() {
       List<UnpostedResult> kept = [];
       await pumpUntil(tester, () {
         UnpostedResults.load().then((r) => kept = r);
-        return kept.isNotEmpty && find.textContaining('(LOADING…)').evaluate().isNotEmpty;
-      }, 'the result screen without a puzzle, and a saved result');
+        return kept.isNotEmpty && find.text('OCEAN').evaluate().isNotEmpty;
+      }, 'the result screen, with its answer, and a saved result');
       expect(kept.single.toJson(), {
         'date': '2099-01-01', 'outcome': win ? 'win' : 'loss', 'guessesUsed': 1,
         'par': 4, 'scoreVsPar': -3, 'lang': 'en',
       });
+      // The result screen now has the puzzle, so it tries the groups too: let that time out.
+      await tester.pump(const Duration(seconds: 30));
     });
   }
 
@@ -449,7 +451,7 @@ void main() {
       await _settle(tester);
       await _settle(tester);
 
-      expect(_appBarTitle('Better luck next time 🌙'), findsNothing,
+      expect(_appBarTitle('Better luck next time'), findsNothing,
           reason: 'sanity: Back must dismiss the loss screen first');
       final viewResult = find.widgetWithText(OutlinedButton, 'View result');
       expect(viewResult, findsOneWidget,
@@ -461,7 +463,7 @@ void main() {
       await _settle(tester);
       await _settle(tester);
 
-      expect(_appBarTitle('Better luck next time 🌙'), findsOneWidget,
+      expect(_appBarTitle('Better luck next time'), findsOneWidget,
           reason: 'tapping "View result" must re-show the loss screen');
     },
   );
@@ -635,7 +637,7 @@ void main() {
       await _settle(tester);
       await _settle(tester);
 
-      expect(_appBarTitle('Better luck next time 🌙'), findsOneWidget,
+      expect(_appBarTitle('Better luck next time'), findsOneWidget,
           reason: 'restarting on an already-lost day must route to the loss screen');
       expect(find.byType(NavigationBar), findsOneWidget,
           reason: 'the bottom nav must stay mounted for the loss shell too');

@@ -145,8 +145,10 @@ const Duration _kAdLoadTimeout = Duration(seconds: 8);
 ///
 /// If the ad fails to load, times out (> 8 s), or fails to show, the gate
 /// grants the hint without one.
-/// [HintGateResult.fallback] is true in that case and an `ad_watched`
-/// analytics event is logged with `{fallback: true}`.
+/// [HintGateResult.fallback] is true in that case.
+///
+/// `ad_watched` is logged only when an ad was shown: `{fallback: false}` if it
+/// earned the reward, `{fallback: true}` if it was closed first.
 ///
 /// ## Test injection
 ///
@@ -182,15 +184,12 @@ class AdMobRewardedGate implements HintGate {
 
     try {
       final rewarded = await handle.show();
+      await _analytics.logEvent(AnalyticsEvent.adWatched, {'fallback': !rewarded});
       if (!context.mounted) {
         return const HintGateResult(granted: false, fallback: true);
       }
-      if (!rewarded) {
-        // Dismissed without reward — still give the hint.
-        return _fallback();
-      }
-      await _logAdWatched(fallback: false);
-      return const HintGateResult(granted: true, fallback: false);
+      // Closed without a reward: the player still gets the hint.
+      return HintGateResult(granted: true, fallback: !rewarded);
     } catch (_) {
       if (!context.mounted) {
         return const HintGateResult(granted: false, fallback: true);
@@ -199,14 +198,7 @@ class AdMobRewardedGate implements HintGate {
     }
   }
 
-  Future<HintGateResult> _fallback() async {
-    await _logAdWatched(fallback: true);
-    return const HintGateResult(granted: true, fallback: true);
-  }
-
-  Future<void> _logAdWatched({required bool fallback}) async {
-    await _analytics.logEvent(AnalyticsEvent.adWatched, {'fallback': fallback});
-  }
+  HintGateResult _fallback() => const HintGateResult(granted: true, fallback: true);
 }
 
 // ---------------------------------------------------------------------------

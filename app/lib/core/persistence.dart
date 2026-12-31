@@ -8,6 +8,7 @@ import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/prefs_store.dart';
 import 'package:mindmeld/core/sqlite_store.dart';
 import 'package:mindmeld/core/storage_backend.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 export 'package:mindmeld/core/storage_backend.dart' show StorageBackend, StorageBackendKind;
 
@@ -379,8 +380,12 @@ class AppPersistence {
   }
 
   /// Record a loss (give-up) — increments played without updating streak.
-  Future<PlayerStats> recordLoss({required String lang}) async {
+  ///
+  /// [date] is the puzzle date. With it, [streakEndedOn] can later say whether this loss broke a
+  /// running streak, which the saved stats no longer show.
+  Future<PlayerStats> recordLoss({required String lang, String? date}) async {
     final current = await loadStats(lang);
+    if (date != null) await _noteStreakEnd(lang, date, current);
     final updated = current.copyWith(
       played: current.played + 1,
       // Losing resets streak to 0.
@@ -388,6 +393,43 @@ class AppPersistence {
     );
     await _store.saveStats(lang, updated, null);
     return updated;
+  }
+
+  /// True when the loss recorded for [date] broke a running streak.
+  Future<bool> streakEndedOn(String lang, String date) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      return prefs.getString(_streakEndedKey(lang)) == date;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static String _streakEndedKey(String lang) => 'streak_ended_$lang';
+
+  /// Saves [date] if the streak in [stats] is still running on that day, else clears the note. A
+  /// streak runs after a win the day before, or two days before while a freeze can cover the gap.
+  Future<void> _noteStreakEnd(String lang, String date, PlayerStats stats) async {
+    final lastWin = await loadLastWinDate(lang);
+    var ended = false;
+    if (stats.currentStreak > 0 && lastWin != null) {
+      final day = DateTime.parse(date);
+      final gap = DateTime.utc(day.year, day.month, day.day)
+          .difference(DateTime.utc(lastWin.year, lastWin.month, lastWin.day))
+          .inDays;
+      ended = gap <= 1 || (gap == 2 && stats.streakFreezes > 0);
+    }
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (ended) {
+        await prefs.setString(_streakEndedKey(lang), date);
+      } else {
+        await prefs.remove(_streakEndedKey(lang));
+      }
+    } catch (e) {
+      // The note only words the share text; losing it must not lose the loss.
+      dev.log('AppPersistence: streak note not saved: $e', name: 'AppPersistence');
+    }
   }
 
   /// Passive streak check called on Stats screen open — folds in the earned

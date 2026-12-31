@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer' as dev;
 import 'dart:ui';
 
 import 'package:firebase_core/firebase_core.dart';
@@ -229,12 +230,18 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   bool _showOnboardingPuzzle = false;
   String _lang = 'en';
   int _navIndex = 0;
+
+  /// The bot opponent setting; held here so that a change in Settings shows at once everywhere.
+  bool _rivalEnabled = true;
   bool _won = false;
   String? _wonSecret;
   DailyPayload? _wonPayload;
   bool _lost = false;
   String? _lostSecret;
   DailyPayload? _lostPayload;
+
+  /// The daily puzzle the board has loaded, with the language and day it was loaded for.
+  ({String lang, String date, DailyPayload payload})? _board;
 
   /// Join code extracted from a `/join/{code}` deep link on cold boot, or
   /// null. Consumed (cleared) once [JoinFlowScreen] is dismissed. Shown
@@ -333,6 +340,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       setState(() {
         _showOnboardingPuzzle = showOnboardingPuzzle;
         _lang = lang;
+        _rivalEnabled = prefs.getBool('rival_enabled') ?? true;
         _pendingJoinCode = joinCode;
         _initialised = true;
       });
@@ -368,48 +376,39 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       DateFormat('yyyy-MM-dd').format(DateTime.now());
 
   Future<void> _handleWin() async {
-    try {
-      final client = widget.overrides?.payloadClient ?? PayloadClient();
-      final result = await client.fetch(_lang, _today);
-      final secret = PayloadCodec.decodeSecret(result.payload);
-      if (mounted) {
-        setState(() {
-          _won = true;
-          _wonSecret = secret;
-          _wonPayload = result.payload;
-        });
-      }
-    } catch (_) {
-      if (mounted) {
-        setState(() {
-          _won = true;
-          _wonSecret = '(loading…)';
-          _wonPayload = null;
-        });
-      }
-    }
+    final payload = await _resultPayload();
+    if (payload == null || !mounted) return;
+    setState(() {
+      _won = true;
+      _wonSecret = PayloadCodec.decodeSecret(payload);
+      _wonPayload = payload;
+    });
   }
 
   Future<void> _handleLoss() async {
+    final payload = await _resultPayload();
+    if (payload == null || !mounted) return;
+    setState(() {
+      _lost = true;
+      _lostSecret = PayloadCodec.decodeSecret(payload);
+      _lostPayload = payload;
+    });
+  }
+
+  /// Today's puzzle for the result screen: the one the board has loaded, else a fresh download
+  /// (at start-up, before the board has it). Null when there is none to show: the player then
+  /// stays on the board, which offers Retry and then "View result".
+  Future<DailyPayload?> _resultPayload() async {
+    final board = _board;
+    if (board != null && board.lang == _lang && board.date == _today) return board.payload;
     try {
       final client = widget.overrides?.payloadClient ?? PayloadClient();
-      final result = await client.fetch(_lang, _today);
-      final secret = PayloadCodec.decodeSecret(result.payload);
-      if (mounted) {
-        setState(() {
-          _lost = true;
-          _lostSecret = secret;
-          _lostPayload = result.payload;
-        });
-      }
-    } catch (_) {
-      if (mounted) {
-        setState(() {
-          _lost = true;
-          _lostSecret = '(loading…)';
-          _lostPayload = null;
-        });
-      }
+      return (await client.fetch(_lang, _today)).payload;
+    } catch (e, stack) {
+      dev.log('Result puzzle load failed: $e', name: 'AppShell', error: e, stackTrace: stack);
+      // A finished board leaves the loading screen up for the result screen, which is not coming.
+      signalAppReady();
+      return null;
     }
   }
 
@@ -490,6 +489,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         date: _today,
         secret: _wonSecret ?? '',
         payload: _wonPayload,
+        rivalEnabled: _rivalEnabled,
         exporter: _exporter,
         onClose: () => setState(() {
           _won = false;
@@ -503,6 +503,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         date: _today,
         secret: _lostSecret ?? '',
         payload: _lostPayload,
+        rivalEnabled: _rivalEnabled,
         exporter: _exporter,
         onClose: () => setState(() {
           _lost = false;
@@ -514,12 +515,14 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       puzzleTab = PuzzleScreen(
         key: ValueKey('puzzle-$_lang'),
         lang: _lang,
+        onPayloadLoaded: (payload) => _board = (lang: _lang, date: _today, payload: payload),
         date: _today,
         onWin: _handleWin,
         onLoss: _handleLoss,
         payloadClient: widget.overrides?.payloadClient,
         hintGate: widget.overrides?.hintGate,
         exporter: _exporter,
+        rivalEnabled: _rivalEnabled,
       );
     }
 
@@ -538,6 +541,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
             currentLang: _lang,
             onLangChanged: _onLangChanged,
             onReplayOnboarding: () => setState(() => _showOnboarding = true),
+            onRivalEnabledChanged: (on) => setState(() => _rivalEnabled = on),
           ),
           SocialHomeScreen(date: _today, lang: _lang, active: _navIndex == 4),
         ],
@@ -565,6 +569,7 @@ class _WinShell extends StatefulWidget {
     required this.date,
     required this.secret,
     required this.onClose,
+    required this.rivalEnabled,
     this.payload,
     this.exporter,
   });
@@ -573,6 +578,7 @@ class _WinShell extends StatefulWidget {
   final String date;
   final String secret;
   final VoidCallback onClose;
+  final bool rivalEnabled;
   final DailyPayload? payload;
   final AnalyticsExporter? exporter;
 
@@ -638,7 +644,7 @@ class _WinShellState extends State<_WinShell> {
       onPlayAgain: widget.onClose,
       parGuesses: payload?.parGuesses,
       maxGuesses: payload?.maxGuesses,
-      rivalSolveAt: rivalData?.solveAt,
+      rivalSolveAt: widget.rivalEnabled ? rivalData?.solveAt : null,
       hintsUsed: _dayState!.hintsUsed,
       currentStreak: _stats?.currentStreak ?? 0,
       exporter: widget.exporter,
@@ -656,6 +662,7 @@ class _LossShell extends StatefulWidget {
     required this.date,
     required this.secret,
     required this.onClose,
+    required this.rivalEnabled,
     this.payload,
     this.exporter,
   });
@@ -664,6 +671,7 @@ class _LossShell extends StatefulWidget {
   final String date;
   final String secret;
   final VoidCallback onClose;
+  final bool rivalEnabled;
   final DailyPayload? payload;
   final AnalyticsExporter? exporter;
 
@@ -674,6 +682,7 @@ class _LossShell extends StatefulWidget {
 class _LossShellState extends State<_LossShell> {
   DayState? _dayState;
   String _rivalTier = 'even';
+  bool _streakEnded = false;
 
   @override
   void initState() {
@@ -684,12 +693,15 @@ class _LossShellState extends State<_LossShell> {
   Future<void> _load() async {
     final state = await AppPersistence.instance
         .loadDayState(widget.date, widget.lang);
+    final streakEnded =
+        await AppPersistence.instance.streakEndedOn(widget.lang, widget.date);
     final prefs = await SharedPreferences.getInstance();
     final rivalTier = prefs.getString('rival_tier') ?? 'even';
     if (mounted) {
       setState(() {
         _dayState = state;
         _rivalTier = rivalTier;
+        _streakEnded = streakEnded;
       });
       signalAppReady();
     }
@@ -716,8 +728,7 @@ class _LossShellState extends State<_LossShell> {
     }
     final payload = widget.payload;
     final rivalData = payload?.rival?.forTier(_rivalTier);
-    // Determine display reason: gaveUp=true from explicit give-up; budget
-    // exhaustion also sets gaveUp=true in the DB so we use it for both.
+    // Budget exhaustion also saves gaveUp=true; LossScreen tells the two apart.
     final gaveUp = _dayState!.gaveUp;
     return LossScreen(
       secret: widget.secret,
@@ -727,9 +738,10 @@ class _LossShellState extends State<_LossShell> {
       onClose: widget.onClose,
       parGuesses: payload?.parGuesses,
       maxGuesses: payload?.maxGuesses,
-      rivalSolveAt: rivalData?.solveAt,
+      rivalSolveAt: widget.rivalEnabled ? rivalData?.solveAt : null,
       hintsUsed: _dayState!.hintsUsed,
       gaveUp: gaveUp,
+      streakEnded: _streakEnded,
       exporter: widget.exporter,
       onChallengeGroup: () => Navigator.of(context).push(MaterialPageRoute<void>(
         builder: (_) => SocialHomeScreen(date: widget.date, lang: widget.lang),
