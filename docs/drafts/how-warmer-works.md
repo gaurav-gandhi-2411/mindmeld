@@ -25,7 +25,7 @@ plain. The mean cosine similarity between a Devanagari word and its English tran
 For the same word typed in Latin letters it was 0.344.
 
 I compared nine alternatives. The best was an off-the-shelf model from L3Cube,
-`indic-sentence-bert-nli`, which reached 0.639 on the same set.
+`indic-sentence-bert-nli`, which reached 0.639 on the same set. Later figures use a different, held-out set.
 
 ## Fine-tuning failed twice, then worked
 
@@ -41,7 +41,8 @@ parameters, and adding hard negatives (words that look close to the model but ar
 | Rank correlation, 73 scenarios from 8 secrets | 0.435 | 0.704 | +0.130 to +0.412 |
 | English translation lands hot, 16 pairs | 37.5% | 81.3% | +18.8 to +68.8 points |
 
-Intervals come from a paired bootstrap. The secrets were never used in training.
+Intervals come from a paired bootstrap. The secrets were never used in training. A model wrote the
+near and middle words of each scenario and the far words were drawn at random. People have not labelled them independently.
 
 The numbers need a warning. I picked the shipped setup from 19 logged runs by looking at these
 test scores. The development set I had meant to use was close to useless for that: across eight
@@ -67,6 +68,8 @@ I compared this on 169 days before switching:
 | Claude's blind relatedness score, 0 to 2, 40 days | 0.97 | 1.60 |
 | Gemma's blind relatedness score, 0 to 2, 40 days | 1.14 | 1.56 |
 
+Claude also wrote the English meanings, so its own score counts for less. Gemma had no part in them.
+
 ## Spelling
 
 Hinglish has no official spelling. The word for "very" is typed "bahut" or "bohot".
@@ -91,7 +94,7 @@ spelling that led to an English word. 75 of those needed a change. A test now gu
 ## Vocabulary: from about 10,500 words to 19,700
 
 Players typed ordinary words and were told they did not exist. The cause was plain. The Hindi list
-was a hand-written starter file of a few hundred words.
+was a short starter list of a few hundred words.
 
 I added frequent Hindi words from a frequency list, romanized by rule, and a second list of
 everyday words. The Hinglish list per day went from about 10,500 to about 19,700.
