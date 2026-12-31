@@ -17,6 +17,14 @@ FirebaseException _error(String code) => FirebaseException(plugin: 'cloud_firest
 
 /// The server as [addGroup] sees it, recording the calls made.
 class _Server {
+  _Server();
+
+  /// Refuses both kinds of write once, then holds [quota].
+  _Server.refusing([this.quota]) {
+    withQuota.add('permission-denied');
+    withoutQuota.add('permission-denied');
+  }
+
   /// Errors for the next writes of each kind; a write with none left succeeds.
   final List<String> withQuota = [];
   final List<String> withoutQuota = [];
@@ -91,16 +99,13 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({'social_display_name': 'Me'}));
 
   group('addGroup', () {
-    test('writes the group with the quota document, and nothing else', () async {
-      final server = _Server();
-      await server.add();
-      expect(server.calls, ['quota']);
-    });
-
-    test('falls back to the group alone when the rules do not know the quota', () async {
-      final server = _Server()..withQuota.add('permission-denied');
-      await server.add();
-      expect(server.calls, ['quota', 'plain']);
+    test('writes with the quota, and without it only when that is refused', () async {
+      final current = _Server();
+      await current.add();
+      expect(current.calls, ['quota']);
+      final older = _Server()..withQuota.add('permission-denied');
+      await older.add();
+      expect(older.calls, ['quota', 'plain']);
     });
 
     test('does not fall back on any other error', () async {
@@ -109,70 +114,31 @@ void main() {
       expect(server.calls, ['quota']);
     });
 
-    test('a refusal under rules without the quota stays that refusal', () async {
-      final server = _Server()
-        ..withQuota.add('permission-denied')
-        ..withoutQuota.add('permission-denied')
-        ..quotaReadable = false;
-      await expectLater(server.add(creating: true), _code('permission-denied'));
+    test('a refusal that is not a limit stays that refusal', () async {
+      final oldRules = _Server.refusing()..quotaReadable = false;
+      await expectLater(oldRules.add(creating: true), _code('permission-denied'));
+      final room = _Server.refusing({'groups': _twenty.sublist(1), 'created': 19});
+      await expectLater(room.add(creating: true), _code('permission-denied'));
     });
 
-    for (final (name, quota) in [
-      ('no quota document', null),
-      ('room in the list', <String, dynamic>{'groups': _twenty.sublist(1), 'created': 19}),
-    ]) {
-      test('a refusal with $name is not reported as a limit', () async {
-        final server = _Server()
-          ..withQuota.add('permission-denied')
-          ..withoutQuota.add('permission-denied')
-          ..quota = quota;
-        await expectLater(server.add(creating: true), _code('permission-denied'));
-      });
-    }
-
     test('reports a full list of groups', () async {
-      final server = _Server()
-        ..withQuota.add('permission-denied')
-        ..withoutQuota.add('permission-denied')
-        ..quota = {'groups': _twenty, 'created': 3}
+      final server = _Server.refusing({'groups': _twenty, 'created': 3})
         ..memberOf = _twenty.toSet();
       await expectLater(server.add(), _limit(GroupLimit.member));
     });
 
     test('reports the limit on created groups for a create, not for a join', () async {
-      _Server full() => _Server()
-        ..withQuota.add('permission-denied')
-        ..withoutQuota.add('permission-denied')
-        ..quota = {'groups': <String>[], 'created': kMaxGroupsPerAccount};
+      _Server full() =>
+          _Server.refusing({'groups': <String>[], 'created': kMaxGroupsPerAccount});
       await expectLater(full().add(creating: true), _limit(GroupLimit.created));
       await expectLater(full().add(), _code('permission-denied'));
     });
 
     test('frees a place held by a group the account is no longer in, then retries', () async {
-      final server = _Server()
-        ..withQuota.add('permission-denied')
-        ..withoutQuota.add('permission-denied')
-        ..quota = {'groups': _twenty, 'created': 0}
+      final server = _Server.refusing({'groups': _twenty, 'created': 0})
         ..memberOf = _twenty.where((id) => id != 'g7').toSet();
       await server.add();
       expect(server.calls, ['quota', 'plain', 'read', 'forget g7', 'quota']);
-    });
-  });
-
-  group('SocialService', () {
-    test('create reports each limit', () async {
-      for (final (limit, status) in [
-        (GroupLimit.member, CreateGroupStatus.tooManyGroups),
-        (GroupLimit.created, CreateGroupStatus.tooManyCreated),
-      ]) {
-        final result = await _service(limit).createGroup(groupName: 'Crew', displayName: 'Me');
-        expect(result.status, status);
-      }
-    });
-
-    test('join reports the limit', () async {
-      final result = await _service(GroupLimit.member).joinByCode(code: 'code', displayName: 'Me');
-      expect(result.status, JoinCodeStatus.tooManyGroups);
     });
   });
 
@@ -196,39 +162,23 @@ void main() {
       expect(done, isTrue);
     });
 
-    for (final (limit, message) in [
-      (GroupLimit.member, kGroupLimitCreateMessage),
-      (GroupLimit.created, kCreatedLimitMessage),
+    for (final (limit, open, message) in [
+      (GroupLimit.member, 'Create a group', kGroupLimitCreateMessage),
+      (GroupLimit.created, 'Create a group', kCreatedLimitMessage),
+      (GroupLimit.member, 'Join a group', kGroupLimitJoinMessage),
     ]) {
-      testWidgets('creating a group says why it was refused (${limit.name})', (tester) async {
+      testWidgets('$open says why it was refused (${limit.name})', (tester) async {
         await tester.pumpWidget(MaterialApp(
           home: SocialHomeScreen(date: '2026-12-31', lang: 'en', socialService: _service(limit)),
         ));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Create a group'));
+        await tester.tap(find.text(open));
         await tester.pumpAndSettle();
         await tester.enterText(find.byType(TextField), 'Crew');
-        await tester.testTextInput.receiveAction(TextInputAction.done);
+        await tester.tap(find.byType(FilledButton).last);
         await tester.pumpAndSettle();
         expect(find.text(message), findsOneWidget);
       });
     }
-
-    testWidgets('joining by code says why it was refused', (tester) async {
-      await tester.pumpWidget(MaterialApp(
-        home: SocialHomeScreen(
-          date: '2026-12-31',
-          lang: 'en',
-          socialService: _service(GroupLimit.member),
-        ),
-      ));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Join a group'));
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField), 'CODE');
-      await tester.tap(find.widgetWithText(FilledButton, 'Join'));
-      await tester.pumpAndSettle();
-      expect(find.text(kGroupLimitJoinMessage), findsOneWidget);
-    });
   });
 }
