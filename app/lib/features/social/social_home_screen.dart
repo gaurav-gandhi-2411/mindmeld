@@ -254,8 +254,8 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
     );
   }
 
-  void _openGroup(SocialGroup group) {
-    Navigator.of(context).push(MaterialPageRoute<void>(
+  Future<void> _openGroup(SocialGroup group) async {
+    final left = await Navigator.of(context).push(MaterialPageRoute<bool>(
       builder: (_) => GroupLeaderboardScreen(
         group: group,
         date: widget.date,
@@ -263,6 +263,9 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
         socialService: _service,
       ),
     ));
+    if (left != true || !mounted) return;
+    setState(() => _groups = null); // the spinner, not the group just left.
+    await _refresh();
   }
 
   @override

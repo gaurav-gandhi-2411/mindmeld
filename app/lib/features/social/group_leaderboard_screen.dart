@@ -41,6 +41,7 @@ class _GroupLeaderboardScreenState extends State<GroupLeaderboardScreen> {
   late String _lang = widget.lang;
   List<LeaderboardEntry>? _entries;
   String? _error;
+  bool _leaving = false;
 
   @override
   void initState() {
@@ -83,22 +84,67 @@ class _GroupLeaderboardScreenState extends State<GroupLeaderboardScreen> {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.group.name),
+  Future<void> _leave() async {
+    final group = widget.group;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        scrollable: true,
+        title: Text('Leave "${group.name}"?'),
+        content: Text(
+          'Your results in this group are deleted from our servers and you are removed from its '
+          'leaderboard. The group stays, even if you are its last member. To come back, use invite '
+          'code ${group.code}. Your guesses, streaks and stats stay on this device.',
+        ),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.share),
-            tooltip: 'Invite friends',
-            onPressed: _shareInvite,
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Leave'),
           ),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: _load,
-        child: _buildBody(context),
+    );
+    if (confirmed != true || !mounted) return;
+
+    setState(() => _leaving = true);
+    final status = await _service.leaveGroup(group.id);
+    if (!mounted) return;
+    setState(() => _leaving = false);
+    final message = switch (status) {
+      LeaveGroupStatus.left => 'You left "${group.name}".',
+      LeaveGroupStatus.noAnswer => 'No answer yet. You may still leave this group when the server '
+          'gets your request — check Friends again later.',
+      LeaveGroupStatus.unconfirmed =>
+        "Couldn't confirm that you left the group — check your connection and try again.",
+    };
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+    if (status == LeaveGroupStatus.left) Navigator.of(context).pop(true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // No going back mid-leave: the list behind would not hear how it ended.
+    return PopScope(
+      canPop: !_leaving,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(widget.group.name),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.share),
+              tooltip: 'Invite friends',
+              onPressed: _shareInvite,
+            ),
+          ],
+        ),
+        body: RefreshIndicator(
+          onRefresh: _load,
+          child: _buildBody(context),
+        ),
       ),
     );
   }
@@ -165,6 +211,20 @@ class _GroupLeaderboardScreenState extends State<GroupLeaderboardScreen> {
             onPressed: _shareInvite,
             icon: const Icon(Icons.person_add_alt),
             label: const Text('Invite friends'),
+          ),
+        ),
+        const SizedBox(height: WarmerSpacing.md),
+        Center(
+          child: TextButton.icon(
+            onPressed: _leaving ? null : _leave,
+            style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
+            icon: _leaving
+                ? const SizedBox.square(
+                    dimension: WarmerSpacing.lg,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.logout),
+            label: Text(_leaving ? 'Leaving…' : 'Leave group'),
           ),
         ),
       ],
