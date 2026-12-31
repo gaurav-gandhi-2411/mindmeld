@@ -50,6 +50,7 @@ class PuzzleScreen extends StatefulWidget {
     this.packTitle,
     this.isOnboarding = false,
     this.onSkip,
+    this.rivalEnabled,
   })  : assert(packId == null || packIdx != null,
             'packIdx is required when packId is set'),
         assert(!isOnboarding || onSkip != null,
@@ -113,6 +114,10 @@ class PuzzleScreen extends StatefulWidget {
   /// exporter based on the ANALYTICS_ENABLED dart-define flag.
   final AnalyticsExporter? exporter;
 
+  /// Whether the bot opponent is on, from the app shell, which hears of a change in Settings at
+  /// once. Null (a pushed practice puzzle) reads the saved setting when the screen opens.
+  final bool? rivalEnabled;
+
   @override
   State<PuzzleScreen> createState() => _PuzzleScreenState();
 }
@@ -158,6 +163,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   bool _submitting = false;
   bool _rivalEnabled = true;
   String _rivalTier = 'even';
+
+  bool get _showRival => widget.rivalEnabled ?? _rivalEnabled;
 
   /// Whether the player has dismissed the onboarding-mode nudge shown under
   /// the input before their first guess. Local to this widget instance —
@@ -364,7 +371,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     required bool won,
   }) async {
     final rivalD = payload.rival?.forTier(_rivalTier);
-    if (rivalD == null || !_rivalEnabled) return;
+    if (rivalD == null || !_showRival) return;
     final rivalS = RivalState.fromGuesses(
       guesses: guesses,
       tierData: rivalD,
@@ -735,7 +742,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   RivalState? get _rivalState {
     final payload = _payload;
     final state = _dayState;
-    if (payload == null || state == null || !_rivalEnabled) return null;
+    if (payload == null || state == null || !_showRival) return null;
     final rivalData = payload.rival;
     if (rivalData == null) return null;
     return RivalState.fromGuesses(

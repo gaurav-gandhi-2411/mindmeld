@@ -69,6 +69,7 @@ class SettingsScreen extends StatefulWidget {
     required this.currentLang,
     required this.onLangChanged,
     required this.onReplayOnboarding,
+    this.onRivalEnabledChanged,
     /// Optional gateway override for tests. When null [buildIapGateway] is used.
     this.iapGateway,
     /// Optional notification service override for tests. When null
@@ -83,6 +84,9 @@ class SettingsScreen extends StatefulWidget {
   final String currentLang;
   final ValueChanged<String> onLangChanged;
   final VoidCallback onReplayOnboarding;
+
+  /// Told when the bot opponent is switched on or off, so screens already open can follow.
+  final ValueChanged<bool>? onRivalEnabledChanged;
 
   /// Optional IAP gateway; package-private for test injection.
   final IapGateway? iapGateway;
@@ -217,6 +221,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_kRivalEnabledPref, value);
     if (mounted) setState(() => _rivalEnabled = value);
+    widget.onRivalEnabledChanged?.call(value);
   }
 
   Future<void> _setRivalTier(String tier) async {
