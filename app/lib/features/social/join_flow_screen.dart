@@ -190,7 +190,7 @@ class _JoinFlowScreenState extends State<JoinFlowScreen> {
             children: [
               Icon(Icons.groups, size: 64, color: tokens.text3),
               const SizedBox(height: WarmerSpacing.lg),
-              const Text(kGroupLimitJoinMessage, textAlign: TextAlign.center),
+              const Text(kGroupLimitMessage, textAlign: TextAlign.center),
               const SizedBox(height: WarmerSpacing.lg),
               FilledButton(onPressed: widget.onDone, child: const Text('Back to Warmer')),
             ],

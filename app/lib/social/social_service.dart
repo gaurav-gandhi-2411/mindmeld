@@ -40,10 +40,8 @@ import 'package:mindmeld/social/unposted_results.dart';
 export 'package:mindmeld/social/name_sanitizer.dart' show NameRejectionReason, NameSanitizeResult;
 
 /// What the player reads when a limit per account stops a create or a join.
-const String kGroupLimitJoinMessage =
-    'You can be in $kMaxGroupsPerAccount groups at a time. Leave one to join another.';
-const String kGroupLimitCreateMessage =
-    'You can be in $kMaxGroupsPerAccount groups at a time. Leave one to create another.';
+const String kGroupLimitMessage =
+    "You're in $kMaxGroupsPerAccount groups, the most one account can join.";
 const String kCreatedLimitMessage =
     'You have created $kMaxGroupsPerAccount groups, the most one account can create.';
 

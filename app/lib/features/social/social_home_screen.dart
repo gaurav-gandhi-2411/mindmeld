@@ -127,7 +127,7 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
           return;
         case CreateGroupStatus.tooManyGroups:
           ScaffoldMessenger.of(context)
-              .showSnackBar(const SnackBar(content: Text(kGroupLimitCreateMessage)));
+              .showSnackBar(const SnackBar(content: Text(kGroupLimitMessage)));
           return;
         case CreateGroupStatus.tooManyCreated:
           ScaffoldMessenger.of(context)
@@ -211,7 +211,7 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
           break;
         case JoinCodeStatus.tooManyGroups:
           ScaffoldMessenger.of(context)
-              .showSnackBar(const SnackBar(content: Text(kGroupLimitJoinMessage)));
+              .showSnackBar(const SnackBar(content: Text(kGroupLimitMessage)));
           break;
       }
     } catch (e) {

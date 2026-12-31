@@ -165,15 +165,15 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(FilledButton, 'Join group'));
       await tester.pumpAndSettle();
-      expect(find.text(kGroupLimitJoinMessage), findsOneWidget);
+      expect(find.text(kGroupLimitMessage), findsOneWidget);
       await tester.tap(find.text('Back to Warmer'));
       expect(done, isTrue);
     });
 
     for (final (limit, open, message) in [
-      (GroupLimit.member, 'Create a group', kGroupLimitCreateMessage),
+      (GroupLimit.member, 'Create a group', kGroupLimitMessage),
       (GroupLimit.created, 'Create a group', kCreatedLimitMessage),
-      (GroupLimit.member, 'Join a group', kGroupLimitJoinMessage),
+      (GroupLimit.member, 'Join a group', kGroupLimitMessage),
     ]) {
       testWidgets('$open says why it was refused (${limit.name})', (tester) async {
         await tester.pumpWidget(MaterialApp(
