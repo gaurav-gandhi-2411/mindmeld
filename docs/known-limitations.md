@@ -333,7 +333,7 @@ matters for a visually-branded word game. HTML renderer is not available on
 this toolchain at all (Flutter 3.44.2; removed in 3.29) — see the renderer
 decision doc.
 
-**Budgets:** see README.md under "Load time". Only first paint has been measured since they
+**Budgets:** see README.md under "Load time", which also says what has been measured since they
 were set.
 
 **Revisit if:** time to playable on a slow phone costs players, or a smaller Flutter web
