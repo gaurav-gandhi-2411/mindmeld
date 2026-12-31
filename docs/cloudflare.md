@@ -6,6 +6,8 @@ until the two secrets exist. Button names come from Cloudflare's,
 GitHub's, Google's and Vercel's documentation and were not clicked through. A name marked (?) may
 be different on the screen.
 
+**You** is the owner. **CC** is Claude Code. Every pull request is written by CC and merged by you.
+
 ## 1. What runs today, and what changes
 
 | | Today | After the move |
@@ -20,7 +22,7 @@ deployment gets a preview address, and a merge
 to main goes to a preview, then production, with a smoke test after each (today's puzzle and one
 guess in English and Hinglish). If the production test fails, the previous deployment is put back.
 
-Cost: free. The free plan allows 20,000 files of up to 25 MiB; the game is 67 files (53 MB,
+Cost: free. The free plan allows 20,000 files of up to 25 MiB; the game is 67 files (55 MB,
 largest 7 MB); the puzzle repository has 735 files. Its limit of 500 builds a month is for Cloudflare's own
 build system. We build on GitHub and upload, so by our reading of the docs none of ours count.
 
@@ -76,8 +78,9 @@ as in step 5 above. **CC:** everything below, as pull requests that you merge.
    Checked locally: a `.json.gz` file is served as `application/gzip`, byte for byte, with no
    `Content-Encoding`, which is what the app expects.
 3. Check that every file listed in `manifest.json` is identical at both addresses.
-4. Make the monitors check both addresses: `scripts/check_uptime.py` here and `scripts/monitor.py`
-   in `mindmeld-payloads`.
+4. Make `scripts/monitor.py` in `mindmeld-payloads` check both addresses. It runs hourly and is the
+   only scheduled check of the puzzle files. (`uptime-check.yml` here has been switched off since
+   2026-11-02, so `scripts/check_uptime.py` only runs by hand.)
 5. Point the app at the new address, in one pull request:
    - `app/lib/core/config.dart` (`payloadBaseUrl`)
    - `scripts/web_sw/flutter_service_worker.js` (`PUZZLE_ORIGIN`; without it, offline play breaks)
@@ -97,24 +100,35 @@ the app.
 
 ## 4. Before the cutover: what must be true
 
-Check every line on the day. `NEW` is the `Live on` address. If one is not true, stop there.
+Check every line on the day. `NEW` is the `Live on` address. If one is not true, do not start.
 
-**Ready before you start**
+**Before step 1**
 
 | # | Must be true | How to check |
 |---|---|---|
 | 1 | Section 2 is done and the newest run on `main` deployed | **Actions** > **Cloudflare Pages**: newest `main` run is green, and its summary has a `Live on` line |
 | 2 | You know the exact `NEW` address | The `Live on` line. If it is not `playwarmer.pages.dev`, use what it says everywhere below |
-| 3 | `NEW` serves the same commit as the old address | The commit of that run is the one last deployed with `deploy-warmer.ps1`, or newer on purpose |
+| 3 | `NEW` is at least as new as the old address | Compare the date of that run with the "created" date from command C. The run must be later |
 | 4 | Puzzle files come from the address you intend | Section 3 is finished and deployed, or you decided to leave the puzzles on GitHub Pages. Both work. In `NEW`, browser tools > **Network** shows which address today's puzzle came from |
-| 5 | If section 3 is done, both puzzle addresses are monitored | `scripts/check_uptime.py` here and `scripts/monitor.py` in `mindmeld-payloads` name both |
-| 6 | The browser key accepts `NEW` | Command A lists `https://playwarmer.pages.dev/*` as well as the three entries there today |
-| 7 | Firebase sign-in accepts `NEW` | Command B prints `OK` |
-| 8 | No alert is open | No open issue labelled `uptime-alert` or `play-alert` here, or `payload-alert` in `mindmeld-payloads` |
-| 9 | The way back is written down | The old deployment's address from `npx vercel ls playwarmer` |
-| 10 | The private test has not started | See "Timing" in section 6 |
+| 5 | If section 3 is done, both puzzle addresses are monitored | `scripts/monitor.py` in `mindmeld-payloads` names both |
+| 6 | No alert is open | No open issue labelled `play-alert` here, or `payload-alert` in `mindmeld-payloads` |
+| 7 | The way back is written down | The deployment address from command C |
+| 8 | The private test has not started | See "Timing" in section 6 |
 
-6 and 7 are step 1 of the cutover; everything after it depends on them. Both commands only read.
+**After step 1, before step 2**
+
+| # | Must be true | How to check |
+|---|---|---|
+| 9 | The browser key accepts `NEW` | Command A lists `https://playwarmer.pages.dev/*` as well as the three entries there today |
+| 10 | Firebase sign-in accepts `NEW` | Command B prints `OK`. If it prints an error, check step 1 again; do not run the fix it suggests |
+
+**After step 4, before step 5**
+
+| # | Must be true | How to check |
+|---|---|---|
+| 11 | `NEW` has the address change | The **Cloudflare Pages** run of that merge is green with a `Live on` line. Play one guess on `NEW` and share: the link is `NEW` |
+
+These commands only read. Run them in a folder holding an up-to-date copy of this repository.
 
 ```powershell
 # A: which addresses the browser key accepts (does not print the key)
@@ -123,6 +137,9 @@ gcloud services api-keys list --project=warmer-prod-260813 --account=gaurav.gand
 # B: which addresses sign-in accepts
 $env:CLOUDSDK_CORE_ACCOUNT = "gaurav.gandhi1129@gmail.com"
 python scripts/check_authorized_domains.py --project-id warmer-prod-260813 --domain playwarmer.pages.dev
+
+# C: which deployment the old address serves now, and when it was created
+npx vercel inspect playwarmer.vercel.app
 ```
 
 **Changed by the address pull request** (step 4 of the cutover). Before merging it, check that it
@@ -134,7 +151,7 @@ covers:
 | Group invite links | `app/lib/social/social_models.dart` (`joinLink`) |
 | Canonical address, link previews and their image | `app/web/index.html`: `canonical`, `og:url`, `og:image`, `twitter:image` |
 | Sitemap | `app/web/sitemap.xml`, and the `Sitemap:` line in `app/web/robots.txt` |
-| Monitors | `scripts/check_uptime.py` (every 15 minutes), `.github/workflows/daily-play-check.yml` (daily), `GAME` in `mindmeld-payloads/scripts/monitor.py` (hourly) |
+| Monitors | `.github/workflows/daily-play-check.yml` (daily), and `GAME` in `mindmeld-payloads/scripts/monitor.py` (hourly; its own pull request there) |
 
 `scripts/test_loading_screen.py` fails if the canonical address, `og:url`, the sitemap and
 `robots.txt` disagree.
@@ -142,8 +159,8 @@ covers:
 **Analytics.** GoatCounter needs no change. Its documentation describes no list of allowed sites and
 no check of who owns the site, and says it "doesn't store the domain a pageview belongs to"
 (<https://www.goatcounter.com/help/domains>, read 2027-01-01). So visits to the old address, to
-`NEW` and to previews are counted together. If analytics are already on, write down the cutover
-date: a returning player looks like a new visitor from then on.
+`NEW` and to previews are counted together. If analytics are already on, write down the cutover date.
+
 
 ## 5. Cutover (your go)
 
@@ -153,10 +170,10 @@ Do the steps in order.
 |---|---|---|---|
 | 1 | You | Allow the new address in Google (below), then run commands A and B | Remove the two entries |
 | 2 | You | Check Friends on `NEW` (below) | nothing to undo |
-| 3 | Code | Privacy page names Cloudflare instead of Vercel: `docs/privacy-policy.md` and `privacy.html` in `mindmeld-payloads` | Revert |
-| 4 | Code | Pull request that changes the address (below) | Revert and merge; `NEW` redeploys itself |
-| 5 | You or CC | Redirect the old address (below) | Point the alias back (below) |
-| 6 | You or CC | Smoke test (below) | |
+| 3 | CC, you merge | Privacy page names Cloudflare as well as Vercel: `docs/privacy-policy.md` here, `privacy.html` in `mindmeld-payloads` (one pull request each) | Revert |
+| 4 | CC, you merge | Pull request that changes the address (below), and one in `mindmeld-payloads` for the files there | Revert and merge; `NEW` redeploys itself |
+| 5 | CC, after your go | Redirect the old address (below) | Point the alias back (below) |
+| 6 | CC | Smoke test (below) | |
 
 **1. Google** (project `warmer-prod-260813`)
 
@@ -183,7 +200,14 @@ Links shared at this point still say vercel.app.
 `app/test/social_models_test.dart`, and
 `GAME` in `mindmeld-payloads/scripts/monitor.py`. Then run `git grep playwarmer.vercel.app` for
 anything added since. `play/index.html` in `mindmeld-payloads` points to `playmindmeld.vercel.app`;
-change it too. Leave dated records (`PLAN.md`, `spec-*.md`, `reports/`, `generator/evals/`) as they are.
+change it too. Also
+`docs/firebase-setup.md`, `docs/drafts/how-warmer-works.md`, `docs/known-limitations.md`, and the examples in
+`scripts/check_authorized_domains.py`, `e2e-web.yml` and `uptime-check.yml`. Leave dated records
+(`PLAN.md`, `spec-*.md`, `reports/`, `generator/evals/`) as they are.
+
+Outside these two repositories the old address is also on the public Hugging Face model card
+(`generator/evals/finetune/data/hf_model_card.md`) and in `gg-portfolio`, which has a link check. The
+redirect keeps both working; change them later.
 
 It also makes `deploy-warmer.ps1` stop with a message that production is now Cloudflare, and
 `README.md` and `docs/runbook.md` describe the new way to deploy.
@@ -202,14 +226,15 @@ Keep `/(.*)`: the `/:path*` form does not match the home page.
 **5. Redirect**, in PowerShell. This is a production deploy from your machine, allowed for this project
 only until the Cloudflare pipeline is live. It is the last one.
 
+Run one line at a time. **If a line shows an error, stop.** It works from a fresh copy, and `--cwd`
+names the folder each time, so that no other folder can be uploaded to production by mistake.
+
 ```powershell
-cd C:\Users\gaura\ml-projects\mindmeld
-git switch main
-git pull
-cd C:\Users\gaura\ml-projects\mindmeld\ops\vercel-redirect
-npx vercel ls playwarmer       # write down the current production deployment's address
-npx vercel link --yes --project=playwarmer
-npx vercel deploy --prod --yes # prints the new deployment's address
+npx vercel inspect playwarmer.vercel.app   # write down the deployment address: the way back
+git clone --depth 1 https://github.com/gaurav-gandhi-2411/mindmeld.git "$env:TEMP\warmer-cutover"
+Get-ChildItem "$env:TEMP\warmer-cutover\ops\vercel-redirect"   # must list vercel.json and nothing else
+npx vercel link --yes --project=playwarmer --cwd "$env:TEMP\warmer-cutover\ops\vercel-redirect"
+npx vercel deploy --prod --yes --cwd "$env:TEMP\warmer-cutover\ops\vercel-redirect"   # prints the new address
 npx vercel alias set <new-deployment-address> playwarmer.vercel.app
 ```
 
@@ -233,8 +258,8 @@ curl.exe -sI "https://playwarmer.vercel.app/join/TEST?x=1"
 ```
 
 Both must say `308`, with `location:` on the new address and the same path and query. Then run the
-workflow by hand (**Actions** > **Cloudflare Pages** > **Run workflow**), and **Daily play check** and
-**Uptime check** the same way. Share a result from `NEW` and check that the link in it is `NEW`.
+workflow by hand (**Actions** > **Cloudflare Pages** > **Run workflow**), **Daily play check** the
+same way, and **Payload monitor** in `mindmeld-payloads`.
 
 **If the new site breaks later:** Cloudflare dashboard > **Workers & Pages** > `playwarmer` >
 **Deployments** > the three dots on a good deployment > **Rollback to this deployment**.
@@ -266,4 +291,4 @@ player starts from zero:
 
 **Timing:** move before the private test of 20 to 50 people starts. Then only you and whoever has
 already tried the game lose anything. After the test starts, the move would reset every tester's
-streak and break their groups, and the day-2 and day-7 return figures.
+streak and break their groups.
