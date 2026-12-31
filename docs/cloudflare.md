@@ -1,6 +1,7 @@
 # Moving Warmer to Cloudflare Pages
 
-Written 2026-12-31. Nothing has been created at Cloudflare. Button names come from Cloudflare's,
+Written 2026-12-31. Nothing has been created at Cloudflare. The workflow named below
+arrives in its own pull request; merge that first. Button names come from Cloudflare's,
 GitHub's, Google's and Vercel's documentation and were not clicked through. A name marked (?) may
 be different on the screen.
 
@@ -31,9 +32,9 @@ The workflow must be on `main` first.
    project with production branch `main`. It refuses to deploy if that branch is anything else.
 3. **API token.** Profile icon (top right) > **Settings** > **Account settings** >
    **Access management** > **Account API tokens** > **Create token**. Name it `warmer-deploy`.
-   Choose **Start from scratch** > **Start with an Account policy**, pick this one account, and set
-   **Cloudflare Pages** to **Edit** (?). Nothing else. Expiry: **1 year**, and note the date.
-   **Continue to summary** > **Create token**. Copy it now; it is shown once.
+   Scope: this one account only, called **Entire Account** (?). Permission: **Cloudflare Pages**,
+   **Edit** (?). Nothing else. Expiry: **1 year**, and note the date. **Review token** (or
+   **Continue to summary**) > **Create token**. Copy it now; it is shown once.
 4. **Account ID.** On the dashboard press `Ctrl+K`, type `Copy account ID`, select it.
 5. **GitHub secrets.** `github.com/gaurav-gandhi-2411/mindmeld` > **Settings** >
    **Secrets and variables** > **Actions** > **New repository secret**. Name
@@ -54,11 +55,15 @@ reason, wait and run it again.
 
 Players lose nothing here. GitHub Pages keeps publishing the same files throughout.
 
-1. **Second project, `playwarmer-payloads`.** In the `mindmeld-payloads` repo (a code change), add a
-   workflow that on every push to main copies `manifest.json`, `en/`, `hi-en/`, `packs/`,
+**You:** add the same two secrets to the other repo, `github.com/gaurav-gandhi-2411/mindmeld-payloads`,
+as in step 5 above. **CC:** everything below, as pull requests that you merge.
+
+1. **Second project, `playwarmer-payloads`.** Add a workflow to `mindmeld-payloads`. It creates the
+   project through Cloudflare's API if it is missing, with production branch `main`, as
+   `scripts/cloudflare_pages.py` does here. On every push to main it copies `manifest.json`, `en/`, `hi-en/`, `packs/`,
    `onboarding/`, `play/` and `privacy.html` into an empty folder and runs
-   `wrangler pages deploy <folder> --project-name playwarmer-payloads --branch main`. It needs the
-   same two secrets in that repo, and the project created once with production branch `main`.
+   `wrangler pages deploy <folder> --project-name playwarmer-payloads --branch main`. If the name is
+   taken, use the address the run prints.
 2. The folder also needs a `404.html` (without one, a missing day answers 200 with a web page) and
    this `_headers`, which matches what GitHub Pages sends today:
 
@@ -78,6 +83,8 @@ Players lose nothing here. GitHub Pages keeps publishing the same files througho
    - `scripts/web_sw/flutter_service_worker.js` (`PUZZLE_ORIGIN`; without it, offline play breaks)
    - `app/lib/features/settings/settings_screen.dart` (privacy link) and
      `app/test/settings_privacy_test.dart`
+   - `docs/privacy-policy.md`, and `privacy.html` in `mindmeld-payloads` (they name GitHub as the
+     puzzle host)
    - `scripts/check_uptime.py`, `scripts/puzzle_check.py`, `scripts/test_puzzle_check.py`
    - `firebase-tests/analytics_check.js` (matches `/mindmeld-payloads/` in the address)
    - `app/integration_test/app_test.dart` (comment), `.github/workflows/e2e-web.yml` (comment),
@@ -120,7 +127,7 @@ Links shared at this point still say vercel.app.
 `app/lib/features/win/win_screen.dart`, `app/web/index.html` (link previews),
 `scripts/send_daily_notification.py`, `scripts/check_uptime.py`,
 `.github/workflows/daily-play-check.yml`, `.github/workflows/web-speed.yml`,
-`firebase-tests/*.js`, the tests under `app/test/` and `scripts/test_check_uptime.py`, and
+`firebase-tests/*.js`, `deploy-warmer.ps1`, `README.md`, `ops/runbooks/secret-rotation.md`, the tests under `app/test/` and `scripts/test_check_uptime.py`, and
 `GAME` in `mindmeld-payloads/scripts/monitor.py`. Then run `git grep playwarmer.vercel.app` for
 anything added since. `play/index.html` in `mindmeld-payloads` points to `playmindmeld.vercel.app`;
 change it too.
@@ -136,9 +143,13 @@ The same pull request adds `ops/vercel-redirect/vercel.json` (leave `app/web/ver
 
 Keep `/(.*)`: the `/:path*` form does not match the home page.
 
-**5. Redirect**, from an up-to-date `main`, in PowerShell:
+**5. Redirect**, in PowerShell. This is a production deploy from your machine, allowed for this project
+only until the Cloudflare pipeline is live. It is the last one.
 
 ```powershell
+cd C:\Users\gaura\ml-projects\mindmeld
+git switch main
+git pull
 cd C:\Users\gaura\ml-projects\mindmeld\ops\vercel-redirect
 npx vercel ls playwarmer       # write down the current production deployment's address
 npx vercel link --yes --project=playwarmer
@@ -184,6 +195,7 @@ player starts from zero:
 | Language choice; the first-visit tutorial shows again | this address's local storage |
 | Friends identity: the player is a new anonymous user | Firebase keeps the sign-in per address |
 | Their groups disappear from the list; after joining again with the code they appear twice, the old entry never scores again | group membership belongs to the old user |
+| **Delete my data** in Settings can no longer reach the old Friends identity | the button works only for the identity in this browser, at this address. To remove old data: press it before the move, or write to the address in the privacy policy |
 | Results not yet posted to a group | local storage |
 | Notification opt-in (no notifications are being sent today) | the subscription belongs to the old address |
 
