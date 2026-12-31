@@ -306,16 +306,21 @@ class _LiveSocialClient implements SocialClient {
     }
 
     // One batch, so joining always clears the proof too.
-    await _addGroup(
-      uid: uid,
-      groupId: groupId,
-      creating: false,
-      writes: (batch) => batch
-        ..update(groupRef, {
-          'memberUids': FieldValue.arrayUnion([uid]),
-        })
-        ..delete(proof),
-    );
+    try {
+      await _addGroup(
+        uid: uid,
+        groupId: groupId,
+        creating: false,
+        writes: (batch) => batch
+          ..update(groupRef, {
+            'memberUids': FieldValue.arrayUnion([uid]),
+          })
+          ..delete(proof),
+      );
+    } on GroupLimitException {
+      await proof.delete().catchError((Object _) {}); // the refused batch did not.
+      rethrow;
+    }
     // Best-effort convenience index on the user's own profile; not the
     // source of truth for membership (that's groups/{id}.memberUids).
     await _db.collection('users').doc(uid).set(
