@@ -70,8 +70,7 @@ I compared this on 169 days before switching:
 ## Spelling
 
 Hinglish has no official spelling. The word for "very" is typed "bahut" or "bohot".
-The game has to treat those as one
-word without treating two different words as one.
+The game has to treat those as one word without treating two different words as one.
 
 When I measured it on 267 spelling variants collected from real transliteration data, the two
 spellings landed in the same heat band only 67.4% of the time (95% interval 53.8% to 80.1%).
