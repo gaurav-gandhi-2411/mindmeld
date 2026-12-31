@@ -1,3 +1,5 @@
+import 'dart:developer' as dev;
+
 import 'package:flutter/material.dart';
 import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/core/packs.dart';
@@ -44,7 +46,7 @@ class _PackSelectorScreenState extends State<PackSelectorScreen> {
   Map<String, int> _progress = const {};
   Entitlements _entitlements = Entitlements.empty;
   bool _loading = true;
-  String? _error;
+  bool _failed = false;
 
   @override
   void initState() {
@@ -71,14 +73,24 @@ class _PackSelectorScreenState extends State<PackSelectorScreen> {
           _loading = false;
         });
       }
-    } catch (e) {
+    } catch (e, stack) {
+      // The error can name files and addresses: the debug log gets it, the player does not.
+      dev.log('Pack list load failed: $e', name: 'PackSelectorScreen', error: e, stackTrace: stack);
       if (mounted) {
         setState(() {
-          _error = e.toString();
+          _failed = true;
           _loading = false;
         });
       }
     }
+  }
+
+  Future<void> _retry() {
+    setState(() {
+      _failed = false;
+      _loading = true;
+    });
+    return _load();
   }
 
   void _openPack(Pack pack) {
@@ -125,11 +137,21 @@ class _PackSelectorScreenState extends State<PackSelectorScreen> {
       appBar: AppBar(title: const Text('Themed Packs')),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
-          : _error != null
+          : _failed
               ? Center(
                   child: Padding(
                     padding: const EdgeInsets.all(WarmerSpacing.xl),
-                    child: Text('Failed to load packs: $_error'),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text(
+                          "Couldn't load the packs. Check your connection and try again.",
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: WarmerSpacing.lg),
+                        FilledButton(onPressed: _retry, child: const Text('Retry')),
+                      ],
+                    ),
                   ),
                 )
               : _packs.isEmpty

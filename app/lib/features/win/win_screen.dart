@@ -119,7 +119,9 @@ String buildShareCard({
 
   // The only copy of the link: apps join a share's text and url in different ways.
   lines.add(AppConfig.playUrl);
-  return lines.join('\n');
+  final text = lines.join('\n');
+  // A practice round has no streak, so its loss line must not say one was reset.
+  return packName == AppConfig.practiceLabel ? text.replaceFirst(' · streak reset', '') : text;
 }
 
 /// Win screen — shown when the player guesses the secret word.
@@ -408,6 +410,7 @@ class _WinScreenState extends State<WinScreen> {
             Text(
               '${widget.packName != null ? '${widget.packName} ' : ''}'
               'Puzzle #$_puzzleNumber · ${widget.guesses.length} guess${widget.guesses.length == 1 ? '' : 'es'}',
+              textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleMedium,
             ),
 
@@ -769,6 +772,7 @@ class _LossScreenState extends State<LossScreen> {
             Text(
               '${widget.packName != null ? '${widget.packName} ' : ''}'
               'Puzzle #$_puzzleNumber · $langLabel · $reasonText',
+              textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             if (bestGuess != null) ...[

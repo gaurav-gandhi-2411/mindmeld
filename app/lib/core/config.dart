@@ -93,6 +93,9 @@ class AppConfig {
   /// start playing. Included on all platforms (native + web).
   static const String playUrl = 'https://playwarmer.vercel.app/';
 
+  /// Heads the result screen and share text of a replayed past puzzle, as a pack's name does.
+  static const String practiceLabel = 'Practice';
+
   /// Shown in Settings and in the feedback subject; a test holds it equal to pubspec.yaml.
   static const String version = '1.0.0';
 

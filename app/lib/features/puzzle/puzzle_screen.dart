@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer' as dev;
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart' show kDoubleTapTimeout;
@@ -40,6 +41,7 @@ class PuzzleScreen extends StatefulWidget {
     required this.date,
     required this.onWin,
     required this.onLoss,
+    this.onPayloadLoaded,
     this.payloadClient,
     this.hintGate,
     this.iapGateway,
@@ -61,6 +63,10 @@ class PuzzleScreen extends StatefulWidget {
 
   /// Called when the player exhausts the guess budget or gives up.
   final VoidCallback onLoss;
+
+  /// Hands over the puzzle once it has loaded, before [onWin] or [onLoss] can fire, so that the
+  /// result screen needs no second download.
+  final ValueChanged<DailyPayload>? onPayloadLoaded;
 
   /// When true, wins and losses are not recorded to persistent stats.
   final bool isPractice;
@@ -144,7 +150,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   /// Set after the player typed the answer's English name; cleared by the next guess.
   String? _nudge;
   bool _loading = true;
-  String? _loadError;
+  bool _loadFailed = false;
 
   /// Date (yyyy-MM-dd) of the older puzzle being shown when today's payload
   /// was missing (B2 lookback); null when today's own puzzle is served.
@@ -246,6 +252,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       final entitlements = await entitlementsFuture;
       final existing = await _loadState();
       if (mounted) {
+        widget.onPayloadLoaded?.call(payloadResult.payload);
         setState(() {
           _payload = payloadResult.payload;
           _fallbackDate = (!_isPackMode &&
@@ -314,10 +321,12 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
           }
         }
       }
-    } catch (e) {
+    } catch (e, stack) {
+      // The error can name files and addresses: the debug log gets it, the player does not.
+      dev.log('Puzzle load failed: $e', name: 'PuzzleScreen', error: e, stackTrace: stack);
       if (mounted) {
         setState(() {
-          _loadError = e.toString();
+          _loadFailed = true;
           _loading = false;
         });
         signalAppReady();
@@ -326,12 +335,12 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   }
 
   /// Re-attempts [_load] after a failed load — the "Retry" button's action.
-  /// Resets [_loadError]/[_loading] first so the build method falls back to
+  /// Resets [_loadFailed]/[_loading] first so the build method falls back to
   /// the loading spinner while the retry is in flight, mirroring the state
   /// [initState] starts in.
   Future<void> _retry() async {
     setState(() {
-      _loadError = null;
+      _loadFailed = false;
       _loading = true;
     });
     await _load();
@@ -656,7 +665,9 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Give up?'),
-        content: const Text('The word will be revealed. This counts as a loss.'),
+        content: Text(_skipStatsWrites
+            ? 'The word will be revealed.'
+            : 'The word will be revealed. This counts as a loss.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -990,8 +1001,10 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
-    if (_loadError != null) {
+    if (_loadFailed) {
       return Scaffold(
+        // A practice or pack puzzle is a pushed page: without this, Retry was the only way on.
+        appBar: Navigator.of(context).canPop() ? AppBar() : null,
         body: Center(
           child: Builder(builder: (ctx) {
             final tokens =
@@ -1004,7 +1017,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                   Icon(Icons.cloud_off_outlined, size: 48, color: tokens.text3),
                   const SizedBox(height: WarmerSpacing.md),
                   Text(
-                    'Failed to load puzzle: $_loadError',
+                    "Couldn't load the puzzle. Check your connection and try again.",
                     textAlign: TextAlign.center,
                     style: TextStyle(color: tokens.text2),
                   ),
@@ -1148,7 +1161,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _isPackMode ? 'CLUE' : "TODAY'S CLUE",
+                      _isPackMode || widget.isPractice ? 'CLUE' : "TODAY'S CLUE",
                       style: microLabel(tokens),
                     ),
                     const SizedBox(height: 6),
@@ -1231,7 +1244,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                     icon: const Icon(Icons.lightbulb_outline, size: 18),
                     label: Text(
                       dailyCapReached
-                          ? 'No more hints today'
+                          // The cap is per puzzle, so only the daily one is about today.
+                          ? (_skipStatsWrites ? 'No more hints' : 'No more hints today')
                           : hintsLeft > 0
                               ? 'Hint ($hintsLeft left)'
                               : 'No hints left',

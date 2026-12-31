@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer' as dev;
 import 'dart:ui';
 
 import 'package:firebase_core/firebase_core.dart';
@@ -236,6 +237,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   String? _lostSecret;
   DailyPayload? _lostPayload;
 
+  /// The daily puzzle the board has loaded, with the language and day it was loaded for.
+  ({String lang, String date, DailyPayload payload})? _board;
+
   /// Join code extracted from a `/join/{code}` deep link on cold boot, or
   /// null. Consumed (cleared) once [JoinFlowScreen] is dismissed. Shown
   /// BEFORE onboarding, so a new player sees the invite they followed, then learns the game.
@@ -368,48 +372,39 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       DateFormat('yyyy-MM-dd').format(DateTime.now());
 
   Future<void> _handleWin() async {
-    try {
-      final client = widget.overrides?.payloadClient ?? PayloadClient();
-      final result = await client.fetch(_lang, _today);
-      final secret = PayloadCodec.decodeSecret(result.payload);
-      if (mounted) {
-        setState(() {
-          _won = true;
-          _wonSecret = secret;
-          _wonPayload = result.payload;
-        });
-      }
-    } catch (_) {
-      if (mounted) {
-        setState(() {
-          _won = true;
-          _wonSecret = '(loading…)';
-          _wonPayload = null;
-        });
-      }
-    }
+    final payload = await _resultPayload();
+    if (payload == null || !mounted) return;
+    setState(() {
+      _won = true;
+      _wonSecret = PayloadCodec.decodeSecret(payload);
+      _wonPayload = payload;
+    });
   }
 
   Future<void> _handleLoss() async {
+    final payload = await _resultPayload();
+    if (payload == null || !mounted) return;
+    setState(() {
+      _lost = true;
+      _lostSecret = PayloadCodec.decodeSecret(payload);
+      _lostPayload = payload;
+    });
+  }
+
+  /// Today's puzzle for the result screen: the one the board has loaded, else a fresh download
+  /// (at start-up, before the board has it). Null when there is none to show: the player then
+  /// stays on the board, which offers Retry and then "View result".
+  Future<DailyPayload?> _resultPayload() async {
+    final board = _board;
+    if (board != null && board.lang == _lang && board.date == _today) return board.payload;
     try {
       final client = widget.overrides?.payloadClient ?? PayloadClient();
-      final result = await client.fetch(_lang, _today);
-      final secret = PayloadCodec.decodeSecret(result.payload);
-      if (mounted) {
-        setState(() {
-          _lost = true;
-          _lostSecret = secret;
-          _lostPayload = result.payload;
-        });
-      }
-    } catch (_) {
-      if (mounted) {
-        setState(() {
-          _lost = true;
-          _lostSecret = '(loading…)';
-          _lostPayload = null;
-        });
-      }
+      return (await client.fetch(_lang, _today)).payload;
+    } catch (e, stack) {
+      dev.log('Result puzzle load failed: $e', name: 'AppShell', error: e, stackTrace: stack);
+      // A finished board leaves the loading screen up for the result screen, which is not coming.
+      signalAppReady();
+      return null;
     }
   }
 
@@ -514,6 +509,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       puzzleTab = PuzzleScreen(
         key: ValueKey('puzzle-$_lang'),
         lang: _lang,
+        onPayloadLoaded: (payload) => _board = (lang: _lang, date: _today, payload: payload),
         date: _today,
         onWin: _handleWin,
         onLoss: _handleLoss,
