@@ -153,9 +153,9 @@ public post.
 The 20-group cap is approved only together with leaving. The rules (#150) go live only after the app
 has been live a few days and the privacy sentence is published.
 
-1. **Leave group.** On the group screen, with a confirmation. The player's results in that group are
-   deleted, then the membership, then the quota place and `users/{uid}.groupIds` (best effort).
-   Everything on the device stays. The group carries on if its creator leaves (no ownership transfer,
+1. **Leave group.** On the group screen, with a confirmation. The player's results in that group and
+   the membership are deleted in one transaction, then the quota place and `users/{uid}.groupIds`
+   (best effort). Everything on the device stays. The group carries on if its creator leaves (no ownership transfer,
    the "created" count does not go down). If the last member leaves, the empty group is shown to
    nobody, cannot be deleted, and its invite link still works. No rules change. Then deploy the app
    side of the group limits with it.
