@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart' show kDoubleTapTimeout;
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:intl/intl.dart';
@@ -23,7 +25,6 @@ import 'package:mindmeld/iap/iap_stub_adapter.dart';
 import 'package:mindmeld/social/social_service.dart';
 import 'package:mindmeld/social/unposted_results.dart';
 import 'package:mindmeld/stubs/analytics_stub.dart';
-import 'package:mindmeld/stubs/rewarded_ad_stub.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'guess_tile.dart';
@@ -40,7 +41,6 @@ class PuzzleScreen extends StatefulWidget {
     required this.onWin,
     required this.onLoss,
     this.payloadClient,
-    this.adStub,
     this.hintGate,
     this.iapGateway,
     this.isPractice = false,
@@ -93,15 +93,6 @@ class PuzzleScreen extends StatefulWidget {
   /// When null, a default [PayloadClient] is constructed (production behaviour).
   final PayloadClient? payloadClient;
 
-  /// Optional override for the rewarded-ad stub (used in tests).
-  ///
-  /// When null, a default [RewardedAdStub] is used (3-second simulated delay).
-  /// Pass a stub with [simulatedDelay] of [Duration.zero] in widget tests.
-  ///
-  /// When [hintGate] is also provided, [adStub] is ignored; [hintGate] takes
-  /// precedence. Use [hintGate] for full gate injection in new tests.
-  final RewardedAdStub? adStub;
-
   /// Optional override for the hint gate (used in tests).
   ///
   /// When non-null, this gate is used directly instead of calling
@@ -139,8 +130,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   void initState() {
     super.initState();
     _client = widget.payloadClient ?? PayloadClient();
-    // Resolve the hint gate: explicit hintGate > buildHintGate(adStub).
-    _hintGate = widget.hintGate ?? buildHintGate(adStub: widget.adStub);
+    _hintGate = widget.hintGate ?? buildHintGate();
     _iapGateway = widget.iapGateway ?? buildIapGateway();
     _analytics = widget.exporter ?? buildAnalyticsExporter();
     _load();
@@ -160,7 +150,11 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   /// was missing (B2 lookback); null when today's own puzzle is served.
   /// Display only: day_state stays keyed under [PuzzleScreen.date].
   String? _fallbackDate;
-  bool _showingAd = false;
+
+  /// True from a hint tap until [kDoubleTapTimeout] after the hint is shown, so
+  /// the second tap of a double tap does not buy a second hint.
+  bool _hintBusy = false;
+  Timer? _hintCooldown;
   bool _submitting = false;
   bool _rivalEnabled = true;
   String _rivalTier = 'even';
@@ -569,10 +563,23 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     // Guard: daily frequency cap — product rule, applies in all modes.
     if (state.revealedHints.length >= AppConfig.maxHintsPerDay) return;
 
-    if (_showingAd) return;
-    setState(() => _showingAd = true);
+    if (_hintBusy) return;
+    setState(() => _hintBusy = true);
+    try {
+      await _grantHint(payload, state);
+    } finally {
+      if (mounted) {
+        _hintCooldown = Timer(kDoubleTapTimeout, () => setState(() => _hintBusy = false));
+      }
+    }
+  }
 
-    // removeAds entitlement: skip the ad modal entirely — grant hint instantly
+  /// Passes the hint gate, then reveals and saves the next hint. Only called by
+  /// [_useHint], which holds [_hintBusy] for the whole call.
+  Future<void> _grantHint(DailyPayload payload, DayState state) async {
+    final hintsAvailable = payload.hints;
+
+    // removeAds entitlement: skip the ad entirely — grant hint instantly
     // (still subject to the daily cap above).
     final HintGateResult result;
     if (_entitlements.removeAds) {
@@ -580,8 +587,6 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     } else {
       result = await _hintGate.requestHint(context);
     }
-
-    setState(() => _showingAd = false);
 
     if (!result.granted) return;
 
@@ -975,6 +980,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   void dispose() {
     _controller.dispose();
     _focusNode.dispose();
+    _hintCooldown?.cancel();
     super.dispose();
   }
 
@@ -1219,7 +1225,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
               child: Row(
                 children: [
                   OutlinedButton.icon(
-                    onPressed: hintsLeft > 0 && !_showingAd && !dailyCapReached
+                    onPressed: hintsLeft > 0 && !_hintBusy && !dailyCapReached
                         ? _useHint
                         : null,
                     icon: const Icon(Icons.lightbulb_outline, size: 18),

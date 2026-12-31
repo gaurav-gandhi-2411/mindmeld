@@ -2,8 +2,9 @@
 /// "Hint flow works end-to-end via stub."
 ///
 /// These tests verify:
-///   1. Tapping the hint button opens the RewardedAdStub's simulated-ad modal.
-///   2. After the stub delay resolves, the modal is dismissed.
+///   1. Tapping the hint button on a default [PuzzleScreen] (no gate injected)
+///      shows no dialog.
+///   2. Two quick taps give one hint and use one guess.
 ///   3. The hint word from the payload appears as a pinned [HintTile] at the
 ///      top of the list (located by [HintTileKey]) — not a snackbar.
 ///   4. Second hint has a lower (closer-to-secret) rank than the first.
@@ -16,8 +17,8 @@
 /// -------------
 /// Widget tests run inside fake_async; [WidgetTester.pump(duration)] advances
 /// the fake clock instantly without consuming real wall-clock time.
-/// The [RewardedAdStub] delay is injected as [Duration(seconds: 1)] so a
-/// single [pump(Duration(seconds: 4))] fires the timer with margin.
+/// The hint button stays locked for [kDoubleTapTimeout] after a hint, so a test
+/// that asks for a second hint pumps past it.
 /// SQLite I/O (sqflite_common_ffi) runs on OS threads and must be awaited
 /// via [tester.runAsync]; a subsequent [pump()] then flushes any resulting
 /// [setState] calls.
@@ -27,6 +28,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/gestures.dart' show kDoubleTapTimeout;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mindmeld/core/models.dart';
@@ -36,7 +38,6 @@ import 'package:mindmeld/core/persistence.dart';
 import 'package:mindmeld/features/puzzle/guess_tile.dart';
 import 'package:mindmeld/features/puzzle/puzzle_screen.dart';
 import 'package:mindmeld/stubs/analytics_stub.dart';
-import 'package:mindmeld/stubs/rewarded_ad_stub.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -45,12 +46,6 @@ import 'support/pump_until.dart';
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-/// Short delay injected into [RewardedAdStub] for these widget tests.
-///
-/// Must be shorter than the pump duration used in tests so the timer fires
-/// when [WidgetTester.pump(const Duration(seconds: 4))] is called.
-const _kAdDelay = Duration(seconds: 1);
 
 /// Builds a gzip-compressed minimal puzzle payload with two hints.
 ///
@@ -132,33 +127,21 @@ Future<void> _pumpPuzzleScreen(
         onWin: () {},
         onLoss: () {},
         payloadClient: _PreloadedClient(payload),
-        adStub: const RewardedAdStub(simulatedDelay: _kAdDelay),
       ),
     ),
   );
   await _pumpUntilLoaded(tester);
 }
 
-/// Perform a complete hint flow: tap button → drain timer → drain DB writes.
-///
-/// Returns after the pinned tile [setState] has been flushed.
+/// Tap the hint button, wait for the tile, then let the double-tap lock expire.
 Future<void> _triggerHint(WidgetTester tester, String buttonLabel) async {
   final shown = find.byType(HintTile).evaluate().length;
 
-  // 1. Tap the hint button.
   await tester.tap(find.widgetWithText(OutlinedButton, buttonLabel));
 
-  // 2. One pump: the dialog is shown synchronously inside _showSimulated
-  //    before the first `await Future.delayed(...)`.
-  await tester.pump();
-
-  // 3. Advance fake clock past _kAdDelay (1 s < 4 s → timer fires).
-  //    This also processes the Navigator.pop() that dismisses the dialog
-  //    and schedules the async continuation in _useHint.
-  await tester.pump(const Duration(seconds: 4));
-
-  // 4. The tile appears only after the state and both events are written.
+  // The tile appears only after the state and both events are written.
   await pumpUntil(tester, () => find.byType(HintTile).evaluate().length > shown, 'the hint to be saved and shown');
+  await tester.pump(kDoubleTapTimeout);
 }
 
 // ---------------------------------------------------------------------------
@@ -222,60 +205,59 @@ void main() {
   });
 
   // -------------------------------------------------------------------------
-  // Simulated-ad modal appears when hint is tapped
+  // Default screen: hint with no dialog
   // -------------------------------------------------------------------------
 
   testWidgets(
-    'tapping hint button shows the simulated-ad dialog',
+    'default PuzzleScreen gives a hint with no dialog',
     (tester) async {
       await _pumpPuzzleScreen(tester, hintPayload);
 
-      // Tap the hint button.
       await tester.tap(find.widgetWithText(OutlinedButton, 'Hint (2 left)'));
-
-      // One pump: showDialog() executes synchronously inside _showSimulated
-      // before the first `await Future.delayed(...)`, so the dialog is now
-      // present in the tree.
       await tester.pump();
 
-      // The simulated-ad modal should now be visible.
-      expect(find.text('Watching ad…'), findsOneWidget);
+      expect(find.byType(Dialog), findsNothing);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
 
-      // Drain the pending timer before the test tears down; otherwise the
-      // fakeAsync assertion fires.  Also let DB writes finish.
-      await tester.pump(const Duration(seconds: 4));
       await pumpUntil(tester, () => find.byType(HintTile).evaluate().length == 1, 'hint 1 to be saved and shown');
+      expect(find.byKey(const HintTileKey('wave')), findsOneWidget);
     },
   );
 
   // -------------------------------------------------------------------------
-  // Modal dismisses and PINNED TILE shows hint word (not a snackbar)
+  // Double tap
   // -------------------------------------------------------------------------
 
   testWidgets(
-    'after stub delay resolves, modal is dismissed and hint tile is pinned',
+    'two quick taps give one hint and use one guess',
     (tester) async {
       await _pumpPuzzleScreen(tester, hintPayload);
 
-      await _triggerHint(tester, 'Hint (2 left)');
+      // Two taps in the same frame.
+      await tester.tap(find.widgetWithText(OutlinedButton, 'Hint (2 left)'));
+      await tester.tap(find.widgetWithText(OutlinedButton, 'Hint (2 left)'), warnIfMissed: false);
+      await pumpUntil(tester, () => find.byType(HintTile).evaluate().isNotEmpty, 'hint 1 to be saved and shown');
 
-      // The "Watching ad…" dialog must be gone.
-      expect(find.text('Watching ad…'), findsNothing);
+      // A late second tap: the hint is already on screen.
+      await tester.tap(find.widgetWithText(OutlinedButton, 'Hint (1 left)'), warnIfMissed: false);
+      // Give a wrongly accepted tap the time to save and show its hint.
+      for (var i = 0; i < 20; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+        await tester.pump(const Duration(milliseconds: 200));
+      }
 
-      // A HintTile keyed with the first hint word must be present in the tree.
-      // HintTileKey is a ValueKey<String> subclass — findable by key type.
-      expect(
-        find.byKey(const HintTileKey('wave')),
-        findsOneWidget,
-        reason: 'Pinned HintTile for "wave" must appear after hint is revealed',
+      expect(find.byType(HintTile), findsOneWidget);
+      final state = await tester.runAsync(
+        () => AppPersistence.instance.loadDayState('2099-01-01', 'en'),
       );
-
-      // The tile should display the word and the rank.
-      expect(find.text('wave'), findsOneWidget);
-      expect(find.text('#8'), findsOneWidget);
-
-      // No snackbar should be present for hints.
-      expect(find.byType(SnackBar), findsNothing);
+      expect(state!.hintsUsed, equals(1));
+      final events = await tester.runAsync(
+        () => AppPersistence.instance.exportAnalyticsBuffer(),
+      );
+      expect(
+        events!.where((e) => e['event_name'] == AnalyticsEvent.hintUsed),
+        hasLength(1),
+      );
     },
   );
 
