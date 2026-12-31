@@ -163,6 +163,7 @@ void main() {
     await waitFor(tester, 'Give up');
     await tester.tap(find.text('Give up'));
     await tester.pumpAndSettle();
+    expect(find.text('The word will be revealed.'), findsOneWidget);
     await tester.tap(find.widgetWithText(TextButton, 'Give up').last);
     await tester.pump();
     await waitFor(tester, 'Better luck next time');
@@ -279,6 +280,38 @@ void main() {
     await tester.tap(find.text('Retry'));
     await tester.pump();
     await waitFor(tester, 'Your guess');
+  });
+
+  testWidgets('a pushed puzzle that cannot load has a way back; the daily tab has no bar',
+      (tester) async {
+    PuzzleScreen screen() => PuzzleScreen(
+        lang: 'en',
+        date: _date,
+        isPractice: true,
+        payloadClient: _Client(failures: 1),
+        onWin: () {},
+        onLoss: () {});
+    await pump(tester, screen());
+    expect(find.byType(AppBar), findsNothing);
+
+    await pump(
+      tester,
+      Builder(
+        key: UniqueKey(),
+        builder: (context) => TextButton(
+          onPressed: () =>
+              Navigator.push(context, MaterialPageRoute<void>(builder: (_) => screen())),
+          child: const Text('open'),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pump();
+    await waitFor(tester, "Couldn't load the puzzle");
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.text('open'), findsOneWidget);
   });
 
   testWidgets('packs that cannot load say so without the error, and Retry loads them',

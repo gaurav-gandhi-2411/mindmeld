@@ -665,7 +665,9 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Give up?'),
-        content: const Text('The word will be revealed. This counts as a loss.'),
+        content: Text(_skipStatsWrites
+            ? 'The word will be revealed.'
+            : 'The word will be revealed. This counts as a loss.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -1001,6 +1003,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
 
     if (_loadFailed) {
       return Scaffold(
+        // A practice or pack puzzle is a pushed page: without this, Retry was the only way on.
+        appBar: Navigator.of(context).canPop() ? AppBar() : null,
         body: Center(
           child: Builder(builder: (ctx) {
             final tokens =
