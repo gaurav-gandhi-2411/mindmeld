@@ -674,6 +674,7 @@ class _LossShell extends StatefulWidget {
 class _LossShellState extends State<_LossShell> {
   DayState? _dayState;
   String _rivalTier = 'even';
+  bool _streakEnded = false;
 
   @override
   void initState() {
@@ -684,12 +685,15 @@ class _LossShellState extends State<_LossShell> {
   Future<void> _load() async {
     final state = await AppPersistence.instance
         .loadDayState(widget.date, widget.lang);
+    final streakEnded =
+        await AppPersistence.instance.streakEndedOn(widget.lang, widget.date);
     final prefs = await SharedPreferences.getInstance();
     final rivalTier = prefs.getString('rival_tier') ?? 'even';
     if (mounted) {
       setState(() {
         _dayState = state;
         _rivalTier = rivalTier;
+        _streakEnded = streakEnded;
       });
       signalAppReady();
     }
@@ -729,6 +733,7 @@ class _LossShellState extends State<_LossShell> {
       rivalSolveAt: rivalData?.solveAt,
       hintsUsed: _dayState!.hintsUsed,
       gaveUp: gaveUp,
+      streakEnded: _streakEnded,
       exporter: widget.exporter,
       onChallengeGroup: () => Navigator.of(context).push(MaterialPageRoute<void>(
         builder: (_) => SocialHomeScreen(date: widget.date, lang: widget.lang),

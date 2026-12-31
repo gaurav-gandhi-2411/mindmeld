@@ -99,15 +99,17 @@ void main() {
       expect(text, contains("Didn't get it"));
     });
 
-    test('loss share contains streak reset', () {
+    test('loss share says streak reset only when a streak ended', () {
       final guesses = makeGuesses([TemperatureBand.hot]);
-      final text = buildShareCard(
-        guesses: guesses,
-        puzzleNumber: 1,
-        lang: 'en',
-        won: false,
-      );
-      expect(text, contains('streak reset'));
+      String text({required bool streakEnded}) => buildShareCard(
+            guesses: guesses,
+            puzzleNumber: 1,
+            lang: 'en',
+            won: false,
+            streakEnded: streakEnded,
+          );
+      expect(text(streakEnded: true), contains('streak reset'));
+      expect(text(streakEnded: false), isNot(contains('streak')));
     });
 
     test('loss share does NOT contain secret', () {

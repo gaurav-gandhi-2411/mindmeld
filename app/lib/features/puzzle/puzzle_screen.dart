@@ -517,7 +517,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       }
 
       if (budgetExhausted && !_skipStatsWrites) {
-        await AppPersistence.instance.recordLoss(lang: widget.lang);
+        await AppPersistence.instance.recordLoss(lang: widget.lang, date: widget.date);
         await _analytics.logEvent(AnalyticsEvent.loss, {
           'lang': widget.lang,
           'day': widget.date,
@@ -626,7 +626,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       final effective = newState.guesses.length + newState.hintsUsed;
       if (effective >= maxG) {
         if (!_skipStatsWrites) {
-          await AppPersistence.instance.recordLoss(lang: widget.lang);
+          await AppPersistence.instance.recordLoss(lang: widget.lang, date: widget.date);
           // Pre-existing gap (found during the launch-1 analytics audit): this
           // budget-exhausted-via-hint path recorded the loss to local stats
           // but never reported it to analytics — only the guess-exhaustion
@@ -676,7 +676,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     final newState = state.copyWith(gaveUp: true);
     await _saveState(newState);
     if (!_skipStatsWrites) {
-      await AppPersistence.instance.recordLoss(lang: widget.lang);
+      await AppPersistence.instance.recordLoss(lang: widget.lang, date: widget.date);
       await _analytics.logEvent(AnalyticsEvent.loss, {
         'lang': widget.lang,
         'day': widget.date,

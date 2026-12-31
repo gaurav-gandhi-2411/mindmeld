@@ -34,7 +34,7 @@ import 'share_stub.dart'
 ///
 /// Format for losses:
 ///   Warmer #N (English)  🟦🟦🟨🟧🟥💀
-///   Didn't get it — best: 🟥 · streak reset
+///   Didn't get it — best: 🟥 · streak reset    (" · streak reset" only with [streakEnded])
 ///   https://playwarmer.vercel.app/
 ///
 /// - [won] controls the terminal emoji (⭐ for win, 💀 for loss).
@@ -60,6 +60,8 @@ String buildShareCard({
   bool? won,
   /// Themed-pack display name (phase 6c); null for daily puzzles.
   String? packName,
+  /// True when this loss broke a running daily streak; only then does the text say so.
+  bool streakEnded = false,
 }) {
   final langLabel = lang == 'hi-en' ? '(Hinglish)' : '(English)';
 
@@ -109,12 +111,13 @@ String buildShareCard({
       lines.add('🔥 $currentStreak day streak');
     }
   } else {
-    // Loss outcome line: best band reached + streak reset notice.
+    // Loss outcome line: best band reached, plus a notice if a streak ended.
     final bestGuess = guesses.isEmpty
         ? null
         : guesses.reduce((a, b) => a.rank < b.rank ? a : b);
     final bestEmoji = bestGuess?.band.emoji ?? '❓';
-    lines.add("Didn't get it — best: $bestEmoji · streak reset");
+    final streakNote = streakEnded ? ' · streak reset' : '';
+    lines.add("Didn't get it — best: $bestEmoji$streakNote");
   }
 
   // The only copy of the link: apps join a share's text and url in different ways.
@@ -551,6 +554,7 @@ class LossScreen extends StatefulWidget {
     this.rivalSolveAt,
     this.hintsUsed = 0,
     this.gaveUp = false,
+    this.streakEnded = false,
     this.exporter,
     this.onChallengeGroup,
     this.notificationService,
@@ -579,6 +583,9 @@ class LossScreen extends StatefulWidget {
   /// The saved loss flag. It is also set when the budget runs out, so the screen says "You gave up"
   /// only when guesses and hints are still under [maxGuesses].
   final bool gaveUp;
+
+  /// True when this loss broke a running daily streak. Never true for packs.
+  final bool streakEnded;
 
   /// Optional analytics exporter override.
   ///
@@ -641,6 +648,7 @@ class _LossScreenState extends State<LossScreen> {
         rivalSolveAt: widget.rivalSolveAt,
         won: false,
         packName: widget.packName,
+        streakEnded: widget.streakEnded,
       );
 
   Future<void> _share(BuildContext context) async {
