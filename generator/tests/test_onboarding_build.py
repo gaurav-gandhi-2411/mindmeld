@@ -18,6 +18,7 @@ Covers:
 
 import gzip
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -35,6 +36,7 @@ from build_packs import aliases_for_secret, clue_leak_reason
 from config import CACHE_DIR, MODEL_REVISIONS, MODELS, ONBOARDING_MAX_GUESSES
 from embeddings import _cache_key, cosine_similarities, embed_vocab
 from payload import _word_hash, decode_secret
+from profanity import load_en_profanity, load_hi_profanity
 from rival import band_for_rank
 from vocab import load_en_vocab, load_hien_vocab
 
@@ -387,3 +389,20 @@ class TestOnboardingBandQuality:
             f"'water' rank {water_rank} not Scorching (<= {scorching_max}) for n={n}"
         )
         assert band_for_rank(water_rank, n) == 1  # Scorching
+
+
+class TestBundledTutorials:
+    """The files the app ships. Payload CI never sees them, so they kept words blocked later."""
+
+    @pytest.mark.parametrize("lang", ["en", "hi-en"])
+    def test_no_blocklisted_word(self, lang: str) -> None:
+        assets = Path(__file__).resolve().parents[2] / "app/assets/payloads/onboarding"
+        payload = json.loads(gzip.decompress((assets / f"{lang}.json.gz").read_bytes()))
+        blocked = load_en_profanity() | load_hi_profanity()
+
+        known = payload["words"].keys() | payload.get("alt", {}).keys()
+        shown = " ".join([payload["clue"], *(word for _rank, word in payload["hints"])])
+
+        # Counts, not words: a failure must not print the list.
+        assert sum(_word_hash(word, payload["salt"]) in known for word in blocked) == 0
+        assert len(set(re.findall(r"\w+", shown.lower())) & blocked) == 0
