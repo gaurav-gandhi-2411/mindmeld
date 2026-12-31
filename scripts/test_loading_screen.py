@@ -47,12 +47,13 @@ def test_stops_moving_for_reduced_motion() -> None:
     assert ">Loading</p>" in _BLOCK
 
 
-def test_goes_without_a_fade_after_the_game_is_on_screen() -> None:
-    """A fade delays the guess box by as long as it lasts, for every player."""
+def test_goes_at_once() -> None:
+    """A fade, or waiting for another frame, delays the guess box for every player."""
     assert "transition" not in _BLOCK
     script = _BLOCK.split("function remove() {")[1].split("function offerReload")[0]
-    assert script.count("requestAnimationFrame(") == 2
+    assert "el.remove();" in script
     assert "setTimeout" not in script
+    assert "requestAnimationFrame" not in script
 
 
 def test_a_bootstrap_that_fails_to_load_is_reported() -> None:
