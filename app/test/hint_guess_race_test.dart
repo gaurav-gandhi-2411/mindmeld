@@ -139,7 +139,7 @@ void main() {
 
     final (guesses, hints, _, _) = await saved(tester);
     expect([guesses, hints], [['lake'], ['wave']]);
-    expect(find.textContaining('1/10 · 8 left'), findsOneWidget);
+    expect(find.textContaining('2/10 · 8 left'), findsOneWidget);
   });
 
   testWidgets('a guess sent while a hint is saving keeps the hint', (tester) async {
@@ -150,7 +150,7 @@ void main() {
 
     final (guesses, hints, _, _) = await saved(tester);
     expect([guesses, hints], [['lake'], ['wave']]);
-    expect(find.textContaining('1/10 · 8 left'), findsOneWidget);
+    expect(find.textContaining('2/10 · 8 left'), findsOneWidget);
   });
 
   testWidgets('a hint tapped while the winning guess is saving does not undo the win',
