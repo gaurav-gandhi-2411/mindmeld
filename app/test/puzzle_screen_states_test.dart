@@ -246,7 +246,9 @@ void main() {
 
       await pumpWith('2099-01-01');
       expect(find.byKey(const Key('fallback-puzzle-label')), findsOneWidget);
-      expect(find.text("Today's puzzle isn't ready yet. This is the one from Jan\u00a01."),
+      expect(
+          find.text("Today's puzzle isn't ready yet. This is the one from Jan\u00a01, "
+              'for practice. Your streak is safe.'),
           findsOneWidget);
 
       await pumpWith('2099-01-02');

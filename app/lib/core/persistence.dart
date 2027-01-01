@@ -8,6 +8,7 @@ import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/prefs_store.dart';
 import 'package:mindmeld/core/sqlite_store.dart';
 import 'package:mindmeld/core/storage_backend.dart';
+import 'package:mindmeld/core/streak_days.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 export 'package:mindmeld/core/storage_backend.dart' show StorageBackend, StorageBackendKind;
@@ -17,27 +18,37 @@ class StreakResult {
   const StreakResult({
     required this.currentStreak,
     required this.maxStreak,
+    this.usedFreeze = false,
   });
 
   final int currentStreak;
   final int maxStreak;
+
+  /// A streak freeze covered the one missed day.
+  final bool usedFreeze;
 }
+
+/// The days the published list names for a language, or null when it cannot be read.
+typedef PublishedDays = Future<Set<String>?> Function(String lang);
+
+/// How many days without a puzzle are kept per language, newest first.
+const int maxNoPuzzleDays = 60;
 
 /// Pure-Dart streak calculation — no database I/O, fully unit-testable.
 ///
 /// Rules:
 ///   - Same-day win: idempotent (streak unchanged).
-///   - Consecutive-day win (today == lastWinDate + 1 day): increment streak.
-///   - Gap > 1 day: reset streak to 1.
+///   - Later day with no missed day (see [missedDays]; [noPuzzle] days are not missed): increment.
+///   - One missed day and [freezeHeld]: increment, `usedFreeze`.
+///   - Otherwise: reset streak to 1.
 StreakResult updateStreak({
   required DateTime? lastWinDate,
   required DateTime today,
   required int currentStreak,
   required int maxStreak,
+  Set<String> noPuzzle = const {},
+  bool freezeHeld = false,
 }) {
-  // Normalise to midnight to avoid time-of-day drift.
-  final todayNorm = DateTime(today.year, today.month, today.day);
-
   if (lastWinDate == null) {
     // First ever win.
     final next = StreakResult(currentStreak: 1, maxStreak: maxStreak.clamp(1, 999999));
@@ -47,27 +58,21 @@ StreakResult updateStreak({
     );
   }
 
-  final lastNorm =
-      DateTime(lastWinDate.year, lastWinDate.month, lastWinDate.day);
-  final diff = todayNorm.difference(lastNorm).inDays;
+  final diff = calendarDays(lastWinDate, today);
 
   if (diff == 0) {
     // Same day — idempotent.
     return StreakResult(currentStreak: currentStreak, maxStreak: maxStreak);
   }
 
-  int next;
-  if (diff == 1) {
-    // Consecutive day — extend streak.
-    next = currentStreak + 1;
-  } else {
-    // Gap — reset.
-    next = 1;
-  }
+  final missed = diff > 0 ? missedDays(lastWinDate, today, noPuzzle) : null;
+  final usedFreeze = missed == 1 && freezeHeld && currentStreak > 0;
+  final next = missed == 0 || usedFreeze ? currentStreak + 1 : 1;
 
   return StreakResult(
     currentStreak: next,
     maxStreak: next > maxStreak ? next : maxStreak,
+    usedFreeze: usedFreeze,
   );
 }
 
@@ -348,6 +353,8 @@ class AppPersistence {
       today: today,
       currentStreak: current.currentStreak,
       maxStreak: current.maxStreak,
+      noPuzzle: await _noPuzzleFor(lang, lastWin, today),
+      freezeHeld: current.streakFreezes > 0,
     );
 
     final dist = Map<String, int>.from(current.guessDistribution);
@@ -362,9 +369,9 @@ class AppPersistence {
     final justReachedMilestone = streak.currentStreak != current.currentStreak &&
         streak.currentStreak > 0 &&
         streak.currentStreak % streakFreezeMilestoneDays == 0;
-    final freezes = justReachedMilestone
-        ? (current.streakFreezes + 1).clamp(0, maxStreakFreezes)
-        : current.streakFreezes;
+    final held = current.streakFreezes - (streak.usedFreeze ? 1 : 0);
+    final freezes =
+        justReachedMilestone ? (held + 1).clamp(0, maxStreakFreezes) : held;
 
     final updated = current.copyWith(
       played: current.played + 1,
@@ -408,16 +415,14 @@ class AppPersistence {
   static String _streakEndedKey(String lang) => 'streak_ended_$lang';
 
   /// Saves [date] if the streak in [stats] is still running on that day, else clears the note. A
-  /// streak runs after a win the day before, or two days before while a freeze can cover the gap.
+  /// streak runs while no day has been missed since the last win, or one that a freeze can cover.
   Future<void> _noteStreakEnd(String lang, String date, PlayerStats stats) async {
     final lastWin = await loadLastWinDate(lang);
     var ended = false;
     if (stats.currentStreak > 0 && lastWin != null) {
       final day = DateTime.parse(date);
-      final gap = DateTime.utc(day.year, day.month, day.day)
-          .difference(DateTime.utc(lastWin.year, lastWin.month, lastWin.day))
-          .inDays;
-      ended = gap <= 1 || (gap == 2 && stats.streakFreezes > 0);
+      final missed = missedDays(lastWin, day, await _noPuzzleFor(lang, lastWin, day));
+      ended = missed == 0 || (missed == 1 && stats.streakFreezes > 0);
     }
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -432,16 +437,108 @@ class AppPersistence {
     }
   }
 
+  // ---------------------------------------------------------------------------
+  // Days without a puzzle — the server had none to give, so not playing them
+  // neither breaks a streak nor spends a freeze.
+  // ---------------------------------------------------------------------------
+
+  /// Lookups of the published list in flight, and those that could not read it, by [_checkKey].
+  final Map<String, Future<bool>> _checks = {};
+  final Set<String> _unread = {};
+
+  static String _checkKey(String lang, DateTime day) =>
+      '$lang/${day.year}-${day.month}-${day.day}';
+
+  static String _noPuzzleKey(String lang) => 'no_puzzle_days_$lang';
+
+  /// The stored days ("yyyy-MM-dd") of [lang] that had no puzzle; empty when unreadable.
+  Future<Set<String>> noPuzzleDays(String lang) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final day = RegExp(r'^\d{4}-\d{2}-\d{2}$');
+      return {...?prefs.getStringList(_noPuzzleKey(lang))?.where(day.hasMatch)};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  /// Stores [add] as days without a puzzle and takes [remove] back out.
+  Future<void> noteNoPuzzleDays(
+    String lang, {
+    Iterable<String> add = const [],
+    String? remove,
+  }) async {
+    try {
+      final old = await noPuzzleDays(lang);
+      final days = ({...old, ...add}..remove(remove)).toList()..sort();
+      final kept = days.length > maxNoPuzzleDays
+          ? days.sublist(days.length - maxNoPuzzleDays)
+          : days;
+      if (kept.length == old.length && old.containsAll(kept)) return;
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(_noPuzzleKey(lang), kept);
+    } catch (e) {
+      // Losing the note costs at most a streak; it must not stop the puzzle.
+      dev.log('AppPersistence: days without a puzzle not saved: $e', name: 'AppPersistence');
+    }
+  }
+
+  /// Adds the days since the last win that the published list lacks: a player who did not open the
+  /// app on a day cannot have noted it. The list is read only while a running streak has missed
+  /// days, and callers in the meantime share the one lookup. False when it was needed and could not
+  /// be read.
+  Future<bool> checkPublishedDays(String lang, DateTime day, PublishedDays published) {
+    final key = _checkKey(lang, day);
+    return _checks[key] ??= _readPublishedDays(lang, day, published).then((read) {
+      read ? _unread.remove(key) : _unread.add(key);
+      return read;
+    }).whenComplete(() {
+      _checks.remove(key);
+    });
+  }
+
+  Future<bool> _readPublishedDays(String lang, DateTime day, PublishedDays published) async {
+    try {
+      final stats = await loadStats(lang);
+      final lastWin = await loadLastWinDate(lang);
+      if (stats.currentStreak == 0 || lastWin == null) return true;
+      final noted = await noPuzzleDays(lang);
+      final missed = daysBetween(lastWin, day).where((d) => !noted.contains(d)).toList();
+      if (missed.isEmpty) return true;
+      final listed = await published(lang);
+      if (listed == null) return false;
+      // Before the list's first day nothing is known. After its last, publishing had stopped.
+      final first = listed.reduce((a, b) => a.compareTo(b) < 0 ? a : b);
+      await noteNoPuzzleDays(lang,
+          add: missed.where((d) => d.compareTo(first) >= 0 && !listed.contains(d)));
+      return true;
+    } catch (e) {
+      dev.log('AppPersistence: published days not checked: $e', name: 'AppPersistence');
+      return false;
+    }
+  }
+
+  /// The days to leave out of the count up to [day]. While the published list is unknown, that is
+  /// every day: a list we failed to serve must not cost a streak at the moment of a win.
+  Future<Set<String>> _noPuzzleFor(String lang, DateTime? lastWin, DateTime day) async {
+    final key = _checkKey(lang, day);
+    if (lastWin != null && (_checks.containsKey(key) || _unread.contains(key))) {
+      return daysBetween(lastWin, day).toSet();
+    }
+    return noPuzzleDays(lang);
+  }
+
   /// Passive streak check called on Stats screen open — folds in the earned
   /// streak-freeze mechanic (see [streakFreezeMilestoneDays]/
   /// [maxStreakFreezes]) so callers no longer orchestrate freeze consumption
   /// separately against an IAP gateway.
   ///
-  /// - Streak already 0, no prior win, or gap <= 1 day: no-op.
-  /// - Gap of EXACTLY 2 days (one missed day) AND a freeze is held: spend
+  /// - Streak already 0, no prior win, or no missed day: no-op.
+  /// - [published] given and needed but unreadable: no-op, decided at a later call.
+  /// - EXACTLY one missed day AND a freeze is held: spend
   ///   one freeze, PRESERVE [PlayerStats.currentStreak], `rescued: true`. A
   ///   freeze protects a single missed day, not an extended absence.
-  /// - Any larger gap, or no freeze held: reset [PlayerStats.currentStreak]
+  /// - More missed days, or no freeze held: reset [PlayerStats.currentStreak]
   ///   to 0, `rescued: false` — same unconditional reset as before the
   ///   freeze mechanic existed.
   ///
@@ -449,7 +546,10 @@ class AppPersistence {
   Future<StreakRescueResult> rescueStreakOrReset({
     required String lang,
     required DateTime today,
+    PublishedDays? published,
   }) async {
+    final known = published == null || await checkPublishedDays(lang, today, published);
+    // Read after the lookup: a game may have ended while it was out.
     final current = await loadStats(lang);
     if (current.currentStreak == 0) {
       return StreakRescueResult(stats: current, rescued: false);
@@ -460,24 +560,22 @@ class AppPersistence {
       return StreakRescueResult(stats: current, rescued: false);
     }
 
-    final todayNorm = DateTime(today.year, today.month, today.day);
-    final lastNorm = DateTime(lastWin.year, lastWin.month, lastWin.day);
-    final gapDays = todayNorm.difference(lastNorm).inDays;
-    if (gapDays <= 1) {
+    final missed = missedDays(lastWin, today, await noPuzzleDays(lang));
+    if (missed == 0 || !known) {
       return StreakRescueResult(stats: current, rescued: false);
     }
 
-    if (gapDays == 2 && current.streakFreezes > 0) {
+    if (missed == 1 && current.streakFreezes > 0) {
       final rescued = current.copyWith(streakFreezes: current.streakFreezes - 1);
-      // Bridge lastWinDate to "yesterday" (todayNorm - 1), NOT the original
+      // Bridge lastWinDate to "yesterday" (today - 1), NOT the original
       // lastWin: this makes the missed day look covered. Critical for
       // correctness — if a subsequent real win today calls recordWin() and
-      // it still sees the ORIGINAL (2-days-stale) lastWinDate, updateStreak
-      // computes diff=2 and resets the very streak this rescue just saved.
-      // Bridging to todayNorm-1 makes that follow-up win see diff=1 and
-      // extend the streak normally, exactly as if the missed day had been
-      // played.
-      final bridgedLastWin = todayNorm.subtract(const Duration(days: 1));
+      // it still sees the ORIGINAL stale lastWinDate, updateStreak counts
+      // the missed day again and resets the streak this rescue just saved.
+      // Bridging makes that follow-up win see no missed day and extend the
+      // streak normally, exactly as if the day had been played. By calendar,
+      // not by 24 hours, which a daylight-saving change would throw off.
+      final bridgedLastWin = DateTime(today.year, today.month, today.day - 1);
       await _store.saveStats(lang, rescued, bridgedLastWin);
       return StreakRescueResult(stats: rescued, rescued: true);
     }

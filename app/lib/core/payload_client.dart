@@ -36,6 +36,18 @@ class PayloadResult {
       servedDate != requestedDate;
 }
 
+/// A load that failed although the server answered: the day has no puzzle to give. A load that got
+/// no answer (offline, time-out) throws something else.
+class NoPuzzleForDay implements Exception {
+  const NoPuzzleForDay(this.lang, this.date);
+
+  final String lang;
+  final String date;
+
+  @override
+  String toString() => 'No puzzle available for $lang on $date';
+}
+
 /// Maximum number of earlier published days [PayloadClient.fetch] tries when
 /// the requested day's payload is definitively missing and the manifest names
 /// files that are gone. Bounds that case to 14 quick 404 round-trips.
@@ -74,17 +86,19 @@ class PayloadClient {
   /// Fetch the payload for [lang] and [date] (format: yyyy-MM-dd).
   ///
   /// Tries network first; falls back to bundled asset on any error.
-  /// Throws [Exception] only if both sources fail.
+  /// Throws [Exception] only if both sources fail: [NoPuzzleForDay] if the server answered.
   /// Sets [lastSource] to reflect which path was used.
   Future<PayloadResult> fetch(String lang, String date) async {
     // 1. Try network
     var missing = false;
+    var answered = false;
     try {
       final (result, status) = await _fetchNetwork(lang, date, date);
       if (result != null) {
         lastSource = result.source;
         return result;
       }
+      answered = true;
       // Only a 404 means "no puzzle for this day"; other statuses are errors.
       missing = status == 404;
     } catch (_) {
@@ -98,7 +112,10 @@ class PayloadClient {
       lastSource = result.source;
       return result;
     } catch (_) {
-      if (!missing) rethrow;
+      if (!missing) {
+        if (answered) throw NoPuzzleForDay(lang, date);
+        rethrow;
+      }
     }
 
     // 3. Day definitively missing on network and in assets: serve the latest
@@ -129,7 +146,7 @@ class PayloadClient {
         if (!prevMissing) break;
       }
     }
-    throw Exception('No puzzle available for $lang on $date');
+    throw NoPuzzleForDay(lang, date);
   }
 
   /// Dates (yyyy-MM-dd) the published manifest lists for [lang], or null when
@@ -165,7 +182,7 @@ class PayloadClient {
   }
 
   /// GETs the network payload for [date]. Returns a null result (with the
-  /// HTTP status) on a non-200 reply; throws on transport/decode errors.
+  /// HTTP status) on a reply that holds no puzzle; throws on transport errors.
   Future<(PayloadResult?, int)> _fetchNetwork(
     String lang,
     String date,
@@ -174,7 +191,12 @@ class PayloadClient {
     final url = Uri.parse('$_baseUrl/$lang/$date.json.gz');
     final response = await _http.get(url).timeout(_timeout);
     if (response.statusCode != 200) return (null, response.statusCode);
-    final payload = PayloadCodec.decode(Uint8List.fromList(response.bodyBytes));
+    final DailyPayload payload;
+    try {
+      payload = PayloadCodec.decode(Uint8List.fromList(response.bodyBytes));
+    } catch (_) {
+      return (null, response.statusCode);
+    }
     return (
       PayloadResult(
         payload: payload,

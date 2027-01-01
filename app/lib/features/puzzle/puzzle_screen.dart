@@ -39,7 +39,8 @@ const int _giveUpMinGuesses = 1;
 /// Once the date has passed the board's day, only the second sentence is still true.
 String standInNotice(String date, {bool dayPassed = false}) =>
     '${dayPassed ? '' : "Today's puzzle isn't ready yet. "}'
-    'This is the one from ${DateFormat('MMM\u00a0d').format(DateTime.parse(date))}.';
+    'This is the one from ${DateFormat('MMM\u00a0d').format(DateTime.parse(date))}, for practice.'
+    '${dayPassed ? '' : ' Your streak is safe.'}';
 
 /// Main puzzle screen: guess input, history, hints, give-up.
 class PuzzleScreen extends StatefulWidget {
@@ -295,6 +296,9 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     }
   }
 
+  /// The board of the daily game: not practice, a pack or the tutorial.
+  bool get _isDaily => !widget.isPractice && !_isPackMode && !widget.isOnboarding;
+
   Future<void> _load() async {
     try {
       // Fetch payload and entitlements concurrently.
@@ -313,6 +317,16 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       if (standIn != null && widget.isPractice) throw Exception('No puzzle for ${widget.date}');
       // Before the saved state is read: it is kept under the day of the puzzle.
       _fallbackDate = standIn;
+      if (_isDaily) {
+        // A stand-in means the day has no puzzle; the day's own, arriving later, takes that back.
+        final db = AppPersistence.instance;
+        unawaited(db.noteNoPuzzleDays(widget.lang,
+            add: [if (standIn != null) widget.date],
+            remove: standIn == null ? widget.date : null));
+        // Now, so that the answer is in before a win needs it.
+        unawaited(db.checkPublishedDays(
+            widget.lang, DateTime.parse(widget.date), _client.publishedDates));
+      }
       final existing = await _loadState();
       if (mounted) {
         widget.onStandIn?.call(standIn);
@@ -391,6 +405,9 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     } catch (e, stack) {
       // The error can name files and addresses: the debug log gets it, the player does not.
       dev.log('Puzzle load failed: $e', name: 'PuzzleScreen', error: e, stackTrace: stack);
+      if (e is NoPuzzleForDay && _isDaily) {
+        unawaited(AppPersistence.instance.noteNoPuzzleDays(widget.lang, add: [widget.date]));
+      }
       if (mounted) {
         setState(() {
           _loadFailed = true;

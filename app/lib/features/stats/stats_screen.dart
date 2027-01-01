@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/core/models.dart';
+import 'package:mindmeld/core/payload_client.dart';
 import 'package:mindmeld/core/persistence.dart';
 
 /// Displays player statistics: streak, max streak, played, win %, guess
@@ -14,6 +15,7 @@ class StatsScreen extends StatefulWidget {
     required this.today,
     this.active = true,
     this.checkStreak = true,
+    this.payloadClient,
   });
 
   final String lang;
@@ -23,6 +25,9 @@ class StatsScreen extends StatefulWidget {
 
   /// False when [today] comes from a wrong device clock, which must not end or rescue a streak.
   final bool checkStreak;
+
+  /// Reads the published days; the default [PayloadClient] when null.
+  final PayloadClient? payloadClient;
 
   /// Whether this tab is the currently-selected destination in the app
   /// shell's [IndexedStack].
@@ -42,6 +47,7 @@ class StatsScreen extends StatefulWidget {
 }
 
 class _StatsScreenState extends State<StatsScreen> {
+  late final PayloadClient _client = widget.payloadClient ?? PayloadClient();
   PlayerStats? _stats;
   bool _loading = true;
 
@@ -76,7 +82,8 @@ class _StatsScreenState extends State<StatsScreen> {
 
   Future<void> _load() async {
     final today = widget.today;
-    var s = await AppPersistence.instance.loadStats(widget.lang);
+    final lang = widget.lang;
+    var s = await AppPersistence.instance.loadStats(lang);
     var justRescued = false;
 
     // Passive streak check: fix a stale streak display when the player
@@ -84,14 +91,16 @@ class _StatsScreenState extends State<StatsScreen> {
     // exactly the gap (see AppPersistence.rescueStreakOrReset).
     if (widget.checkStreak && s.currentStreak > 0) {
       final result = await AppPersistence.instance.rescueStreakOrReset(
-        lang: widget.lang,
+        lang: lang,
         today: today,
+        published: _client.publishedDates,
       );
       s = result.stats;
       justRescued = result.rescued;
     }
 
-    if (mounted) {
+    // The published list can be slow; the language may have changed meanwhile.
+    if (mounted && lang == widget.lang) {
       setState(() {
         _stats = s;
         _justRescued = justRescued;

@@ -571,7 +571,7 @@ void main() {
       expect(play, findsOneWidget);
       // The stand-in is still named, without saying that today's puzzle is missing.
       expect(note, findsNothing);
-      expect(find.text('This is the one from Jun\u00a012.'), findsOneWidget);
+      expect(find.text('This is the one from Jun\u00a012, for practice.'), findsOneWidget);
       await tester.tap(play);
       await waitFor(tester, find.text('Clue of $_second'), 'the second day');
       await decided(tester);
