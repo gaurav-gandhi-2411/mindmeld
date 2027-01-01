@@ -221,8 +221,8 @@ void main() {
       await tester.pump();
       await pumpUntil(tester, () => find.byType(HintTile).evaluate().length == 2, 'hint 2 to be saved and shown');
 
-      // No hints left — button shows "No hints left" and is disabled.
-      expect(find.textContaining('No hints left'), findsOneWidget);
+      // Both hints used: the button says there is nothing closer to give.
+      expect(find.text('No closer hint'), findsOneWidget);
 
       // Both tiles must be visible.
       expect(find.byKey(const HintTileKey('wave')), findsOneWidget);

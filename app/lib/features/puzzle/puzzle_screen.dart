@@ -10,6 +10,7 @@ import 'package:mindmeld/ads/rewarded_ad_service.dart';
 import 'package:mindmeld/analytics/firebase_exporter.dart';
 import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/design_tokens.dart';
+import 'package:mindmeld/core/hints.dart';
 import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/payload_client.dart';
 import 'package:mindmeld/core/payload_codec.dart';
@@ -604,6 +605,16 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     }
   }
 
+  /// The payload hints that are closer than anything [state] already has.
+  List<({int rank, String word})> _usefulHints(DailyPayload payload, DayState state) =>
+      usefulHints(
+        hints: payload.hints,
+        guesses: state.guesses,
+        revealed: state.revealedHints,
+        answer: PayloadCodec.decodeSecret(payload),
+        lang: payload.lang,
+      );
+
   /// Passes the hint gate, then reveals and saves the next hint. Only called by [_useHint], in
   /// turn, which holds [_hintBusy] for the whole call.
   Future<void> _grantHint() async {
@@ -613,13 +624,13 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     // Guard: puzzle already over (race condition with UI hide).
     if (state.isFinished) return;
 
-    final hintsAvailable = payload.hints;
-
-    // Guard: no more payload hints left.
-    if (state.hintsUsed >= hintsAvailable.length) return;
-
     // Guard: daily frequency cap — product rule, applies in all modes.
     if (state.revealedHints.length >= AppConfig.maxHintsPerDay) return;
+
+    // Guard: a guess saved since the tap may have left no hint closer. Nothing is charged, and the
+    // button now says so.
+    final useful = _usefulHints(payload, state);
+    if (useful.isEmpty) return;
 
     // removeAds entitlement: skip the ad entirely — grant hint instantly
     // (still subject to the daily cap above).
@@ -632,7 +643,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
 
     if (!result.granted) return;
 
-    final hint = hintsAvailable[state.hintsUsed];
+    final hint = useful.first;
     final newRevealedHints = [
       ...state.revealedHints,
       RevealedHint(rank: hint.rank, word: hint.word),
@@ -1079,10 +1090,10 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
         state.revealedHints.length >= AppConfig.maxHintsPerDay;
 
     // The displayed count is the effective remaining: bounded by both the
-    // payload's hint supply and the daily cap, so the label never promises
-    // more hints than the cap will allow.
+    // hints that would still help and the daily cap, so the label never promises
+    // more hints than the player can get.
     final hintsLeft = math.min(
-      payload.hints.length - state.hintsUsed,
+      _usefulHints(payload, state).length,
       AppConfig.maxHintsPerDay - state.revealedHints.length,
     );
 
@@ -1282,7 +1293,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                           ? (_skipStatsWrites ? 'No more hints' : 'No more hints today')
                           : hintsLeft > 0
                               ? 'Hint ($hintsLeft left)'
-                              : 'No hints left',
+                              : 'No closer hint',
                     ),
                   ),
                   const SizedBox(width: WarmerSpacing.sm),
@@ -1296,6 +1307,26 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                       child: const Text('Give up'),
                     ),
                 ],
+              ),
+            ),
+
+          // Why the hint button is off. Also true when every hint has been shown.
+          if (!state.isFinished && !widget.isOnboarding && !dailyCapReached && hintsLeft <= 0)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                  WarmerSpacing.lg, 0, WarmerSpacing.lg, WarmerSpacing.sm),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    'No hint is closer than what you already have.',
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: (Theme.of(context).extension<WarmerTokens>() ?? WarmerTokens.light)
+                              .text2,
+                        ),
+                  ),
+                ),
               ),
             ),
 

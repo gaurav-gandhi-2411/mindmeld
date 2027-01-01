@@ -100,7 +100,8 @@ class PayloadCodec {
   ///   key  = seed tiled to length of xored bytes
   ///   plain = XOR(xored, key)
   ///
-  /// MUST only be called on win or give-up — never eagerly decode.
+  /// MUST only be shown on win or give-up. Before that, the one other use is to keep it out of
+  /// the hints; never store or log it.
   static String decodeSecret(DailyPayload payload) {
     final xored = base64Decode(payload.s);
     final key = _deriveObfuscateKey(payload.salt, xored.length);

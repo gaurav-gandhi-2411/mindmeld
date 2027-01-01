@@ -39,6 +39,7 @@ DailyPayload _payload(int maxGuesses) {
       hash('ocean'): [1, 65535],
       hash('lake'): [20, 60000],
       hash('river'): [30, 59000],
+      hash('reef'): [2, 65000],
     },
     'hints': [
       [8, 'wave'],
@@ -140,6 +141,18 @@ void main() {
     final (guesses, hints, _, _) = await saved(tester);
     expect([guesses, hints], [['lake'], ['wave']]);
     expect(find.textContaining('2/10 · 8 left'), findsOneWidget);
+  });
+
+  testWidgets('a hint tapped behind a guess that beats every hint costs nothing', (tester) async {
+    await pump(tester);
+    await tapGuess(tester, 'reef');
+    await tapHint(tester);
+    await settle(tester);
+
+    final (guesses, hints, _, _) = await saved(tester);
+    expect([guesses, hints], [['reef'], []]);
+    expect(find.textContaining('1/10 · 9 left'), findsOneWidget);
+    expect(find.text('No closer hint'), findsOneWidget);
   });
 
   testWidgets('a guess sent while a hint is saving keeps the hint', (tester) async {
