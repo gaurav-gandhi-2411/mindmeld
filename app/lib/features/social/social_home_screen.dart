@@ -146,7 +146,7 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
       debugPrint('SocialHomeScreen._createGroup unexpected error: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Something went wrong creating the group: $e')),
+          const SnackBar(content: Text('Something went wrong creating the group. Please try again.')),
         );
       }
     } finally {
@@ -166,6 +166,7 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
             autofocus: true,
             textCapitalization: TextCapitalization.characters,
             decoration: const InputDecoration(labelText: 'Invite code'),
+            onSubmitted: (code) => Navigator.pop(ctx, code.trim()),
           ),
           actions: [
             TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
@@ -218,7 +219,7 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
       debugPrint('SocialHomeScreen._joinByCode unexpected error: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Something went wrong joining the group: $e')),
+          const SnackBar(content: Text('Something went wrong joining the group. Please try again.')),
         );
       }
     } finally {
