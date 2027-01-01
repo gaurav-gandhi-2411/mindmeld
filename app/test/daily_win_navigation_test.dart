@@ -71,6 +71,11 @@ class _FixedClient extends PayloadClient {
   _FixedClient(this._payload);
   final DailyPayload _payload;
 
+  // The app is pinned to 2099; without a list, Practice would show every day since 2026.
+  @override
+  Future<Set<String>?> publishedDates(String lang, {bool forArchive = false}) async =>
+      {_payload.date};
+
   @override
   Future<PayloadResult> fetch(String lang, String date) => Future.value(
         PayloadResult(payload: _payload, source: PayloadSource.bundledAsset),
@@ -693,8 +698,8 @@ void main() {
     testWidgets(
       'reloads when active flips false→true after stats changed while inactive',
       (tester) async {
-        await tester.pumpWidget(const MaterialApp(
-          home: StatsScreen(lang: 'en', active: false),
+        await tester.pumpWidget(MaterialApp(
+          home: StatsScreen(lang: 'en', today: DateTime.now(), active: false),
         ));
         await _settle(tester);
 
@@ -712,8 +717,8 @@ void main() {
 
         // Flip active: false → true — must reload and show the new numbers,
         // not the stale ones captured at initState.
-        await tester.pumpWidget(const MaterialApp(
-          home: StatsScreen(lang: 'en', active: true),
+        await tester.pumpWidget(MaterialApp(
+          home: StatsScreen(lang: 'en', today: DateTime.now(), active: true),
         ));
         // A refresh keeps the old numbers on screen, so there is no spinner to wait for.
         await pumpUntil(tester, () => _hasStatValue('Played', '1'), 'the refreshed stats');

@@ -25,7 +25,8 @@ plain. The mean cosine similarity between a Devanagari word and its English tran
 For the same word typed in Latin letters it was 0.344.
 
 I compared nine alternatives. The best was an off-the-shelf model from L3Cube,
-`indic-sentence-bert-nli`, which reached 0.639 on the same set. Later figures use a different, held-out set.
+`indic-sentence-bert-nli`, which reached 0.639 on the same set. The next section uses
+a different, held-out set.
 
 ## Fine-tuning failed twice, then worked
 
@@ -64,7 +65,6 @@ I compared this on 169 days before switching:
 | | Ranked by the Hinglish word | Ranked by the English meaning |
 |---|---|---|
 | Days with a look-alike in the top 10 | 77 | 22 |
-| Benchmark rank correlation | 0.765 | 0.830 |
 | Claude's blind relatedness score, 0 to 2, 40 days | 0.97 | 1.60 |
 | Gemma's blind relatedness score, 0 to 2, 40 days | 1.14 | 1.56 |
 
@@ -127,6 +127,8 @@ to one word per question.
 Removing was too blunt. It took out ordinary words with a second sense. So the rule became:
 
 - Slurs and sexual terms are blocked.
+- A removed word whose English meaning is on the English block list (murder, suicide, drugs) did not
+  come back.
 - A word whose main meaning is an ordinary animal or object is allowed, even if people also use it
   as an insult.
 - Ordinary words that the screen had doubts about can be guessed, but are never shown as hints.

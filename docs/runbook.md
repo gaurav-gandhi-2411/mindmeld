@@ -7,7 +7,7 @@ session-by-session history) rather than duplicating them.
 
 ## Deploy
 
-Canonical flow: `./deploy-warmer.ps1` (repo root) — build (`--wasm`) → guard scripts (web-plugin registrant, Firebase
+Canonical flow: `./deploy-warmer.ps1` (repo root). In outline: build (`--wasm`) → guard scripts (web-plugin registrant, Firebase
 Auth authorized domains) → generate service worker → **guard: verify `web-dist/` is linked
 to the real `playwarmer` Vercel project, not a stray one (see Gotcha 1 below)** → stage into
 `web-dist/` → `vercel deploy --prod` → post-deploy smoke check (`firebase-tests/smoke_check.js`).
@@ -135,7 +135,7 @@ exact path, so no Firestore index is needed. See `docs/known-limitations.md` ent
 
 Payloads publish to a **separate sibling repo** (`mindmeld-payloads`, GitHub Pages), not
 this one — see README.md's "Payload hosting" section, and the docstring of
-`generator/publish.py` for the older local command. Key trap already documented in PLAN.md: `build-packs.py` does NOT get invoked by
+`generator/publish.py` for the older local command. Key trap already documented in PLAN.md: `generator/build_packs.py` does NOT get invoked by
 `publish` automatically — pack payloads and daily payloads are two separate build+publish
 steps; running only `--packs <one-pack>` instead of `--packs all` silently drops every other
 pack from the published manifest. Always verify the full manifest after any partial pack
