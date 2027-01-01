@@ -109,7 +109,7 @@ QSIM_OFFSET = 1.0
 
 START_DATE = date(2026, 6, 12)
 
-# Schedule epoch 2 (GG decision 2026-12-18). Epoch 1 is the hand-curated 68-pair cycle
+# Schedule epoch 2 (GG decision 2026-12-18). Epoch 1 is the first, fixed 68-pair cycle
 # (secrets_{lang}.txt / clues-{lang}.txt), indexed from START_DATE; every date before
 # EPOCH2_START keeps exactly that mapping, so already-published payloads never change.
 # From EPOCH2_START the schedule reads secrets_{lang}_v2.txt / clues-{lang}-v2.txt

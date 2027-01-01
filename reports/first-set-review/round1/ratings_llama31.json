@@ -1,0 +1,1250 @@
+{
+ "p000": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Many adults reminisce about their childhood."
+ },
+ "p001": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue is a common stereotype about some cultures."
+ },
+ "p002": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common in Indian weddings and funerals, widely used term"
+ },
+ "p003": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Astronomical term, not commonly used in everyday life"
+ },
+ "p004": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": false,
+  "reason": "Clue implies violence, not just fear"
+ },
+ "p005": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common accessory in Indian culture, widely recognized and used."
+ },
+ "p006": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common writing tool in classrooms"
+ },
+ "p007": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common mode of transportation in India, especially for short distances"
+ },
+ "p008": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common snack in India, many players know it"
+ },
+ "p009": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term in architecture and astronomy, but not everyday conversation"
+ },
+ "p010": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common weather phenomenon, everyday life, and accurate clue"
+ },
+ "p011": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common phrase used in Indian conversations"
+ },
+ "p012": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Many Indians remember their teachers' words and quotes."
+ },
+ "p013": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in everyday conversation, clue accurately describes it"
+ },
+ "p014": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common fruit, widely consumed in India, especially during summer"
+ },
+ "p015": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common escape for Delhiites during summer"
+ },
+ "p016": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in everyday life, clue is poetic and accurate"
+ },
+ "p017": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common experience in many cities and towns"
+ },
+ "p018": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue references Makar Sankranti and kite flying, a common activity"
+ },
+ "p019": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue is a common interpretation of wisdom"
+ },
+ "p020": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in Indian cooking and rituals"
+ },
+ "p021": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term for river in India, clue describes water source"
+ },
+ "p022": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Dadaji gives gyaan freely; understanding it takes time"
+ },
+ "p023": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in India; clue describes typical temple visitors"
+ },
+ "p024": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common household item, widely used in daily life"
+ },
+ "p025": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common fruit in India, used in cooking and remedies"
+ },
+ "p026": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common profession, many people know a doctor"
+ },
+ "p027": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common fruit in India, clue accurately describes it"
+ },
+ "p028": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes the word's meaning"
+ },
+ "p029": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common ingredient in Indian cooking, debated among cooks."
+ },
+ "p030": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes the word's role in connecting cities."
+ },
+ "p031": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common household item, clue accurately describes its role"
+ },
+ "p032": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue is a common experience in Indian daily life"
+ },
+ "p033": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term for waiting for a response in India"
+ },
+ "p034": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in Indian cuisine and culture"
+ },
+ "p035": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common document, widely used, and understood concept"
+ },
+ "p036": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Architectural term, not commonly used in everyday life"
+ },
+ "p037": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common Indian snack, boiled and seasoned with salt"
+ },
+ "p038": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue describes common phenomenon in India, leading to the word."
+ },
+ "p039": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common spice in Indian cuisine, many players use it daily."
+ },
+ "p040": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common instrument, widely known and used in everyday life"
+ },
+ "p041": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common fruit in Indian summer bazaars"
+ },
+ "p042": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Mandatory education period"
+ },
+ "p043": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common concept, non-offensive clue, accurate description"
+ },
+ "p044": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in Indian culture, clue is a playful exaggeration"
+ },
+ "p045": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common phrase in Hindi, used in everyday life, clue is a common interpretation"
+ },
+ "p046": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word, innocuous clue, describes common usage"
+ },
+ "p047": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term for bed in Indian English, especially in hotels"
+ },
+ "p048": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue is a common association with the word"
+ },
+ "p049": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common color, everyday experience, and song lyrics"
+ },
+ "p050": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue is a common phrase in Indian culture, referring to a butterfly's life cycle."
+ },
+ "p051": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common family relationship, harmless clue, and playful description"
+ },
+ "p052": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common household item, used daily in India, clue is a playful exaggeration"
+ },
+ "p053": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": false,
+  "reason": "clue mentions drug, which is not safe"
+ },
+ "p054": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common concept, innocuous clue, and accurate description"
+ },
+ "p055": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common wedding tradition in India, widely recognized"
+ },
+ "p056": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term for a lake in India, used in everyday life"
+ },
+ "p057": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common knowledge, innocuous clue, accurately describes the word"
+ },
+ "p058": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term for Indian currency, everyone wants more, nobody admits it"
+ },
+ "p059": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in everyday life, innocuous clue leads to it"
+ },
+ "p060": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common mode of transportation in India, clue is a common scenario"
+ },
+ "p061": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common phrase in Indian culture, especially in education and exams"
+ },
+ "p062": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common experience for many Indian students"
+ },
+ "p063": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes word's origin and is neutral."
+ },
+ "p064": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common aspiration for Indian parents, doctor is a respected profession"
+ },
+ "p065": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common phrase referencing a bird's effect on mood"
+ },
+ "p066": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term in Indian culture, clue accurately describes the word"
+ },
+ "p067": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue is a common childhood activity and adult pursuit."
+ },
+ "p068": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common phrase in Indian culture, especially in schools"
+ },
+ "p069": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common Hindi word used in everyday life, clue is a common association"
+ },
+ "p070": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Bargaining is common in Indian markets and bazaars."
+ },
+ "p071": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common experience in India, clue is descriptive and playful"
+ },
+ "p072": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Dreams are common, clue is clever and non-violent"
+ },
+ "p073": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common colour reference and cricket team association"
+ },
+ "p074": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term for wedding in India, clue describes typical wedding"
+ },
+ "p075": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in English, describes a natural setting, and clue is accurate"
+ },
+ "p076": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common experience in many Indian villages"
+ },
+ "p077": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term in Indian astronomy and culture"
+ },
+ "p078": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue implies a role, word is a common term for a person"
+ },
+ "p079": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term for kitchen, used in daily life"
+ },
+ "p080": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in English, clue is playful and accurate"
+ },
+ "p081": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term for candle in Indian English"
+ },
+ "p082": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in India, clue describes typical Tuesday activity"
+ },
+ "p083": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common knowledge, neutral, and accurate description"
+ },
+ "p084": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue describes a famous Mughal palace in India"
+ },
+ "p085": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term in Indian English, clue is a common association"
+ },
+ "p086": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common experience in everyday life, clue accurately describes the word"
+ },
+ "p087": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common stationery item in Indian schools"
+ },
+ "p088": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term for family savings in India"
+ },
+ "p089": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Cricket is widely popular in India, and 'jeet' means 'win' or 'victory'"
+ },
+ "p090": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue describes a common experience on a safar"
+ },
+ "p091": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common beverage consumed by millions daily in India"
+ },
+ "p092": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue describes common Indian greeting and correction behavior"
+ },
+ "p093": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common concept in many cultures, especially in India"
+ },
+ "p094": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common heating source in North India during winter"
+ },
+ "p095": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term for a window in India, clue describes a common use"
+ },
+ "p096": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common in wine industry, but not everyday life"
+ },
+ "p097": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term in Indian culture, clue accurately describes the word"
+ },
+ "p098": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common food item, clue describes typical consumption pattern"
+ },
+ "p099": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common sewing term, but not widely used in everyday life"
+ },
+ "p100": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes the word's meaning"
+ },
+ "p101": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common household item, delivered daily, in many Indian homes"
+ },
+ "p102": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue describes a common experience after rain, leading to the word."
+ },
+ "p103": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in English, describes a peaceful scene"
+ },
+ "p104": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common phrase in sports, especially Olympics and marathons"
+ },
+ "p105": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term in Hindi language, used in everyday life"
+ },
+ "p106": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common Hindi word used in daily life, clue accurately describes it"
+ },
+ "p107": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in English, clue is accurate and playful"
+ },
+ "p108": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in India, clue describes a common association"
+ },
+ "p109": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": "Clue describes a fruit, not cheese"
+ },
+ "p110": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common concept in many cultures, everyday life, and relationships."
+ },
+ "p111": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue is true and leads to the word, common in Bollywood and traffic"
+ },
+ "p112": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common experience in quiet spaces"
+ },
+ "p113": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Umpire impartiality is a common expectation in sports"
+ },
+ "p114": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": "Clue describes geography, not a tool like scissors"
+ },
+ "p115": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue describes sunrise, a common association with dentists' work"
+ },
+ "p116": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common drink in Indian summer afternoons, Rooh Afza is a popular mix"
+ },
+ "p117": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common Indian festival and family gathering context"
+ },
+ "p118": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common ingredient in Indian cooking, widely used and recognized."
+ },
+ "p119": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term for a key in Indian English"
+ },
+ "p120": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue is a common event in India, and word is related to harvest season."
+ },
+ "p121": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term for umbrella in India, clue describes its usage pattern"
+ },
+ "p122": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common in architecture, but not everyday conversation"
+ },
+ "p123": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue references common Indian family and food experiences"
+ },
+ "p124": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes harvest as a payoff for months of effort"
+ },
+ "p125": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common geographical term, clue accurately describes it"
+ },
+ "p126": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term in Indian English, clue describes typical college setting"
+ },
+ "p127": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common household item in India, used during festivals and daily life"
+ },
+ "p128": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "River Ganges originates in Himalaya, leading to kursi"
+ },
+ "p129": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in everyday life, clue describes a unique property"
+ },
+ "p130": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in everyday life, clue is descriptive and playful"
+ },
+ "p131": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in everyday life, clue accurately describes it"
+ },
+ "p132": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common experience for many people, especially after meals."
+ },
+ "p133": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common phrase in Indian culture, especially in weddings"
+ },
+ "p134": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": false,
+  "reason": "Clue is violent and implies execution"
+ },
+ "p135": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common occupation, everyday life, and non-violent clue"
+ },
+ "p136": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": false,
+  "reason": "Clue contains violent and sexual connotations"
+ },
+ "p137": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term in Delhi, used in everyday conversation"
+ },
+ "p138": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term for waterfall in Indian tourism"
+ },
+ "p139": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common occupation in India, clue describes a common flight route"
+ },
+ "p140": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common household item, widely used and recognized"
+ },
+ "p141": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term in Indian geography, describes a natural feature"
+ },
+ "p142": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Many Indians dream of visiting islands, a common aspiration."
+ },
+ "p143": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common breakfast drink, oranges are a source"
+ },
+ "p144": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common toy in Indian culture, widely recognized and used."
+ },
+ "p145": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue implies a reason to stop eating, which is what 'bhook' means."
+ },
+ "p146": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common experience, innocuous clue, accurate description"
+ },
+ "p147": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in English, innocuous clue, fits description"
+ },
+ "p148": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common practice in Indian weddings, and scent after rains is distinctive"
+ },
+ "p149": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": false,
+  "reason": "Clue contains violent content"
+ },
+ "p150": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common experience, everyday language, and accurate clue description"
+ },
+ "p151": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common childhood games and experiences in India"
+ },
+ "p152": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes the daily reset of sunrise"
+ },
+ "p153": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common mode of transportation in India"
+ },
+ "p154": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common household item, widely used and understood"
+ },
+ "p155": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue describes a library's atmosphere and purpose."
+ },
+ "p156": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term for a bridge in India, connects two sides of a river"
+ },
+ "p157": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in many households, clue describes cooking process"
+ },
+ "p158": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common experience for mammals, non-violent clue"
+ },
+ "p159": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term in Indian English, describes a common activity"
+ },
+ "p160": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": "Clue mentions violence, but is true of the word"
+ },
+ "p161": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": "Clue describes violent act, but word is the act itself"
+ },
+ "p162": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Many people send letters by hand before internet"
+ },
+ "p163": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common household item, clue describes cooking method"
+ },
+ "p164": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common phrase in India, clue accurately describes the word"
+ },
+ "p165": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term for liquor in India, clue describes drunken behavior"
+ },
+ "p166": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common in cold climates, but not widely known in India"
+ },
+ "p167": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term in India, clue is a common criticism"
+ },
+ "p168": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in English, describes a common place, and a fitting description"
+ },
+ "p169": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term in Indian English, describes a restless mind"
+ },
+ "p170": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in English, clue is accurate and descriptive"
+ },
+ "p171": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term in Indian English, used in everyday conversation"
+ },
+ "p172": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common feature in many homes, clue accurately describes it"
+ },
+ "p173": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in music and everyday life, clue is poetic and true"
+ },
+ "p174": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common household item, daily routine, and relatable experience"
+ },
+ "p175": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue describes common festival-related activity"
+ },
+ "p176": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue describes a close friend or confidant, fitting the word 'dost'"
+ },
+ "p177": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common item, optimistic connotation, everyday inconvenience"
+ },
+ "p178": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term for rain in India, used in everyday conversation"
+ },
+ "p179": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term in India, clue accurately describes the word"
+ },
+ "p180": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Pranayam counts breaths, doctors listen for breathing sounds"
+ },
+ "p181": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Coconuts are often broken at temple gates in India"
+ },
+ "p182": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue is a common marketing tactic for diamond engagement rings"
+ },
+ "p183": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common experience for many Indians, especially in urban areas."
+ },
+ "p184": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue is a common process, and word is widely used in India."
+ },
+ "p185": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue describes a common jewellery store feature"
+ },
+ "p186": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common in Indian households, especially during festivals and events."
+ },
+ "p187": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common celebration in many cultures, especially in India."
+ },
+ "p188": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common morning routine in many cultures"
+ },
+ "p189": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in Indian culture, clue accurately describes festivals"
+ },
+ "p190": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common concept in sleep and psychology"
+ },
+ "p191": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common concept, innocuous clue, leads to word"
+ },
+ "p192": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue describes common Indian family dynamics accurately"
+ },
+ "p193": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue describes common use of ghadi, a time-keeping device"
+ },
+ "p194": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue is a common experience, word is widely known"
+ },
+ "p195": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common term for electricity in India, clue describes morning power outage"
+ },
+ "p196": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common mode of transportation in India, many use it daily"
+ },
+ "p197": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue references common college canteen culture and music"
+ },
+ "p198": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common household item, used in winter, fits description"
+ },
+ "p199": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a historical governor role"
+ },
+ "p200": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common experience, descriptive clue, no violence or offense"
+ },
+ "p201": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common experience, descriptive clue, no violence or offense"
+ },
+ "p202": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common fruit in India, widely consumed and used"
+ },
+ "p203": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common concept, non-offensive clue, accurate description"
+ },
+ "p204": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common phrase in Hindi movies and travel shows"
+ },
+ "p205": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word in Indian English, harmless clue"
+ },
+ "p206": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common word, innocuous clue, accurate description"
+ },
+ "p207": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue is a common expectation in Indian culture"
+ }
+}

@@ -1,0 +1,1250 @@
+{
+ "p000": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately reflects the sentiment of childhood."
+ },
+ "p001": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": false,
+  "reason": "Clue is offensive and stereotypical."
+ },
+ "p002": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes the use of 'phool' in various contexts."
+ },
+ "p003": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a syzygy"
+ },
+ "p004": {
+  "familiar": false,
+  "safe": false,
+  "clue_ok": true,
+  "reason": "Clue is true, but word is sensitive."
+ },
+ "p005": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a bangle's appearance and sound."
+ },
+ "p006": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a pencil's use."
+ },
+ "p007": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "A cycle bell, chain, and two wheels are used by a haathi rider."
+ },
+ "p008": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a samosa's role in Indian culture."
+ },
+ "p009": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a gnomon's function."
+ },
+ "p010": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes rain's effect on earth"
+ },
+ "p011": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Silence often follows tense conversations."
+ },
+ "p012": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately reflects a teacher's lasting impact."
+ },
+ "p013": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a bridge's function."
+ },
+ "p014": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes watermelon's composition and summer popularity"
+ },
+ "p015": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Delhiites escape summer heat in the mountains."
+ },
+ "p016": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a mountain"
+ },
+ "p017": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a market's atmosphere."
+ },
+ "p018": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue relates to kite flying, a common Makar Sankranti activity."
+ },
+ "p019": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately reflects wisdom's nature."
+ },
+ "p020": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Aag is fire, essential for roti and havan."
+ },
+ "p021": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "River is a source of drinking water"
+ },
+ "p022": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Gyaan is knowledge, the clue is about wisdom gained with time."
+ },
+ "p023": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a temple's purpose and construction."
+ },
+ "p024": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a candle's effect."
+ },
+ "p025": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes anaar's use in food and remedies"
+ },
+ "p026": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately reflects the common sentiment towards doctors."
+ },
+ "p027": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a pomegranate."
+ },
+ "p028": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately reflects courage's essence."
+ },
+ "p029": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Mirch is common, the clue is about spice levels"
+ },
+ "p030": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a train's function."
+ },
+ "p031": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a clock's function."
+ },
+ "p032": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue hints at various places a picture can be"
+ },
+ "p033": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Khat was used for letters before WhatsApp."
+ },
+ "p034": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue refers to 'Ali Baba and the Forty Thieves'"
+ },
+ "p035": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a passport's function."
+ },
+ "p036": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a spandrel"
+ },
+ "p037": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Takia is a boiled potato snack, the clue describes it."
+ },
+ "p038": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue describes a common Indian object."
+ },
+ "p039": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes chili's effect."
+ },
+ "p040": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a guitar and its common use."
+ },
+ "p041": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a watermelon"
+ },
+ "p042": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes mandatory education"
+ },
+ "p043": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a garden's growth cycle."
+ },
+ "p044": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue hints at family union and potential food conflict"
+ },
+ "p045": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue relates to hope, which is the meaning of 'ummeed'"
+ },
+ "p046": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a picture's nature."
+ },
+ "p047": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Bistar is a bed, the clue refers to staying in bed on Sunday"
+ },
+ "p048": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes honey and its source."
+ },
+ "p049": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes common associations with 'blue'"
+ },
+ "p050": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Butterflies emerge from a chrysalis."
+ },
+ "p051": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes an aunt's typical traits."
+ },
+ "p052": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "A 'chammach' is a spoon, often used for eating."
+ },
+ "p053": {
+  "familiar": false,
+  "safe": false,
+  "clue_ok": true,
+  "reason": "Clue refers to illegal drug use."
+ },
+ "p054": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue relates to travel and purpose, like a journey"
+ },
+ "p055": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Kangan is a bangle, the clue describes bangles."
+ },
+ "p056": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue describes a lake, jheel is Hindi for lake"
+ },
+ "p057": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes the ocean."
+ },
+ "p058": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Money is desired, but rarely openly admitted."
+ },
+ "p059": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately reflects the chosen family aspect of friendship."
+ },
+ "p060": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a common use of a bicycle."
+ },
+ "p061": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Courage is needed for new beginnings."
+ },
+ "p062": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue evokes common school experiences."
+ },
+ "p063": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes etymology, word is academic"
+ },
+ "p064": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Common aspiration, not revealing the word"
+ },
+ "p065": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "The clue metaphorically describes hope."
+ },
+ "p066": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes the word's meaning."
+ },
+ "p067": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately reflects the concept of treasure."
+ },
+ "p068": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Laughter escapes when you're supposed to be quiet."
+ },
+ "p069": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Yaad evokes memories, which can bring joy or sadness."
+ },
+ "p070": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Bargaining is common practice in a bazar."
+ },
+ "p071": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue relates to common train experiences."
+ },
+ "p072": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Dreams are seen closed-eyed, chased open-eyed."
+ },
+ "p073": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes the color 'nila'"
+ },
+ "p074": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a shaadi celebration."
+ },
+ "p075": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a forest"
+ },
+ "p076": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clues are common and true to villages."
+ },
+ "p077": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue describes a comet, which is what dhoomketu means."
+ },
+ "p078": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue describes a police officer who maintains order"
+ },
+ "p079": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Kitchen is where meals are prepared twice daily"
+ },
+ "p080": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a waterfall"
+ },
+ "p081": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue describes a common experience with the word."
+ },
+ "p082": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Mandir is a common word, clue describes temple activities"
+ },
+ "p083": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes the moon"
+ },
+ "p084": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a Mughal-era palace."
+ },
+ "p085": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Eco-resorts are in jungles, tigers live there"
+ },
+ "p086": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes laughter"
+ },
+ "p087": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a pencil and its common accessories."
+ },
+ "p088": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes khazana, a common Hindi word."
+ },
+ "p089": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Cricket victories are celebrated publicly in India."
+ },
+ "p090": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "A journey changes you, like a train journey."
+ },
+ "p091": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Chai is popular in India, clue reflects its consumption"
+ },
+ "p092": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Respect for teachers, WhatsApp correction is common"
+ },
+ "p093": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a library."
+ },
+ "p094": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Razaai is a common bedding item in India."
+ },
+ "p095": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Window is where you watch rain without getting wet"
+ },
+ "p096": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes ullage"
+ },
+ "p097": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes chachi's role in a joint family."
+ },
+ "p098": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a snack"
+ },
+ "p099": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a bodkin's function."
+ },
+ "p100": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes the word's relationship to India's coast."
+ },
+ "p101": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Milk delivery is common in India."
+ },
+ "p102": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a rainbow's appearance."
+ },
+ "p103": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a lake."
+ },
+ "p104": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes the feeling of victory."
+ },
+ "p105": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Anuswar is a phonetic mark, clue accurately describes it."
+ },
+ "p106": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue describes the quiet time before the day starts"
+ },
+ "p107": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a palace's function."
+ },
+ "p108": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes the color red."
+ },
+ "p109": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": "Clue describes grapes, not cheese."
+ },
+ "p110": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately reflects the concept of family."
+ },
+ "p111": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue relates to Bollywood and traffic, both common in India."
+ },
+ "p112": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Silence is often described as the loudest thing in an empty room."
+ },
+ "p113": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "A good umpire is impartial, like nishpaksh."
+ },
+ "p114": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": "Clue describes a river, not scissors"
+ },
+ "p115": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": "Clue refers to the sun, not a dentist."
+ },
+ "p116": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Rooh Afza is a popular sharbat brand."
+ },
+ "p117": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a festival celebration."
+ },
+ "p118": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes til seeds and their uses."
+ },
+ "p119": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "A key opens a lock, clue is accurate and not revealing."
+ },
+ "p120": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Fasal is harvest, celebrated in January in India."
+ },
+ "p121": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Chhata is an umbrella, fitting the clue."
+ },
+ "p122": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a quoin's function."
+ },
+ "p123": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue hints at a rural setting and nostalgia."
+ },
+ "p124": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately reflects the concept of harvest."
+ },
+ "p125": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes an island"
+ },
+ "p126": {
+  "familiar": false,
+  "safe": false,
+  "clue_ok": true,
+  "reason": "Charas is a drug, clue alludes to its use"
+ },
+ "p127": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue describes the atmosphere a diya creates."
+ },
+ "p128": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Ganges River originates in Himalayas"
+ },
+ "p129": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Perfume evokes memories, clue is accurate and not revealing."
+ },
+ "p130": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a river's flow."
+ },
+ "p131": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes things associated with 'red'"
+ },
+ "p132": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately reflects hunger's persuasive nature."
+ },
+ "p133": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue refers to removing clothing playfully."
+ },
+ "p134": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": "Clue is true, but sensitive topic."
+ },
+ "p135": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately reflects a soldier's training and duty."
+ },
+ "p136": {
+  "familiar": false,
+  "safe": false,
+  "clue_ok": true,
+  "reason": "Clue is accurate but word is sensitive."
+ },
+ "p137": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Delhi uncles are known for tending gardens"
+ },
+ "p138": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Jharna is a common Hindi word for waterfall."
+ },
+ "p139": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": "Clue refers to a pilot, not a milkman."
+ },
+ "p140": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a mirror's function."
+ },
+ "p141": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Upa-tyaka is a Hindi word for a valley."
+ },
+ "p142": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes islands most Indians dream of."
+ },
+ "p143": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes juice and its association with oranges."
+ },
+ "p144": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a kite"
+ },
+ "p145": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Hunger makes you stop for good food."
+ },
+ "p146": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a shadow's behavior."
+ },
+ "p147": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a flower's nature."
+ },
+ "p148": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes the pleasant scent associated with the word."
+ },
+ "p149": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": "Clue is historically accurate but insensitive."
+ },
+ "p150": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes breath's properties."
+ },
+ "p151": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue evokes childhood games and long holidays."
+ },
+ "p152": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes sunrise's daily occurrence."
+ },
+ "p153": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Elephants have large ears like a bell"
+ },
+ "p154": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a lamp's function."
+ },
+ "p155": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue hints at quiet and personal space, like a library."
+ },
+ "p156": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "A pul connects what a river divides, like a bridge."
+ },
+ "p157": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a kitchen's function."
+ },
+ "p158": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes milk as a first taste for mammals."
+ },
+ "p159": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes the function of pratyancha"
+ },
+ "p160": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": "Clue is true, but 'murder' is violent."
+ },
+ "p161": {
+  "familiar": false,
+  "safe": false,
+  "clue_ok": true,
+  "reason": "Massacre is a serious term, clue is accurate"
+ },
+ "p162": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes how letters were sent before the internet."
+ },
+ "p163": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": "Clue describes boiled potatoes, not a pillow"
+ },
+ "p164": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": "Clue refers to religious violence"
+ },
+ "p165": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": "Clue implies intoxication leading to harmful behavior"
+ },
+ "p166": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes chilblain's cause"
+ },
+ "p167": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "A masjid is a mosque, often subject to demolition debates."
+ },
+ "p168": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately reflects a common hospital association."
+ },
+ "p169": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue describes the inner voice, which 'mann' represents."
+ },
+ "p170": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes an aglet's function."
+ },
+ "p171": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": "Clue is violent, but accurate to the word."
+ },
+ "p172": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a window's function."
+ },
+ "p173": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Music evokes emotions and thoughts beyond words."
+ },
+ "p174": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a bed's typical usage."
+ },
+ "p175": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes the word's association with festivals."
+ },
+ "p176": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "A friend is known for loyalty and support."
+ },
+ "p177": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue relates to umbrella's function and common experience."
+ },
+ "p178": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes rain after a hot day."
+ },
+ "p179": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": "Clue is accurate but the word is vulgar."
+ },
+ "p180": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes the word 'saans'"
+ },
+ "p181": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Coconut is broken at temple gates in rituals."
+ },
+ "p182": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a diamond's formation and common use."
+ },
+ "p183": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clues accurately describe a hospital's waiting room"
+ },
+ "p184": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes honey, which is shahad."
+ },
+ "p185": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Diamonds are considered more valuable than gold in India."
+ },
+ "p186": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Aaina is a mirror, adjusted before functions."
+ },
+ "p187": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately reflects the concept of a birthday."
+ },
+ "p188": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes the ritual of coffee."
+ },
+ "p189": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Festivals are planned in advance, the clue is accurate."
+ },
+ "p190": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a dream"
+ },
+ "p191": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately reflects the common desire for money."
+ },
+ "p192": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately reflects the extended meaning of 'parivar' in India."
+ },
+ "p193": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Ghadi is a Hindi word for watch, clue refers to time zones."
+ },
+ "p194": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately reflects the concept of memory."
+ },
+ "p195": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Lightning flashes before thunder."
+ },
+ "p196": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a bicycle."
+ },
+ "p197": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Guitars are common in Bollywood music."
+ },
+ "p198": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a blanket's warmth and comfort."
+ },
+ "p199": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a Kshatrap's role."
+ },
+ "p200": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes lightning's speed and brightness"
+ },
+ "p201": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue hints at colors appearing in specific situations"
+ },
+ "p202": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a coconut."
+ },
+ "p203": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes the concept of 'mind'"
+ },
+ "p204": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Mirage is a common word, clue fits the concept"
+ },
+ "p205": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes fire's duality."
+ },
+ "p206": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a butterfly's life cycle."
+ },
+ "p207": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": "Clue accurately describes a birthday tradition."
+ }
+}
