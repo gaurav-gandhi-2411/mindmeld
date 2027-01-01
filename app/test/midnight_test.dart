@@ -133,6 +133,17 @@ void main() {
   Future<DayState?> saved(WidgetTester tester, String date) =>
       tester.runAsync<DayState?>(() => AppPersistence.instance.loadDayState(date, 'en'));
 
+  /// Lets the app decide whether to keep the going game, so that "nothing changed" is tested after
+  /// the decision. It reads the saved game of each language in turn, and the database answers in
+  /// order, so each read here returns only after the app's.
+  Future<void> decided(WidgetTester tester) async {
+    for (var i = 0; i < 3; i++) {
+      await saved(tester, _first);
+      await tester.pump();
+    }
+    await pumpUntilLoaded(tester);
+  }
+
   final winScreen = find.widgetWithText(AppBar, 'You got it!');
   final lossScreen = find.textContaining('Better luck next time');
 
@@ -196,6 +207,7 @@ void main() {
     await guess(tester, 'sea');
     await waitFor(tester, find.text('Give up'), 'the first guess');
     await leave(tester, const Duration(minutes: 5));
+    await decided(tester);
     expect(find.text('Clue of $_first'), findsOneWidget);
     expect(find.text('Give up'), findsOneWidget);
 
@@ -316,6 +328,7 @@ void main() {
     );
     await open(tester);
     await leave(tester, const Duration(minutes: 5));
+    await decided(tester);
     expect(find.text('Clue of $_first'), findsOneWidget);
   });
 
