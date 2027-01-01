@@ -14,15 +14,16 @@ groups (`quota/{uid}`, which the limit of 20 counts) and `users/{uid}.groupIds`.
 
 ## 1. A leave can go through late
 
-**When:** the connection drops after the request is sent and before the answer arrives (20 seconds).
+**When:** the request is sent and no answer arrives within 20 seconds, because the connection dropped
+or is very slow.
 
 **What the player sees:** "No answer yet. You may still leave this group once the server gets your
 request. Check Friends again later." The group is still in the list. Later it may be gone, without
 another tap. The message says so, and nothing is half deleted (see Background).
 
 **What can go wrong:** the player changes their mind and keeps playing in the group, and then finds they
-have left. Results posted in between are refused or stay behind in the group, without a member next to
-them, so nobody sees them.
+have left. A result they post before the late leave lands is deleted with the others; one posted after
+it is refused, because they are no longer a member. Either way the group does not show that game.
 
 **Proposed fix:** remember on the device that a leave is unanswered. Show "Leaving…" on that group, post
 no results to it, and ask the server on the next visit: still a member means offer "Try again" and
@@ -38,7 +39,7 @@ rules published, a full list of 20 that holds a group already left is cleaned by
 next create or join it compares the list with the groups the player is really in, drops one that was
 left, and tries again (`group_quota.dart`).
 
-**What can go wrong:** that cleaning needs three more answers from the server. If one is lost, the
+**What can go wrong:** that cleaning needs four more answers from the server. If one is lost, the
 player sees "check your connection and try again" although their connection may be fine now. Trying
 again continues from there. The count of groups *created* is meant never to go down, so leaving does not
 give back a creation.
