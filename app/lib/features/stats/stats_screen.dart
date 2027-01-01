@@ -75,6 +75,8 @@ class _StatsScreenState extends State<StatsScreen> {
     final becameActive = widget.active && !oldWidget.active;
     final langChanged = widget.lang != oldWidget.lang;
     final dayChanged = widget.active && widget.today != oldWidget.today;
+    // Never the other language's figures while this one's load. A reopened tab keeps its own.
+    if (langChanged) _loading = true;
     if (becameActive || langChanged || dayChanged) {
       _load();
     }

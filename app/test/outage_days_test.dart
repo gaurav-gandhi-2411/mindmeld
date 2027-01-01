@@ -171,6 +171,7 @@ void main() {
     });
 
     test('only the newest $maxNoPuzzleDays are kept', () async {
+      expect(maxNoPuzzleDays, 400);
       final days = [
         for (var i = 0; i < maxNoPuzzleDays + 5; i++)
           DateTime.utc(2027, 1, 1 + i).toIso8601String().substring(0, 10),
@@ -455,6 +456,74 @@ void main() {
       await tester.runAsync(() => win(_dec(28)));
       await pumpStats(tester, _Server(listed: {..._december(), '2026-12-29': false}));
       expect(await streak(tester), 0);
+    });
+
+    Widget stats(_Server server, String lang, {bool active = true}) => MaterialApp(
+          home: StatsScreen(
+              lang: lang, today: _dec(30), active: active, payloadClient: server.client),
+        );
+
+    /// Lets database work and the screen catch up, whether or not a lookup is still waiting.
+    Future<void> settle(WidgetTester tester) async {
+      for (var i = 0; i < 5; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+        await tester.pump();
+      }
+    }
+
+    final spinner = find.byType(CircularProgressIndicator);
+
+    testWidgets('a slow answer for the language left behind is not shown', (tester) async {
+      await tester.runAsync(() => winDays(21, 27));
+      final server = _Server(listed: _december())..listGate = Completer<void>();
+      await tester.pumpWidget(stats(server, 'en'));
+      await settle(tester);
+      expect(server.listReads, 1);
+      await tester.pumpWidget(stats(server, 'hi-en'));
+      await settle(tester);
+      expect(find.text('No wins yet'), findsOneWidget);
+      server.listGate!.complete();
+      await settle(tester);
+      expect(find.text('No wins yet'), findsOneWidget);
+      expect(find.text('7'), findsNothing);
+    });
+
+    testWidgets('a language change shows loading, not the other figures', (tester) async {
+      // English has no running streak, so it loads at once; Hinglish has to wait for the list.
+      await tester.runAsync(() async {
+        await winDays(21, 27);
+        await db.recordLoss(lang: 'en');
+        await win(_dec(28), 'hi-en');
+      });
+      final server = _Server(listed: _december())..listGate = Completer<void>();
+      await tester.pumpWidget(stats(server, 'en'));
+      await settle(tester);
+      expect(find.text('8'), findsOneWidget, reason: 'English played');
+      await tester.pumpWidget(stats(server, 'hi-en'));
+      await settle(tester);
+      expect(spinner, findsOneWidget);
+      expect(find.text('8'), findsNothing);
+      server.listGate!.complete();
+      await settle(tester);
+      expect(spinner, findsNothing);
+      expect(find.text('Played'), findsOneWidget);
+    });
+
+    testWidgets('reopening the tab keeps the figures while the list is read', (tester) async {
+      await tester.runAsync(() => win(_dec(28)));
+      final server = _Server();
+      await tester.pumpWidget(stats(server, 'en'));
+      await settle(tester);
+      expect(spinner, findsNothing);
+      server.listGate = Completer<void>();
+      await tester.pumpWidget(stats(server, 'en', active: false));
+      await tester.pumpWidget(stats(server, 'en'));
+      await settle(tester);
+      expect(server.listReads, 2);
+      expect(spinner, findsNothing);
+      expect(find.text('Played'), findsOneWidget);
+      server.listGate!.complete();
+      await settle(tester);
     });
 
     testWidgets('at start-up the app reads the list once, and keeps the streak', (tester) async {
