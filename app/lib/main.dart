@@ -254,6 +254,19 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   /// The daily puzzle the board has loaded, with the language and day it was loaded for.
   ({String lang, String date, DailyPayload payload})? _board;
 
+  /// The older days standing in for [_day], by language. A stand-in's saved game and result
+  /// belong to its own day, and [_day] stays unplayed.
+  final Map<String, String> _standIns = {};
+
+  /// A result has been shown since the board was last cleared, so a finished stand-in that the
+  /// board loads again (after Back) stays on the board.
+  bool _resultShown = false;
+
+  String _playedDate(String lang) => _standIns[lang] ?? _day;
+
+  void _noteStandIn(String lang, String? date) =>
+      date == null ? _standIns.remove(lang) : _standIns[lang] = date;
+
   /// Join code extracted from a `/join/{code}` deep link on cold boot, or
   /// null. Consumed (cleared) once [JoinFlowScreen] is dismissed. Shown
   /// BEFORE onboarding, so a new player sees the invite they followed, then learns the game.
@@ -295,7 +308,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     if (_day == _today) return;
     if (away < const Duration(hours: 1)) {
       for (final lang in AppConfig.supportedLangs) {
-        final state = await AppPersistence.instance.loadDayState(_day, lang);
+        final state = await AppPersistence.instance.loadDayState(_playedDate(lang), lang);
         final going = state != null &&
             !state.isFinished &&
             (state.guesses.isNotEmpty || state.hintsUsed > 0);
@@ -304,6 +317,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     }
     setState(() {
       _day = _today;
+      _standIns.clear();
       _clearResult();
     });
     await _deriveResultRouting(_lang);
@@ -311,6 +325,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
 
   /// Call inside setState: back from a result screen to the board.
   void _clearResult() {
+    _resultShown = false;
     _won = false;
     _wonSecret = null;
     _wonPayload = null;
@@ -409,12 +424,10 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   /// (re-deriving routing for the newly selected language).
   Future<void> _deriveResultRouting(String lang) async {
     final state = await AppPersistence.instance.loadDayState(_day, lang);
-    if (!mounted || state == null) return;
-    if (state.won) {
-      await _handleWin();
-    } else if (state.isFinished) {
-      await _handleLoss();
-    }
+    if (!mounted || state == null || !state.isFinished) return;
+    // A game saved under today is today's puzzle's; a stand-in never shows it.
+    if (await _resultPayload() == null || _standIns.containsKey(lang)) return;
+    await (state.won ? _handleWin() : _handleLoss());
   }
 
   /// Returns today's date as "yyyy-MM-dd", honouring [AppOverrides.fixedDate].
@@ -428,6 +441,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     final payload = await _resultPayload();
     if (payload == null || !mounted) return;
     setState(() {
+      _resultShown = true;
       _won = true;
       _wonSecret = PayloadCodec.decodeSecret(payload);
       _wonPayload = payload;
@@ -438,6 +452,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     final payload = await _resultPayload();
     if (payload == null || !mounted) return;
     setState(() {
+      _resultShown = true;
       _lost = true;
       _lostSecret = PayloadCodec.decodeSecret(payload);
       _lostPayload = payload;
@@ -450,9 +465,14 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   Future<DailyPayload?> _resultPayload() async {
     final board = _board;
     if (board != null && board.lang == _lang && board.date == _day) return board.payload;
+    final lang = _lang;
+    final day = _day;
     try {
       final client = widget.overrides?.payloadClient ?? PayloadClient();
-      return (await client.fetch(_lang, _day)).payload;
+      final result = await client.fetch(lang, day);
+      _noteStandIn(lang, result.isFallbackDate ? result.servedDate : null);
+      _board = (lang: lang, date: day, payload: result.payload);
+      return result.payload;
     } catch (e, stack) {
       dev.log('Result puzzle load failed: $e', name: 'AppShell', error: e, stackTrace: stack);
       // A finished board leaves the loading screen up for the result screen, which is not coming.
@@ -531,11 +551,14 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     // board; NavigationBar stays mounted and reachable in every state.
     final day = _day;
     final lang = _lang;
+    final playedDate = _playedDate(lang);
+    final standInNote = _standIns[lang] == null ? null : standInNotice(playedDate);
     final Widget puzzleTab;
     if (_won) {
       puzzleTab = _WinShell(
         lang: _lang,
-        date: _day,
+        date: playedDate,
+        note: standInNote,
         secret: _wonSecret ?? '',
         payload: _wonPayload,
         rivalEnabled: _rivalEnabled,
@@ -549,7 +572,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     } else if (_lost) {
       puzzleTab = _LossShell(
         lang: _lang,
-        date: _day,
+        date: playedDate,
+        note: standInNote,
         secret: _lostSecret ?? '',
         payload: _lostPayload,
         rivalEnabled: _rivalEnabled,
@@ -566,6 +590,13 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         lang: _lang,
         onPayloadLoaded: (payload) => _board = (lang: _lang, date: _day, payload: payload),
         date: _day,
+        onStandIn: (date) {
+          if (day == _day) _noteStandIn(lang, date);
+        },
+        onStandInFinished: (won) {
+          if (_resultShown || day != _day || lang != _lang) return;
+          unawaited(won ? _handleWin() : _handleLoss());
+        },
         // The board reports a win after a short pause; by then the player may have moved on.
         onWin: () => day == _day && lang == _lang ? _handleWin() : null,
         onLoss: () => day == _day && lang == _lang ? _handleLoss() : null,
@@ -621,6 +652,7 @@ class _WinShell extends StatefulWidget {
     required this.secret,
     required this.onClose,
     required this.rivalEnabled,
+    this.note,
     this.payload,
     this.exporter,
   });
@@ -630,6 +662,9 @@ class _WinShell extends StatefulWidget {
   final String secret;
   final VoidCallback onClose;
   final bool rivalEnabled;
+
+  /// Set for a stand-in puzzle, which has no streak and is not posted to Friends.
+  final String? note;
   final DailyPayload? payload;
   final AnalyticsExporter? exporter;
 
@@ -667,7 +702,7 @@ class _WinShellState extends State<_WinShell> {
     // for solo/offline/signed-out players — see SocialService.hasLocalIdentity).
     // Never awaited so the win screen never blocks on a network round-trip.
     final par = widget.payload?.parGuesses;
-    if (state != null && par != null) {
+    if (widget.note == null && state != null && par != null) {
       final guessesUsed = state.guesses.length + state.hintsUsed;
       buildSocialService().writeResultToAllGroups(
         date: widget.date,
@@ -692,13 +727,13 @@ class _WinShellState extends State<_WinShell> {
       guesses: _dayState!.guesses,
       lang: widget.lang,
       date: widget.date,
-      puzzleDate: widget.payload?.date,
+      note: widget.note,
       onPlayAgain: widget.onClose,
       parGuesses: payload?.parGuesses,
       maxGuesses: payload?.maxGuesses,
       rivalSolveAt: widget.rivalEnabled ? rivalData?.solveAt : null,
       hintsUsed: _dayState!.hintsUsed,
-      currentStreak: _stats?.currentStreak ?? 0,
+      currentStreak: widget.note == null ? _stats?.currentStreak ?? 0 : 0,
       exporter: widget.exporter,
       onChallengeGroup: () => Navigator.of(context).push(MaterialPageRoute<void>(
         builder: (_) => SocialHomeScreen(date: widget.date, lang: widget.lang),
@@ -715,6 +750,7 @@ class _LossShell extends StatefulWidget {
     required this.secret,
     required this.onClose,
     required this.rivalEnabled,
+    this.note,
     this.payload,
     this.exporter,
   });
@@ -724,6 +760,9 @@ class _LossShell extends StatefulWidget {
   final String secret;
   final VoidCallback onClose;
   final bool rivalEnabled;
+
+  /// Set for a stand-in puzzle, which has no streak and is not posted to Friends.
+  final String? note;
   final DailyPayload? payload;
   final AnalyticsExporter? exporter;
 
@@ -745,7 +784,7 @@ class _LossShellState extends State<_LossShell> {
   Future<void> _load() async {
     final state = await AppPersistence.instance
         .loadDayState(widget.date, widget.lang);
-    final streakEnded =
+    final streakEnded = widget.note == null &&
         await AppPersistence.instance.streakEndedOn(widget.lang, widget.date);
     final prefs = await SharedPreferences.getInstance();
     final rivalTier = prefs.getString('rival_tier') ?? 'even';
@@ -760,7 +799,7 @@ class _LossShellState extends State<_LossShell> {
 
     // Fire-and-forget (see _WinShellState._load for the matching win path).
     final par = widget.payload?.parGuesses;
-    if (state != null && par != null) {
+    if (widget.note == null && state != null && par != null) {
       final guessesUsed = state.guesses.length + state.hintsUsed;
       buildSocialService().writeResultToAllGroups(
         date: widget.date,
@@ -787,7 +826,7 @@ class _LossShellState extends State<_LossShell> {
       guesses: _dayState!.guesses,
       lang: widget.lang,
       date: widget.date,
-      puzzleDate: widget.payload?.date,
+      note: widget.note,
       onClose: widget.onClose,
       parGuesses: payload?.parGuesses,
       maxGuesses: payload?.maxGuesses,

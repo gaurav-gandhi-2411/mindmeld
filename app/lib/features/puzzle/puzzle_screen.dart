@@ -34,6 +34,10 @@ import 'guess_tile.dart';
 /// Minimum guesses before the "give up" option is unlocked.
 const int _giveUpMinGuesses = 1;
 
+/// Said wherever an older puzzle is shown because today's is missing.
+String standInNotice(String date) => "Today's puzzle isn't ready yet. "
+    'This is the one from ${DateFormat('MMM d').format(DateTime.parse(date))}.';
+
 /// Main puzzle screen: guess input, history, hints, give-up.
 class PuzzleScreen extends StatefulWidget {
   const PuzzleScreen({
@@ -43,6 +47,8 @@ class PuzzleScreen extends StatefulWidget {
     required this.onWin,
     required this.onLoss,
     this.onPayloadLoaded,
+    this.onStandIn,
+    this.onStandInFinished,
     this.payloadClient,
     this.hintGate,
     this.iapGateway,
@@ -69,6 +75,12 @@ class PuzzleScreen extends StatefulWidget {
   /// Hands over the puzzle once it has loaded, before [onWin] or [onLoss] can fire, so that the
   /// result screen needs no second download.
   final ValueChanged<DailyPayload>? onPayloadLoaded;
+
+  /// Daily mode: told at each load which older day stands in for [date], or null when none does.
+  final ValueChanged<String?>? onStandIn;
+
+  /// The stand-in had already been finished when it loaded; true when it was won.
+  final ValueChanged<bool>? onStandInFinished;
 
   /// When true, wins and losses are not recorded to persistent stats.
   final bool isPractice;
@@ -160,8 +172,11 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
 
   /// Date (yyyy-MM-dd) of the older puzzle being shown when today's payload
   /// was missing (B2 lookback); null when today's own puzzle is served.
-  /// Display only: day_state stays keyed under [PuzzleScreen.date].
+  /// It is then a practice game of that day: saved under it, counted nowhere.
   String? _fallbackDate;
+
+  /// The day of the puzzle on the board.
+  String get _date => _fallbackDate ?? widget.date;
 
   /// True from a hint tap until [kDoubleTapTimeout] after the hint is shown, so
   /// the second tap of a double tap does not buy a second hint.
@@ -187,10 +202,11 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   bool get _isPackMode => widget.packId != null;
 
   /// True when guess/hint/give-up outcomes must NOT be written to the daily
-  /// stats/streak — practice mode and pack mode both qualify. Pack mode
+  /// stats/streak — practice mode, pack mode and a stand-in all qualify. Pack mode
   /// additionally routes state through pack_progress instead of day_state
   /// (see [_loadState]/[_saveState]).
-  bool get _skipStatsWrites => widget.isPractice || _isPackMode;
+  bool get _skipStatsWrites =>
+      widget.isPractice || _isPackMode || _fallbackDate != null;
 
   /// Converts a persisted [PackPuzzleState] into the local [DayState] shape
   /// used by the rest of this widget, keyed by [widget.date] (the caller
@@ -224,7 +240,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
           .loadPackState(widget.packId!, widget.packIdx!, widget.lang);
       return packState == null ? null : _fromPackState(packState);
     }
-    return AppPersistence.instance.loadDayState(widget.date, widget.lang);
+    return AppPersistence.instance.loadDayState(_date, widget.lang);
   }
 
   /// Persists [state] via the pack_progress path in pack mode, or day_state
@@ -261,20 +277,23 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       final entitlementsFuture = _iapGateway.current();
       final payloadResult = await payloadFuture;
       final entitlements = await entitlementsFuture;
+      final standIn = !_isPackMode && !widget.isOnboarding && payloadResult.isFallbackDate
+          ? payloadResult.servedDate
+          : null;
+      // A replay asks for one particular day, so another day's puzzle is no answer to it.
+      if (standIn != null && widget.isPractice) throw Exception('No puzzle for ${widget.date}');
+      // Before the saved state is read: it is kept under the day of the puzzle.
+      _fallbackDate = standIn;
       final existing = await _loadState();
       if (mounted) {
+        widget.onStandIn?.call(standIn);
         widget.onPayloadLoaded?.call(payloadResult.payload);
         setState(() {
           _payload = payloadResult.payload;
-          _fallbackDate = (!_isPackMode &&
-                  !widget.isOnboarding &&
-                  payloadResult.isFallbackDate)
-              ? payloadResult.servedDate
-              : null;
           _entitlements = entitlements;
           _dayState = existing ??
               DayState(
-                date: widget.date,
+                date: _date,
                 lang: widget.lang,
                 guesses: [],
                 hintsUsed: 0,
@@ -286,6 +305,14 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
         // A finished day goes on to its result screen, which signals instead: the board would only
         // flash by.
         if (!(existing?.isFinished ?? false)) signalAppReady();
+
+        // The shell routes a finished day from the saved state of today, which a stand-in has
+        // none of, so it is told here. It shows the result once, so Back can return to the board.
+        if (standIn != null && existing != null && existing.isFinished) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) widget.onStandInFinished?.call(existing.won);
+          });
+        }
 
         // Already-finished-state redirect — pack mode only. Pack mode is a
         // pushed route (Navigator.push per puzzle) with no remount loop, and
@@ -656,7 +683,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     await _saveState(newState);
     await _analytics.logEvent(AnalyticsEvent.hintUsed, {
       'lang': widget.lang,
-      'day': widget.date,
+      'day': _date,
       'hint_index': state.hintsUsed,
       'hint_rank': hint.rank,
       'guesses_used': newState.guesses.length + newState.hintsUsed,
@@ -1014,18 +1041,10 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     );
   }
 
-  String _formatFallbackDate(String date) {
-    try {
-      return DateFormat('MMM d').format(DateTime.parse(date));
-    } catch (_) {
-      return date;
-    }
-  }
-
   String _formatDate() {
     try {
-      // The puzzle on the board, which after a fallback is not the day asked for.
-      final dt = DateTime.parse(_fallbackDate ?? widget.date);
+      // The puzzle on the board, which for a stand-in is not the day asked for.
+      final dt = DateTime.parse(_date);
       return DateFormat('MMM d, yyyy').format(dt);
     } catch (_) {
       return widget.date;
@@ -1157,9 +1176,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                 padding: const EdgeInsets.fromLTRB(
                     WarmerSpacing.lg, WarmerSpacing.sm, WarmerSpacing.lg, 0),
                 child: Text(
-                  // A replay asks for a past day, so it must not speak of today's puzzle.
-                  '${widget.isPractice ? "This puzzle isn't available" : "Today's puzzle isn't ready yet"}. '
-                  'This is the one from ${_formatFallbackDate(_fallbackDate!)}.',
+                  standInNotice(_fallbackDate!),
                   style: Theme.of(ctx).textTheme.bodyMedium?.copyWith(color: tokens.text2),
                 ),
               );
@@ -1208,9 +1225,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _isPackMode || widget.isPractice || _fallbackDate != null
-                          ? 'CLUE'
-                          : "TODAY'S CLUE",
+                      _skipStatsWrites ? 'CLUE' : "TODAY'S CLUE",
                       style: microLabel(tokens),
                     ),
                     const SizedBox(height: 6),
@@ -1293,10 +1308,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                     icon: const Icon(Icons.lightbulb_outline, size: 18),
                     label: Text(
                       dailyCapReached
-                          // The cap is per puzzle, so only today's own puzzle is about today.
-                          ? (_skipStatsWrites || _fallbackDate != null
-                              ? 'No more hints'
-                              : 'No more hints today')
+                          // The cap is per puzzle, so only the daily one is about today.
+                          ? (_skipStatsWrites ? 'No more hints' : 'No more hints today')
                           : hintsLeft > 0
                               ? 'Hint ($hintsLeft left)'
                               : 'No closer hint',

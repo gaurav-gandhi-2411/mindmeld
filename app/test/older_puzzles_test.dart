@@ -1,6 +1,6 @@
-/// Older puzzles are named as what they are: one standing in for a missing day is never called
-/// today's, a finished day reopened from the archive is not called practice, and days kept out of
-/// the archive are never offered.
+/// Older puzzles are named as what they are: one standing in for a missing day is a practice game
+/// of its own day, never called today's or counted, a finished day reopened from the archive is not
+/// called practice, and days kept out of the archive are never offered.
 library;
 
 import 'dart:convert';
@@ -18,6 +18,7 @@ import 'package:mindmeld/core/payload_codec.dart';
 import 'package:mindmeld/core/persistence.dart';
 import 'package:mindmeld/features/archive/archive_screen.dart';
 import 'package:mindmeld/main.dart';
+import 'package:mindmeld/social/unposted_results.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -58,16 +59,20 @@ DailyPayload _payload(String date) {
 /// [published] and cannot be read while it is null.
 class _Client extends PayloadClient {
   _Client({this.served, this.published});
-  final String? served;
+  String? served;
   Set<String>? published;
+  final asked = <String>[];
 
   @override
-  Future<PayloadResult> fetch(String lang, String date) async => PayloadResult(
-        payload: _payload(served ?? date),
-        source: PayloadSource.network,
-        servedDate: served ?? date,
-        requestedDate: date,
-      );
+  Future<PayloadResult> fetch(String lang, String date) async {
+    asked.add(date);
+    return PayloadResult(
+      payload: _payload(served ?? date),
+      source: PayloadSource.network,
+      servedDate: served ?? date,
+      requestedDate: date,
+    );
+  }
 
   @override
   Future<Set<String>?> publishedDates(String lang, {bool forArchive = false}) async => published;
@@ -88,7 +93,8 @@ void main() {
   });
 
   setUp(() async {
-    SharedPreferences.setMockInitialValues({});
+    // A player who uses Friends, so that any result meant for a group is kept on the device.
+    SharedPreferences.setMockInitialValues({'social_display_name': 'Tester'});
     copied = null;
     AppPersistence.resetForTest();
     tmpDir = await Directory.systemTemp.createTemp('mindmeld_older_');
@@ -115,7 +121,7 @@ void main() {
   }
 
   Future<void> waitFor(WidgetTester tester, Finder finder) =>
-      pumpUntil(tester, () => finder.evaluate().isNotEmpty, '$finder');
+      pumpUntil(tester, () => finder.evaluate().isNotEmpty, 'the expected widget');
 
   Future<void> tap(WidgetTester tester, Finder finder, Finder then) async {
     await tester.tap(finder);
@@ -137,19 +143,86 @@ void main() {
     return copied!;
   }
 
-  WarmerApp app(PayloadClient client) => WarmerApp(
+  WarmerApp app(PayloadClient client, {DateTime Function()? now}) => WarmerApp(
         overrides: AppOverrides(
           payloadClient: client,
           skipOnboarding: true,
-          fixedDate: _today,
+          fixedDate: now == null ? _today : null,
+          now: now,
         ),
       );
 
+  final winScreen = find.widgetWithText(AppBar, 'You got it!');
+  final lossScreen = find.textContaining('Better luck next time');
+
+  Future<DayState?> saved(WidgetTester tester, String date) =>
+      tester.runAsync<DayState?>(() => AppPersistence.instance.loadDayState(date, 'en'));
+
+  Future<void> save(WidgetTester tester, String date, String word, {required bool won}) =>
+      tester.runAsync(() => AppPersistence.instance.saveDayState(DayState(
+            date: date,
+            lang: 'en',
+            guesses: [
+              Guess(
+                word: word,
+                rank: word == 'ocean' ? 1 : 2,
+                similarity: 1,
+                band: won ? TemperatureBand.win : TemperatureBand.hot,
+              ),
+            ],
+            hintsUsed: 0,
+            won: won,
+            gaveUp: false,
+          )));
+
+  /// Streak and games played, the finished-game events, and the days waiting to go to Friends.
+  Future<(int, int, Set<Object?>, List<String>)> counted(WidgetTester tester) async {
+    return (await tester.runAsync(() async {
+      final stats = await AppPersistence.instance.loadStats('en');
+      final events = await AppPersistence.instance.exportAnalyticsBuffer();
+      final waiting = await UnpostedResults.load();
+      return (
+        stats.currentStreak,
+        stats.played,
+        {for (final e in events) e['event_name']}.intersection(
+            {'puzzle_started', 'win', 'loss', 'puzzle_completed', 'rival_outcome'}),
+        [for (final r in waiting) r.date],
+      );
+    }))!;
+  }
+
+  /// The streak of two is as it was, and no event or group result came of the game.
+  Future<void> expectNothingCounted(WidgetTester tester) async {
+    final (streak, played, events, waiting) = await counted(tester);
+    expect((streak, played), (2, 2));
+    expect(events, isEmpty);
+    expect(waiting, isEmpty);
+  }
+
+  /// A running streak of two, which a stand-in must neither extend, end nor show.
+  Future<void> startStreak(WidgetTester tester) => tester.runAsync(() async {
+        for (final day in [29, 30]) {
+          await AppPersistence.instance
+              .recordWin(lang: 'en', guessCount: 1, today: DateTime(2026, 12, day));
+        }
+      });
+
   final anyToday = find.textContaining(RegExp('today', caseSensitive: false));
 
-  for (final won in [true, false]) {
-    testWidgets('a stand-in puzzle is named by its own date on the board and the '
-        '${won ? 'win' : 'loss'}', (tester) async {
+  for (final end in ['win', 'give up', 'last guess']) {
+    testWidgets('a stand-in puzzle ended by $end is saved under its own day and counted nowhere',
+        (tester) async {
+      await startStreak(tester);
+      // One guess short of the budget, so that the next wrong one ends the game.
+      if (end == 'last guess') {
+        await tester.runAsync(() => AppPersistence.instance.saveDayState(const DayState(
+            date: _older,
+            lang: 'en',
+            guesses: [],
+            hintsUsed: 9,
+            won: false,
+            gaveUp: false)));
+      }
       await pump(tester, app(_Client(served: _older)));
       await waitFor(tester, find.text('Salt water'));
 
@@ -159,28 +232,155 @@ void main() {
       expect(find.text('CLUE'), findsOneWidget);
       expect(anyToday, findsOneWidget, reason: 'only the sentence that says it is not ready');
 
-      await guess(tester, 'sea', find.text('Give up'));
-      if (won) {
-        await guess(tester, 'ocean', find.widgetWithText(AppBar, 'You got it!'));
+      if (end == 'win') {
+        await guess(tester, 'ocean', winScreen);
+      } else if (end == 'last guess') {
+        await guess(tester, 'sea', lossScreen);
       } else {
+        await guess(tester, 'sea', find.text('Give up'));
         await tester.tap(find.text('Give up'));
         await pumpUntilLoaded(tester);
-        await tap(tester, find.widgetWithText(TextButton, 'Give up').last,
-            find.textContaining('Better luck next time'));
+        await tap(tester, find.widgetWithText(TextButton, 'Give up').last, lossScreen);
       }
 
+      expect(find.text(_sentence), findsOneWidget);
       expect(find.textContaining('Puzzle #$_olderNumber'), findsOneWidget);
       expect(find.textContaining('#${_olderNumber + 1}'), findsNothing);
-      expect(anyToday, findsNothing);
       final text = await share(tester);
       expect(text, startsWith('Warmer #$_olderNumber (English)'));
+      expect(text, isNot(contains('streak')));
       expect(text.toLowerCase(), isNot(contains('today')));
+
+      expect((await saved(tester, _older))!.isFinished, isTrue);
+      expect(await saved(tester, _today), isNull);
+      await expectNothingCounted(tester);
     });
   }
 
+  testWidgets('when the real puzzle arrives later the same day its board is unsolved',
+      (tester) async {
+    final client = _Client(served: _older);
+    await pump(tester, app(client));
+    await waitFor(tester, find.text('Salt water'));
+    await guess(tester, 'ocean', winScreen);
+
+    client.served = null;
+    await tester.pumpWidget(const SizedBox());
+    await pump(tester, app(client));
+    await waitFor(tester, find.text("TODAY'S CLUE"));
+
+    expect(winScreen, findsNothing);
+    expect(find.byKey(const Key('fallback-puzzle-label')), findsNothing);
+    expect(find.text('Make your first guess above'), findsOneWidget);
+  });
+
+  testWidgets('a stand-in already finished shows its result, once', (tester) async {
+    await startStreak(tester);
+    await save(tester, _older, 'ocean', won: true);
+    await pump(tester, app(_Client(served: _older)));
+    await waitFor(tester, winScreen);
+    await pumpUntilLoaded(tester);
+
+    expect(find.text(_sentence), findsOneWidget);
+    expect(find.textContaining('Puzzle #$_olderNumber'), findsOneWidget);
+    expect(await share(tester), isNot(contains('streak')));
+
+    await tap(tester, find.widgetWithText(TextButton, 'Back'), find.text('View result'));
+    expect(winScreen, findsNothing, reason: 'Back must not bounce to the result again');
+    expect(find.text(_sentence), findsOneWidget);
+    await expectNothingCounted(tester);
+  });
+
+  testWidgets('a stand-in half played carries on', (tester) async {
+    await save(tester, _older, 'sea', won: false);
+    await pump(tester, app(_Client(served: _older)));
+    await waitFor(tester, find.textContaining('Latest: sea'));
+
+    await guess(tester, 'ocean', winScreen);
+    expect((await saved(tester, _older))!.guesses.map((g) => g.word), ['sea', 'ocean']);
+    expect(await saved(tester, _today), isNull);
+  });
+
+  testWidgets('switching language and back keeps the stand-in apart from today', (tester) async {
+    await pump(tester, app(_Client(served: _older)));
+    await waitFor(tester, find.text('Salt water'));
+    await guess(tester, 'ocean', winScreen);
+
+    Future<void> choose(String edition) async {
+      await tap(tester, find.text('Settings'), find.textContaining(edition));
+      await tester.tap(find.textContaining(edition).first);
+      await pumpUntilLoaded(tester);
+      await tester.tap(find.text('Puzzle'));
+      await pumpUntilLoaded(tester);
+    }
+
+    await choose('Hinglish');
+    await waitFor(tester, find.text('Salt water'));
+    expect(winScreen, findsNothing);
+    expect(find.text(_sentence), findsOneWidget);
+
+    await choose('English');
+    await waitFor(tester, winScreen);
+    await pumpUntilLoaded(tester);
+    expect(find.text(_sentence), findsOneWidget);
+    expect(await saved(tester, _today), isNull);
+    expect((await counted(tester)).$4, isEmpty);
+  });
+
+  // Before this change a stand-in game was saved under today.
+  testWidgets("a game saved under today is not shown as the stand-in's result", (tester) async {
+    await save(tester, _today, 'ocean', won: true);
+    await pump(tester, app(_Client(served: _older)));
+    await waitFor(tester, find.text('Salt water'));
+    await pumpUntilLoaded(tester);
+
+    expect(winScreen, findsNothing);
+    expect(find.text(_sentence), findsOneWidget);
+    expect(find.text('Make your first guess above'), findsOneWidget);
+  });
+
+  testWidgets('a stand-in being played is kept through a short break at midnight', (tester) async {
+    var now = DateTime(2026, 12, 31, 23, 58);
+    final client = _Client(served: _older);
+    await pump(tester, app(client, now: () => now));
+    await waitFor(tester, find.text('Salt water'));
+    await guess(tester, 'sea', find.text('Give up'));
+
+    for (final state in [AppLifecycleState.inactive, AppLifecycleState.hidden]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    now = now.add(const Duration(minutes: 5));
+    for (final state in [AppLifecycleState.inactive, AppLifecycleState.resumed]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    await pumpUntilLoaded(tester);
+
+    expect(client.asked, isNot(contains('2027-01-01')));
+    expect(find.textContaining('Latest: sea'), findsOneWidget);
+  });
+
+  testWidgets('a replay whose file is missing says it could not load', (tester) async {
+    await pump(
+      tester,
+      MaterialApp(
+        home: ArchiveScreen(
+          lang: 'en',
+          today: DateTime.parse(_today),
+          payloadClient: _Client(served: '2026-12-28', published: {_older}),
+        ),
+      ),
+    );
+    await tap(tester, find.text('Puzzle #$_olderNumber'), find.text('Retry'));
+
+    expect(find.text("Couldn't load the puzzle. Check your connection and try again."),
+        findsOneWidget);
+    expect(find.text('Salt water'), findsNothing);
+    expect(await saved(tester, _older), isNull);
+  });
+
   testWidgets('a stand-in puzzle with every hint shown does not speak of today', (tester) async {
     await tester.runAsync(() => AppPersistence.instance.saveDayState(DayState(
-          date: _today,
+          date: _older,
           lang: 'en',
           guesses: const [],
           hintsUsed: AppConfig.maxHintsPerDay,
@@ -203,8 +403,13 @@ void main() {
     expect(find.textContaining('Dec 31, 2026'), findsOneWidget);
     expect(find.text("TODAY'S CLUE"), findsOneWidget);
     expect(find.byKey(const Key('fallback-puzzle-label')), findsNothing);
-    await guess(tester, 'ocean', find.widgetWithText(AppBar, 'You got it!'));
+    await guess(tester, 'ocean', winScreen);
     expect(find.textContaining('Puzzle #${_olderNumber + 1}'), findsOneWidget);
+    expect((await saved(tester, _today))!.won, isTrue);
+    final (streak, played, events, waiting) = await counted(tester);
+    expect((streak, played), (1, 1));
+    expect(waiting, [_today]);
+    expect(events, containsAll({'puzzle_started', 'win', 'puzzle_completed'}));
   });
 
   testWidgets('a daily finished on its day is not called practice when reopened', (tester) async {
