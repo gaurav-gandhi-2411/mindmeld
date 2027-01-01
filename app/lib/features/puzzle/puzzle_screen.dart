@@ -10,6 +10,7 @@ import 'package:mindmeld/ads/rewarded_ad_service.dart';
 import 'package:mindmeld/analytics/firebase_exporter.dart';
 import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/design_tokens.dart';
+import 'package:mindmeld/core/error_kind.dart';
 import 'package:mindmeld/core/hints.dart';
 import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/payload_client.dart';
@@ -404,7 +405,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       }
     } catch (e, stack) {
       // The error can name files and addresses: the debug log gets it, the player does not.
-      dev.log('Puzzle load failed: $e', name: 'PuzzleScreen', error: e, stackTrace: stack);
+      dev.log('Puzzle load failed: ${errorKind(e)}', name: 'PuzzleScreen', stackTrace: stack);
       if (e is NoPuzzleForDay && _isDaily) {
         unawaited(AppPersistence.instance.noteNoPuzzleDays(widget.lang, add: [widget.date]));
       }

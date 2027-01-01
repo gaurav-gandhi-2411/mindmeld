@@ -20,6 +20,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart' show debugPrint;
 
+import 'package:mindmeld/core/error_kind.dart';
 import 'package:mindmeld/social/group_quota.dart';
 import 'package:mindmeld/social/social_models.dart';
 
@@ -207,7 +208,7 @@ class _LiveSocialClient implements SocialClient {
 
       // Group write: any failure here is a real error (bad data, auth, a limit),
       // never a code collision, so it propagates immediately — no retry.
-      debugPrint('SocialClient: groups/${groupRef.id} write starting…');
+      debugPrint('SocialClient: group write starting…');
       await _addGroup(
         uid: uid,
         groupId: groupRef.id,
@@ -220,12 +221,12 @@ class _LiveSocialClient implements SocialClient {
           'createdAt': FieldValue.serverTimestamp(),
         }),
       );
-      debugPrint('SocialClient: groups/${groupRef.id} write done.');
+      debugPrint('SocialClient: group write done.');
 
       try {
-        debugPrint('SocialClient: codes/$code write starting…');
+        debugPrint('SocialClient: invite code write starting…');
         await _db.collection('codes').doc(code).set({'groupId': groupRef.id});
-        debugPrint('SocialClient: codes/$code write done.');
+        debugPrint('SocialClient: invite code write done.');
         return SocialGroup(
           id: groupRef.id,
           name: name,
@@ -234,7 +235,7 @@ class _LiveSocialClient implements SocialClient {
           memberUids: [uid],
         );
       } on FirebaseException catch (e) {
-        debugPrint('SocialClient: codes/$code write FAILED: ${e.code}');
+        debugPrint('SocialClient: invite code write FAILED: ${errorKind(e)}');
         // Collision on `code` (codes/{code} already exists -> `update` rule
         // denies it) — retry with a fresh group + code. Any other failure
         // propagates. The orphaned group from this attempt is harmless: with
@@ -289,7 +290,7 @@ class _LiveSocialClient implements SocialClient {
       try {
         await proof.delete();
       } catch (e) {
-        debugPrint('SocialClient: could not remove the invite proof: $e');
+        debugPrint('SocialClient: could not remove the invite proof: ${errorKind(e)}');
       }
     }
   }
@@ -454,7 +455,7 @@ class _LiveSocialClient implements SocialClient {
     // not know it. A place left behind is freed later (see addGroup).
     Future<void> bestEffort(Future<void> write) =>
         write.timeout(const Duration(seconds: 5)).catchError((Object e) {
-          debugPrint('SocialClient: could not update the group list: $e');
+          debugPrint('SocialClient: could not update the group list: ${errorKind(e)}');
         });
     await Future.wait([
       bestEffort(_forgetGroup(uid, groupId)),

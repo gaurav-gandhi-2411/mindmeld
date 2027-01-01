@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'package:mindmeld/core/design_tokens.dart';
+import 'package:mindmeld/core/error_kind.dart';
 import 'package:mindmeld/features/social/display_name_dialog.dart';
 import 'package:mindmeld/features/social/group_leaderboard_screen.dart';
 import 'package:mindmeld/social/social_models.dart';
@@ -153,7 +154,7 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
       // SocialService.createGroup never throws by contract, but this
       // guarantees the button always leaves its loading state and no
       // failure is ever silent, regardless of cause.
-      debugPrint('SocialHomeScreen._createGroup unexpected error: $e');
+      debugPrint('SocialHomeScreen._createGroup unexpected error: ${errorKind(e)}');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Something went wrong creating the group. Please try again.')),
@@ -232,7 +233,7 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
           break;
       }
     } catch (e) {
-      debugPrint('SocialHomeScreen._joinByCode unexpected error: $e');
+      debugPrint('SocialHomeScreen._joinByCode unexpected error: ${errorKind(e)}');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Something went wrong joining the group. Please try again.')),

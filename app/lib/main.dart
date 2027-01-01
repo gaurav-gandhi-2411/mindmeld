@@ -16,6 +16,7 @@ import 'package:mindmeld/analytics/firebase_web_options.dart';
 import 'package:mindmeld/analytics/goatcounter.dart';
 import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/design_tokens.dart';
+import 'package:mindmeld/core/error_kind.dart';
 import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/payload_client.dart';
 import 'package:mindmeld/core/payload_codec.dart';
@@ -538,7 +539,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       _board = (lang: lang, date: day, payload: result.payload);
       return result.payload;
     } catch (e, stack) {
-      dev.log('Result puzzle load failed: $e', name: 'AppShell', error: e, stackTrace: stack);
+      dev.log('Result puzzle load failed: ${errorKind(e)}', name: 'AppShell', stackTrace: stack);
       // A finished board leaves the loading screen up for the result screen, which is not coming.
       signalAppReady();
       return null;

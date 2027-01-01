@@ -48,6 +48,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:intl/intl.dart';
 import 'package:mindmeld/analytics/goatcounter.dart';
 import 'package:mindmeld/core/config.dart';
+import 'package:mindmeld/core/error_kind.dart';
 import 'package:mindmeld/core/persistence.dart';
 
 // ---------------------------------------------------------------------------
@@ -208,7 +209,7 @@ class FirebaseExporter implements AnalyticsExporter {
       await _client.recordError(error, stack, fatal: fatal);
     } catch (e) {
       dev.log(
-        'FirebaseExporter.recordError failed: $e',
+        'FirebaseExporter.recordError failed: ${errorKind(e)}',
         name: 'FirebaseExporter',
       );
     }
@@ -250,7 +251,7 @@ class FirebaseExporter implements AnalyticsExporter {
         } catch (e) {
           // One event fails → stop this batch; mark already-sent ones as flushed.
           dev.log(
-            'FirebaseExporter: failed to send event "$name" (id=$id): $e',
+            'FirebaseExporter: failed to send event "$name" (id=$id): ${errorKind(e)}',
             name: 'FirebaseExporter',
           );
           break;
@@ -261,7 +262,7 @@ class FirebaseExporter implements AnalyticsExporter {
         await _persistence.markEventsFlushed(flushedIds);
       }
     } catch (e) {
-      dev.log('FirebaseExporter._flush error: $e', name: 'FirebaseExporter');
+      dev.log('FirebaseExporter._flush error: ${errorKind(e)}', name: 'FirebaseExporter');
     } finally {
       _flushing = false;
     }

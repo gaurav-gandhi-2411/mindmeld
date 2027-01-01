@@ -37,6 +37,8 @@ library;
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:mindmeld/core/error_kind.dart';
+
 // js_interop conditions (not html): html is FALSE under the --wasm
 // production target, which silently selected these stubs on live — wrong
 // timezone in scheduled-notification writes and no iOS-PWA nudge (entry 19).
@@ -133,7 +135,7 @@ class NotificationService {
       }
       return await _client.currentPermission().timeout(_kNotifOpTimeout);
     } catch (e) {
-      debugPrint('NotificationService: currentPermission FAILED: $e');
+      debugPrint('NotificationService: currentPermission FAILED: ${errorKind(e)}');
       return NotifPermission.notDetermined;
     }
   }
@@ -213,7 +215,7 @@ class NotificationService {
       await _cacheGranted(lang: lang);
       return OptInResult.success;
     } catch (e) {
-      debugPrint('NotificationService: optIn FAILED: $e');
+      debugPrint('NotificationService: optIn FAILED: ${errorKind(e)}');
       return OptInResult.offlineOrError;
     }
   }
@@ -229,7 +231,7 @@ class NotificationService {
         await _client.writeOptOut(uid: uid).timeout(_kNotifOpTimeout);
       }
     } catch (e) {
-      debugPrint('NotificationService: optOut FAILED: $e');
+      debugPrint('NotificationService: optOut FAILED: ${errorKind(e)}');
     }
     await _clearLocalState();
   }

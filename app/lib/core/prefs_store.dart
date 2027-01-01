@@ -25,6 +25,7 @@ library;
 import 'dart:convert';
 import 'dart:developer' as dev;
 
+import 'package:mindmeld/core/error_kind.dart';
 import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/storage_backend.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -81,7 +82,7 @@ class PrefsStore implements StorageBackend {
       final m = jsonDecode(raw) as Map<String, dynamic>;
       return _dayStateFromMap(m, date, lang);
     } catch (e) {
-      dev.log('PrefsStore.loadDayState decode error: $e', name: 'PrefsStore');
+      dev.log('PrefsStore.loadDayState decode error: ${errorKind(e)}', name: 'PrefsStore');
       return null;
     }
   }
@@ -135,7 +136,7 @@ class PrefsStore implements StorageBackend {
       final m = jsonDecode(raw) as Map<String, dynamic>;
       return _packStateFromMap(m, packId, idx, lang);
     } catch (e) {
-      dev.log('PrefsStore.loadPackState decode error: $e', name: 'PrefsStore');
+      dev.log('PrefsStore.loadPackState decode error: ${errorKind(e)}', name: 'PrefsStore');
       return null;
     }
   }
@@ -170,7 +171,7 @@ class PrefsStore implements StorageBackend {
         final m = jsonDecode(raw) as Map<String, dynamic>;
         states.add(_packStateFromMap(m, packId, idx, lang));
       } catch (e) {
-        dev.log('PrefsStore.loadPackStatesForPack decode error: $e',
+        dev.log('PrefsStore.loadPackStatesForPack decode error: ${errorKind(e)}',
             name: 'PrefsStore');
       }
     }
@@ -221,7 +222,7 @@ class PrefsStore implements StorageBackend {
         streakFreezes: (m['streak_freezes'] as num?)?.toInt() ?? 0,
       );
     } catch (e) {
-      dev.log('PrefsStore.loadStats decode error: $e', name: 'PrefsStore');
+      dev.log('PrefsStore.loadStats decode error: ${errorKind(e)}', name: 'PrefsStore');
       return PlayerStats.empty;
     }
   }
