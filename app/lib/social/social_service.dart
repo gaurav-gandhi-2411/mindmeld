@@ -105,10 +105,15 @@ enum JoinCodeStatus {
 }
 
 class JoinCodeResult {
-  const JoinCodeResult({required this.status, this.group});
+  const JoinCodeResult({required this.status, this.group, this.alreadyMember = false});
 
   final JoinCodeStatus status;
   final SocialGroup? group;
+  final bool alreadyMember;
+
+  /// What to tell the player after a successful join.
+  String get joinedMessage =>
+      alreadyMember ? 'You\'re already in "${group!.name}".' : 'You joined "${group!.name}".';
 }
 
 /// Outcome of a display-name write (see [SocialService.setDisplayName]).
@@ -480,11 +485,17 @@ class SocialService {
         case SetDisplayNameStatus.success:
           break;
       }
+      // Asked before joining: afterwards, everyone is a member.
+      final mine = await _client.myGroups(uid).timeout(_kSocialOpTimeout);
       await _client
           .joinGroup(groupId: groupId, uid: uid, code: cleanCode)
           .timeout(_kSocialOpTimeout);
       final group = await _client.getGroup(groupId).timeout(_kSocialOpTimeout);
-      return JoinCodeResult(status: JoinCodeStatus.success, group: group);
+      return JoinCodeResult(
+        status: JoinCodeStatus.success,
+        group: group,
+        alreadyMember: mine.any((g) => g.id == groupId),
+      );
     } on GroupLimitException {
       return const JoinCodeResult(status: JoinCodeStatus.tooManyGroups);
     } catch (e) {

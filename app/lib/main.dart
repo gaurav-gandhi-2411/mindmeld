@@ -32,6 +32,7 @@ import 'package:mindmeld/features/social/join_flow_screen.dart';
 import 'package:mindmeld/features/social/social_home_screen.dart';
 import 'package:mindmeld/features/stats/stats_screen.dart';
 import 'package:mindmeld/features/win/win_screen.dart';
+import 'package:mindmeld/social/social_models.dart';
 import 'package:mindmeld/social/social_service.dart';
 import 'package:mindmeld/stubs/analytics_stub.dart' show AnalyticsEvent;
 // dart.library.js_interop (not dart.library.html): html is FALSE under
@@ -67,6 +68,7 @@ class AppOverrides {
     this.dbPath,
     this.hintGate,
     this.joinCode,
+    this.socialService,
   });
 
   /// If non-null, [PuzzleScreen] uses this client instead of creating its own.
@@ -103,6 +105,9 @@ class AppOverrides {
 
   /// If non-null, the app boots as if opened from `/join/{joinCode}`.
   final String? joinCode;
+
+  /// If non-null, the Friends screens use this service instead of Firebase.
+  final SocialService? socialService;
 }
 
 /// Pref keys wiped by the `?reset=1` developer hook (web-only, used to
@@ -258,6 +263,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   /// null. Consumed (cleared) once [JoinFlowScreen] is dismissed. Shown
   /// BEFORE onboarding, so a new player sees the invite they followed, then learns the game.
   String? _pendingJoinCode;
+
+  /// The group just joined from a link, until the Friends tab has opened it.
+  SocialGroup? _joinedGroup;
 
   AnalyticsExporter get _exporter =>
       widget.exporter ?? buildAnalyticsExporter();
@@ -495,7 +503,18 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         code: _pendingJoinCode!,
         date: _today,
         lang: _lang,
+        socialService: widget.overrides?.socialService,
         onDone: () => setState(() => _pendingJoinCode = null),
+        onJoined: (result) {
+          // Said now: a new player goes through the tutorial before reaching Friends.
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(result.joinedMessage)));
+          setState(() {
+            _pendingJoinCode = null;
+            _joinedGroup = result.group;
+            _navIndex = 4;
+          });
+        },
       );
     }
 
@@ -594,7 +613,16 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
             onReplayOnboarding: () => setState(() => _showOnboarding = true),
             onRivalEnabledChanged: (on) => setState(() => _rivalEnabled = on),
           ),
-          SocialHomeScreen(date: _day, lang: _lang, active: _navIndex == 4),
+          SocialHomeScreen(
+            date: _day,
+            active: _navIndex == 4,
+            socialService: widget.overrides?.socialService,
+            takeJoinedGroup: () {
+              final group = _joinedGroup;
+              _joinedGroup = null;
+              return group;
+            },
+          ),
         ],
       ),
       bottomNavigationBar: NavigationBar(
@@ -699,9 +727,6 @@ class _WinShellState extends State<_WinShell> {
       hintsUsed: _dayState!.hintsUsed,
       currentStreak: _stats?.currentStreak ?? 0,
       exporter: widget.exporter,
-      onChallengeGroup: () => Navigator.of(context).push(MaterialPageRoute<void>(
-        builder: (_) => SocialHomeScreen(date: widget.date, lang: widget.lang),
-      )),
     );
   }
 }
@@ -794,9 +819,6 @@ class _LossShellState extends State<_LossShell> {
       gaveUp: gaveUp,
       streakEnded: _streakEnded,
       exporter: widget.exporter,
-      onChallengeGroup: () => Navigator.of(context).push(MaterialPageRoute<void>(
-        builder: (_) => SocialHomeScreen(date: widget.date, lang: widget.lang),
-      )),
     );
   }
 }

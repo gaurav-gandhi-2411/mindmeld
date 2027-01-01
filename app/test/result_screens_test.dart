@@ -178,9 +178,13 @@ void main() {
     const line = 'Ember got there first this time.';
 
     testWidgets('not said when the player stopped before its solving turn', (tester) async {
-      // Two guesses and three hints: hints are not turns on the board's strip.
-      await _pumpLoss(tester, guesses: 2, hintsUsed: 3, rivalSolveAt: 3);
+      await _pumpLoss(tester, guesses: 2, rivalSolveAt: 3);
       expect(find.text(line), findsNothing);
+    });
+
+    testWidgets('a hint is a turn, as on the board strip', (tester) async {
+      await _pumpLoss(tester, guesses: 2, hintsUsed: 1, rivalSolveAt: 3);
+      expect(find.text(line), findsOneWidget);
     });
 
     testWidgets('said when its solving turn was reached', (tester) async {

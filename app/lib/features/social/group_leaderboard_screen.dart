@@ -18,18 +18,19 @@ import 'package:mindmeld/features/win/share_stub.dart'
 /// renders ONLY their name and "Not played yet" — never any outcome/score
 /// field, and never the word or guesses (which this screen never even
 /// fetches — see [SocialClient.fetchResults]).
+///
+/// One list for both languages: the server keeps one result per player per day, whichever
+/// language they finished first, so a language filter would hide people.
 class GroupLeaderboardScreen extends StatefulWidget {
   const GroupLeaderboardScreen({
     super.key,
     required this.group,
     required this.date,
-    required this.lang,
     this.socialService,
   });
 
   final SocialGroup group;
   final String date;
-  final String lang;
   final SocialService? socialService;
 
   @override
@@ -38,7 +39,6 @@ class GroupLeaderboardScreen extends StatefulWidget {
 
 class _GroupLeaderboardScreenState extends State<GroupLeaderboardScreen> {
   late final SocialService _service = widget.socialService ?? buildSocialService();
-  late String _lang = widget.lang;
   List<LeaderboardEntry>? _entries;
   String? _error;
   bool _leaving = false;
@@ -55,12 +55,11 @@ class _GroupLeaderboardScreenState extends State<GroupLeaderboardScreen> {
       _error = null;
     });
     try {
-      final all = await _service.leaderboardFor(
+      final entries = await _service.leaderboardFor(
         groupId: widget.group.id,
         date: widget.date,
       );
-      final filtered = all.where((e) => e.lang == null || e.lang == _lang).toList();
-      if (mounted) setState(() => _entries = filtered);
+      if (mounted) setState(() => _entries = entries);
     } catch (e) {
       if (mounted) setState(() => _error = 'Could not load the leaderboard.');
     }
@@ -197,24 +196,11 @@ class _GroupLeaderboardScreenState extends State<GroupLeaderboardScreen> {
 
     final entries = _entries!;
     final dateLabel = DateFormat('EEE, MMM d').format(DateTime.parse(widget.date));
+    final ranks = leaderboardRanks(entries);
 
     return ListView(
       padding: const EdgeInsets.all(WarmerSpacing.lg),
       children: [
-        if (AppConfig.supportedLangs.length > 1)
-          Center(
-            child: SegmentedButton<String>(
-              segments: [
-                for (final l in AppConfig.supportedLangs)
-                  ButtonSegment(value: l, label: Text(AppConfig.langLabels[l] ?? l)),
-              ],
-              selected: {_lang},
-              onSelectionChanged: (s) {
-                setState(() => _lang = s.first);
-                _load();
-              },
-            ),
-          ),
         const SizedBox(height: WarmerSpacing.md),
         Text(
           'Today · $dateLabel',
@@ -230,7 +216,7 @@ class _GroupLeaderboardScreenState extends State<GroupLeaderboardScreen> {
         else
           ...entries.asMap().entries.map(
                 (e) => _LeaderboardRow(
-                  rank: e.key + 1,
+                  rank: ranks[e.key],
                   entry: e.value,
                   isSelf: e.value.uid == _service.selfUidOrNull,
                 ),
@@ -257,7 +243,8 @@ class _LeaderboardRow extends StatelessWidget {
     required this.isSelf,
   });
 
-  final int rank;
+  /// Null for a member who hasn't played.
+  final int? rank;
   final LeaderboardEntry entry;
   final bool isSelf;
 
@@ -273,6 +260,11 @@ class _LeaderboardRow extends StatelessWidget {
     return "Didn't get it";
   }
 
+  String get _subtitle {
+    final lang = AppConfig.langLabels[entry.lang];
+    return lang == null ? _resultLabel : '$_resultLabel · $lang';
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -285,7 +277,7 @@ class _LeaderboardRow extends StatelessWidget {
         leading: CircleAvatar(
           backgroundColor: theme.colorScheme.surfaceContainerHighest,
           child: Text(
-            '$rank',
+            '${rank ?? '–'}',
             style: TextStyle(color: tokens.text2, fontSize: 12, fontWeight: FontWeight.w600),
           ),
         ),
@@ -293,8 +285,9 @@ class _LeaderboardRow extends StatelessWidget {
           entry.displayName + (isSelf ? ' (you)' : ''),
           style: TextStyle(fontWeight: isSelf ? FontWeight.bold : FontWeight.normal),
         ),
-        trailing: Text(
-          _resultLabel,
+        // Under the name: beside it, the result and language squeeze a long name at 390px.
+        subtitle: Text(
+          _subtitle,
           style: TextStyle(
             fontStyle: notPlayed ? FontStyle.italic : FontStyle.normal,
             color: notPlayed ? tokens.text3 : null,

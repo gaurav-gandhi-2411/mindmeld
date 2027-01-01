@@ -95,6 +95,17 @@ void main() {
       expect(state.outcome, RivalOutcome.rivalWon);
     });
 
+    test('a hint counts as a turn', () {
+      final state = RivalState.fromGuesses(
+        guesses: List.generate(4, (i) => makeGuess(900 - i, TemperatureBand.warm)),
+        tierData: makeTierData(),
+        playerWon: false,
+        hintsUsed: 1,
+      );
+      expect(state.guessCount, 5);
+      expect(state.rivalSolved, true);
+    });
+
     test('solveAt matches tier data', () {
       final state = RivalState.fromGuesses(
           guesses: [], tierData: makeTierData(), playerWon: false);

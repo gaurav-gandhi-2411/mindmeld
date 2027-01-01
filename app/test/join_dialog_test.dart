@@ -38,7 +38,7 @@ void main() {
   Future<_BrokenService> open(WidgetTester tester, String button) async {
     final service = _BrokenService();
     await tester.pumpWidget(MaterialApp(
-      home: SocialHomeScreen(date: '2026-06-13', lang: 'en', socialService: service),
+      home: SocialHomeScreen(date: '2026-06-13', socialService: service),
     ));
     await tester.pumpAndSettle();
     await tester.tap(find.text(button).first);

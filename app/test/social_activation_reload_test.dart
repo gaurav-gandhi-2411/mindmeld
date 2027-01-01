@@ -224,7 +224,6 @@ void main() {
         await tester.pumpWidget(MaterialApp(
           home: SocialHomeScreen(
             date: '2026-07-10',
-            lang: 'en',
             socialService: aliceService,
             active: true,
           ),
@@ -246,7 +245,6 @@ void main() {
         await tester.pumpWidget(MaterialApp(
           home: SocialHomeScreen(
             date: '2026-07-10',
-            lang: 'en',
             socialService: aliceService,
             active: true,
           ),
@@ -261,7 +259,6 @@ void main() {
         await tester.pumpWidget(MaterialApp(
           home: SocialHomeScreen(
             date: '2026-07-10',
-            lang: 'en',
             socialService: aliceService,
             active: false,
           ),
@@ -272,7 +269,6 @@ void main() {
         await tester.pumpWidget(MaterialApp(
           home: SocialHomeScreen(
             date: '2026-07-10',
-            lang: 'en',
             socialService: aliceService,
             active: true,
           ),
@@ -290,7 +286,6 @@ void main() {
     Widget screen(SocialService service, {required bool active}) => MaterialApp(
           home: SocialHomeScreen(
             date: '2026-07-10',
-            lang: 'en',
             socialService: service,
             active: active,
           ),
@@ -431,7 +426,6 @@ void main() {
           builder: (_) => GroupLeaderboardScreen(
             group: group,
             date: '2026-07-10',
-            lang: 'en',
             socialService: aliceService,
           ),
         ));
@@ -459,7 +453,6 @@ void main() {
           builder: (_) => GroupLeaderboardScreen(
             group: group,
             date: '2026-07-10',
-            lang: 'en',
             socialService: aliceService,
           ),
         ));
