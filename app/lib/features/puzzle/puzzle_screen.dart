@@ -481,7 +481,10 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     }
     if (_submitting) return;
     final raw = _controller.text.trim().toLowerCase();
-    if (raw.isEmpty) return;
+    if (raw.isEmpty) {
+      _selectRejected();
+      return;
+    }
     final previousNudge = _nudge;
     setState(() {
       _submitting = true;
@@ -491,6 +494,17 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       await _inTurn(() => _playGuess(raw, previousNudge));
     } finally {
       if (mounted) setState(() => _submitting = false);
+    }
+  }
+
+  /// Selects a turned-away entry, so that the next key typed replaces it. With a screen reader
+  /// on, the field has lost focus and would be entered again at an unknown place: cleared instead.
+  void _selectRejected() {
+    if (SemanticsBinding.instance.semanticsEnabled) {
+      _controller.clear();
+    } else {
+      _controller.selection =
+          TextSelection(baseOffset: 0, extentOffset: _controller.text.length);
     }
   }
 
@@ -524,6 +538,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
 
     if (entry == null) {
       setState(() => _inputError = 'Not in word list');
+      _selectRejected();
       await _analytics.logEvent(AnalyticsEvent.notInWordList, {'lang': widget.lang});
       return;
     }
@@ -534,6 +549,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     // variant. This prevents e.g. 'gana' being accepted after 'gaana' was guessed.
     if (state.guesses.any((g) => g.rank == entry.rank)) {
       setState(() => _inputError = 'Already guessed that word');
+      _selectRejected();
       return;
     }
 
