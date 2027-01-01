@@ -115,8 +115,9 @@ void main() {
       await tester.pumpWidget(_buildSettingsScreen());
       await tester.pump();
 
+      // The section heading carries the same name, so the row is looked for as a row.
       expect(
-        find.text(IapStub.productNames[IapProduct.themedPacks]!),
+        find.widgetWithText(ListTile, IapStub.productNames[IapProduct.themedPacks]!),
         findsOneWidget,
       );
     });
@@ -178,18 +179,18 @@ void main() {
         await tester.pump();
 
         await tester.tap(
-          find.text(IapStub.productNames[IapProduct.themedPacks]!),
+          find.widgetWithText(ListTile, IapStub.productNames[IapProduct.themedPacks]!),
         );
         await tester.pump();
         await tester.pump(); // let the pushed route's first frame build
 
         // Settings' own "Themed Packs" row text is still mounted underneath
         // (Navigator keeps prior routes in the tree), so a successful push
-        // means the label now appears TWICE: once in the Settings row, once
-        // as PackSelectorScreen's AppBar title. This is timing-independent —
+        // means the label now appears THREE times: Settings' heading and row,
+        // and PackSelectorScreen's AppBar title. This is timing-independent —
         // no need to wait on (or mock) the real manifest fetch.
         expect(find.text(IapStub.productNames[IapProduct.themedPacks]!),
-            findsNWidgets(2),
+            findsNWidgets(3),
             reason: 'Navigating to PackSelectorScreen adds its own AppBar title');
       },
     );

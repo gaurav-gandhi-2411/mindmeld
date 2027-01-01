@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:mindmeld/ads/consent_manager.dart';
 import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/design_tokens.dart';
+import 'package:mindmeld/core/rival_state.dart';
 import 'package:mindmeld/features/packs/pack_selector_screen.dart';
 import 'package:mindmeld/iap/entitlements.dart';
 import 'package:mindmeld/iap/iap_stub_adapter.dart';
@@ -60,6 +61,30 @@ Uri feedbackUri(String lang) {
     path: AppConfig.feedbackEmail,
     query: 'subject=${Uri.encodeComponent(subject)}',
   );
+}
+
+/// A section's name. A real heading, so that a screen reader can jump to it, and not a disabled
+/// row, whose faded text was hard to read.
+class _SectionHeading extends StatelessWidget {
+  const _SectionHeading(this.title);
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = Theme.of(context).extension<WarmerTokens>() ?? WarmerTokens.light;
+    return Semantics(
+      header: true,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+            WarmerSpacing.lg, WarmerSpacing.md, WarmerSpacing.lg, WarmerSpacing.xs),
+        child: Text(
+          title,
+          style: Theme.of(context).textTheme.titleSmall?.copyWith(color: tokens.text2),
+        ),
+      ),
+    );
+  }
 }
 
 /// Settings screen: language toggle, IAP, replay onboarding, about.
@@ -389,11 +414,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: ListView(
         children: [
           // Language
-          const ListTile(
-            title: Text('Language'),
-            dense: true,
-            enabled: false,
-          ),
+          const _SectionHeading('Language'),
           ...AppConfig.supportedLangs.map(
             // Merged, so that a screen reader names the radio button.
             (lang) => MergeSemantics(
@@ -416,11 +437,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const Divider(),
 
           // Packs and purchases
-          const ListTile(
-            title: Text('Puzzle packs'),
-            dense: true,
-            enabled: false,
-          ),
+          const _SectionHeading('Themed Packs'),
           // Themed Packs (phase 6c) is a navigation row, not a purchase row —
           // it opens the pack selector rather than IapGateway.purchase().
           // Puzzle Archive shipped free (the "Practice" tab, see
@@ -531,15 +548,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
           const Divider(),
 
-          // Race the Bot
-          const ListTile(
-            title: Text('Race the Bot'),
-            dense: true,
-            enabled: false,
-          ),
+          // Race Ember
+          const _SectionHeading('Race $kRivalName'),
           SwitchListTile(
-            title: const Text('Enable rival'),
-            subtitle: const Text('Race an AI opponent each day'),
+            title: const Text('Enable $kRivalName'),
+            subtitle: const Text("$kRivalName is the game's bot. Race it daily."),
             value: _rivalEnabled,
             onChanged: _setRivalEnabled,
           ),
@@ -590,11 +603,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // degrades gracefully everywhere.
           if (widget.remindersEnabled) ...[
             const Divider(),
-            const ListTile(
-              title: Text('Notifications'),
-              dense: true,
-              enabled: false,
-            ),
+            const _SectionHeading('Notifications'),
             SwitchListTile(
               title: const Text('Daily puzzle reminder'),
               subtitle: Text(

@@ -52,9 +52,9 @@ enum TemperatureBand {
       case TemperatureBand.warm:
         return '🟨';
       case TemperatureBand.cold:
-        return '🟩';
-      case TemperatureBand.freezing:
         return '🟦';
+      case TemperatureBand.freezing:
+        return '⬜';
     }
   }
 }

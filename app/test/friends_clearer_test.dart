@@ -215,9 +215,9 @@ void main() {
     });
     await boot(tester);
 
-    // Board and bot strip, one guess and one hint in.
+    // Board and Ember strip, one guess and one hint in.
     expect(find.text('2/10 · 8 left'), findsOneWidget);
-    expect(find.text('You 2 · Bot ?'), findsOneWidget);
+    expect(find.text('You 2 · Ember ?'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), 'ocean');
     await tester.tap(find.text('Guess'));
@@ -227,11 +227,11 @@ void main() {
     expect(find.textContaining('· 3 guesses (1 was a hint)'), findsOneWidget);
     // The bot needed three, so the hint turns a win over it into a tie.
     expect(find.textContaining('Par  Tied Ember'), findsOneWidget);
-    expect(find.text('3/10 guesses (1 was a hint) · Par · Tied the bot'), findsOneWidget);
+    expect(find.text('3/10 guesses (1 was a hint) · Par · Tied Ember 🤖'), findsOneWidget);
 
     await tester.tap(find.text('Copy & Share'));
     await pumpUntil(tester, () => copied != null, 'the copied text');
-    expect(copied, contains('\n3/10 (1 was a hint) · Par · Tied the bot 🤖=\n'));
+    expect(copied, contains('\n3/10 (1 was a hint) · Par · Tied Ember 🤖=\n'));
     expect(copied, isNot(contains('ocean')));
     await tester.tap(find.text('Close'));
     await tester.pump();

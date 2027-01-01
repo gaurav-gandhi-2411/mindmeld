@@ -123,8 +123,9 @@ void main() {
       expect(TemperatureBand.scorching.emoji, equals('🟥'));
     });
 
-    test('freezing band has blue square', () {
-      expect(TemperatureBand.freezing.emoji, equals('🟦'));
+    test('freezing band has white square, cold the blue one', () {
+      expect(TemperatureBand.freezing.emoji, equals('⬜'));
+      expect(TemperatureBand.cold.emoji, equals('🟦'));
     });
   });
 }

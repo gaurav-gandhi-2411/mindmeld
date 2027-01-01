@@ -332,6 +332,11 @@ ThemeData buildWarmerTheme(Brightness brightness) {
       ? WarmerTokens.light
       : WarmerTokens.dark;
   final isLight = brightness == Brightness.light;
+  // Outlined and text buttons. Disabled is grey, so that it does not look tappable, in a grey
+  // that can still be read: "No closer hint" is said on such a button.
+  final buttonText = WidgetStateProperty.resolveWith<Color>(
+    (states) => states.contains(WidgetState.disabled) ? tokens.text3 : tokens.accentText,
+  );
 
   final colorScheme = ColorScheme(
     brightness: brightness,
@@ -434,7 +439,8 @@ ThemeData buildWarmerTheme(Brightness brightness) {
           return tokens.accent;
         }),
         foregroundColor: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.disabled)) return tokens.text3;
+          // text2, not text3: on the hairline fill text3 falls below 4.5:1.
+          if (states.contains(WidgetState.disabled)) return tokens.text2;
           return tokens.accentInk;
         }),
         shape: WidgetStatePropertyAll(
@@ -447,7 +453,7 @@ ThemeData buildWarmerTheme(Brightness brightness) {
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: ButtonStyle(
-        foregroundColor: WidgetStatePropertyAll(tokens.accentText),
+        foregroundColor: buttonText,
         side: WidgetStatePropertyAll(BorderSide(color: tokens.hairline)),
         shape: WidgetStatePropertyAll(
           RoundedRectangleBorder(borderRadius: BorderRadius.circular(WarmerRadius.md)),
@@ -456,7 +462,7 @@ ThemeData buildWarmerTheme(Brightness brightness) {
     ),
     textButtonTheme: TextButtonThemeData(
       style: ButtonStyle(
-        foregroundColor: WidgetStatePropertyAll(tokens.accentText),
+        foregroundColor: buttonText,
       ),
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(

@@ -34,12 +34,72 @@ void main() {
       ]);
       final text = buildShareCard(
           guesses: guesses, puzzleNumber: 1, lang: 'en', won: false);
-      expect(text, contains('🟦'));
-      expect(text, contains('🟩'));
+      expect(text, contains('⬜🟦🟨'));
+      expect(text, isNot(contains('🟩')));
       expect(text, contains('🟨'));
       expect(text, contains('🟧'));
       // Last emoji replaced by 💀 in loss path.
       expect(text, contains('💀'));
+    });
+
+    // The whole text. Each band has its own square, so the square alone says which was reached.
+    for (final (band, best) in [
+      (TemperatureBand.freezing, '⬜'),
+      (TemperatureBand.cold, '🟦'),
+      (TemperatureBand.warm, '🟨'),
+      (TemperatureBand.scorching, '🟥'),
+    ]) {
+      test('loss share text in full, best $best', () {
+        final text = buildShareCard(
+            guesses: makeGuesses([band, TemperatureBand.freezing]),
+            puzzleNumber: 42,
+            lang: 'en',
+            won: false,
+            streakEnded: true);
+        expect(
+            text,
+            'Warmer #42 (English)  $best💀\n'
+            "Didn't get it — best: $best · streak reset\n"
+            'https://playwarmer.vercel.app/');
+      });
+    }
+
+    test('share text in full: a square for every band, then the star', () {
+      final text = buildShareCard(
+          guesses: makeGuesses([
+            TemperatureBand.freezing,
+            TemperatureBand.cold,
+            TemperatureBand.warm,
+            TemperatureBand.hot,
+            TemperatureBand.scorching,
+            TemperatureBand.win,
+          ]),
+          puzzleNumber: 42,
+          lang: 'en',
+          parGuesses: 8,
+          maxGuesses: 15,
+          rivalSolveAt: 9,
+          currentStreak: 3,
+          won: true);
+      expect(
+          text,
+          'Warmer #42 (English)  ⬜🟦🟨🟧🟥⭐\n'
+          '6/15 · Par -2 · Beat Ember 🤖✓\n'
+          '🔥 3 day streak\n'
+          'https://playwarmer.vercel.app/');
+    });
+
+    test('share text in full: a round that stayed Freezing', () {
+      final text = buildShareCard(
+          guesses: makeGuesses(List.generate(8, (_) => TemperatureBand.freezing)),
+          puzzleNumber: 42,
+          lang: 'en',
+          won: false);
+      expect(
+          text,
+          'Warmer #42 (English)  ⬜⬜⬜⬜⬜⬜⬜💀\n'
+          "Didn't get it — best: ⬜\n"
+          'https://playwarmer.vercel.app/');
     });
 
     test('won guess replaced by star emoji', () {
@@ -133,9 +193,9 @@ void main() {
       ]);
       final text = buildShareCard(
           guesses: guesses, puzzleNumber: 1, lang: 'en', won: true);
-      final freezingIdx = text.indexOf('🟦');
+      final freezingIdx = text.indexOf('⬜');
       final scorchingIdx = text.indexOf('🟥');
-      // Both must appear and freezing (🟦) must come before scorching (🟥).
+      // Both must appear and freezing (⬜) must come before scorching (🟥).
       expect(freezingIdx, greaterThanOrEqualTo(0));
       expect(scorchingIdx, greaterThanOrEqualTo(0));
       expect(freezingIdx, lessThan(scorchingIdx));
@@ -201,7 +261,33 @@ void main() {
       expect(text, isNot(contains('Par')));
     });
 
-    test('beat the bot shown when player guesses < rivalSolveAt', () {
+    // The whole text, as someone who has never opened the game receives it.
+    for (final (solveAt, line) in [
+      (9, '8/15 · Par · Beat Ember 🤖✓'),
+      (8, '8/15 · Par · Tied Ember 🤖='),
+      (7, '8/15 · Par · Ember won 🤖✗'),
+    ]) {
+      test('share text in full names Ember: "$line"', () {
+        final guesses = makeGuesses(List.generate(8, (_) => TemperatureBand.hot));
+        final text = buildShareCard(
+            guesses: guesses,
+            puzzleNumber: 42,
+            lang: 'en',
+            parGuesses: 8,
+            maxGuesses: 15,
+            rivalSolveAt: solveAt,
+            currentStreak: 3,
+            won: true);
+        expect(
+            text,
+            'Warmer #42 (English)  🟧🟧🟧🟧🟧🟧🟧⭐\n'
+            '$line\n'
+            '🔥 3 day streak\n'
+            'https://playwarmer.vercel.app/');
+      });
+    }
+
+    test('beat Ember shown when player guesses < rivalSolveAt', () {
       final guesses = makeGuesses(List.generate(5, (_) => TemperatureBand.hot));
       final text = buildShareCard(
           guesses: guesses,
@@ -210,7 +296,7 @@ void main() {
           parGuesses: 8,
           rivalSolveAt: 8,
           won: true);
-      expect(text, contains('Beat the bot'));
+      expect(text, contains('Beat Ember 🤖✓'));
     });
 
     test('tie shown when player guesses == rivalSolveAt', () {
@@ -222,10 +308,10 @@ void main() {
           parGuesses: 8,
           rivalSolveAt: 8,
           won: true);
-      expect(text, contains('Tied the bot'));
+      expect(text, contains('Tied Ember 🤖='));
     });
 
-    test('bot won shown when player guesses > rivalSolveAt', () {
+    test('Ember won shown when player guesses > rivalSolveAt', () {
       final guesses =
           makeGuesses(List.generate(12, (_) => TemperatureBand.hot));
       final text = buildShareCard(
@@ -235,7 +321,7 @@ void main() {
           parGuesses: 8,
           rivalSolveAt: 8,
           won: true);
-      expect(text, contains('Bot won'));
+      expect(text, contains('Ember won 🤖✗'));
     });
 
     test('streak shown when currentStreak > 1', () {

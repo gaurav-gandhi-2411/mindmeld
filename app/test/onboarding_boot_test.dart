@@ -23,6 +23,7 @@ import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'support/join_service.dart';
 import 'support/pump_until.dart';
 
 class _FakeExporter implements AnalyticsExporter {
@@ -91,6 +92,56 @@ void main() {
     AppPersistence.resetForTest();
     await tmpDir.delete(recursive: true);
   });
+
+  Widget app({
+    AnalyticsExporter? exporter,
+    String? urlJoinCode,
+    bool fromNotification = false,
+  }) =>
+      WarmerApp(
+        overrides: AppOverrides(
+          fixedDate: '2026-06-12',
+          lang: 'en',
+          dbPath: dbPath,
+          skipOnboarding: true,
+          payloadClient: _FixedClient(dailyPayload, dailyPayload),
+          socialService: JoinService(),
+        ),
+        exporter: exporter,
+        urlJoinCode: urlJoinCode,
+        fromNotification: fromNotification,
+      );
+
+  testWidgets('a join link shows the join screen once', (tester) async {
+    await tester.pumpWidget(app(urlJoinCode: 'ABC234', exporter: _FakeExporter()));
+    await tester.pump();
+    await pumpUntilLoaded(tester);
+    expect(find.text('Join "Crew"?'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pump();
+    await pumpUntilLoaded(tester);
+    expect(find.text('Enter a word…'), findsOneWidget);
+
+    await tester.pumpWidget(app(urlJoinCode: 'ABC234', exporter: _FakeExporter()));
+    await pumpUntilLoaded(tester);
+    expect(find.text('Join "Crew"?'), findsNothing);
+    expect(find.text('Enter a word…'), findsOneWidget);
+  });
+
+  for (final opened in [true, false]) {
+    testWidgets('opened from a notification: $opened', (tester) async {
+      final exporter = _FakeExporter();
+      await tester.pumpWidget(app(fromNotification: opened, exporter: exporter));
+      await tester.pump();
+      await pumpUntilLoaded(tester);
+      await tester.pumpWidget(app(fromNotification: opened, exporter: exporter));
+      await pumpUntilLoaded(tester);
+
+      expect(exporter.events.where((e) => e.$1 == AnalyticsEvent.notificationOpened),
+          hasLength(opened ? 1 : 0));
+    });
+  }
 
   testWidgets(
     'existing user (legacy onboarding_done=true) boots straight to the daily — '

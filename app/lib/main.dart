@@ -146,7 +146,14 @@ void main() async {
   // regardless (see firebase_exporter.dart's own flush-semantics doc), so
   // deferring this costs nothing functionally, only delays when the FIRST
   // flush/AdMob-load/Crashlytics-wiring happens by a few hundred ms.
-  runApp(WarmerApp(exporter: exporter));
+  // Web only (no-op stubs on native), and before runApp: back writes the address Flutter first
+  // saw into the bar, so /join/CODE and ?notif=1 must be gone by then, or a reload after back
+  // would act on them again.
+  final joinCode = kIsWeb ? extractJoinCode() : null;
+  if (joinCode != null) clearJoinPath();
+  final fromNotification = kIsWeb && hasNotifOpenParam();
+  if (fromNotification) stripNotifOpenParam();
+  runApp(WarmerApp(exporter: exporter, urlJoinCode: joinCode, fromNotification: fromNotification));
   unawaited(loadSelectedLang().then(goatCounter.visit));
 
   // On web, FirebaseOptions must be supplied explicitly (no google-services.json).
@@ -191,7 +198,19 @@ void main() async {
 }
 
 class WarmerApp extends StatelessWidget {
-  const WarmerApp({super.key, this.overrides, this.exporter});
+  const WarmerApp({
+    super.key,
+    this.overrides,
+    this.exporter,
+    this.urlJoinCode,
+    this.fromNotification = false,
+  });
+
+  /// The code of the `/join/{code}` link the page was opened with.
+  final String? urlJoinCode;
+
+  /// The page was opened from a delivered daily notification (`?notif=1`).
+  final bool fromNotification;
 
   /// Test-only overrides; null in production.
   final AppOverrides? overrides;
@@ -211,15 +230,27 @@ class WarmerApp extends StatelessWidget {
       supportedLocales: const [Locale('en')],
       theme: buildWarmerTheme(Brightness.light),
       darkTheme: buildWarmerTheme(Brightness.dark),
-      home: _AppShell(overrides: overrides, exporter: exporter),
+      home: _AppShell(
+        overrides: overrides,
+        exporter: exporter,
+        urlJoinCode: urlJoinCode,
+        fromNotification: fromNotification,
+      ),
     );
   }
 }
 
 /// Root shell: handles onboarding gate, language, win routing, and bottom nav.
 class _AppShell extends StatefulWidget {
-  const _AppShell({this.overrides, this.exporter});
+  const _AppShell({
+    this.overrides,
+    this.exporter,
+    this.urlJoinCode,
+    this.fromNotification = false,
+  });
 
+  final String? urlJoinCode;
+  final bool fromNotification;
   final AppOverrides? overrides;
   final AnalyticsExporter? exporter;
 
@@ -240,7 +271,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   String _lang = 'en';
   int _navIndex = 0;
 
-  /// The bot opponent setting; held here so that a change in Settings shows at once everywhere.
+  /// The Ember setting; held here so that a change in Settings shows at once everywhere.
   bool _rivalEnabled = true;
   bool _won = false;
   String? _wonSecret;
@@ -386,18 +417,14 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     final lang =
         widget.overrides?.lang ?? await loadSelectedLang();
 
-    // Web-only /join/{code} deep link — a no-op stub on native.
-    final urlJoinCode = kIsWeb ? extractJoinCode() : null;
-    if (urlJoinCode != null) clearJoinPath();
-    final joinCode = widget.overrides?.joinCode ?? urlJoinCode;
+    final joinCode = widget.overrides?.joinCode ?? widget.urlJoinCode;
 
     // ?notif=1: a real click-through from a delivered daily notification
     // (phase 6b). Fire-and-forget so a slow/offline analytics write never
     // delays boot; the app already lands on today's puzzle with no special
     // routing needed.
-    if (kIsWeb && hasNotifOpenParam()) {
+    if (widget.fromNotification) {
       unawaited(_exporter.logEvent(AnalyticsEvent.notificationOpened));
-      stripNotifOpenParam();
     }
 
     if (fireOnboardingStarted) {
@@ -519,22 +546,28 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
 
     // First, so someone who follows a friend's link sees the invite, not a tutorial.
     if (_pendingJoinCode != null) {
-      return JoinFlowScreen(
-        code: _pendingJoinCode!,
-        date: _today,
-        lang: _lang,
-        socialService: widget.overrides?.socialService,
-        onDone: () => setState(() => _pendingJoinCode = null),
-        onJoined: (result) {
-          // Said now: a new player goes through the tutorial before reaching Friends.
-          ScaffoldMessenger.of(context)
-              .showSnackBar(SnackBar(content: Text(result.joinedMessage)));
-          setState(() {
-            _pendingJoinCode = null;
-            _joinedGroup = result.group;
-            _navIndex = 4;
-          });
-        },
+      void close() => setState(() => _pendingJoinCode = null);
+      // Not a page on top of the app either: back does what the close button does.
+      return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) => close(),
+        child: JoinFlowScreen(
+          code: _pendingJoinCode!,
+          date: _today,
+          lang: _lang,
+          socialService: widget.overrides?.socialService,
+          onDone: close,
+          onJoined: (result) {
+            // Said now: a new player goes through the tutorial before reaching Friends.
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(result.joinedMessage)));
+            setState(() {
+              _pendingJoinCode = null;
+              _joinedGroup = result.group;
+              _navIndex = 4;
+            });
+          },
+        ),
       );
     }
 
@@ -558,8 +591,12 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     }
 
     if (_showOnboarding) {
-      return OnboardingScreen(
-        onDone: () => setState(() => _showOnboarding = false),
+      void close() => setState(() => _showOnboarding = false);
+      // It stands in for the app rather than being a page on top of it, so back is told to close it.
+      return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) => close(),
+        child: OnboardingScreen(onDone: close),
       );
     }
 
@@ -627,7 +664,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       );
     }
 
-    return Scaffold(
+    final shell = Scaffold(
       body: IndexedStack(
         index: _navIndex,
         children: [
@@ -669,6 +706,16 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
           NavigationDestination(icon: Icon(Icons.groups), label: 'Friends'),
         ],
       ),
+    );
+
+    // Back (the browser's or the phone's): from another tab to Puzzle, and from Puzzle out of
+    // the app. A pushed page closes first, by itself.
+    return PopScope(
+      canPop: _navIndex == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) setState(() => _navIndex = 0);
+      },
+      child: shell,
     );
   }
 }
