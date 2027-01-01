@@ -3,6 +3,7 @@
 /// ask for it from the bar shown at midnight.
 library;
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -14,9 +15,11 @@ import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/payload_client.dart';
 import 'package:mindmeld/core/payload_codec.dart';
 import 'package:mindmeld/core/persistence.dart';
+import 'package:mindmeld/features/onboarding/first_run.dart';
 import 'package:mindmeld/main.dart';
 import 'package:mindmeld/features/puzzle/day_ready_bar.dart';
 import 'package:mindmeld/features/social/social_home_screen.dart';
+import 'package:mindmeld/social/unposted_results.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -45,6 +48,9 @@ class _Client extends PayloadClient {
   };
 
   @override
+  Future<PayloadResult> fetchOnboarding(String lang) => fetch(lang, _older);
+
+  @override
   Future<PayloadResult> fetch(String lang, String requested) async {
     final date = requested == missing ? _older : requested;
     const salt = '7ca5996a071e2723';
@@ -71,6 +77,7 @@ class _Client extends PayloadClient {
       's': base64Encode(hidden),
       'clue': 'Clue of $date',
       'maxGuesses': maxGuesses,
+      'parGuesses': 4,
     });
     return PayloadResult(
       payload: PayloadCodec.decode(Uint8List.fromList(GZipCodec().encode(utf8.encode(json)))),
@@ -112,6 +119,7 @@ void main() {
     int maxGuesses = 10,
     String? missing,
     String shows = _first,
+    bool tutorial = false,
   }) async {
     tester.view.physicalSize = const Size(600, 3000);
     tester.view.devicePixelRatio = 1;
@@ -120,12 +128,12 @@ void main() {
       WarmerApp(
         overrides: AppOverrides(
           payloadClient: _Client(maxGuesses, missing: missing),
-          skipOnboarding: true,
+          skipOnboarding: !tutorial,
           now: () => now,
         ),
       ),
     );
-    await waitFor(tester, find.text('Clue of $shows'), 'the day');
+    await waitFor(tester, find.text(tutorial ? 'Learn to play' : 'Clue of $shows'), 'the day');
   }
 
   Future<void> guess(WidgetTester tester, String word) async {
@@ -556,9 +564,14 @@ void main() {
       await open(tester, missing: _first, shows: _older);
       await guess(tester, 'sea');
       await waitFor(tester, find.text('Give up'), 'the first guess');
+      final note = find.textContaining("isn't ready yet");
+      expect(note, findsOneWidget);
       await midnight(tester);
       expect(find.text(_ready), findsOneWidget);
       expect(play, findsOneWidget);
+      // The stand-in is still named, without saying that today's puzzle is missing.
+      expect(note, findsNothing);
+      expect(find.text('This is the one from Jun\u00a012.'), findsOneWidget);
       await tester.tap(play);
       await waitFor(tester, find.text('Clue of $_second'), 'the second day');
       await decided(tester);
@@ -598,6 +611,106 @@ void main() {
       await tester.tap(play);
       await waitFor(tester, find.text('Clue of $_second'), 'the second day');
       expect(find.text("TODAY'S CLUE"), findsOneWidget);
+      await decided(tester);
+    });
+
+    testWidgets('How to play says what happens to a game played past midnight', (tester) async {
+      await open(tester);
+      await tester.tap(find.text('Settings'));
+      await pumpUntilLoaded(tester);
+      await tester.tap(find.text('How to play'));
+      await tester.pump();
+      for (var i = 0; i < 3; i++) {
+        await tester.tap(find.text('Next'));
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+      }
+      const sentence = 'Playing past midnight? Finish before you leave, and it still counts for '
+          "that puzzle's day.";
+      expect(find.textContaining(sentence), findsOneWidget);
+    });
+
+    testWidgets('comes when only the year, not the day of the month, goes up', (tester) async {
+      now = DateTime(2025, 12, 31, 23, 58);
+      await open(tester, shows: '2025-12-31');
+      now = DateTime(2026, 1, 1, 0, 0, 5);
+      await tester.pump(const Duration(minutes: 1));
+      await decided(tester);
+      expect(play, findsOneWidget);
+      await tester.tap(play);
+      await waitFor(tester, find.text('Clue of 2026-01-01'), 'New Year');
+      await decided(tester);
+    });
+
+    testWidgets('is not left over from a midnight during the tutorial', (tester) async {
+      SharedPreferences.setMockInitialValues({kOnboardingStateKey: 'started'});
+      await open(tester, tutorial: true);
+      await midnight(tester);
+      expect(bar, findsNothing);
+      await tester.tap(find.text("Skip to today's puzzle"));
+      await waitFor(tester, find.text('Clue of $_second'), 'the second day');
+      expect(bar, findsNothing);
+      await decided(tester);
+    });
+
+    testWidgets('survives a double tap on Play', (tester) async {
+      await open(tester);
+      await midnight(tester);
+      await tester.tap(play);
+      await tester.tap(play);
+      await waitFor(tester, find.text('Clue of $_second'), 'the second day');
+      await decided(tester);
+      expect(find.text('Clue of $_second'), findsOneWidget);
+      expect(bar, findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('Play tapped before the win screen comes keeps the win', (tester) async {
+      SharedPreferences.setMockInitialValues({'social_display_name': 'Asha'});
+      await open(tester);
+      await guess(tester, 'sea');
+      await waitFor(tester, find.text('Give up'), 'the first guess');
+      await midnight(tester);
+      await guess(tester, 'ocean');
+      // The board shows the win for a moment before the result screen; tap in between.
+      for (var i = 0; i < 200 && play.evaluate().isEmpty; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+        await tester.pump(const Duration(milliseconds: 1));
+      }
+      expect(winScreen, findsNothing);
+      await tester.tap(play);
+      await waitFor(tester, find.text('Clue of $_second'), 'the second day');
+      await tester.pump(const Duration(seconds: 1));
+      await decided(tester);
+      expect(winScreen, findsNothing);
+      final stats = await tester.runAsync(() => AppPersistence.instance.loadStats('en'));
+      expect((stats!.wins, stats.currentStreak), (1, 1));
+      // Kept for the player's groups, which the result screen never got to post to.
+      final kept = await tester.runAsync(UnpostedResults.load);
+      expect(kept!.map((r) => r.date), [_first]);
+    });
+
+    testWidgets('is there after a pushed page is closed, if midnight passed meanwhile', (
+      tester,
+    ) async {
+      await open(tester);
+      unawaited(
+        Navigator.of(tester.element(find.byType(NavigationBar))).push(
+          MaterialPageRoute<void>(
+            builder: (_) => Scaffold(appBar: AppBar(title: const Text('A page on top'))),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await midnight(tester);
+      expect(bar, findsNothing);
+      await tester.pageBack();
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(play, findsOneWidget);
+      await tester.tap(play);
+      await waitFor(tester, find.text('Clue of $_second'), 'the second day');
       await decided(tester);
     });
 
