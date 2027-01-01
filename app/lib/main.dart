@@ -766,6 +766,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
             today: DateTime.parse(_day),
             active: _navIndex == 2,
             checkStreak: !_isWrong(_day),
+            payloadClient: widget.overrides?.payloadClient,
           ),
           SettingsScreen(
             currentLang: _lang,

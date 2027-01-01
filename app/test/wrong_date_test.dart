@@ -197,6 +197,14 @@ void main() {
     }
   });
 
+  test('a build date earlier than the default counts as the default', () {
+    for (final early in ['2026-12-31', '2026-12-01', '1970-01-01']) {
+      expect(isDeviceDateWrong(_hidden, early), isTrue, reason: early);
+      expect(isDeviceDateWrong('2026-12-31', early), isFalse, reason: early);
+    }
+    expect(isDeviceDateWrong('2027-01-01', '2027-01-03'), isTrue, reason: 'a later one counts');
+  });
+
   test('the default covers every hidden day', () {
     expect(AppConfig.buildDate, AppConfig.defaultBuildDate);
     // The latest hidden day.
@@ -274,6 +282,30 @@ void main() {
     expect(find.text(_title), findsOneWidget);
     expect(find.text('OCEAN'), findsNothing);
     expect(client.asked, isEmpty);
+  });
+
+  testWidgets('clock put right, language switched before the day check: still no old result', (
+    tester,
+  ) async {
+    await tester.runAsync(
+      () => AppPersistence.instance.saveDayState(
+        const DayState(
+          date: _hidden,
+          lang: 'hi-en',
+          guesses: [Guess(word: 'ocean', rank: 1, similarity: 1, band: TemperatureBand.win)],
+          hintsUsed: 0,
+          won: true,
+          gaveUp: false,
+        ),
+      ),
+    );
+    await open(tester, _hidden);
+    now = noon('2027-01-02');
+    await tap(tester, 'Settings');
+    await tap(tester, 'Hinglish');
+    await tap(tester, 'Puzzle');
+    expect(find.text('OCEAN'), findsNothing);
+    expect(client.asked, isNot(contains(_hidden)));
   });
 
   testWidgets('the other tabs work, and a date set back does not end the streak', (tester) async {

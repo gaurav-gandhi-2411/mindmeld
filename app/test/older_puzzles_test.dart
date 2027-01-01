@@ -28,7 +28,9 @@ import 'support/pump_until.dart';
 const _today = '2026-12-31';
 const _older = '2026-12-30';
 const _olderNumber = 202;
-const _sentence = "Today's puzzle isn't ready yet. This is the one from Dec\u00a030.";
+const _sentence =
+    "Today's puzzle isn't ready yet. This is the one from Dec\u00a030, for practice. "
+    'Your streak is safe.';
 
 /// "ocean" is the answer, "sea" is rank 2.
 DailyPayload _payload(String date) {
@@ -273,6 +275,28 @@ void main() {
     expect(find.byKey(const Key('fallback-puzzle-label')), findsNothing);
     expect(find.text('Make your first guess above'), findsOneWidget);
   });
+
+  for (final won in [true, false]) {
+    testWidgets('after its day, the ${won ? 'win' : 'loss'} screen of a stand-in drops "today"',
+        (tester) async {
+      var now = DateTime(2026, 12, 31, 23, 59);
+      await save(tester, _older, won ? 'ocean' : 'sea', won: won);
+      if (!won) {
+        await tester.runAsync(() => AppPersistence.instance.saveDayState(const DayState(
+            date: _older, lang: 'en', guesses: [], hintsUsed: 0, won: false, gaveUp: true)));
+      }
+      await pump(tester, app(_Client(served: _older), now: () => now));
+      await waitFor(tester, won ? winScreen : lossScreen);
+      expect(find.text(_sentence), findsOneWidget);
+
+      now = DateTime(2027, 1, 1, 0, 1);
+      await tester.pump(const Duration(seconds: 31));
+      await waitFor(tester, find.text('This is the one from Dec\u00a030, for practice.'));
+      expect(won ? winScreen : lossScreen, findsOneWidget);
+      expect(find.textContaining("isn't ready"), findsNothing);
+      expect(find.textContaining('streak is safe'), findsNothing);
+    });
+  }
 
   testWidgets('a stand-in already finished shows its result, once', (tester) async {
     await startStreak(tester);
