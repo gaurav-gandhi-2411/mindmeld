@@ -45,7 +45,7 @@ Uint8List _buildPayloadWithHints(int hintCount) {
 
   final hints = List<List<dynamic>>.generate(
     hintCount,
-    (i) => [10 + i, 'hint_word_$i'],
+    (i) => [20 - i, 'hint_word_$i'],
   );
 
   final json = jsonEncode({
@@ -165,7 +165,7 @@ void main() {
         gaveUp: false,
         revealedHints: List.generate(
           AppConfig.maxHintsPerDay,
-          (i) => RevealedHint(rank: 10 + i, word: 'hint_word_$i'),
+          (i) => RevealedHint(rank: 20 - i, word: 'hint_word_$i'),
         ),
       );
 
@@ -199,7 +199,7 @@ void main() {
         gaveUp: false,
         revealedHints: List.generate(
           AppConfig.maxHintsPerDay - 1,
-          (i) => RevealedHint(rank: 10 + i, word: 'hint_word_$i'),
+          (i) => RevealedHint(rank: 20 - i, word: 'hint_word_$i'),
         ),
       );
 
@@ -239,7 +239,7 @@ void main() {
         gaveUp: false,
         revealedHints: List.generate(
           AppConfig.maxHintsPerDay,
-          (i) => RevealedHint(rank: 10 + i, word: 'hint_word_$i'),
+          (i) => RevealedHint(rank: 20 - i, word: 'hint_word_$i'),
         ),
       );
 
