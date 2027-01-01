@@ -1024,7 +1024,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
 
   String _formatDate() {
     try {
-      final dt = DateTime.parse(widget.date);
+      // The puzzle on the board, which after a fallback is not the day asked for.
+      final dt = DateTime.parse(_fallbackDate ?? widget.date);
       return DateFormat('MMM d, yyyy').format(dt);
     } catch (_) {
       return widget.date;
@@ -1156,8 +1157,10 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                 padding: const EdgeInsets.fromLTRB(
                     WarmerSpacing.lg, WarmerSpacing.sm, WarmerSpacing.lg, 0),
                 child: Text(
-                  'Puzzle from ${_formatFallbackDate(_fallbackDate!)}',
-                  style: microLabel(tokens),
+                  // A replay asks for a past day, so it must not speak of today's puzzle.
+                  '${widget.isPractice ? "This puzzle isn't available" : "Today's puzzle isn't ready yet"}. '
+                  'This is the one from ${_formatFallbackDate(_fallbackDate!)}.',
+                  style: Theme.of(ctx).textTheme.bodyMedium?.copyWith(color: tokens.text2),
                 ),
               );
             }),
@@ -1205,7 +1208,9 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _isPackMode || widget.isPractice ? 'CLUE' : "TODAY'S CLUE",
+                      _isPackMode || widget.isPractice || _fallbackDate != null
+                          ? 'CLUE'
+                          : "TODAY'S CLUE",
                       style: microLabel(tokens),
                     ),
                     const SizedBox(height: 6),
@@ -1288,8 +1293,10 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                     icon: const Icon(Icons.lightbulb_outline, size: 18),
                     label: Text(
                       dailyCapReached
-                          // The cap is per puzzle, so only the daily one is about today.
-                          ? (_skipStatsWrites ? 'No more hints' : 'No more hints today')
+                          // The cap is per puzzle, so only today's own puzzle is about today.
+                          ? (_skipStatsWrites || _fallbackDate != null
+                              ? 'No more hints'
+                              : 'No more hints today')
                           : hintsLeft > 0
                               ? 'Hint ($hintsLeft left)'
                               : 'No closer hint',
