@@ -451,6 +451,12 @@ void main() {
       });
     }
 
+    testWidgets('Stats counts a day kept out of the archive as one with a puzzle', (tester) async {
+      await tester.runAsync(() => win(_dec(28)));
+      await pumpStats(tester, _Server(listed: {..._december(), '2026-12-29': false}));
+      expect(await streak(tester), 0);
+    });
+
     testWidgets('at start-up the app reads the list once, and keeps the streak', (tester) async {
       await tester.runAsync(() => win(_dec(28)));
       final server = _Server(files: {today}, listed: _december(gaps: {29}))
