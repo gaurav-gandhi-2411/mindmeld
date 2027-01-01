@@ -784,11 +784,6 @@ void main() {
       );
       final stats = await mem.loadStats('en');
       expect(stats.wins, equals(1), reason: 'S22: stats preserved in MemoryStore');
-
-      // clearAll empties everything.
-      await mem.clearAll();
-      final afterClear = await mem.loadDayState('2026-06-12', 'en');
-      expect(afterClear, isNull, reason: 'S22: clearAll empties MemoryStore');
     });
 
     // Scenario 23: Old schema → migrate or safely reset

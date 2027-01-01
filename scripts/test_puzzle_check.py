@@ -230,3 +230,18 @@ def test_main_valid_puzzle_proceeds_to_send(monkeypatch: pytest.MonkeyPatch) -> 
         mod.main(["--date", "2026-11-03", "--dry-run"])
     assert exc.value.code == 0
     assert "run" in log
+
+
+def test_notification_opens_the_plain_address(monkeypatch: pytest.MonkeyPatch) -> None:
+    mod, _ = _load_sender(monkeypatch)
+    links: list[str] = []
+    for name in ("Message", "Notification", "WebpushConfig"):
+        monkeypatch.setattr(mod.messaging, name, lambda **kwargs: kwargs, raising=False)
+    monkeypatch.setattr(
+        mod.messaging,
+        "WebpushFCMOptions",
+        lambda link: links.append(link),
+        raising=False,
+    )
+    mod.send_daily_messages(mod.messaging, dry_run=True)
+    assert links == ["https://playwarmer.vercel.app/"] * len(mod.DAILY_COPY)

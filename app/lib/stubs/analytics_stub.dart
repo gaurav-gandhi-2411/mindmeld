@@ -41,10 +41,6 @@ class AnalyticsEvent {
   /// opting in (phase 6b) — never shown again after this per spec's "never nag".
   static const String notificationOptInDismissed = 'notification_opt_in_dismissed';
 
-  /// Fired on cold boot when the app is opened via a `?notif=1` deep link —
-  /// i.e. a real click-through from a delivered daily notification (phase 6b).
-  static const String notificationOpened = 'notification_opened';
-
   // ---------------------------------------------------------------------------
   // First-session hook (onboarding puzzle) — see spec-first-session-hook.md.
   // ---------------------------------------------------------------------------

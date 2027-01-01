@@ -606,15 +606,6 @@ class AppPersistence {
       _store.markEventsFlushed(ids);
 
   // ---------------------------------------------------------------------------
-  // Reset
-  // ---------------------------------------------------------------------------
-
-  /// Delete ALL game data (day states, stats, analytics).
-  ///
-  /// Exposed for the ?reset=1 developer hook (web only).
-  Future<void> clearAll() => _store.clearAll();
-
-  // ---------------------------------------------------------------------------
   // Test utilities
   // ---------------------------------------------------------------------------
 

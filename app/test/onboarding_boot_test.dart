@@ -96,7 +96,6 @@ void main() {
   Widget app({
     AnalyticsExporter? exporter,
     String? urlJoinCode,
-    bool fromNotification = false,
   }) =>
       WarmerApp(
         overrides: AppOverrides(
@@ -109,7 +108,6 @@ void main() {
         ),
         exporter: exporter,
         urlJoinCode: urlJoinCode,
-        fromNotification: fromNotification,
       );
 
   testWidgets('a join link shows the join screen once', (tester) async {
@@ -128,20 +126,6 @@ void main() {
     expect(find.text('Join "Crew"?'), findsNothing);
     expect(find.text('Enter a word…'), findsOneWidget);
   });
-
-  for (final opened in [true, false]) {
-    testWidgets('opened from a notification: $opened', (tester) async {
-      final exporter = _FakeExporter();
-      await tester.pumpWidget(app(fromNotification: opened, exporter: exporter));
-      await tester.pump();
-      await pumpUntilLoaded(tester);
-      await tester.pumpWidget(app(fromNotification: opened, exporter: exporter));
-      await pumpUntilLoaded(tester);
-
-      expect(exporter.events.where((e) => e.$1 == AnalyticsEvent.notificationOpened),
-          hasLength(opened ? 1 : 0));
-    });
-  }
 
   testWidgets(
     'existing user (legacy onboarding_done=true) boots straight to the daily — '

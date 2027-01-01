@@ -7,9 +7,9 @@
 ///
 /// Uses package:web + a `dart.library.js_interop` condition (not dart:html /
 /// `dart.library.html`) so it is selected under BOTH web targets — JS and
-/// --wasm. See reset_web.dart for the incident writeup: the html-keyed
-/// conditional silently stubbed this out on every wasm production build,
-/// killing /join/{code} links on live.
+/// --wasm. See docs/known-limitations.md entry 19: the html-keyed conditional
+/// silently stubbed this out on every wasm production build, killing
+/// /join/{code} links on live.
 library;
 
 import 'package:web/web.dart' as web;
@@ -23,7 +23,7 @@ String? extractJoinCode() {
 }
 
 /// Reset the URL to `/` without reloading, once the join link has been
-/// handled (mirrors [stripResetParam] in reset_web.dart).
+/// handled.
 void clearJoinPath() {
   web.window.history.replaceState(null, '', '/');
 }

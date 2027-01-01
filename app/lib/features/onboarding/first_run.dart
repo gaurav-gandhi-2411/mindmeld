@@ -142,7 +142,7 @@ Future<OnboardingGateResult> resolveOnboardingGate({
 }
 
 /// Marks the onboarding puzzle complete — called on win, loss, or skip, and
-/// by the [AppOverrides.skipOnboarding] test bypass so downstream logic
-/// (e.g. the `?reset=1` hook) always sees a consistent completed state.
+/// by the [AppOverrides.skipOnboarding] test bypass so later boots always see
+/// a consistent completed state.
 Future<void> markOnboardingPuzzleDone(SharedPreferences prefs) =>
     _writeState(prefs, OnboardingPuzzleState.done);
