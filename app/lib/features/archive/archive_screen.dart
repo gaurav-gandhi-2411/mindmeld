@@ -16,15 +16,16 @@ import 'package:mindmeld/features/win/win_screen.dart';
 /// Past puzzle dates to list, newest first: the first puzzle day up to the day before [now].
 ///
 /// Days missing from [published] had no puzzle, or are kept out of the archive. Null means the published
-/// list could not be read, so every date is kept rather than hiding playable ones.
+/// list could not be read; which days are kept out is then unknown, so none is listed.
 List<String> archiveDates(DateTime now, Set<String>? published) {
+  if (published == null) return const [];
   final start = DateTime.parse('${ArchiveScreen.startDate}T00:00:00Z');
   return [
     for (var d = DateTime.utc(now.year, now.month, now.day - 1);
         !d.isBefore(start);
         d = d.subtract(const Duration(days: 1)))
       d.toIso8601String().substring(0, 10),
-  ].where((date) => published?.contains(date) ?? true).toList();
+  ].where(published.contains).toList();
 }
 
 /// Archive screen — lists past daily puzzles for replay ("Practice" tab).
@@ -78,6 +79,10 @@ class ArchiveScreen extends StatefulWidget {
 class _ArchiveScreenState extends State<ArchiveScreen> {
   Map<String, DayState?>? _solvedStates;
   List<String> _dates = const [];
+
+  /// The published list could not be read; [_solvedStates] is then null, so opening the tab again
+  /// also retries.
+  bool _listFailed = false;
   late final PayloadClient _client = widget.payloadClient ?? PayloadClient();
 
   @override
@@ -91,6 +96,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.lang != widget.lang || oldWidget.today != widget.today) {
       _solvedStates = null;
+      _listFailed = false;
       if (widget.active) unawaited(_loadSolvedStates());
       return;
     }
@@ -112,10 +118,8 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
   Future<void> _loadSolvedStates() async {
     final lang = widget.lang;
     final today = widget.today;
-    final dates = archiveDates(
-      today,
-      await _client.publishedDates(lang, forArchive: true),
-    );
+    final published = await _client.publishedDates(lang, forArchive: true);
+    final dates = archiveDates(today, published);
     // Parallel, not sequential — the date range only grows over the game's
     // lifetime, and awaiting one query at a time would make this screen's
     // load time scale linearly with how long the game has been live.
@@ -128,12 +132,21 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
     if (!mounted || lang != widget.lang || today != widget.today) return;
     setState(() {
       _dates = dates;
-      _solvedStates = Map.fromIterables(dates, loaded);
+      _listFailed = published == null;
+      _solvedStates = _listFailed ? null : Map.fromIterables(dates, loaded);
     });
+  }
+
+  void _retryList() {
+    setState(() => _listFailed = false);
+    unawaited(_loadSolvedStates());
   }
 
   Future<void> _playDate(BuildContext context, String date) async {
     DailyPayload? played;
+    // A day already finished may have been the daily game or a practice one: the saved state does
+    // not say which, so its result is not called practice. One finished from here was.
+    final practised = !(_solvedStates?[date]?.isFinished ?? false);
     await Navigator.push(
       context,
       MaterialPageRoute<void>(
@@ -143,8 +156,10 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
           isPractice: true,
           payloadClient: _client,
           onPayloadLoaded: (payload) => played = payload,
-          onWin: () => _showResult(routeContext, date, played!, won: true),
-          onLoss: () => _showResult(routeContext, date, played!, won: false),
+          onWin: () =>
+              _showResult(routeContext, date, played!, won: true, practised: practised),
+          onLoss: () =>
+              _showResult(routeContext, date, played!, won: false, practised: practised),
         ),
       ),
     );
@@ -159,12 +174,14 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
     String date,
     DailyPayload payload, {
     required bool won,
+    required bool practised,
   }) async {
     final lang = widget.lang;
     final state = await AppPersistence.instance.loadDayState(date, lang);
     // The player may have gone back while the win was flashing.
     if (state == null || !routeContext.mounted || !ModalRoute.of(routeContext)!.isCurrent) return;
     final secret = PayloadCodec.decodeSecret(payload);
+    final packName = practised ? AppConfig.practiceLabel : null;
     Navigator.of(routeContext).pushReplacement(
       MaterialPageRoute<void>(
         builder: (screenContext) => won
@@ -173,23 +190,25 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                 guesses: state.guesses,
                 lang: lang,
                 date: date,
+                puzzleDate: payload.date,
                 onPlayAgain: () => Navigator.of(screenContext).pop(),
                 parGuesses: payload.parGuesses,
                 maxGuesses: payload.maxGuesses,
                 hintsUsed: state.hintsUsed,
-                packName: AppConfig.practiceLabel,
+                packName: packName,
               )
             : LossScreen(
                 secret: secret,
                 guesses: state.guesses,
                 lang: lang,
                 date: date,
+                puzzleDate: payload.date,
                 onClose: () => Navigator.of(screenContext).pop(),
                 parGuesses: payload.parGuesses,
                 maxGuesses: payload.maxGuesses,
                 hintsUsed: state.hintsUsed,
                 gaveUp: state.gaveUp,
-                packName: AppConfig.practiceLabel,
+                packName: packName,
               ),
       ),
     );
@@ -216,7 +235,27 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
         children: [
           PacksEntryBanner(onTap: () => _openPacks(context)),
           Expanded(
-            child: _solvedStates == null
+            child: _listFailed
+                ? Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(WarmerSpacing.xl),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.cloud_off_outlined, size: 48, color: tokens.text3),
+                          const SizedBox(height: WarmerSpacing.md),
+                          Text(
+                            "Couldn't load past puzzles. Check your connection and try again.",
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: tokens.text2),
+                          ),
+                          const SizedBox(height: WarmerSpacing.lg),
+                          FilledButton(onPressed: _retryList, child: const Text('Retry')),
+                        ],
+                      ),
+                    ),
+                  )
+                : _solvedStates == null
                 ? const Center(child: CircularProgressIndicator())
                 : dates.isEmpty
                 ? Center(

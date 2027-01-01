@@ -135,6 +135,7 @@ class WinScreen extends StatefulWidget {
     required this.guesses,
     required this.lang,
     required this.date,
+    this.puzzleDate,
     required this.onPlayAgain,
     this.parGuesses,
     this.maxGuesses,
@@ -152,6 +153,10 @@ class WinScreen extends StatefulWidget {
   final List<Guess> guesses;
   final String lang;
   final String date;
+
+  /// Day of the puzzle played, when it may differ from [date], the day it was played for (an older
+  /// puzzle stands in when a day's own is missing). The puzzle number follows it.
+  final String? puzzleDate;
   final VoidCallback onPlayAgain;
 
   /// Par guess count from payload; null for pre-v2 payloads.
@@ -213,7 +218,7 @@ class _WinScreenState extends State<WinScreen> {
     if (widget.packPuzzleNumber != null) return widget.packPuzzleNumber!;
     try {
       final start = DateTime(2026, 6, 12);
-      final d = DateTime.parse(widget.date);
+      final d = DateTime.parse(widget.puzzleDate ?? widget.date);
       return d.difference(start).inDays + 1;
     } catch (_) {
       return 1;
@@ -569,6 +574,7 @@ class LossScreen extends StatefulWidget {
     required this.guesses,
     required this.lang,
     required this.date,
+    this.puzzleDate,
     required this.onClose,
     this.parGuesses,
     this.maxGuesses,
@@ -587,6 +593,10 @@ class LossScreen extends StatefulWidget {
   final List<Guess> guesses;
   final String lang;
   final String date;
+
+  /// Day of the puzzle played, when it may differ from [date], the day it was played for (an older
+  /// puzzle stands in when a day's own is missing). The puzzle number follows it.
+  final String? puzzleDate;
   final VoidCallback onClose;
 
   /// Par guess count from payload; null for pre-v2 payloads.
@@ -652,7 +662,7 @@ class _LossScreenState extends State<LossScreen> {
     if (widget.packPuzzleNumber != null) return widget.packPuzzleNumber!;
     try {
       final start = DateTime(2026, 6, 12);
-      final d = DateTime.parse(widget.date);
+      final d = DateTime.parse(widget.puzzleDate ?? widget.date);
       return d.difference(start).inDays + 1;
     } catch (_) {
       return 1;
