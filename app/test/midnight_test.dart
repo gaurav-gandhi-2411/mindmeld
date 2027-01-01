@@ -159,20 +159,13 @@ void main() {
       tester.runAsync<DayState?>(() => AppPersistence.instance.loadDayState(date, 'en'));
 
   /// Lets the app decide whether to keep the going game, so that "nothing changed" is tested after
-  /// the decision. It reads the saved game of each language in turn, and the database answers in
-  /// order, so each read here returns only after the app's.
-  Future<void> decided(WidgetTester tester) async {
-    for (var i = 0; i < 3; i++) {
-      await saved(tester, _first);
-      await tester.pump();
-    }
-    await pumpUntilLoaded(tester);
-  }
+  /// the decision, which reads the saved game of each language.
+  Future<void> decided(WidgetTester tester) => pumpUntilLoaded(tester);
 
   final winScreen = find.widgetWithText(AppBar, 'You got it!');
   final lossScreen = find.textContaining('Better luck next time');
 
-  testWidgets('a game won after midnight shows its win, for the day it was opened', (tester) async {
+  testWidgetsWithStorage('a game won after midnight shows its win, for the day it was opened', (tester) async {
     await open(tester);
     await guess(tester, 'sea');
     await waitFor(tester, find.text('Give up'), 'the first guess');
@@ -202,7 +195,7 @@ void main() {
     expect((stats!.played, stats.currentStreak), (2, 2));
   });
 
-  testWidgets('a game given up after midnight shows its loss', (tester) async {
+  testWidgetsWithStorage('a game given up after midnight shows its loss', (tester) async {
     await open(tester);
     await guess(tester, 'sea');
     await waitFor(tester, find.text('Give up'), 'the first guess');
@@ -219,13 +212,13 @@ void main() {
     expect((await saved(tester, _first))!.gaveUp, isTrue);
   });
 
-  testWidgets('coming back on a new day starts it when no game was going', (tester) async {
+  testWidgetsWithStorage('coming back on a new day starts it when no game was going', (tester) async {
     await open(tester);
     await leave(tester, const Duration(minutes: 5));
     await waitFor(tester, find.text('Clue of $_second'), 'the second day');
   });
 
-  testWidgets('a short break past midnight keeps a game that is going; a long one ends it', (
+  testWidgetsWithStorage('a short break past midnight keeps a game that is going; a long one ends it', (
     tester,
   ) async {
     await open(tester);
@@ -242,7 +235,7 @@ void main() {
     expect((await saved(tester, _first))!.guesses, hasLength(1));
   });
 
-  testWidgets('Stats opened after midnight does not break the streak of the game going on', (
+  testWidgetsWithStorage('Stats opened after midnight does not break the streak of the game going on', (
     tester,
   ) async {
     await tester.runAsync(
@@ -267,7 +260,7 @@ void main() {
     expect(stats!.currentStreak, 2);
   });
 
-  testWidgets('Practice lists the finished day once the new one has started', (tester) async {
+  testWidgetsWithStorage('Practice lists the finished day once the new one has started', (tester) async {
     await open(tester);
     await tester.tap(find.text('Practice'));
     await pumpUntilLoaded(tester);
@@ -276,7 +269,7 @@ void main() {
     await waitFor(tester, find.textContaining(', Jun 13'), 'the first day under Practice');
   });
 
-  testWidgets('changing language after midnight shows that day\'s result', (tester) async {
+  testWidgetsWithStorage('changing language after midnight shows that day\'s result', (tester) async {
     await tester.runAsync(
       () => AppPersistence.instance.saveDayState(
         DayState(
@@ -301,7 +294,7 @@ void main() {
   });
 
   for (final (what, word) in [('win', 'ocean'), ('loss', 'sea')]) {
-    testWidgets('a $what reported after the new day has started is ignored', (tester) async {
+    testWidgetsWithStorage('a $what reported after the new day has started is ignored', (tester) async {
       await open(tester, maxGuesses: 1);
       await guess(tester, word);
       // The board shows the end for a moment before it reports it; leave and return in between.
@@ -321,7 +314,7 @@ void main() {
     });
   }
 
-  testWidgets('a missed day ends the streak on an open Stats screen', (tester) async {
+  testWidgetsWithStorage('a missed day ends the streak on an open Stats screen', (tester) async {
     await open(tester);
     await guess(tester, 'ocean');
     await waitFor(tester, winScreen, 'the win screen');
@@ -338,7 +331,7 @@ void main() {
     expect(await streak(), 0);
   });
 
-  testWidgets('a short break keeps a game going in the other language', (tester) async {
+  testWidgetsWithStorage('a short break keeps a game going in the other language', (tester) async {
     await tester.runAsync(
       () => AppPersistence.instance.saveDayState(
         DayState(
@@ -357,7 +350,7 @@ void main() {
     expect(find.text('Clue of $_first'), findsOneWidget);
   });
 
-  testWidgets('Friends shows the day being played', (tester) async {
+  testWidgetsWithStorage('Friends shows the day being played', (tester) async {
     String friendsDay() =>
         tester.widget<SocialHomeScreen>(find.byType(SocialHomeScreen, skipOffstage: false)).date;
     await open(tester);
@@ -372,7 +365,7 @@ void main() {
     await decided(tester);
   });
 
-  testWidgets('coming back on the same day changes nothing', (tester) async {
+  testWidgetsWithStorage('coming back on the same day changes nothing', (tester) async {
     now = DateTime(2026, 6, 13, 9);
     await open(tester);
     await guess(tester, 'ocean');
@@ -391,7 +384,7 @@ void main() {
   });
 
   for (final (how, press) in [('guesses', 'Guess'), ('hints', 'Hint (')]) {
-    testWidgets('a streak lost when the $how run out is noted for the day played', (tester) async {
+    testWidgetsWithStorage('a streak lost when the $how run out is noted for the day played', (tester) async {
       await tester.runAsync(
         () => AppPersistence.instance.recordWin(
           lang: 'en',
@@ -447,7 +440,7 @@ void main() {
       await decided(tester);
     }
 
-    testWidgets('is not there before midnight', (tester) async {
+    testWidgetsWithStorage('is not there before midnight', (tester) async {
       await open(tester);
       now = DateTime(2026, 6, 13, 23, 59, 59);
       await tester.pump(const Duration(minutes: 2));
@@ -455,7 +448,7 @@ void main() {
       expect(bar, findsNothing);
     });
 
-    testWidgets('offers Play on every tab and changes nothing until it is tapped', (tester) async {
+    testWidgetsWithStorage('offers Play on every tab and changes nothing until it is tapped', (tester) async {
       await open(tester);
       await midnight(tester);
       expect(find.text(_ready), findsOneWidget);
@@ -472,7 +465,7 @@ void main() {
       await decided(tester);
     });
 
-    testWidgets('has no button while a game is going; the game counts for its own day', (
+    testWidgetsWithStorage('has no button while a game is going; the game counts for its own day', (
       tester,
     ) async {
       await open(tester);
@@ -500,7 +493,7 @@ void main() {
       expect((stats!.played, stats.currentStreak), (2, 2));
     });
 
-    testWidgets('loses its button at a first guess and gets it back on giving up', (tester) async {
+    testWidgetsWithStorage('loses its button at a first guess and gets it back on giving up', (tester) async {
       await open(tester);
       await midnight(tester);
       expect(play, findsOneWidget);
@@ -518,7 +511,7 @@ void main() {
       await pumpUntilLoaded(tester);
     });
 
-    testWidgets('counts a hint as a game going', (tester) async {
+    testWidgetsWithStorage('counts a hint as a game going', (tester) async {
       await open(tester);
       await tester.tap(find.textContaining('Hint ('));
       await decided(tester);
@@ -530,7 +523,7 @@ void main() {
       ('en', 'Hinglish', 'English', 'hi-en'),
       ('hi-en', 'English', 'Hinglish', 'en'),
     ]) {
-      testWidgets('names a $name game going in the other language', (tester) async {
+      testWidgetsWithStorage('names a $name game going in the other language', (tester) async {
         SharedPreferences.setMockInitialValues({'selected_lang': lang});
         await saveGoing(tester, other);
         await open(tester);
@@ -560,7 +553,7 @@ void main() {
       });
     }
 
-    testWidgets('offers Play over a stand-in that is going', (tester) async {
+    testWidgetsWithStorage('offers Play over a stand-in that is going', (tester) async {
       await open(tester, missing: _first, shows: _older);
       await guess(tester, 'sea');
       await waitFor(tester, find.text('Give up'), 'the first guess');
@@ -577,7 +570,7 @@ void main() {
       await decided(tester);
     });
 
-    testWidgets('is there at once after a short break that kept the game', (tester) async {
+    testWidgetsWithStorage('is there at once after a short break that kept the game', (tester) async {
       await open(tester);
       await guess(tester, 'sea');
       await waitFor(tester, find.text('Give up'), 'the first guess');
@@ -587,7 +580,7 @@ void main() {
       expect(find.text('Clue of $_first'), findsOneWidget);
     });
 
-    testWidgets('is not there, or goes, when the clock is set back', (tester) async {
+    testWidgetsWithStorage('is not there, or goes, when the clock is set back', (tester) async {
       await open(tester);
       now = DateTime(2026, 6, 12, 12);
       await tester.pump(const Duration(minutes: 1));
@@ -602,7 +595,7 @@ void main() {
       expect(bar, findsNothing);
     });
 
-    testWidgets('heads the clue "today\'s" only while its day is today', (tester) async {
+    testWidgetsWithStorage('heads the clue "today\'s" only while its day is today', (tester) async {
       await open(tester);
       expect(find.text("TODAY'S CLUE"), findsOneWidget);
       await midnight(tester);
@@ -614,7 +607,7 @@ void main() {
       await decided(tester);
     });
 
-    testWidgets('How to play says what happens to a game played past midnight', (tester) async {
+    testWidgetsWithStorage('How to play says what happens to a game played past midnight', (tester) async {
       await open(tester);
       await tester.tap(find.text('Settings'));
       await pumpUntilLoaded(tester);
@@ -630,7 +623,7 @@ void main() {
       expect(find.textContaining(sentence), findsOneWidget);
     });
 
-    testWidgets('comes when only the year, not the day of the month, goes up', (tester) async {
+    testWidgetsWithStorage('comes when only the year, not the day of the month, goes up', (tester) async {
       now = DateTime(2025, 12, 31, 23, 58);
       await open(tester, shows: '2025-12-31');
       now = DateTime(2026, 1, 1, 0, 0, 5);
@@ -642,7 +635,7 @@ void main() {
       await decided(tester);
     });
 
-    testWidgets('is not left over from a midnight during the tutorial', (tester) async {
+    testWidgetsWithStorage('is not left over from a midnight during the tutorial', (tester) async {
       SharedPreferences.setMockInitialValues({kOnboardingStateKey: 'started'});
       await open(tester, tutorial: true);
       await midnight(tester);
@@ -653,7 +646,7 @@ void main() {
       await decided(tester);
     });
 
-    testWidgets('survives a double tap on Play', (tester) async {
+    testWidgetsWithStorage('survives a double tap on Play', (tester) async {
       await open(tester);
       await midnight(tester);
       await tester.tap(play);
@@ -665,7 +658,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('Play tapped before the win screen comes keeps the win', (tester) async {
+    testWidgetsWithStorage('Play tapped before the win screen comes keeps the win', (tester) async {
       SharedPreferences.setMockInitialValues({'social_display_name': 'Asha'});
       await open(tester);
       await guess(tester, 'sea');
@@ -690,7 +683,7 @@ void main() {
       expect(kept!.map((r) => r.date), [_first]);
     });
 
-    testWidgets('is there after a pushed page is closed, if midnight passed meanwhile', (
+    testWidgetsWithStorage('is there after a pushed page is closed, if midnight passed meanwhile', (
       tester,
     ) async {
       await open(tester);
@@ -714,7 +707,7 @@ void main() {
       await decided(tester);
     });
 
-    testWidgets('is not shown over How to play', (tester) async {
+    testWidgetsWithStorage('is not shown over How to play', (tester) async {
       await open(tester);
       await midnight(tester);
       await tester.tap(find.text('Settings'));
@@ -726,7 +719,7 @@ void main() {
     });
 
     for (final going in [<String>{}, {'en'}, {'hi-en'}]) {
-      testWidgets('fits 320px with text at 200% and is a live region: $going', (tester) async {
+      testWidgetsWithStorage('fits 320px with text at 200% and is a live region: $going', (tester) async {
         tester.view.physicalSize = const Size(320, 568);
         tester.view.devicePixelRatio = 1;
         tester.platformDispatcher.textScaleFactorTestValue = 2;

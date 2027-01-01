@@ -226,7 +226,7 @@ void main() {
   });
 
   for (final day in [_hidden, _past]) {
-    testWidgets('on $day the message shows and nothing is loaded for the day', (tester) async {
+    testWidgetsWithStorage('on $day the message shows and nothing is loaded for the day', (tester) async {
       await open(tester, day);
       await pumpUntilLoaded(tester);
       final shown = day == _hidden ? 'Dec\u00a030,\u00a02026' : 'Dec\u00a026,\u00a02026';
@@ -242,22 +242,22 @@ void main() {
   }
 
   for (final day in ['2026-12-31', '2027-01-01', '2099-01-01']) {
-    testWidgets('on $day the day plays', (tester) async {
+    testWidgetsWithStorage('on $day the day plays', (tester) async {
       await open(tester, day, shows: clue(day));
       expect(find.text(_title), findsNothing);
     });
   }
 
-  testWidgets('two days before a later build is wrong', (tester) async {
+  testWidgetsWithStorage('two days before a later build is wrong', (tester) async {
     await open(tester, '2027-03-08', build: '2027-03-10');
     expect(client.asked, isEmpty);
   });
 
-  testWidgets('a malformed build date still plays today', (tester) async {
+  testWidgetsWithStorage('a malformed build date still plays today', (tester) async {
     await open(tester, '2027-01-02', build: 'nonsense', shows: clue('2027-01-02'));
   });
 
-  testWidgets('a finished game saved on the day does not bring its result, in either language', (
+  testWidgetsWithStorage('a finished game saved on the day does not bring its result, in either language', (
     tester,
   ) async {
     for (final lang in ['en', 'hi-en']) {
@@ -284,7 +284,7 @@ void main() {
     expect(client.asked, isEmpty);
   });
 
-  testWidgets('clock put right, language switched before the day check: still no old result', (
+  testWidgetsWithStorage('clock put right, language switched before the day check: still no old result', (
     tester,
   ) async {
     await tester.runAsync(
@@ -308,7 +308,7 @@ void main() {
     expect(client.asked, isNot(contains(_hidden)));
   });
 
-  testWidgets('the other tabs work, and a date set back does not end the streak', (tester) async {
+  testWidgetsWithStorage('the other tabs work, and a date set back does not end the streak', (tester) async {
     // Older than the wrong date too, so a check made with that date would end the streak.
     await wonOn(tester, '2026-12-20');
     await open(tester, _hidden);
@@ -320,7 +320,7 @@ void main() {
     expect(client.asked, isEmpty);
   });
 
-  testWidgets('Try again does nothing until the clock is right, then plays with the streak', (
+  testWidgetsWithStorage('Try again does nothing until the clock is right, then plays with the streak', (
     tester,
   ) async {
     await wonOn(tester, '2027-01-01');
@@ -338,7 +338,7 @@ void main() {
     expect(client.asked, isNot(contains(_hidden)));
   });
 
-  testWidgets('correcting the clock and returning brings today', (tester) async {
+  testWidgetsWithStorage('correcting the clock and returning brings today', (tester) async {
     await open(tester, _hidden);
     await leaveAndReturn(tester, '2027-01-02');
     expect(clue('2027-01-02'), findsOneWidget);
@@ -346,7 +346,7 @@ void main() {
     expect(find.byType(DayReadyBar), findsNothing);
   });
 
-  testWidgets('a guess saved on the wrong day does not hold the message over midnight', (
+  testWidgetsWithStorage('a guess saved on the wrong day does not hold the message over midnight', (
     tester,
   ) async {
     await tester.runAsync(
@@ -379,7 +379,7 @@ void main() {
     expect(find.byType(DayReadyBar), findsNothing);
   });
 
-  testWidgets('in front, the day check follows the clock, with no bar over the message', (
+  testWidgetsWithStorage('in front, the day check follows the clock, with no bar over the message', (
     tester,
   ) async {
     // A guess saved on the wrong day: a going game would put the midnight bar up.
@@ -406,7 +406,7 @@ void main() {
     expect(find.byType(DayReadyBar), findsNothing);
   });
 
-  testWidgets('a clock set back while the board is open keeps that board', (tester) async {
+  testWidgetsWithStorage('a clock set back while the board is open keeps that board', (tester) async {
     await open(tester, '2027-01-02', shows: clue('2027-01-02'));
     await guess(tester, 'sea', find.text('Give up'));
     await leaveAndReturn(tester, _hidden);
@@ -417,10 +417,10 @@ void main() {
     expect(client.asked, isNot(contains(_hidden)));
   });
 
-  testWidgets('the bar up at a clock set back cannot open the old day', (tester) async {
+  testWidgetsWithStorage('the bar up at a clock set back cannot open the old day', (tester) async {
     await open(tester, '2027-01-02', shows: clue('2027-01-02'));
     await dayCheck(tester, '2027-01-03');
-    expect(find.byType(DayReadyBar), findsOneWidget);
+    await waitFor(tester, find.byType(DayReadyBar));
     now = noon(_hidden);
     await tap(tester, 'Play');
     expect(clue('2027-01-02'), findsOneWidget);
@@ -428,14 +428,14 @@ void main() {
     expect(client.asked, isNot(contains(_hidden)));
   });
 
-  testWidgets('after the tutorial the message follows', (tester) async {
+  testWidgetsWithStorage('after the tutorial the message follows', (tester) async {
     await open(tester, _hidden, tutorial: true, shows: find.text('Learn to play'));
     await tap(tester, "Skip to today's puzzle");
-    expect(find.text(_title), findsOneWidget);
+    await waitFor(tester, find.text(_title));
     expect(client.asked, isEmpty);
   });
 
-  testWidgets('a clock set back during the tutorial keeps the good day', (tester) async {
+  testWidgetsWithStorage('a clock set back during the tutorial keeps the good day', (tester) async {
     await open(tester, '2027-01-02', tutorial: true, shows: find.text('Learn to play'));
     now = noon(_hidden);
     await tap(tester, "Skip to today's puzzle");
@@ -443,14 +443,14 @@ void main() {
     expect(client.asked, isNot(contains(_hidden)));
   });
 
-  testWidgets('after the join screen the message follows', (tester) async {
+  testWidgetsWithStorage('after the join screen the message follows', (tester) async {
     await open(tester, _hidden, joinCode: 'ABCDEF', shows: find.text('Join group'));
     await tester.tap(find.byIcon(Icons.close));
     await waitFor(tester, find.text(_title));
     expect(client.asked, isEmpty);
   });
 
-  testWidgets('fits 320 px at 200% text, with a heading', (tester) async {
+  testWidgetsWithStorage('fits 320 px at 200% text, with a heading', (tester) async {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final semantics = tester.ensureSemantics();
