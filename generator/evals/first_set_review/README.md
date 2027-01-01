@@ -50,8 +50,9 @@ and 136. All pairs of judges are in `reports/first-set-review/result.json`.
      spoiler check. Without this change only Claude would count on clues, and no clue could fail.
 - **The one failure depends on a judge added late.** llama3.1 counted on no question, so qwen3 was added.
   "soldier" was rejected by gemma2 and qwen3; with the first three judges it would be a single flag.
-- Round 1 passed all 136 on everything. Its ratings are in `round1/`; the script can no longer rebuild that
-  result, because the prompts changed.
+- Round 1 passed all 136 on everything. Its ratings are in `round1/`; run on them
+  today, the script gives the same verdicts but counts planted clues out of 10 instead of 16, because
+  clues that contain the answer are now checked by code.
 - At least one planted word, "nishpaksh" (impartial), is more common than intended; no judge caught it.
   "dhoomketu", "anuswar" and "mrigtrishna" are debatable. Leaving out all four changes no verdict.
 - Claude judged once, all three questions together. It may also have written some of these clues.
