@@ -914,7 +914,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                     ?.copyWith(color: tokens.text2)),
           ),
           Text(
-            'You $guessCount · Bot ${rivalState.rivalSolved ? solveAt : '?'}$outcomeEmoji',
+            'You $guessCount · $kRivalName ${rivalState.rivalSolved ? solveAt : '?'}$outcomeEmoji',
             style: Theme.of(context)
                 .textTheme
                 .labelSmall

@@ -32,7 +32,7 @@ String hintNote(int hints) =>
 ///
 /// Format for wins (brand name first, URL last):
 ///   Warmer #N (English)  🟦🟦🟨🟧🟥⭐
-///   6/15 · Par −2 · Beat the bot 🤖✓
+///   6/15 · Par −2 · Beat Ember 🤖✓
 ///   🔥 3 day streak
 ///   https://playwarmer.vercel.app/
 ///
@@ -100,11 +100,12 @@ String buildShareCard({
       String rivalStr = '';
       if (rivalSolveAt != null) {
         if (effectiveGuesses < rivalSolveAt) {
-          rivalStr = ' · Beat the bot 🤖✓';
+          // By name, with the emoji: a reader of this text alone does not know Ember.
+          rivalStr = ' · Beat $kRivalName 🤖✓';
         } else if (effectiveGuesses == rivalSolveAt) {
-          rivalStr = ' · Tied the bot 🤖=';
+          rivalStr = ' · Tied $kRivalName 🤖=';
         } else {
-          rivalStr = ' · Bot won 🤖✗';
+          rivalStr = ' · $kRivalName won 🤖✗';
         }
       }
       lines.add('$budgetStr · $parStr$rivalStr');
@@ -775,7 +776,7 @@ class _LossScreenState extends State<LossScreen> {
     final outOfGuesses =
         maxGuesses != null && widget.guesses.length + widget.hintsUsed >= maxGuesses;
     final reasonText = outOfGuesses || !widget.gaveUp ? 'Out of guesses' : 'You gave up';
-    // Turns as the board's bot strip counts them: guesses and hints.
+    // Turns as the board's Ember strip counts them: guesses and hints.
     final rivalSolveAt = widget.rivalSolveAt;
     final rivalGotThere = rivalSolveAt != null && rivalSolveAt <= widget.guesses.length + widget.hintsUsed;
 
@@ -1036,11 +1037,11 @@ class _SharePreviewCard extends StatelessWidget {
     final rivalAt = rivalSolveAt;
     if (rivalAt != null) {
       if (n < rivalAt) {
-        base += ' · Beat the bot';
+        base += ' · Beat $kRivalName 🤖';
       } else if (n == rivalAt) {
-        base += ' · Tied the bot';
+        base += ' · Tied $kRivalName 🤖';
       } else {
-        base += ' · Bot won';
+        base += ' · $kRivalName won 🤖';
       }
     }
     return base;

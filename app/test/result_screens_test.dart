@@ -140,7 +140,7 @@ void main() {
 
   Future<void> switchBot(WidgetTester tester) async {
     await tab(tester, 'Settings');
-    await tester.tap(find.text('Enable rival'));
+    await tester.tap(find.text('Enable Ember'));
     await pumpUntil(tester, () => true, 'the setting');
     await tester.pump(const Duration(milliseconds: 500));
     await tab(tester, 'Puzzle');
@@ -198,6 +198,18 @@ void main() {
     expect(find.text('Your closest guesses:'), findsOneWidget);
   });
 
+  testWidgets('Settings says who Ember is and uses no other name', (tester) async {
+    await boot(tester);
+    await tab(tester, 'Settings');
+    await tester.scrollUntilVisible(find.text('Enable Ember'), 200,
+        scrollable: find.byType(Scrollable).last);
+    expect(find.text('Race Ember'), findsOneWidget);
+    expect(find.text("Ember is the game's bot. Race it daily."), findsOneWidget);
+    for (final old in ['Race the Bot', 'Enable rival', 'AI opponent']) {
+      expect(find.textContaining(old), findsNothing);
+    }
+  });
+
   group('bot opponent off', () {
     testWidgets('the strip goes and comes back without a reload', (tester) async {
       await boot(tester);
@@ -207,19 +219,18 @@ void main() {
       expect(find.textContaining('Ember'), findsNothing);
 
       await switchBot(tester);
-      expect(find.textContaining('Ember'), findsOneWidget);
+      expect(find.textContaining('Ember'), findsNWidgets(2)); // the line and the count
     });
 
     testWidgets('an open win screen and its share text drop it at once', (tester) async {
       await boot(tester);
       await guess(tester, 'sea', () => find.textContaining('(best #').evaluate().isNotEmpty);
       await guess(tester, 'ocean', () => find.text('Copy & Share').evaluate().isNotEmpty);
-      expect(find.textContaining('Tied Ember'), findsOneWidget);
+      expect(find.textContaining('Tied Ember'), findsNWidgets(2)); // badge and card
 
       await switchBot(tester);
       expect(find.textContaining('Ember'), findsNothing);
-      expect(find.textContaining('the bot'), findsNothing);
-      expect(await share(tester), isNot(contains('bot')));
+      expect(await share(tester), isNot(contains('Ember')));
     });
 
     for (final won in [true, false]) {
@@ -237,8 +248,7 @@ void main() {
         await boot(tester);
         expect(find.text('Copy & Share'), findsOneWidget);
         expect(find.textContaining('Ember'), findsNothing);
-        expect(find.textContaining('the bot'), findsNothing);
-        expect(await share(tester), isNot(contains('bot')));
+        expect(await share(tester), isNot(contains('Ember')));
       });
     }
   });

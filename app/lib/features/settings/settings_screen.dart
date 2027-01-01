@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:mindmeld/ads/consent_manager.dart';
 import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/design_tokens.dart';
+import 'package:mindmeld/core/rival_state.dart';
 import 'package:mindmeld/features/packs/pack_selector_screen.dart';
 import 'package:mindmeld/iap/entitlements.dart';
 import 'package:mindmeld/iap/iap_stub_adapter.dart';
@@ -531,15 +532,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
           const Divider(),
 
-          // Race the Bot
+          // Race Ember
           const ListTile(
-            title: Text('Race the Bot'),
+            title: Text('Race $kRivalName'),
             dense: true,
             enabled: false,
           ),
           SwitchListTile(
-            title: const Text('Enable rival'),
-            subtitle: const Text('Race an AI opponent each day'),
+            title: const Text('Enable $kRivalName'),
+            subtitle: const Text("$kRivalName is the game's bot. Race it daily."),
             value: _rivalEnabled,
             onChanged: _setRivalEnabled,
           ),

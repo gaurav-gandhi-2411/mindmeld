@@ -201,7 +201,33 @@ void main() {
       expect(text, isNot(contains('Par')));
     });
 
-    test('beat the bot shown when player guesses < rivalSolveAt', () {
+    // The whole text, as someone who has never opened the game receives it.
+    for (final (solveAt, line) in [
+      (9, '8/15 · Par · Beat Ember 🤖✓'),
+      (8, '8/15 · Par · Tied Ember 🤖='),
+      (7, '8/15 · Par · Ember won 🤖✗'),
+    ]) {
+      test('share text in full names Ember: "$line"', () {
+        final guesses = makeGuesses(List.generate(8, (_) => TemperatureBand.hot));
+        final text = buildShareCard(
+            guesses: guesses,
+            puzzleNumber: 42,
+            lang: 'en',
+            parGuesses: 8,
+            maxGuesses: 15,
+            rivalSolveAt: solveAt,
+            currentStreak: 3,
+            won: true);
+        expect(
+            text,
+            'Warmer #42 (English)  🟧🟧🟧🟧🟧🟧🟧⭐\n'
+            '$line\n'
+            '🔥 3 day streak\n'
+            'https://playwarmer.vercel.app/');
+      });
+    }
+
+    test('beat Ember shown when player guesses < rivalSolveAt', () {
       final guesses = makeGuesses(List.generate(5, (_) => TemperatureBand.hot));
       final text = buildShareCard(
           guesses: guesses,
@@ -210,7 +236,7 @@ void main() {
           parGuesses: 8,
           rivalSolveAt: 8,
           won: true);
-      expect(text, contains('Beat the bot'));
+      expect(text, contains('Beat Ember 🤖✓'));
     });
 
     test('tie shown when player guesses == rivalSolveAt', () {
@@ -222,10 +248,10 @@ void main() {
           parGuesses: 8,
           rivalSolveAt: 8,
           won: true);
-      expect(text, contains('Tied the bot'));
+      expect(text, contains('Tied Ember 🤖='));
     });
 
-    test('bot won shown when player guesses > rivalSolveAt', () {
+    test('Ember won shown when player guesses > rivalSolveAt', () {
       final guesses =
           makeGuesses(List.generate(12, (_) => TemperatureBand.hot));
       final text = buildShareCard(
@@ -235,7 +261,7 @@ void main() {
           parGuesses: 8,
           rivalSolveAt: 8,
           won: true);
-      expect(text, contains('Bot won'));
+      expect(text, contains('Ember won 🤖✗'));
     });
 
     test('streak shown when currentStreak > 1', () {

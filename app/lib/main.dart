@@ -240,7 +240,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   String _lang = 'en';
   int _navIndex = 0;
 
-  /// The bot opponent setting; held here so that a change in Settings shows at once everywhere.
+  /// The Ember setting; held here so that a change in Settings shows at once everywhere.
   bool _rivalEnabled = true;
   bool _won = false;
   String? _wonSecret;
