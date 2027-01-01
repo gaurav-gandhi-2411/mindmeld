@@ -35,8 +35,9 @@ import 'guess_tile.dart';
 const int _giveUpMinGuesses = 1;
 
 /// Said wherever an older puzzle is shown because today's is missing.
+/// The space inside the date does not break, so "Dec 28" stays on one line.
 String standInNotice(String date) => "Today's puzzle isn't ready yet. "
-    'This is the one from ${DateFormat('MMM d').format(DateTime.parse(date))}.';
+    'This is the one from ${DateFormat('MMM\u00a0d').format(DateTime.parse(date))}.';
 
 /// Main puzzle screen: guess input, history, hints, give-up.
 class PuzzleScreen extends StatefulWidget {
@@ -60,6 +61,7 @@ class PuzzleScreen extends StatefulWidget {
     this.isOnboarding = false,
     this.onSkip,
     this.rivalEnabled,
+    this.active = true,
   })  : assert(packId == null || packIdx != null,
             'packIdx is required when packId is set'),
         assert(!isOnboarding || onSkip != null,
@@ -137,6 +139,9 @@ class PuzzleScreen extends StatefulWidget {
   /// once. Null (a pushed practice puzzle) reads the saved setting when the screen opens.
   final bool? rivalEnabled;
 
+  /// False while the app shell shows another tab over this board.
+  final bool active;
+
   @override
   State<PuzzleScreen> createState() => _PuzzleScreenState();
 }
@@ -159,6 +164,19 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     _analytics = widget.exporter ?? buildAnalyticsExporter();
     _load();
     _loadRivalSettings();
+  }
+
+  @override
+  void didUpdateWidget(PuzzleScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Practice can play the day a stand-in is from, behind this board's back. Read it again, or
+    // the next save would write the board's older guesses over that game.
+    if (widget.active && !oldWidget.active && _fallbackDate != null) {
+      unawaited(_inTurn(() async {
+        final saved = await _loadState();
+        if (mounted && saved != null) setState(() => _dayState = saved);
+      }));
+    }
   }
 
   DailyPayload? _payload;

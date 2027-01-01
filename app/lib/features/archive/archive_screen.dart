@@ -146,7 +146,9 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
     DailyPayload? played;
     // A day already finished may have been the daily game or a practice one: the saved state does
     // not say which, so its result is not called practice. One finished from here was.
-    final practised = !(_solvedStates?[date]?.isFinished ?? false);
+    // Read now, not from the list: the Puzzle tab may have finished the day since it loaded.
+    // Not awaited here, so that a second tap cannot get in ahead of the page opening.
+    final before = AppPersistence.instance.loadDayState(date, widget.lang);
     await Navigator.push(
       context,
       MaterialPageRoute<void>(
@@ -156,10 +158,8 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
           isPractice: true,
           payloadClient: _client,
           onPayloadLoaded: (payload) => played = payload,
-          onWin: () =>
-              _showResult(routeContext, date, played!, won: true, practised: practised),
-          onLoss: () =>
-              _showResult(routeContext, date, played!, won: false, practised: practised),
+          onWin: () => _showResult(routeContext, date, played!, won: true, before: before),
+          onLoss: () => _showResult(routeContext, date, played!, won: false, before: before),
         ),
       ),
     );
@@ -174,9 +174,10 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
     String date,
     DailyPayload payload, {
     required bool won,
-    required bool practised,
+    required Future<DayState?> before,
   }) async {
     final lang = widget.lang;
+    final practised = !((await before)?.isFinished ?? false);
     final state = await AppPersistence.instance.loadDayState(date, lang);
     // The player may have gone back while the win was flashing.
     if (state == null || !routeContext.mounted || !ModalRoute.of(routeContext)!.isCurrent) return;

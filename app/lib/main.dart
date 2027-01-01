@@ -623,6 +623,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         hintGate: widget.overrides?.hintGate,
         exporter: _exporter,
         rivalEnabled: _rivalEnabled,
+        active: _navIndex == 0,
       );
     }
 

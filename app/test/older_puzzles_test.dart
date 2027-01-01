@@ -28,7 +28,7 @@ import 'support/pump_until.dart';
 const _today = '2026-12-31';
 const _older = '2026-12-30';
 const _olderNumber = 202;
-const _sentence = "Today's puzzle isn't ready yet. This is the one from Dec 30.";
+const _sentence = "Today's puzzle isn't ready yet. This is the one from Dec\u00a030.";
 
 /// "ocean" is the answer, "sea" is rank 2.
 DailyPayload _payload(String date) {
@@ -476,6 +476,132 @@ void main() {
     await tap(tester, find.text('Retry'), find.text('Puzzle #$_olderNumber'));
     expect(find.byType(ListTile), findsOneWidget);
     expect(find.text('Retry'), findsNothing);
+  });
+
+  Future<void> openTab(WidgetTester tester, String name) async {
+    await tester.tap(find.widgetWithText(NavigationDestination, name));
+    await pumpUntilLoaded(tester);
+  }
+
+  final row = find.text('Puzzle #$_olderNumber');
+  final back = find.widgetWithText(TextButton, 'Back');
+
+  // The board stays mounted behind the Practice tab, which can play the same older day.
+  testWidgets('the stand-in board does not overwrite the day as played from Practice',
+      (tester) async {
+    await pump(tester, app(_Client(served: _older, published: {_older})));
+    await waitFor(tester, find.text('Salt water'));
+
+    await openTab(tester, 'Practice');
+    await tap(tester, row, find.text('Guess'));
+    await guess(tester, 'ocean', winScreen);
+    await tap(tester, back, row);
+    // The closing route takes taps until it has gone.
+    await tester.pump(const Duration(seconds: 1));
+    await openTab(tester, 'Puzzle');
+    expect(find.text(_sentence), findsOneWidget, reason: 'the board is showing');
+    // A stale board still takes guesses.
+    if (find.byType(TextField).evaluate().isNotEmpty) {
+      await tester.enterText(find.byType(TextField), 'sea');
+      await tester.tap(find.text('Guess'));
+      await pumpUntilLoaded(tester);
+    }
+
+    final day = (await saved(tester, _older))!;
+    expect(day.won, isTrue);
+    expect(day.guesses.map((g) => g.word), ['ocean']);
+    expect(find.text('View result'), findsOneWidget);
+  });
+
+  testWidgets('a stand-in finished after the list was loaded is not then called practice',
+      (tester) async {
+    await pump(tester, app(_Client(served: _older, published: {_older})));
+    await waitFor(tester, find.text('Salt water'));
+    await openTab(tester, 'Practice');
+    expect(row, findsOneWidget);
+
+    await openTab(tester, 'Puzzle');
+    await guess(tester, 'ocean', winScreen);
+    await openTab(tester, 'Practice');
+    await tap(tester, row, find.text('View result'));
+    await tap(tester, find.text('View result'), back);
+
+    expect(find.textContaining('Puzzle #$_olderNumber'), findsWidgets);
+    expect(find.textContaining('Practice Puzzle'), findsNothing);
+  });
+
+  testWidgets('a half-played day finished from the archive is called practice', (tester) async {
+    await save(tester, _older, 'sea', won: false);
+    await pump(
+      tester,
+      MaterialApp(
+        home: ArchiveScreen(
+          lang: 'en',
+          today: DateTime.parse(_today),
+          payloadClient: _Client(published: {_older}),
+        ),
+      ),
+    );
+    await tap(tester, row, find.text('Guess'));
+    await guess(tester, 'ocean', winScreen);
+
+    expect(find.textContaining('Practice Puzzle #$_olderNumber'), findsOneWidget);
+  });
+
+  // The day may have ended a streak when it was the daily game; the stand-in result says nothing.
+  testWidgets('a lost day standing in does not speak of the streak it ended', (tester) async {
+    await tester.runAsync(() async {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('streak_ended_en', _older);
+      await AppPersistence.instance.saveDayState(const DayState(
+          date: _older, lang: 'en', guesses: [], hintsUsed: 0, won: false, gaveUp: true));
+    });
+    await pump(tester, app(_Client(served: _older)));
+    await waitFor(tester, lossScreen);
+    await pumpUntilLoaded(tester);
+
+    expect(await share(tester), isNot(contains('streak')));
+  });
+
+  testWidgets('a hint on a stand-in is reported for its own day', (tester) async {
+    await pump(tester, app(_Client(served: _older)));
+    await waitFor(tester, find.text('Salt water'));
+    await tap(tester, find.textContaining('Hint ('), find.text('Hints revealed'));
+
+    final events = await tester.runAsync(AppPersistence.instance.exportAnalyticsBuffer);
+    final hint = events!.singleWhere((e) => e['event_name'] == 'hint_used');
+    expect((jsonDecode(hint['props_json'] as String) as Map)['day'], _older);
+  });
+
+  testWidgets('a new day forgets which days stood in', (tester) async {
+    var now = DateTime(2026, 12, 31, 12);
+    final client = _Client(served: _older);
+    await pump(tester, app(client, now: () => now));
+    await waitFor(tester, find.text('Salt water'));
+    await guess(tester, 'sea', find.text('Give up'));
+    // The English stand-in is half played, and its board is not loaded again.
+    await openTab(tester, 'Settings');
+    await tester.tap(find.textContaining('Hinglish').first);
+    await pumpUntilLoaded(tester);
+    await openTab(tester, 'Puzzle');
+
+    Future<void> leave(Duration away) async {
+      for (final state in [AppLifecycleState.inactive, AppLifecycleState.hidden]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+      }
+      now = now.add(away);
+      for (final state in [AppLifecycleState.inactive, AppLifecycleState.resumed]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+      }
+      await pumpUntilLoaded(tester);
+    }
+
+    await leave(const Duration(days: 1));
+    expect(client.asked, contains('2027-01-01'));
+    now = DateTime(2027, 1, 1, 23, 58);
+    await leave(const Duration(minutes: 5));
+
+    expect(client.asked, contains('2027-01-02'), reason: 'nothing of today is being played');
   });
 
   group('the stand-in puzzle', () {
