@@ -377,7 +377,7 @@ void main() {
     await tester.ensureVisible(find.widgetWithText(TextButton, 'Back'));
     await tester.tap(find.widgetWithText(TextButton, 'Back'));
     await waitFor(tester, find.text('View result'), 'the board');
-    await leave(tester, const Duration(hours: 8));
+    await leave(tester, const Duration(hours: 2)); // still June 13
     await decided(tester);
     expect(winScreen, findsNothing);
   });
