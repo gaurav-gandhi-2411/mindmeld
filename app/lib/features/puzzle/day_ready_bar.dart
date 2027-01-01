@@ -4,7 +4,9 @@ import 'package:mindmeld/core/design_tokens.dart';
 
 /// Says that a new day's puzzle is there while the board still shows [day]'s.
 ///
-/// With a game going it has no button: a stray tap would leave that game, and with it the streak.
+/// With a game going on the board it has no button: a stray tap would leave that game, and with it
+/// the streak. A game going only in the other language keeps the button and says what Play costs, so
+/// that one forgotten guess there does not hide today's puzzle.
 class DayReadyBar extends StatelessWidget {
   const DayReadyBar({
     super.key,
@@ -32,7 +34,7 @@ class DayReadyBar extends StatelessWidget {
     final date = DateFormat('MMM\u00a0d').format(DateTime.parse(day));
     if (going.contains(lang)) return '$ready Finish this one first: it still counts for $date.';
     final other = going.first == 'hi-en' ? 'Hinglish' : 'English';
-    return '$ready Your $other game still counts for $date.';
+    return '$ready Your $other game counts for $date only if you finish it first.';
   }
 
   @override
@@ -47,23 +49,40 @@ class DayReadyBar extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(
             horizontal: WarmerSpacing.lg, vertical: WarmerSpacing.sm),
-        child: Row(
-          children: [
-            Expanded(
-              child: Semantics(
-                container: true,
-                liveRegion: true,
-                child: Text(
-                  _message,
-                  style: theme.textTheme.bodyMedium?.copyWith(color: tokens.text1),
-                ),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final message = Semantics(
+              container: true,
+              liveRegion: true,
+              child: Text(
+                _message,
+                style: theme.textTheme.bodyMedium?.copyWith(color: tokens.text1),
               ),
-            ),
-            if (going.isEmpty) ...[
-              const SizedBox(width: WarmerSpacing.md),
-              FilledButton(onPressed: onPlay, child: const Text('Play')),
-            ],
-          ],
+            );
+            if (going.contains(lang)) return Row(children: [Expanded(child: message)]);
+            final play = FilledButton(onPressed: onPlay, child: const Text('Play'));
+            // The long message and the button are cramped side by side on a narrow screen with
+            // large text.
+            final textScale = MediaQuery.textScalerOf(context).scale(1);
+            if (going.isNotEmpty && box.maxWidth / textScale < 240) {
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  message,
+                  const SizedBox(height: WarmerSpacing.sm),
+                  Align(alignment: Alignment.centerRight, child: play),
+                ],
+              );
+            }
+            return Row(
+              children: [
+                Expanded(child: message),
+                const SizedBox(width: WarmerSpacing.md),
+                play,
+              ],
+            );
+          },
         ),
       ),
     );

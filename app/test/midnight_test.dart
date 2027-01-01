@@ -527,14 +527,28 @@ void main() {
         await saveGoing(tester, other);
         await open(tester);
         await midnight(tester);
-        expect(find.text('$_ready Your $name game still counts for Jun\u00a013.'), findsOneWidget);
-        expect(find.text('Play'), findsNothing);
+        final warning =
+            '$_ready Your $name game counts for Jun\u00a013 only if you finish it first.';
+        expect(find.text(warning), findsOneWidget);
+        expect(play, findsOneWidget);
 
         // Switched to it, it is the game on the board; switched back, the other one again.
         await choose(tester, name);
         expect(find.text(_finishThis), findsOneWidget);
         await choose(tester, otherName);
-        expect(find.textContaining('Your $name game'), findsOneWidget);
+        expect(find.text(warning), findsOneWidget);
+
+        // Play moves both languages to today and leaves that game as it was.
+        await tester.tap(play);
+        await waitFor(tester, find.text('Clue of $_second'), 'the second day');
+        expect(bar, findsNothing);
+        await choose(tester, name);
+        await tester.tap(find.text('Puzzle'));
+        await waitFor(tester, find.text('Clue of $_second'), 'the second day in $name');
+        await decided(tester);
+        final left =
+            await tester.runAsync(() => AppPersistence.instance.loadDayState(_first, other));
+        expect((left!.isFinished, left.guesses.length), (false, 1));
       });
     }
 
@@ -575,6 +589,18 @@ void main() {
       expect(bar, findsNothing);
     });
 
+    testWidgets('heads the clue "today\'s" only while its day is today', (tester) async {
+      await open(tester);
+      expect(find.text("TODAY'S CLUE"), findsOneWidget);
+      await midnight(tester);
+      expect(find.text('CLUE'), findsOneWidget);
+      expect(find.text("TODAY'S CLUE"), findsNothing);
+      await tester.tap(play);
+      await waitFor(tester, find.text('Clue of $_second'), 'the second day');
+      expect(find.text("TODAY'S CLUE"), findsOneWidget);
+      await decided(tester);
+    });
+
     testWidgets('is not shown over How to play', (tester) async {
       await open(tester);
       await midnight(tester);
@@ -610,9 +636,14 @@ void main() {
         expect(tester.takeException(), isNull);
         final message = tester.getSemantics(find.textContaining(_ready));
         expect(message.flagsCollection.isLiveRegion, isTrue);
-        if (going.isEmpty) {
+        if (going.contains('en')) {
+          expect(play, findsNothing);
+        } else {
           expect(tester.getSize(play).height, greaterThanOrEqualTo(40));
           await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+          // Beside the short message; under the long one, which needs the whole width here.
+          final text = tester.getRect(find.textContaining(_ready));
+          expect(tester.getRect(play).top >= text.bottom, going.isNotEmpty);
         }
         await expectLater(tester, meetsGuideline(textContrastGuideline));
         semantics.dispose();
