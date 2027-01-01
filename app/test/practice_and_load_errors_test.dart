@@ -199,7 +199,8 @@ void main() {
       await back(tester);
       expect(find.widgetWithText(AppBar, 'Practice'), findsOneWidget);
 
-      // A reopened day leads to the same screen.
+      // A reopened day leads to the same result, no longer called practice: the saved state does
+      // not say whether it was the daily game.
       await tester.tap(find.text('Puzzle #1'));
       await tester.pump();
       await waitFor(tester, 'View result');
@@ -208,6 +209,7 @@ void main() {
       await tester.pump();
       await waitFor(tester, 'OCEAN');
       await tester.pumpAndSettle();
+      expect(find.textContaining('Practice Puzzle'), findsNothing);
       await back(tester);
       expect(find.widgetWithText(AppBar, 'Practice'), findsOneWidget);
 

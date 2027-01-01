@@ -224,7 +224,7 @@ void main() {
   );
 
   testWidgets(
-    'fallback-date puzzle shows a "Puzzle from <date>" label; same-day does not',
+    'fallback-date puzzle says which day it is from; same-day does not',
     (tester) async {
       final payload = _buildOceanPayload();
 
@@ -246,11 +246,12 @@ void main() {
 
       await pumpWith('2099-01-01');
       expect(find.byKey(const Key('fallback-puzzle-label')), findsOneWidget);
-      expect(find.text('Puzzle from Jan 1'), findsOneWidget);
+      expect(find.text("Today's puzzle isn't ready yet. This is the one from Jan\u00a01."),
+          findsOneWidget);
 
       await pumpWith('2099-01-02');
       expect(find.byKey(const Key('fallback-puzzle-label')), findsNothing);
-      expect(find.textContaining('Puzzle from'), findsNothing);
+      expect(find.textContaining('This is the one from'), findsNothing);
     },
   );
 }

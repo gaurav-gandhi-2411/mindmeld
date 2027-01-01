@@ -131,6 +131,25 @@ String buildShareCard({
   return packName == AppConfig.practiceLabel ? text.replaceFirst(' · streak reset', '') : text;
 }
 
+class _ResultNote extends StatelessWidget {
+  const _ResultNote(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = Theme.of(context).extension<WarmerTokens>() ?? WarmerTokens.light;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: WarmerSpacing.md),
+      child: Text(
+        text,
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: tokens.text2),
+      ),
+    );
+  }
+}
+
 /// Win screen — shown when the player guesses the secret word.
 class WinScreen extends StatefulWidget {
   const WinScreen({
@@ -139,6 +158,7 @@ class WinScreen extends StatefulWidget {
     required this.guesses,
     required this.lang,
     required this.date,
+    this.note,
     required this.onPlayAgain,
     this.parGuesses,
     this.maxGuesses,
@@ -155,6 +175,9 @@ class WinScreen extends StatefulWidget {
   final List<Guess> guesses;
   final String lang;
   final String date;
+
+  /// A line shown above the result, such as why this is an older puzzle.
+  final String? note;
   final VoidCallback onPlayAgain;
 
   /// Par guess count from payload; null for pre-v2 payloads.
@@ -402,6 +425,7 @@ class _WinScreenState extends State<WinScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
+            if (widget.note != null) _ResultNote(widget.note!),
             // Packs entry — daily-mode only. Hidden for pack-mode wins
             // (widget.packName != null) to avoid recursion into the pack
             // system from within a pack puzzle's own result screen. This is
@@ -560,6 +584,7 @@ class LossScreen extends StatefulWidget {
     required this.guesses,
     required this.lang,
     required this.date,
+    this.note,
     required this.onClose,
     this.parGuesses,
     this.maxGuesses,
@@ -577,6 +602,9 @@ class LossScreen extends StatefulWidget {
   final List<Guess> guesses;
   final String lang;
   final String date;
+
+  /// A line shown above the result, such as why this is an older puzzle.
+  final String? note;
   final VoidCallback onClose;
 
   /// Par guess count from payload; null for pre-v2 payloads.
@@ -769,6 +797,7 @@ class _LossScreenState extends State<LossScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
+            if (widget.note != null) _ResultNote(widget.note!),
             // Packs entry — daily-mode only. Hidden for pack-mode losses
             // (widget.packName != null) to avoid recursion into the pack
             // system from within a pack puzzle's own result screen. This is

@@ -36,20 +36,10 @@ class PayloadResult {
       servedDate != requestedDate;
 }
 
-/// Maximum number of days [PayloadClient.fetch] steps back one day at a time
-/// when the requested day's payload is definitively missing AND the published
-/// manifest could not name a substitute. Bounds that last resort to 14 quick
-/// 404 round-trips; gaps of any length are covered by the manifest lookup.
-const int kMaxPayloadLookbackDays = 14;
-
-/// Returns [date] (yyyy-MM-dd) shifted back by [days], using UTC date-only
-/// arithmetic so local-timezone DST changes can never skip or repeat a day.
-String shiftDateBack(String date, int days) {
-  final d = DateTime.parse(date);
-  final s = DateTime.utc(d.year, d.month, d.day - days);
-  String two(int n) => n.toString().padLeft(2, '0');
-  return '${s.year.toString().padLeft(4, '0')}-${two(s.month)}-${two(s.day)}';
-}
+/// Maximum number of earlier published days [PayloadClient.fetch] tries when
+/// the requested day's payload is definitively missing and the manifest names
+/// files that are gone. Bounds that case to 14 quick 404 round-trips.
+const int kMaxEarlierDaysTried = 14;
 
 /// Fetches daily puzzle payloads from the network, falling back to bundled assets.
 ///
@@ -112,26 +102,14 @@ class PayloadClient {
     }
 
     // 3. Day definitively missing on network and in assets: serve the latest
-    // puzzle published before it (B2). The manifest names it directly, so the
-    // length of the gap does not matter (2026-12-01..17 was 17 days).
-    final published = await publishedDates(lang);
-    final earlier = published?.where((d) => d.compareTo(date) < 0);
-    if (earlier != null && earlier.isNotEmpty) {
-      final latest = earlier.reduce((a, b) => a.compareTo(b) > 0 ? a : b);
-      try {
-        final (result, _) = await _fetchNetwork(lang, latest, date);
-        if (result != null) {
-          lastSource = result.source;
-          return result;
-        }
-      } catch (_) {
-        // Fall through to the day-by-day walk.
-      }
-    }
-
-    // 4. Manifest unavailable or stale: walk back day by day.
-    for (var i = 1; i <= kMaxPayloadLookbackDays; i++) {
-      final prev = shiftDateBack(date, i);
+    // earlier puzzle that may be shown (B2). The manifest names it, so the
+    // length of the gap does not matter (2026-12-01..17 was 17 days). Only
+    // listed days are tried, never one marked "archive": false. With no
+    // manifest that cannot be known, so the load fails and offers Retry.
+    final published = await publishedDates(lang, forArchive: true);
+    final earlier = [...?published?.where((d) => d.compareTo(date) < 0)]
+      ..sort((a, b) => b.compareTo(a));
+    for (final prev in earlier.take(kMaxEarlierDaysTried)) {
       var prevMissing = false;
       try {
         final (result, status) = await _fetchNetwork(lang, prev, date);
@@ -151,10 +129,7 @@ class PayloadClient {
         if (!prevMissing) break;
       }
     }
-    throw Exception(
-      'No puzzle available for $lang on $date '
-      '(looked back $kMaxPayloadLookbackDays days)',
-    );
+    throw Exception('No puzzle available for $lang on $date');
   }
 
   /// Dates (yyyy-MM-dd) the published manifest lists for [lang], or null when

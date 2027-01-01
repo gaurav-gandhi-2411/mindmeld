@@ -105,15 +105,13 @@ void main() {
       expect(dates, ['2026-12-18', '2026-11-30', '2026-06-12']);
     });
 
-    test('an unreadable published list keeps every past day', () {
-      final dates = archiveDates(now, null);
-      expect(dates.first, '2026-12-19');
-      expect(dates.last, ArchiveScreen.startDate);
-      expect(dates.length, 191);
+    // It used to keep every day, which listed the ones that must stay out.
+    test('an unreadable published list lists no day', () {
+      expect(archiveDates(now, null), isEmpty);
     });
 
     test('is empty on launch day', () {
-      expect(archiveDates(DateTime(2026, 6, 12), null), isEmpty);
+      expect(archiveDates(DateTime(2026, 6, 12), {'2026-06-12'}), isEmpty);
     });
   });
 }
