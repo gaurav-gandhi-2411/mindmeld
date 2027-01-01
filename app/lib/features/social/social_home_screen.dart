@@ -66,7 +66,9 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
     if (becameActive) _refresh();
   }
 
-  Future<void> _refresh() async {
+  /// Reloads the group list. A failed read comes back empty, so [keepIfEmpty] keeps the list
+  /// already shown instead of replacing it with nothing.
+  Future<void> _refresh({bool keepIfEmpty = false}) async {
     if (!_service.hasLocalIdentity) {
       final returning = widget.active && await _service.cachedDisplayName() != null;
       if (!mounted) return;
@@ -79,7 +81,8 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
       }
     }
     final groups = await _service.myGroups();
-    if (mounted) setState(() => _groups = groups);
+    if (!mounted || (keepIfEmpty && groups.isEmpty && (_groups?.isNotEmpty ?? false))) return;
+    setState(() => _groups = groups);
   }
 
   Future<String?> _resolveDisplayName() async {
@@ -254,8 +257,8 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
     );
   }
 
-  void _openGroup(SocialGroup group) {
-    Navigator.of(context).push(MaterialPageRoute<void>(
+  Future<void> _openGroup(SocialGroup group) async {
+    final left = await Navigator.of(context).push(MaterialPageRoute<bool>(
       builder: (_) => GroupLeaderboardScreen(
         group: group,
         date: widget.date,
@@ -263,6 +266,10 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
         socialService: _service,
       ),
     ));
+    if (!mounted) return;
+    // After a leave: the spinner, not the group just left. Otherwise the list stays up.
+    if (left == true) setState(() => _groups = null);
+    await _refresh(keepIfEmpty: left != true);
   }
 
   @override

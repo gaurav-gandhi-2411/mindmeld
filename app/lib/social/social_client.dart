@@ -46,6 +46,17 @@ List<String> resultDates(DateTime now) {
   ];
 }
 
+/// The result dates each of the transactions for leaving a group deletes. A transaction holds 500
+/// writes, and the last one, which also removes the membership, is the last list.
+List<List<String>> leaveTransactions(List<String> dates) {
+  const maxWrites = 500;
+  final earlier = max(0, dates.length - (maxWrites - 1));
+  return [
+    for (var i = 0; i < earlier; i += maxWrites) dates.sublist(i, min(i + maxWrites, earlier)),
+    dates.sublist(earlier),
+  ];
+}
+
 /// Abstract interface for the Firestore/Auth operations 6a needs.
 ///
 /// Tests inject a fake; production supplies [buildSocialClient].
@@ -124,13 +135,12 @@ abstract class SocialClient {
   /// Delete the caller's own profile doc (`users/{uid}`).
   Future<void> deleteOwnProfile(String uid);
 
-  /// Remove ONLY [uid] from one group's `memberUids` (leave-group /
-  /// delete-my-data flow). No-op if [uid] is already not a member.
-  Future<void> removeSelfFromGroup({required String groupId, required String uid});
-
-  /// Deletes every result [uid] has written in [groupId]. Throws if the server refuses or cannot
-  /// be reached, so the caller never reports a deletion that did not happen.
-  Future<void> deleteOwnResults({required String groupId, required String uid});
+  /// Deletes every result [uid] has written in [groupId] and takes [uid] out of its `memberUids`,
+  /// in one transaction: nothing is queued to happen later. [uid] must be a member.
+  ///
+  /// Throws if the server refuses or cannot be reached. A [TimeoutException] means the request is
+  /// still out and may yet commit. Call again only after [myGroups] has shown [uid] is a member.
+  Future<void> leaveGroup({required String groupId, required String uid});
 }
 
 /// Production [SocialClient] backed by real Firebase SDKs.
@@ -411,33 +421,47 @@ class _LiveSocialClient implements SocialClient {
   }
 
   @override
-  Future<void> removeSelfFromGroup({required String groupId, required String uid}) async {
-    await _db.collection('groups').doc(groupId).update({
-      'memberUids': FieldValue.arrayRemove([uid]),
-    });
-    // Separate and best effort: leaving must work with no quota document, or under rules that do
-    // not know it. A place left behind is freed later (see addGroup).
-    try {
-      await _forgetGroup(uid, groupId).timeout(const Duration(seconds: 5));
-    } catch (e) {
-      debugPrint('SocialClient: could not update the group list: $e');
-    }
-  }
-
-  @override
-  Future<void> deleteOwnResults({required String groupId, required String uid}) async {
+  Future<void> leaveGroup({required String groupId, required String uid}) async {
+    final group = _db.collection('groups').doc(groupId);
     // By exact path, not by query: firestore.rules lets a player delete their own result, but
     // denies a collection-group query over `results`. Deleting a missing document is a no-op.
-    final days = _db.collection('groups').doc(groupId).collection('days');
-    final dates = resultDates(DateTime.now());
-    const maxWritesPerBatch = 500; // Firestore's limit.
-    for (var i = 0; i < dates.length; i += maxWritesPerBatch) {
-      final batch = _db.batch();
-      for (final date in dates.skip(i).take(maxWritesPerBatch)) {
-        batch.delete(days.doc(date).collection('results').doc(uid));
-      }
-      await batch.commit();
+    final chunks = leaveTransactions(resultDates(DateTime.now()));
+    for (final dates in chunks) {
+      // A transaction, not a batch: a batch written while the connection is down is sent when it
+      // returns, long after the player was told it failed. One attempt, so nothing is re-sent.
+      // Waiting is limited here, not by `timeout:`, because on web the plugin's own limit does not
+      // arrive as a TimeoutException. Neither limit stops a request already sent from committing.
+      await _db
+          .runTransaction(
+            (transaction) async {
+              for (final date in dates) {
+                transaction.delete(
+                  group.collection('days').doc(date).collection('results').doc(uid),
+                );
+              }
+              if (identical(dates, chunks.last)) {
+                transaction.update(group, {
+                  'memberUids': FieldValue.arrayRemove([uid]),
+                });
+              }
+            },
+            maxAttempts: 1,
+            timeout: const Duration(minutes: 10),
+          )
+          .timeout(const Duration(seconds: 20));
     }
+    // Separate and best effort: leaving must work with no quota document, or under rules that do
+    // not know it. A place left behind is freed later (see addGroup).
+    Future<void> bestEffort(Future<void> write) =>
+        write.timeout(const Duration(seconds: 5)).catchError((Object e) {
+          debugPrint('SocialClient: could not update the group list: $e');
+        });
+    await Future.wait([
+      bestEffort(_forgetGroup(uid, groupId)),
+      bestEffort(_db.collection('users').doc(uid).update({
+        'groupIds': FieldValue.arrayRemove([groupId]),
+      })),
+    ]);
   }
 
   /// Commits [writes], which make [uid] a member of [groupId], within the limits per account.

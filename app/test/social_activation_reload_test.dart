@@ -185,15 +185,11 @@ class _FakeSocialClient implements SocialClient {
   }
 
   @override
-  Future<void> removeSelfFromGroup({required String groupId, required String uid}) async {
-    (groups[groupId]?['memberUids'] as List<String>?)?.remove(uid);
-  }
-
-  @override
-  Future<void> deleteOwnResults({required String groupId, required String uid}) async {
+  Future<void> leaveGroup({required String groupId, required String uid}) async {
     for (final byUid in [...?results[groupId]?.values]) {
       byUid.remove(uid);
     }
+    (groups[groupId]?['memberUids'] as List<String>?)?.remove(uid);
   }
 
   SocialGroup _groupFrom(String id) {

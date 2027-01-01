@@ -147,3 +147,21 @@ at Cloudflare, GoatCounter or any other outside service.
 
 Out of scope: the plain-HTML daily page, the compact file format, #132, any outside account, any
 public post.
+
+## Addendum, 2026-12-31 (second run)
+
+The 20-group cap is approved only together with leaving. The rules (#150) go live only after the app
+has been live a few days and the privacy sentence is published.
+
+1. **Leave group.** On the group screen, with a confirmation. The player's results in that group and
+   the membership are deleted in one transaction, then the quota place and `users/{uid}.groupIds`
+   (best effort). Everything on the device stays. The group carries on if its creator leaves (no ownership transfer,
+   the "created" count does not go down). If the last member leaves, the empty group is shown to
+   nobody, cannot be deleted, and its invite link still works. No rules change. Then deploy the app
+   side of the group limits with it.
+2. **Slowdown since the loading screen.**
+3. **Leftover sweep.**
+4. **Hint/guess race.**
+5. **First 68 pairs.**
+6. **Housekeeping.**
+7. **Cutover readiness.**

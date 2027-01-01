@@ -31,7 +31,7 @@ class _FakeSocialClient implements SocialClient {
   final Map<String, Map<String, dynamic>> groups = {};
   String? _uid;
   int deleteOwnProfileCalls = 0;
-  int removeSelfFromGroupCalls = 0;
+  int leaveGroupCalls = 0;
 
   @override
   String? get currentUid => _uid;
@@ -123,13 +123,10 @@ class _FakeSocialClient implements SocialClient {
   }
 
   @override
-  Future<void> removeSelfFromGroup({required String groupId, required String uid}) async {
-    removeSelfFromGroupCalls++;
+  Future<void> leaveGroup({required String groupId, required String uid}) async {
+    leaveGroupCalls++;
     (groups[groupId]?['memberUids'] as List<String>?)?.remove(uid);
   }
-
-  @override
-  Future<void> deleteOwnResults({required String groupId, required String uid}) async {}
 }
 
 /// Minimal [NotificationClient] stand-in — the Notifications section is
@@ -266,7 +263,7 @@ void main() {
 
     expect(find.text('Your data has been deleted.'), findsOneWidget);
     expect(fake.deleteOwnProfileCalls, 1);
-    expect(fake.removeSelfFromGroupCalls, 1);
+    expect(fake.leaveGroupCalls, 1);
   });
 
   testWidgets(
@@ -300,6 +297,6 @@ void main() {
 
     expect(find.text('Your data has been deleted.'), findsOneWidget);
     expect(fake.deleteOwnProfileCalls, 1);
-    expect(fake.removeSelfFromGroupCalls, 1);
+    expect(fake.leaveGroupCalls, 1);
   });
 }

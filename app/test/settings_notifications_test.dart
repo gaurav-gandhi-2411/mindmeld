@@ -100,10 +100,7 @@ class _FakeSocialClient implements SocialClient {
   Future<void> deleteOwnProfile(String uid) async {}
 
   @override
-  Future<void> removeSelfFromGroup({required String groupId, required String uid}) async {}
-
-  @override
-  Future<void> deleteOwnResults({required String groupId, required String uid}) async {}
+  Future<void> leaveGroup({required String groupId, required String uid}) async {}
 }
 
 class _FakeNotificationClient implements NotificationClient {

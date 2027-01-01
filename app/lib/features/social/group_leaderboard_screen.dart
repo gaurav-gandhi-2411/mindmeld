@@ -41,6 +41,7 @@ class _GroupLeaderboardScreenState extends State<GroupLeaderboardScreen> {
   late String _lang = widget.lang;
   List<LeaderboardEntry>? _entries;
   String? _error;
+  bool _leaving = false;
 
   @override
   void initState() {
@@ -83,22 +84,95 @@ class _GroupLeaderboardScreenState extends State<GroupLeaderboardScreen> {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.group.name),
+  Future<void> _leave() async {
+    final group = widget.group;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        scrollable: true,
+        title: Text('Leave "${group.name}"?'),
+        content: Text(
+          'Your results in this group are deleted from our servers. This cannot be undone.\n\n'
+          'Your guesses, streaks and stats stay on this device.\n\n'
+          'The group stays, even if you are its last member. To come back, use invite code '
+          '${group.code}.',
+        ),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.share),
-            tooltip: 'Invite friends',
-            onPressed: _shareInvite,
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(ctx).colorScheme.error,
+              foregroundColor: Theme.of(ctx).colorScheme.onError,
+            ),
+            child: const Text('Leave group'),
           ),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: _load,
-        child: _buildBody(context),
+    );
+    if (confirmed != true || !mounted) return;
+
+    setState(() => _leaving = true);
+    final status = await _service.leaveGroup(group.id);
+    if (!mounted) return;
+    setState(() => _leaving = false);
+    final message = switch (status) {
+      LeaveGroupStatus.left => 'You left "${group.name}".',
+      LeaveGroupStatus.noAnswer => 'No answer yet. You may still leave this group once the server '
+          'gets your request. Check Friends again later.',
+      LeaveGroupStatus.unconfirmed =>
+        "Couldn't confirm that you left the group — check your connection and try again.",
+    };
+    final left = status == LeaveGroupStatus.left;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message), duration: Duration(seconds: left ? 4 : 10)),
+    );
+    if (left) Navigator.of(context).pop(true);
+  }
+
+  Widget _leaveButton(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Center(
+      child: TextButton.icon(
+        onPressed: _leaving ? null : _leave,
+        style: TextButton.styleFrom(
+          foregroundColor: colors.error,
+          disabledForegroundColor: colors.onSurfaceVariant,
+        ),
+        icon: _leaving
+            ? const SizedBox.square(
+                dimension: WarmerSpacing.lg,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : const Icon(Icons.logout),
+        label: Text(_leaving ? 'Leaving…' : 'Leave group'),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // No going back mid-leave: the list behind would not hear how it ended.
+    return PopScope(
+      canPop: !_leaving,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(widget.group.name),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.share),
+              tooltip: 'Invite friends',
+              onPressed: _shareInvite,
+            ),
+          ],
+        ),
+        body: RefreshIndicator(
+          onRefresh: _load,
+          child: _buildBody(context),
+        ),
       ),
     );
   }
@@ -112,6 +186,8 @@ class _GroupLeaderboardScreenState extends State<GroupLeaderboardScreen> {
           Center(
             child: TextButton(onPressed: _load, child: const Text('Retry')),
           ),
+          const SizedBox(height: WarmerSpacing.xl),
+          _leaveButton(context),
         ],
       );
     }
@@ -167,6 +243,8 @@ class _GroupLeaderboardScreenState extends State<GroupLeaderboardScreen> {
             label: const Text('Invite friends'),
           ),
         ),
+        const SizedBox(height: WarmerSpacing.md),
+        _leaveButton(context),
       ],
     );
   }

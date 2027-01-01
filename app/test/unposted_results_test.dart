@@ -40,12 +40,10 @@ class _Client implements SocialClient {
   Future<void> deleteOwnProfile(String uid) async {}
 
   @override
-  Future<void> deleteOwnResults({required String groupId, required String uid}) async =>
-      server.results.removeWhere((key, _) => key.startsWith('$groupId/'));
-
-  @override
-  Future<void> removeSelfFromGroup({required String groupId, required String uid}) async =>
-      server.groups.remove(groupId);
+  Future<void> leaveGroup({required String groupId, required String uid}) async {
+    server.results.removeWhere((key, _) => key.startsWith('$groupId/'));
+    server.groups.remove(groupId);
+  }
 
   @override
   Future<List<SocialGroup>> myGroups(String uid) async {

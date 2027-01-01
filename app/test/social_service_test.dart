@@ -201,7 +201,7 @@ class _FakeSocialClient implements SocialClient {
   }
 
   int deleteOwnProfileCalls = 0;
-  int removeSelfFromGroupCalls = 0;
+  int leaveGroupCalls = 0;
   bool failResultDeletion = false;
 
   @override
@@ -211,17 +211,13 @@ class _FakeSocialClient implements SocialClient {
   }
 
   @override
-  Future<void> removeSelfFromGroup({required String groupId, required String uid}) async {
-    removeSelfFromGroupCalls++;
-    (groups[groupId]?['memberUids'] as List<String>?)?.remove(uid);
-  }
-
-  @override
-  Future<void> deleteOwnResults({required String groupId, required String uid}) async {
+  Future<void> leaveGroup({required String groupId, required String uid}) async {
     if (failResultDeletion) throw StateError('permission-denied');
     for (final byUid in [...?results[groupId]?.values]) {
       byUid.remove(uid);
     }
+    leaveGroupCalls++;
+    (groups[groupId]?['memberUids'] as List<String>?)?.remove(uid);
   }
 }
 
@@ -232,6 +228,20 @@ class _FakeSocialClient implements SocialClient {
 void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
+  });
+
+  test('a leave fills transactions of 500, with room for the membership in the last', () {
+    for (final (count, sizes) in [
+      (204, [204]),
+      (499, [499]),
+      (500, [1, 499]),
+      (1500, [500, 500, 1, 499]),
+    ]) {
+      final dates = List.generate(count, (i) => '$i');
+      final transactions = leaveTransactions(dates);
+      expect([for (final t in transactions) t.length], sizes);
+      expect(transactions.expand((t) => t), dates);
+    }
   });
 
   group('offline / signed-out degradation', () {
@@ -472,7 +482,7 @@ void main() {
 
       expect(result.status, DeleteMyDataStatus.notSignedIn);
       expect(fake.deleteOwnProfileCalls, 0);
-      expect(fake.removeSelfFromGroupCalls, 0);
+      expect(fake.leaveGroupCalls, 0);
     });
 
     test('removes the user from every group, deletes the profile, clears cached name', () async {
@@ -485,7 +495,7 @@ void main() {
 
       expect(result.status, DeleteMyDataStatus.success);
       expect(fake.deleteOwnProfileCalls, 1);
-      expect(fake.removeSelfFromGroupCalls, 2);
+      expect(fake.leaveGroupCalls, 2);
       expect(fake.users.containsKey('alice'), isFalse);
       expect((fake.groups[groupOne.id]!['memberUids'] as List<String>).contains('alice'), isFalse);
       expect((fake.groups[groupTwo.id]!['memberUids'] as List<String>).contains('alice'), isFalse);
