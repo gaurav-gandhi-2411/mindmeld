@@ -201,7 +201,8 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
       switch (result.status) {
         case JoinCodeStatus.success:
           await _refresh();
-          if (!mounted) return;
+          // Joined, but the group could not be read back: the list shows what there is.
+          if (!mounted || result.group == null) return;
           ScaffoldMessenger.of(context)
               .showSnackBar(SnackBar(content: Text(result.joinedMessage)));
           // Not awaited: the overlay must go now, not when the player comes back.

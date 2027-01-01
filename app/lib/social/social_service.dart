@@ -231,7 +231,7 @@ class SocialService {
   /// decide whether to show the "gentle connect" state vs. live social UI.
   ///
   /// Found live 2026-07-07: many call sites build a FRESH [SocialService] (the win/loss handlers in
-  /// main.dart, the "Challenge your group" button). When readiness was kept per instance, those
+  /// main.dart). When readiness was kept per instance, those
   /// never wrote a result and showed a false "Connect to play with friends". So it comes from the
   /// shared [FirebaseLoader]. It is false while Firebase is still loading: use [resumeIdentity] to
   /// wait for that.
