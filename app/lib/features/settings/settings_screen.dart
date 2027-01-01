@@ -437,7 +437,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const Divider(),
 
           // Packs and purchases
-          const _SectionHeading('Puzzle packs'),
+          const _SectionHeading('Themed Packs'),
           // Themed Packs (phase 6c) is a navigation row, not a purchase row —
           // it opens the pack selector rather than IapGateway.purchase().
           // Puzzle Archive shipped free (the "Practice" tab, see

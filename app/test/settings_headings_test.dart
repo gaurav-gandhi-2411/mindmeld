@@ -33,8 +33,9 @@ void main() {
       ));
       await tester.pump(const Duration(milliseconds: 500));
 
-      for (final title in ['Language', 'Puzzle packs', 'Race Ember', 'Notifications']) {
-        final heading = find.text(title);
+      for (final title in ['Language', 'Themed Packs', 'Race Ember', 'Notifications']) {
+        // "Themed Packs" also names the row under its heading; the heading comes first.
+        final heading = find.text(title).first;
         expect(tester.getSemantics(heading), matchesSemantics(label: title, isHeader: true));
         // The colour as drawn, with whatever fading the widgets above put on it.
         final color = tester

@@ -87,7 +87,7 @@ void main() {
     await tmpDir.delete(recursive: true);
   });
 
-  testWidgets('Settings heads the packs row "Puzzle packs" and names every pack', (tester) async {
+  testWidgets('Settings calls the packs "Themed Packs" and names every pack', (tester) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -96,7 +96,8 @@ void main() {
     ));
     await tester.pump();
 
-    expect(find.text('Puzzle packs'), findsOneWidget);
+    expect(find.textContaining('Puzzle packs'), findsNothing);
+    expect(find.text('Themed Packs'), findsNWidgets(2)); // the heading and its row
     expect(find.text('In-App Purchases'), findsNothing);
     final manifest = jsonDecode(
       File('assets/payloads/packs/manifest.json').readAsStringSync(),
