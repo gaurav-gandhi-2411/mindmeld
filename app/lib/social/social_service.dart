@@ -25,6 +25,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart' show debugPrint, kIsWeb, visibleForTesting;
+import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:mindmeld/analytics/app_check_init.dart';
@@ -201,11 +202,18 @@ class DeleteMyDataResult {
 ///
 /// Construct via [buildSocialService] rather than directly.
 class SocialService {
-  SocialService({SocialClient? client, Future<bool> Function()? firebaseInitializer})
-      : _client = client ?? defaultSocialClient,
+  SocialService({
+    SocialClient? client,
+    Future<bool> Function()? firebaseInitializer,
+    DateTime Function()? now,
+  })  : _client = client ?? defaultSocialClient,
+        _now = now ?? DateTime.now,
         _firebase = firebaseInitializer == null ? _sharedFirebase : _loader(firebaseInitializer);
 
   final SocialClient _client;
+
+  /// The clock that says which day is today.
+  final DateTime Function() _now;
 
   /// Shared by every instance, because screens build their own [SocialService]. Tests pass a
   /// `firebaseInitializer` to avoid the real firebase_core platform channel.
@@ -409,9 +417,13 @@ class SocialService {
     }
     try {
       debugPrint('SocialService: [4/4] groups/{id} + codes/{code} write starting…');
+      final mine = await _client.myGroups(uid).timeout(_kSocialOpTimeout);
+      await _beforeNewGroup(mine);
       final group = await _client
           .createGroup(uid: uid, name: validatedGroupName.cleaned!)
           .timeout(_kSocialOpTimeout);
+      // Awaited, so that the group page already has today's result.
+      await _postUnposted([...mine, group]);
       debugPrint('SocialService: [4/4] group created (id=${group.id}, code=${group.code}).');
       return CreateGroupResult(status: CreateGroupStatus.success, group: group);
     } on GroupLimitException catch (e) {
@@ -487,10 +499,15 @@ class SocialService {
       }
       // Asked before joining: afterwards, everyone is a member.
       final mine = await _client.myGroups(uid).timeout(_kSocialOpTimeout);
+      await _beforeNewGroup(mine);
       await _client
           .joinGroup(groupId: groupId, uid: uid, code: cleanCode)
           .timeout(_kSocialOpTimeout);
       final group = await _client.getGroup(groupId).timeout(_kSocialOpTimeout);
+      // Awaited, so that the group page already has today's result.
+      if (group != null) {
+        await _postUnposted([...mine.where((g) => g.id != groupId), group]);
+      }
       return JoinCodeResult(
         status: JoinCodeStatus.success,
         group: group,
@@ -567,7 +584,6 @@ class SocialService {
     required int scoreVsPar,
     required String lang,
   }) async {
-    if (await cachedDisplayName() == null) return; // never used Friends — nothing to do.
     await keepResult(UnpostedResult(
       date: date,
       outcome: outcome,
@@ -576,6 +592,7 @@ class SocialService {
       scoreVsPar: scoreVsPar,
       lang: lang,
     ));
+    // Never used Friends: kept for a first group, and nothing is loaded or sent.
     if (!await resumeIdentity()) return;
     try {
       await _postUnposted(await _client.myGroups(_client.currentUid!).timeout(_kSocialOpTimeout));
@@ -584,9 +601,18 @@ class SocialService {
     }
   }
 
-  /// Saves a finished result on the device, for a player who has used Friends. Uses no network.
-  Future<void> keepResult(UnpostedResult result) async {
-    if (await cachedDisplayName() != null) await UnpostedResults.add(result);
+  /// Saves a finished result on the device, so that a group joined later today can have it. Uses
+  /// no network.
+  Future<void> keepResult(UnpostedResult result) => UnpostedResults.add(result);
+
+  /// Runs before the account is added to a group. Results still waiting go to the groups it is
+  /// already in, and only today's stays: older ones were never meant for the new one.
+  Future<void> _beforeNewGroup(List<SocialGroup> mine) async {
+    if (mine.isNotEmpty) await _postUnposted(mine);
+    final today = DateFormat('yyyy-MM-dd').format(_now());
+    for (final r in await UnpostedResults.load()) {
+      if (r.date != today) await UnpostedResults.remove(r.date);
+    }
   }
 
   // Shared by every instance, because screens build their own [SocialService].
@@ -721,6 +747,8 @@ class SocialService {
     if (!hasLocalIdentity &&
         await cachedDisplayName() == null &&
         !prefs.containsKey(_kReminderPrefsKey)) {
+      // Nothing on the server, but a result may be kept on the device.
+      await UnpostedResults.clear();
       return const DeleteMyDataResult(DeleteMyDataStatus.notSignedIn);
     }
     final uid = await ensureSignedIn();

@@ -14,6 +14,9 @@ import 'package:shared_preferences_platform_interface/shared_preferences_platfor
 class _Server {
   final groups = <String>['g1'];
   final results = <String, String>{};
+
+  /// The group an invite code leads to.
+  String joining = 'g1';
 }
 
 class _Client implements SocialClient {
@@ -35,6 +38,33 @@ class _Client implements SocialClient {
 
   @override
   Future<String> signInAnonymously() async => 'alice';
+
+  @override
+  Future<void> setDisplayName({required String uid, required String displayName}) async {}
+
+  @override
+  Future<String?> resolveCode(String code) async => server.joining;
+
+  @override
+  Future<void> joinGroup({
+    required String groupId,
+    required String uid,
+    required String code,
+  }) async {
+    if (!server.groups.contains(groupId)) server.groups.add(groupId);
+  }
+
+  @override
+  Future<SocialGroup?> getGroup(String groupId) async => _group(groupId, 'alice');
+
+  @override
+  Future<SocialGroup> createGroup({required String uid, required String name}) async {
+    server.groups.add('g1');
+    return _group('g1', uid);
+  }
+
+  SocialGroup _group(String id, String uid) =>
+      SocialGroup(id: id, name: id, code: 'CODE', createdBy: uid, memberUids: [uid]);
 
   @override
   Future<void> deleteOwnProfile(String uid) async {}
@@ -259,10 +289,99 @@ void main() {
     expect(await waiting(), ['2026-12-29', '2026-12-30']);
   });
 
-  test('nothing is saved for a player who never used Friends', () async {
-    SharedPreferences.setMockInitialValues({});
-    await finish(SocialService(client: _Client(server), firebaseInitializer: () async => fail('loaded')));
+  group('a player who has not used Friends', () {
+    SocialService solo(_Client client) => SocialService(
+          client: client,
+          firebaseInitializer: () async => fail('Firebase was loaded'),
+        );
+
+    setUp(() {
+      SharedPreferences.setMockInitialValues({});
+      server.groups.clear();
+    });
+
+    test('the result is kept on the device, and nothing is loaded or sent', () async {
+      final client = _Client(server);
+      await finish(solo(client));
+      expect(await waiting(), ['2026-12-30']);
+      expect(client.writes, 0);
+    });
+
+    /// Finishes yesterday's and today's puzzle, then returns the service that adds a group.
+    Future<SocialService> playTwoDays() async {
+      final service = solo(_Client(server));
+      await finish(service, date: '2026-12-29');
+      await finish(service);
+      return SocialService(
+        client: _Client(server),
+        firebaseInitializer: () async => true,
+        now: () => DateTime(2026, 12, 30, 18),
+      );
+    }
+
+    final firstGroup = <String, Future<void> Function(SocialService)>{
+      'creating': (s) async => expect(
+          (await s.createGroup(groupName: 'Crew', displayName: 'Alice')).status,
+          CreateGroupStatus.success),
+      'joining': (s) async => expect(
+          (await s.joinByCode(code: 'CODE', displayName: 'Alice')).status, JoinCodeStatus.success),
+    };
+    for (final MapEntry(key: how, value: add) in firstGroup.entries) {
+      test('$how a first group posts today\'s result and nothing older', () async {
+        await add(await playTwoDays());
+        // Already there, with no waiting: the group page opens next.
+        expect(server.results, {'g1/2026-12-30/alice': 'win in 3 (en)'});
+        expect(await waiting(), isEmpty);
+      });
+    }
+
+    test('a result from an earlier day never reaches a first group', () async {
+      await finish(solo(_Client(server)), date: '2026-12-29');
+      final service = SocialService(
+        client: _Client(server),
+        firebaseInitializer: () async => true,
+        now: () => DateTime(2026, 12, 30),
+      );
+      await service.joinByCode(code: 'CODE', displayName: 'Alice');
+      await service.myGroups();
+      await pumpEventQueue();
+      expect(server.results, isEmpty);
+      expect(await waiting(), isEmpty);
+    });
+
+    test('Delete my data clears the kept result', () async {
+      final service = solo(_Client(server));
+      await finish(service);
+      expect((await service.deleteMyData()).status, DeleteMyDataStatus.notSignedIn);
+      expect(await waiting(), isEmpty);
+    });
+  });
+
+  test('joining another group does not give it the results waiting for the first', () async {
+    await finish(failures['offline']!(server), date: '2026-12-29');
+    final service = SocialService(
+      client: _Client(server),
+      firebaseInitializer: () async => true,
+      now: () => DateTime(2026, 12, 30),
+    );
+    server.joining = 'g2';
+    await service.joinByCode(code: 'CODE', displayName: 'Alice');
+    await pumpEventQueue();
+    expect(server.results.keys, {'g1/2026-12-29/alice'});
     expect(await waiting(), isEmpty);
+  });
+
+  test('after Delete my data, a finished puzzle is not sent', () async {
+    final client = _Client(server);
+    final service = SocialService(client: client, firebaseInitializer: () async => true);
+    await service.resumeIdentity();
+    expect((await service.deleteMyData()).status, DeleteMyDataStatus.success);
+    await finish(service);
+    // A later visit has only the device to go by, and must not load Firebase.
+    await finish(SocialService(client: client, firebaseInitializer: () async => fail('loaded')),
+        date: '2026-12-31');
+    expect(client.writes, 0);
+    expect(server.results, isEmpty);
   });
 
   test('at most 30 results wait, and an unreadable list does not stop new ones', () async {

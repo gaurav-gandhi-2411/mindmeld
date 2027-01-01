@@ -63,9 +63,9 @@ class _FixedClient extends PayloadClient {
 class _Server extends Fake implements SocialClient {
   _Server({
     this.members = const ['ann'],
-    this.results = const {},
+    Map<String, LeaderboardEntry>? results,
     this.joinFails = false,
-  });
+  }) : results = results ?? {};
 
   List<String> members;
   final Map<String, LeaderboardEntry> results;
@@ -116,6 +116,26 @@ class _Server extends Fake implements SocialClient {
   Future<SocialGroup?> getGroup(String groupId) async => _crew;
 
   @override
+  Future<SocialGroup> createGroup({required String uid, required String name}) async {
+    members = [uid];
+    return _crew;
+  }
+
+  @override
+  Future<void> writeResult({
+    required String groupId,
+    required String date,
+    required String uid,
+    required String displayName,
+    required String outcome,
+    required int guessesUsed,
+    required int par,
+    required int scoreVsPar,
+    required String lang,
+  }) async =>
+      results[uid] = _result(uid, outcome, guessesUsed, lang);
+
+  @override
   Future<List<SocialGroup>> myGroups(String uid) async => members.contains(uid) ? [_crew] : [];
 
   @override
@@ -126,8 +146,11 @@ class _Server extends Fake implements SocialClient {
       results;
 }
 
-SocialService _service(_Server server) =>
-    SocialService(client: server, firebaseInitializer: () async => true);
+SocialService _service(_Server server) => SocialService(
+      client: server,
+      firebaseInitializer: () async => true,
+      now: () => DateTime.parse(_date),
+    );
 
 LeaderboardEntry _result(String uid, String outcome, int guesses, String lang) => LeaderboardEntry(
       uid: uid,
@@ -317,6 +340,71 @@ void main() {
       expect(find.textContaining("Couldn't join"), findsOneWidget);
       expect(find.text(joined), findsNothing);
       expect(find.byType(GroupLeaderboardScreen), findsNothing);
+    });
+  });
+
+  group('finished today before using Friends: own row is there at once', () {
+    const own = 'Won in 1 (-2 vs par) · English';
+
+    Future<void> expectOwnRow(WidgetTester tester) async {
+      await pumpUntil(tester, () => find.text(own).evaluate().isNotEmpty, 'the own row');
+      expect(find.text('Not played yet'), findsNothing);
+    }
+
+    for (final creating in [true, false]) {
+      testWidgets(creating ? 'after creating a group' : 'after joining by code', (tester) async {
+        SharedPreferences.setMockInitialValues({});
+        // A new group has only its creator; the other one has a member who has not played.
+        final server = _Server(members: creating ? [] : ['me2']);
+        if (!creating) server.results['me2'] = _result('me2', 'loss', 10, 'en');
+        await boot(tester, server: server);
+        await tester.enterText(find.byType(TextField), 'ocean');
+        await tester.tap(find.text('Guess'));
+        await tester.pump();
+        await pumpUntil(
+            tester, () => find.text('Copy & Share').evaluate().isNotEmpty, 'the win');
+
+        Future<void> step(Finder button) async {
+          await tester.tap(button);
+          await pumpUntil(tester, () => true, 'the next step');
+          await tester.pump(const Duration(seconds: 1));
+        }
+
+        Future<void> answer(String text) async {
+          await tester.enterText(find.byType(TextField).last, text);
+          await step(find.byType(FilledButton).last);
+        }
+
+        await tab(tester, 'Friends');
+        await pumpUntil(
+            tester, () => find.text('Create a group').evaluate().isNotEmpty, 'Friends');
+        await step(find.text(creating ? 'Create a group' : 'Join a group'));
+        await answer(creating ? 'Crew' : 'CODE23');
+        await answer('Me'); // the player's own name
+        if (creating) await step(find.text('View leaderboard'));
+        await expectOwnRow(tester);
+      });
+    }
+
+    testWidgets('after joining by link', (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'social_unposted_results': jsonEncode([
+          {
+            'date': _date,
+            'outcome': 'win',
+            'guessesUsed': 1,
+            'par': 3,
+            'scoreVsPar': -2,
+            'lang': 'en',
+          }
+        ]),
+      });
+      await boot(tester, joinCode: 'CODE23', server: _Server(members: []));
+      await tester.tap(find.widgetWithText(FilledButton, 'Join group'));
+      await pumpUntil(tester, () => find.byType(TextField).evaluate().isNotEmpty, 'the name');
+      await tester.enterText(find.byType(TextField).last, 'Me');
+      await tester.tap(find.byType(FilledButton).last);
+      await expectOwnRow(tester);
     });
   });
 
