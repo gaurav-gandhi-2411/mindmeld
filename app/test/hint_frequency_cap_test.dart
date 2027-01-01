@@ -3,7 +3,7 @@
 /// The cap [AppConfig.maxHintsPerDay] = 5 is a product rule that applies in
 /// all modes (stub and real AdMob). After 5 hints have been revealed:
 ///   - The hint button must be disabled (onPressed == null).
-///   - The button label must read "No more hints today".
+///   - The button label must read "No more hints".
 ///   - Tapping has no effect — no 6th hint can be revealed.
 ///
 /// Strategy: build a [DayState] with [revealedHints.length] == 5 pre-loaded
@@ -148,11 +148,11 @@ void main() {
   });
 
   // -------------------------------------------------------------------------
-  // At cap: button disabled and labelled "No more hints today"
+  // At cap: button disabled and labelled "No more hints"
   // -------------------------------------------------------------------------
 
   testWidgets(
-    'hint button is disabled and shows "No more hints today" when '
+    'hint button is disabled and shows "No more hints" when '
     'revealedHints.length == maxHintsPerDay',
     (tester) async {
       // Pre-load day state with exactly maxHintsPerDay revealed hints.
@@ -172,11 +172,11 @@ void main() {
       await _pumpPuzzleScreen(tester, payload: payload, initialState: cappedState);
 
       // Button must show cap message.
-      expect(find.text('No more hints today'), findsOneWidget);
+      expect(find.text('No more hints'), findsOneWidget);
 
       // The OutlinedButton must be disabled (onPressed == null).
       final button = tester.widget<OutlinedButton>(
-        find.widgetWithText(OutlinedButton, 'No more hints today'),
+        find.widgetWithText(OutlinedButton, 'No more hints'),
       );
       expect(button.onPressed, isNull,
           reason: 'Hint button must be disabled when daily cap is reached');
@@ -219,7 +219,7 @@ void main() {
           reason: 'Hint button must still be enabled at cap - 1 hints');
 
       // Must NOT show the cap message.
-      expect(find.text('No more hints today'), findsNothing);
+      expect(find.text('No more hints'), findsNothing);
     },
   );
 
@@ -247,7 +247,7 @@ void main() {
 
       // Attempt to tap the button (it is disabled, Flutter ignores the tap).
       await tester.tap(
-        find.widgetWithText(OutlinedButton, 'No more hints today'),
+        find.widgetWithText(OutlinedButton, 'No more hints'),
         warnIfMissed: false,
       );
       await tester.pump(Duration.zero);

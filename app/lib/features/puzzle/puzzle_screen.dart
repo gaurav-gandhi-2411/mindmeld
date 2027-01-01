@@ -36,7 +36,9 @@ const int _giveUpMinGuesses = 1;
 
 /// Said wherever an older puzzle is shown because today's is missing.
 /// The space inside the date does not break, so "Dec 28" stays on one line.
-String standInNotice(String date) => "Today's puzzle isn't ready yet. "
+/// Once the date has passed the board's day, only the second sentence is still true.
+String standInNotice(String date, {bool dayPassed = false}) =>
+    '${dayPassed ? '' : "Today's puzzle isn't ready yet. "}'
     'This is the one from ${DateFormat('MMM\u00a0d').format(DateTime.parse(date))}.';
 
 /// Main puzzle screen: guess input, history, hints, give-up.
@@ -1220,7 +1222,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                 padding: const EdgeInsets.fromLTRB(
                     WarmerSpacing.lg, WarmerSpacing.sm, WarmerSpacing.lg, 0),
                 child: Text(
-                  standInNotice(_fallbackDate!),
+                  standInNotice(_fallbackDate!, dayPassed: widget.dayPassed),
                   style: Theme.of(ctx).textTheme.bodyMedium?.copyWith(color: tokens.text2),
                 ),
               );
@@ -1352,8 +1354,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                     icon: const Icon(Icons.lightbulb_outline, size: 18),
                     label: Text(
                       dailyCapReached
-                          // The cap is per puzzle, so only the daily one is about today.
-                          ? (_skipStatsWrites ? 'No more hints' : 'No more hints today')
+                          ? 'No more hints'
                           : hintsLeft > 0
                               ? 'Hint ($hintsLeft left)'
                               : 'No closer hint',

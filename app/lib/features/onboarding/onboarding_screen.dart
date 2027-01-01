@@ -67,7 +67,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       body: 'Stuck? Use a hint — it reveals a word at a known rank. '
           'Each hint uses one of your guesses.\n\n'
           'Play every day to build your streak. '
-          'A puzzle you finish after midnight still counts for its own day.\n\n'
+          'Playing past midnight? Finish before you leave, and it still counts for that '
+          'puzzle\'s day.\n\n'
           'Good luck! 🧠',
     ),
   ];

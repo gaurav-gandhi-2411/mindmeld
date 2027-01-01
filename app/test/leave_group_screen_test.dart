@@ -46,6 +46,16 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    testWidgets('heads the board with its date, without calling it today', (tester) async {
+      await tester.pumpWidget(MaterialApp(
+        home: SocialHomeScreen(date: '2026-12-31', socialService: service),
+      ));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Crew'));
+      await tester.pumpAndSettle();
+      expect(find.text('Thu, Dec 31'), findsOneWidget);
+    });
+
     testWidgets('Cancel changes nothing', (tester) async {
       await open(tester);
       await ask(tester);

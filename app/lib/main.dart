@@ -651,7 +651,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     final day = _day;
     final lang = _lang;
     final playedDate = _playedDate(lang);
-    final standInNote = _standIns[lang] == null ? null : standInNotice(playedDate);
+    final standInNote = _standIns[lang] == null
+        ? null
+        : standInNotice(playedDate, dayPassed: _goingPastDay != null);
     final Widget puzzleTab;
     if (_won) {
       puzzleTab = _WinShell(

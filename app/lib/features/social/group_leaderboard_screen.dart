@@ -203,7 +203,7 @@ class _GroupLeaderboardScreenState extends State<GroupLeaderboardScreen> {
       children: [
         const SizedBox(height: WarmerSpacing.md),
         Text(
-          'Today · $dateLabel',
+          dateLabel,
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.titleMedium,
         ),

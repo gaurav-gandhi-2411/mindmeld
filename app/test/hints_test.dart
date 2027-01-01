@@ -23,7 +23,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'support/pump_until.dart';
 
 const _date = '2099-03-01';
-const _capLabel = 'No more hints today';
+const _capLabel = 'No more hints';
 const _noneLine = 'No hint is closer than what you already have.';
 
 /// The ranks of a published file, farthest first, with its repeated entry near the end.
