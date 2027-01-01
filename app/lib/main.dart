@@ -558,8 +558,12 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     }
 
     if (_showOnboarding) {
-      return OnboardingScreen(
-        onDone: () => setState(() => _showOnboarding = false),
+      void close() => setState(() => _showOnboarding = false);
+      // It stands in for the app rather than being a page on top of it, so back is told to close it.
+      return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) => close(),
+        child: OnboardingScreen(onDone: close),
       );
     }
 
@@ -627,7 +631,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       );
     }
 
-    return Scaffold(
+    final shell = Scaffold(
       body: IndexedStack(
         index: _navIndex,
         children: [
@@ -669,6 +673,16 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
           NavigationDestination(icon: Icon(Icons.groups), label: 'Friends'),
         ],
       ),
+    );
+
+    // Back (the browser's or the phone's): from another tab to Puzzle, and from Puzzle out of
+    // the app. A pushed page closes first, by itself.
+    return PopScope(
+      canPop: _navIndex == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) setState(() => _navIndex = 0);
+      },
+      child: shell,
     );
   }
 }
