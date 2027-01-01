@@ -135,7 +135,7 @@ class AppConfig {
   ///
   /// This is a product rule (not an ad rule) — it applies in both stub and
   /// real AdMob modes. When [DayState.revealedHints.length] reaches this
-  /// value the hint button is disabled with a "No more hints today" label.
+  /// value the hint button is disabled with a "No more hints" label.
   static const int maxHintsPerDay = 5;
 
   // ---------------------------------------------------------------------------

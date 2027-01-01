@@ -26,6 +26,7 @@ import 'package:mindmeld/features/branding/heat_rings_mark.dart';
 import 'package:mindmeld/features/onboarding/first_run.dart';
 import 'package:mindmeld/features/onboarding/onboarding_flow.dart';
 import 'package:mindmeld/features/onboarding/onboarding_screen.dart';
+import 'package:mindmeld/features/puzzle/day_ready_bar.dart';
 import 'package:mindmeld/features/puzzle/puzzle_screen.dart';
 import 'package:mindmeld/features/settings/settings_screen.dart';
 import 'package:mindmeld/features/social/join_flow_screen.dart';
@@ -287,6 +288,12 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   /// When the app was last left; null while it is in front.
   DateTime? _leftAt;
 
+  /// Looks for midnight passing while the app is in front.
+  Timer? _dayCheck;
+
+  /// Set once the date has passed [_day]: the languages with a game going on [_day]. Null: no bar.
+  Set<String>? _goingPastDay;
+
   /// The daily puzzle the board has loaded, with the language and day it was loaded for.
   ({String lang, String date, DailyPayload payload})? _board;
 
@@ -323,6 +330,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
 
   @override
   void dispose() {
+    _dayCheck?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -347,19 +355,49 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     if (_day == _today) return;
     if (away < const Duration(hours: 1)) {
       for (final lang in AppConfig.supportedLangs) {
-        final state = await AppPersistence.instance.loadDayState(_playedDate(lang), lang);
-        final going = state != null &&
-            !state.isFinished &&
-            (state.guesses.isNotEmpty || state.hintsUsed > 0);
-        if (going || !mounted) return;
+        final going = await _isGoing(_playedDate(lang), lang);
+        if (!mounted) return;
+        // The board stays, so the bar has to say that today's puzzle is there.
+        if (going) return _checkDay();
       }
     }
+    await _showToday();
+  }
+
+  Future<void> _showToday() async {
     setState(() {
       _day = _today;
+      _goingPastDay = null;
       _standIns.clear();
       _clearResult();
     });
     await _deriveResultRouting(_lang);
+  }
+
+  /// A game with a guess or a hint used, not finished.
+  Future<bool> _isGoing(String date, String lang) async {
+    final state = await AppPersistence.instance.loadDayState(date, lang);
+    return state != null &&
+        !state.isFinished &&
+        (state.guesses.isNotEmpty || state.hintsUsed > 0);
+  }
+
+  /// "yyyy-MM-dd" sorts as a date, so a clock set back does not count.
+  bool get _dayHasPassed => _today.compareTo(_day) > 0;
+
+  /// Brings the "Today's puzzle is ready" bar up to date. It changes nothing else on screen. A
+  /// stand-in is saved under its own day, so one that is going does not count here.
+  Future<void> _checkDay() async {
+    final day = _day;
+    Set<String>? going;
+    if (_dayHasPassed) {
+      going = {};
+      for (final lang in AppConfig.supportedLangs) {
+        if (await _isGoing(day, lang)) going.add(lang);
+      }
+    }
+    if (!mounted || day != _day || (going == null && _goingPastDay == null)) return;
+    setState(() => _goingPastDay = going);
   }
 
   /// Call inside setState: back from a result screen to the board.
@@ -440,6 +478,10 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         _rivalEnabled = prefs.getBool('rival_enabled') ?? true;
         _pendingJoinCode = joinCode;
         _initialised = true;
+      });
+      // The database is read only when the bar has to appear or go.
+      _dayCheck = Timer.periodic(const Duration(seconds: 30), (_) {
+        if (_dayHasPassed != (_goingPastDay != null)) unawaited(_checkDay());
       });
     }
 
@@ -582,6 +624,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
           setState(() {
             _showOnboardingPuzzle = false;
             _day = _today;
+            _goingPastDay = null;
           });
           // Fire-and-forget: today's daily may already be finished (unlikely
           // for a brand-new player, but harmless/idempotent if so).
@@ -608,7 +651,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     final day = _day;
     final lang = _lang;
     final playedDate = _playedDate(lang);
-    final standInNote = _standIns[lang] == null ? null : standInNotice(playedDate);
+    final standInNote = _standIns[lang] == null
+        ? null
+        : standInNotice(playedDate, dayPassed: _goingPastDay != null);
     final Widget puzzleTab;
     if (_won) {
       puzzleTab = _WinShell(
@@ -646,6 +691,8 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         lang: _lang,
         onPayloadLoaded: (payload) => _board = (lang: _lang, date: _day, payload: payload),
         date: _day,
+        onSaved: () => unawaited(_checkDay()),
+        dayPassed: _goingPastDay != null,
         onStandIn: (date) {
           if (day == _day) _noteStandIn(lang, date);
         },
@@ -664,6 +711,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       );
     }
 
+    final going = _goingPastDay;
     final shell = Scaffold(
       body: IndexedStack(
         index: _navIndex,
@@ -694,16 +742,31 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
           ),
         ],
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _navIndex,
-        onDestinationSelected: (i) => setState(() => _navIndex = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.grid_view), label: 'Puzzle'),
-          NavigationDestination(
-              icon: Icon(Icons.history_edu_outlined), label: 'Practice'),
-          NavigationDestination(icon: Icon(Icons.bar_chart), label: 'Stats'),
-          NavigationDestination(icon: Icon(Icons.settings), label: 'Settings'),
-          NavigationDestination(icon: Icon(Icons.groups), label: 'Friends'),
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (going != null)
+            DayReadyBar(
+              day: day,
+              lang: lang,
+              going: going,
+              onPlay: () {
+                setState(() => _navIndex = 0);
+                unawaited(_showToday());
+              },
+            ),
+          NavigationBar(
+            selectedIndex: _navIndex,
+            onDestinationSelected: (i) => setState(() => _navIndex = i),
+            destinations: const [
+              NavigationDestination(icon: Icon(Icons.grid_view), label: 'Puzzle'),
+              NavigationDestination(
+                  icon: Icon(Icons.history_edu_outlined), label: 'Practice'),
+              NavigationDestination(icon: Icon(Icons.bar_chart), label: 'Stats'),
+              NavigationDestination(icon: Icon(Icons.settings), label: 'Settings'),
+              NavigationDestination(icon: Icon(Icons.groups), label: 'Friends'),
+            ],
+          ),
         ],
       ),
     );

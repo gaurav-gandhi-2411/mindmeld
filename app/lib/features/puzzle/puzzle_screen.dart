@@ -36,7 +36,9 @@ const int _giveUpMinGuesses = 1;
 
 /// Said wherever an older puzzle is shown because today's is missing.
 /// The space inside the date does not break, so "Dec 28" stays on one line.
-String standInNotice(String date) => "Today's puzzle isn't ready yet. "
+/// Once the date has passed the board's day, only the second sentence is still true.
+String standInNotice(String date, {bool dayPassed = false}) =>
+    '${dayPassed ? '' : "Today's puzzle isn't ready yet. "}'
     'This is the one from ${DateFormat('MMM\u00a0d').format(DateTime.parse(date))}.';
 
 /// Main puzzle screen: guess input, history, hints, give-up.
@@ -50,6 +52,8 @@ class PuzzleScreen extends StatefulWidget {
     this.onPayloadLoaded,
     this.onStandIn,
     this.onStandInFinished,
+    this.onSaved,
+    this.dayPassed = false,
     this.payloadClient,
     this.hintGate,
     this.iapGateway,
@@ -83,6 +87,12 @@ class PuzzleScreen extends StatefulWidget {
 
   /// The stand-in had already been finished when it loaded; true when it was won.
   final ValueChanged<bool>? onStandInFinished;
+
+  /// Called each time the game on the board has been saved.
+  final VoidCallback? onSaved;
+
+  /// The date has moved past [date], so this is no longer today's puzzle.
+  final bool dayPassed;
 
   /// When true, wins and losses are not recorded to persistent stats.
   final bool isPractice;
@@ -269,6 +279,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     } else {
       await AppPersistence.instance.saveDayState(state);
     }
+    widget.onSaved?.call();
     final par = _payload?.parGuesses;
     if (state.isFinished && par != null && !_skipStatsWrites && !widget.isOnboarding) {
       // Here, not on the win/loss screen: that one downloads the puzzle again first, which can fail.
@@ -1211,7 +1222,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                 padding: const EdgeInsets.fromLTRB(
                     WarmerSpacing.lg, WarmerSpacing.sm, WarmerSpacing.lg, 0),
                 child: Text(
-                  standInNotice(_fallbackDate!),
+                  standInNotice(_fallbackDate!, dayPassed: widget.dayPassed),
                   style: Theme.of(ctx).textTheme.bodyMedium?.copyWith(color: tokens.text2),
                 ),
               );
@@ -1260,7 +1271,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _skipStatsWrites ? 'CLUE' : "TODAY'S CLUE",
+                      _skipStatsWrites || widget.dayPassed ? 'CLUE' : "TODAY'S CLUE",
                       style: microLabel(tokens),
                     ),
                     const SizedBox(height: 6),
@@ -1343,8 +1354,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                     icon: const Icon(Icons.lightbulb_outline, size: 18),
                     label: Text(
                       dailyCapReached
-                          // The cap is per puzzle, so only the daily one is about today.
-                          ? (_skipStatsWrites ? 'No more hints' : 'No more hints today')
+                          ? 'No more hints'
                           : hintsLeft > 0
                               ? 'Hint ($hintsLeft left)'
                               : 'No closer hint',

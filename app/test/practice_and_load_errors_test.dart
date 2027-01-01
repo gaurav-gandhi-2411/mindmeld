@@ -261,7 +261,7 @@ void main() {
       );
       final daily = mode == 'daily';
       expect(find.text(daily ? "TODAY'S CLUE" : 'CLUE'), findsOneWidget);
-      expect(find.text(daily ? 'No more hints today' : 'No more hints'), findsOneWidget);
+      expect(find.text('No more hints'), findsOneWidget);
     });
   }
 
