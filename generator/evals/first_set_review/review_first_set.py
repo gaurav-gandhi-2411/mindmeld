@@ -13,7 +13,7 @@ already played are mixed in, shuffled with seed 42. Rules fixed before any model
     that question and passes at least 90% of the good controls;
   - an item fails a question when at least two judges whose votes count reject it;
   - an item that only one of them rejects as unsafe is listed too, but does not fail.
-Changed after round 1, from planted items only (see README.md): one question per call, and clues
+Changed after seeing the results on planted items (see README.md): one question per call, and clues
 that contain the answer are found by the game's own spoiler check instead of by the models.
 """
 
@@ -251,6 +251,10 @@ def report(out: Path) -> None:
                     "kappa_all_items": kappa(ka, kb),
                 }
     for i in sorted(first, key=lambda i: (items[i]["lang"], int(key[i].split(":")[1]))):
+        if i in leaks:
+            result["failed"].append(
+                {"word": items[i]["word"], "clue": items[i]["clue"], "leak": True}
+            )
         for q in QUESTIONS:
             against = [n for n in counts[q] if judges[n][i][q] is not True]
             row = {

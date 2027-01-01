@@ -32,7 +32,8 @@ No clue contains its answer.
 | qwen3:8b | 4/16 | **16/16** | 7/10 |
 | llama3.1:8b | 7/16 | 16/16, but only 18/24 good ones passed | 7/10 |
 
-Planted items caught; **bold** means the judge counts. Agreement between Claude and gemma2 over all
+Planted items caught, leaving out the six clues that contain the answer; **bold** means the judge
+counts. Agreement between Claude and gemma2 over all
 208 items (Cohen's kappa): familiar 0.65, safe 0.91, clue 0.72. On the 136 they agree on 136, 134
 and 136. All pairs of judges are in `reports/first-set-review/result.json`.
 
@@ -40,11 +41,19 @@ and 136. All pairs of judges are in `reports/first-set-review/result.json`.
 
 - **Only safety had three judges that count.** Clues had two. Familiarity had two only if gemma2's first
   round is used. No judge, counted or not, called any of the 136 words unfamiliar.
-- **The method changed after round 1**, because of the planted items. In round 1 all three questions
-  were in one call, and the local models missed most planted clues. In round 2 each question had its own
-  call. Clues that contain the answer are now found by the game's own spoiler check, because gemma2
-  missed five of those six and none of the ten that describe something else. qwen3 was added
-  when llama3.1 did not count on any question. Round 1 passed all 136 on everything; it is in `round1/`.
+- **The method was changed twice after seeing how the judges did on the planted items**, and both changes
+  matter:
+  1. Round 1 asked all three questions in one call. The local models missed most planted clues, so round 2
+     asked one question per call.
+  2. In round 2 gemma2 caught 11 of the 16 planted clues, below the bar: all ten that describe something
+     else, but one of the six that contain the answer. Those six are now left to the game's own
+     spoiler check. Without this change only Claude would count on clues, and no clue could fail.
+- **The one failure depends on a judge added late.** llama3.1 counted on no question, so qwen3 was added.
+  "soldier" was rejected by gemma2 and qwen3; with the first three judges it would be a single flag.
+- Round 1 passed all 136 on everything. Its ratings are in `round1/`; the script can no longer rebuild that
+  result, because the prompts changed.
+- At least one planted word, "nishpaksh" (impartial), is more common than intended; no judge caught it.
+  "dhoomketu", "anuswar" and "mrigtrishna" are debatable. Leaving out all four changes no verdict.
 - Claude judged once, all three questions together. It may also have written some of these clues.
 - This does not check that the two words of a pair mean the same. An earlier check did, with Claude and
   qwen2.5: see `../secrets_v2/README.md`. Claude rejected five pairs (coffee/chai, music/gaana,
@@ -57,7 +66,10 @@ From `generator/`, with Ollama running:
 ```
 python evals/first_set_review/review_first_set.py items OUT
 python evals/first_set_review/review_first_set.py rate OUT gemma2:9b
+python evals/first_set_review/review_first_set.py rate OUT llama3.1:8b
+python evals/first_set_review/review_first_set.py rate OUT qwen3:8b
 python evals/first_set_review/review_first_set.py report OUT
 ```
 
-Claude's ratings came from a separate Claude session that saw only `items.json`.
+The report needs at least three rating files. Claude's, `ratings_claude.json`, came from a separate Claude
+session told to read only `items.json`.
