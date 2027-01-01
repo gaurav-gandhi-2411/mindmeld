@@ -8,6 +8,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/payload_client.dart';
 import 'package:mindmeld/core/payload_codec.dart';
@@ -28,11 +29,12 @@ DailyPayload _payload() {
   const salt = '7ca5996a071e2723';
   final ocean = PayloadCodec.hashWord('ocean', salt);
   final sea = PayloadCodec.hashWord('sea', salt);
+  final river = PayloadCodec.hashWord('river', salt);
   const tier = '{"path":[{"rank":50,"band":2},{"rank":1,"band":0}],"solveAt":2}';
   final json = '''{
     "v":3,"lang":"en","date":"$_date",
     "model":"test","n":10000,"salt":"$salt",
-    "words":{"$ocean":[1,65535],"$sea":[2,60000]},
+    "words":{"$ocean":[1,65535],"$sea":[2,60000],"$river":[3,50000]},
     "hints":[[2,"sea"]],
     "s":"TbCpaqQ=",
     "rival":{"even":$tier,"chill":$tier,"sharp":$tier},
@@ -208,6 +210,81 @@ void main() {
     for (final old in ['Race the Bot', 'Enable rival', 'AI opponent']) {
       expect(find.textContaining(old), findsNothing);
     }
+  });
+
+  group('the bot is called Ember', () {
+    final otherName = RegExp(r'\b(bot|rival|opponent)s?\b', caseSensitive: false);
+
+    Iterable<String> otherNames(WidgetTester tester) => tester
+        .widgetList<RichText>(find.byType(RichText))
+        .map((t) => t.text.toPlainText())
+        .where(otherName.hasMatch);
+
+    Future<void> playUntilEmberSolves(WidgetTester tester) async {
+      await guess(tester, 'sea', () => find.textContaining('(best #').evaluate().isNotEmpty);
+      await guess(tester, 'river', () => find.textContaining('found it').evaluate().isNotEmpty);
+      expect(find.textContaining('Ember found it in 2'), findsOneWidget);
+      expect(otherNames(tester), isEmpty);
+    }
+
+    testWidgets('on the board and the win screen', (tester) async {
+      await boot(tester);
+      await playUntilEmberSolves(tester);
+      await guess(tester, 'ocean', () => find.text('Copy & Share').evaluate().isNotEmpty);
+      expect(find.textContaining('Ember won'), findsNWidgets(2));
+      expect(otherNames(tester), isEmpty);
+    });
+
+    testWidgets('on the loss screen', (tester) async {
+      await boot(tester);
+      await playUntilEmberSolves(tester);
+      await tester.tap(find.text('Give up'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(find.widgetWithText(TextButton, 'Give up').last);
+      await pumpUntil(tester, () => find.text('Copy & Share').evaluate().isNotEmpty, 'the loss');
+      expect(find.textContaining('Ember got there first'), findsOneWidget);
+      expect(otherNames(tester), isEmpty);
+    });
+
+    testWidgets('in Settings, but for the line that says what Ember is', (tester) async {
+      await boot(tester);
+      await tab(tester, 'Settings');
+      expect(otherNames(tester), ["Ember is the game's bot. Race it daily."]);
+    });
+
+    // " · " is how the share preview card joins them; the badge above it uses spaces.
+    for (final (solveAt, said) in [(1, 'Ember won'), (2, 'Tied Ember'), (3, 'Beat Ember')]) {
+      testWidgets('the share preview card says $said', (tester) async {
+        await tester.pumpWidget(MaterialApp(
+          home: WinScreen(
+            secret: 'ocean',
+            guesses: [_guess(50), _guess(1)],
+            lang: 'en',
+            date: _date,
+            rivalSolveAt: solveAt,
+            onPlayAgain: () {},
+          ),
+        ));
+        await tester.pump();
+        expect(find.textContaining('· $said'), findsOneWidget);
+      });
+    }
+  });
+
+  testWidgets('the Hint button looks disabled only when it is', (tester) async {
+    Color drawn(String label) => tester
+        .widget<RichText>(find.descendant(of: find.text(label), matching: find.byType(RichText)))
+        .text
+        .style!
+        .color!;
+
+    await boot(tester);
+    expect(drawn('Hint (1 left)'), WarmerTokens.light.accentText);
+
+    await guess(tester, 'sea', () => find.text('No closer hint').evaluate().isNotEmpty);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(drawn('No closer hint'), WarmerTokens.light.text3);
   });
 
   group('bot opponent off', () {

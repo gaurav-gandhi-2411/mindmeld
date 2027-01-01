@@ -15,10 +15,12 @@ import 'package:mindmeld/core/persistence.dart';
 import 'package:mindmeld/features/onboarding/onboarding_screen.dart';
 import 'package:mindmeld/features/packs/pack_selector_screen.dart';
 import 'package:mindmeld/main.dart';
+import 'package:mindmeld/social/social_service.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'support/join_service.dart';
 import 'support/pump_until.dart';
 
 const _date = '2099-01-01';
@@ -73,7 +75,7 @@ void main() {
     await tmpDir.delete(recursive: true);
   });
 
-  Future<void> boot(WidgetTester tester) async {
+  Future<void> boot(WidgetTester tester, {JoinService? invitedBy}) async {
     tester.view.physicalSize = const Size(600, 3000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -89,6 +91,8 @@ void main() {
         dbPath: dbPath,
         skipOnboarding: true,
         payloadClient: _FixedClient(),
+        joinCode: invitedBy == null ? null : 'ABC234',
+        socialService: invitedBy,
       ),
     ));
     await pumpUntilLoaded(tester);
@@ -138,6 +142,57 @@ void main() {
     await back(tester);
     expect(selected(tester), 0);
     expect(left, 0);
+  });
+
+  testWidgets('a dialog closes before anything else', (tester) async {
+    await boot(tester);
+    await tab(tester, 'Settings');
+    await tester.tap(find.text('Privacy policy'));
+    await settle(tester);
+    expect(find.byType(AlertDialog), findsOneWidget);
+
+    await back(tester);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(selected(tester), 3);
+    expect(left, 0);
+  });
+
+  testWidgets('the join screen closes to the puzzle, its name dialog first', (tester) async {
+    await boot(tester, invitedBy: JoinService());
+    await tester.tap(find.widgetWithText(FilledButton, 'Join group'));
+    await settle(tester);
+    expect(find.byType(AlertDialog), findsOneWidget);
+
+    await back(tester);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.text('Join "Crew"?'), findsOneWidget);
+
+    await back(tester);
+    await pumpUntilLoaded(tester);
+    expect(find.text('Join "Crew"?'), findsNothing);
+    expect(selected(tester), 0);
+    expect(left, 0);
+
+    await back(tester);
+    expect(left, 1);
+  });
+
+  testWidgets('back while joining does what the close button does', (tester) async {
+    final service = JoinService(name: 'Asha');
+    await boot(tester, invitedBy: service);
+    await tester.tap(find.widgetWithText(FilledButton, 'Join group'));
+    await settle(tester);
+
+    await back(tester);
+    await pumpUntilLoaded(tester);
+    expect(selected(tester), 0);
+    expect(left, 0);
+
+    // The late answer changes nothing.
+    service.join.complete(const JoinCodeResult(status: JoinCodeStatus.offline));
+    await settle(tester);
+    expect(selected(tester), 0);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('"How to play" closes back to where it was opened', (tester) async {

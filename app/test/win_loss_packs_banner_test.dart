@@ -138,6 +138,11 @@ void main() {
           reason: 'packs must be discoverable directly from the win screen, '
               'without an extra Back tap');
 
+      expect(
+          find.descendant(
+              of: find.byType(PacksEntryBanner), matching: find.text('Themed Packs')),
+          findsOneWidget);
+
       await tester.tap(find.byType(PacksEntryBanner));
       await tester.pump();
       await pumpUntil(
@@ -149,6 +154,7 @@ void main() {
 
       expect(find.byType(PackSelectorScreen), findsOneWidget,
           reason: 'tapping the banner must navigate to the pack selector');
+      expect(_appBarTitle('Themed Packs'), findsOneWidget);
     },
   );
 

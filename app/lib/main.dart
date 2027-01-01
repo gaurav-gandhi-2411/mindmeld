@@ -546,22 +546,28 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
 
     // First, so someone who follows a friend's link sees the invite, not a tutorial.
     if (_pendingJoinCode != null) {
-      return JoinFlowScreen(
-        code: _pendingJoinCode!,
-        date: _today,
-        lang: _lang,
-        socialService: widget.overrides?.socialService,
-        onDone: () => setState(() => _pendingJoinCode = null),
-        onJoined: (result) {
-          // Said now: a new player goes through the tutorial before reaching Friends.
-          ScaffoldMessenger.of(context)
-              .showSnackBar(SnackBar(content: Text(result.joinedMessage)));
-          setState(() {
-            _pendingJoinCode = null;
-            _joinedGroup = result.group;
-            _navIndex = 4;
-          });
-        },
+      void close() => setState(() => _pendingJoinCode = null);
+      // Not a page on top of the app either: back does what the close button does.
+      return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) => close(),
+        child: JoinFlowScreen(
+          code: _pendingJoinCode!,
+          date: _today,
+          lang: _lang,
+          socialService: widget.overrides?.socialService,
+          onDone: close,
+          onJoined: (result) {
+            // Said now: a new player goes through the tutorial before reaching Friends.
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(result.joinedMessage)));
+            setState(() {
+              _pendingJoinCode = null;
+              _joinedGroup = result.group;
+              _navIndex = 4;
+            });
+          },
+        ),
       );
     }
 

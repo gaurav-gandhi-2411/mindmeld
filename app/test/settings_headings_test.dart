@@ -38,12 +38,22 @@ void main() {
         final heading = find.text(title).first;
         expect(tester.getSemantics(heading), matchesSemantics(label: title, isHeader: true));
         // The colour as drawn, with whatever fading the widgets above put on it.
+        var opacity = 1.0;
+        tester.element(heading).visitAncestorElements((element) {
+          final widget = element.widget;
+          if (widget is Opacity) opacity *= widget.opacity;
+          // Also what AnimatedOpacity builds.
+          if (widget is FadeTransition) opacity *= widget.opacity.value;
+          return true;
+        });
         final color = tester
             .widget<RichText>(find.descendant(of: heading, matching: find.byType(RichText)))
             .text
             .style!
             .color!;
-        final ratio = _contrast(color, theme.scaffoldBackgroundColor);
+        final drawn = Color.alphaBlend(
+            color.withValues(alpha: color.a * opacity), theme.scaffoldBackgroundColor);
+        final ratio = _contrast(drawn, theme.scaffoldBackgroundColor);
         expect(ratio, greaterThanOrEqualTo(4.5), reason: '$title: ${ratio.toStringAsFixed(2)}');
       }
     });

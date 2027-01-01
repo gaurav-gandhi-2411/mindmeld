@@ -50,6 +50,9 @@ class _FixedClient extends PayloadClient {
 
   @override
   Future<PayloadResult> fetchOnboarding(String lang) => fetch(lang, _date);
+
+  @override
+  Future<PayloadResult> fetchPack(String packId, int idx, String lang) => fetch(lang, _date);
 }
 
 /// Stores nothing, so that no write is still going when a test closes the database.
@@ -95,9 +98,12 @@ void main() {
     await pumpUntilLoaded(tester);
   }
 
-  Widget puzzle() => PuzzleScreen(
+  Widget puzzle({String? packId, bool isPractice = false}) => PuzzleScreen(
         lang: 'en',
         date: _date,
+        packId: packId,
+        packIdx: packId == null ? null : 1,
+        isPractice: isPractice,
         payloadClient: _FixedClient(),
         exporter: _SilentExporter(),
         onWin: () {},
@@ -130,6 +136,17 @@ void main() {
     await enter(tester, 'xyzzy', () => shows('Not in word list'));
     expectSelected(tester, 'xyzzy');
   });
+
+  for (final (game, packId, isPractice) in [
+    ('a pack', 'cricket', false),
+    ('an archive', null, true),
+  ]) {
+    testWidgets('it is selected in $game game too', semanticsEnabled: false, (tester) async {
+      await pump(tester, puzzle(packId: packId, isPractice: isPractice));
+      await enter(tester, 'xyzzy', () => shows('Not in word list'));
+      expectSelected(tester, 'xyzzy');
+    });
+  }
 
   testWidgets('a word already guessed is selected', semanticsEnabled: false, (tester) async {
     await pump(tester, puzzle());
