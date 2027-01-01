@@ -394,7 +394,8 @@ the **stub** in production while every DDC-run test kept passing. Between
 07-12 and 07-17, live production had: PrefsStore/localStorage persistence
 instead of SQLite/IndexedDB, no-op share/download buttons, stub timezone in
 notification writes, no iOS-PWA nudge, and (fixed mid-window) dead
-`?reset=1`/`?notif=1`/`/join/{code}` handling.
+`?reset=1`/`?notif=1`/`/join/{code}` handling. (The `?reset=1` and `?notif=1`
+switches have since been removed.)
 
 **Remediation (wasm-stub-remediation wave, PR #10):** every site migrated to
 package:web / `dart.library.js_interop`. The storage fix additionally needed

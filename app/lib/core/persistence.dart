@@ -3,6 +3,7 @@ import 'dart:developer' as dev;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:mindmeld/core/config.dart';
+import 'package:mindmeld/core/error_kind.dart';
 import 'package:mindmeld/core/memory_store.dart';
 import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/prefs_store.dart';
@@ -194,9 +195,8 @@ Future<void> migratePrefsIntoSqliteIfNeeded(SqliteStore sqlite) async {
   } catch (e, st) {
     dev.log(
       'AppPersistence: PrefsStore -> SQLite migration failed (non-fatal, '
-      'proceeding on the fresh SqliteStore): $e',
+      'proceeding on the fresh SqliteStore): ${errorKind(e)}',
       name: 'AppPersistence',
-      error: e,
       stackTrace: st,
     );
   }
@@ -255,9 +255,8 @@ class AppPersistence {
       await migratePrefsIntoSqliteIfNeeded(store);
     } catch (e, st) {
       dev.log(
-        'AppPersistence: SQLite/WASM init failed — falling back to PrefsStore. Error: $e',
+        'AppPersistence: SQLite/WASM init failed — falling back to PrefsStore. Error: ${errorKind(e)}',
         name: 'AppPersistence',
-        error: e,
         stackTrace: st,
       );
       try {
@@ -269,9 +268,8 @@ class AppPersistence {
             name: 'AppPersistence');
       } catch (e2, st2) {
         dev.log(
-          'AppPersistence: PrefsStore also failed — falling back to MemoryStore. Error: $e2',
+          'AppPersistence: PrefsStore also failed — falling back to MemoryStore. Error: ${errorKind(e2)}',
           name: 'AppPersistence',
-          error: e2,
           stackTrace: st2,
         );
         final mem = MemoryStore();
@@ -433,7 +431,7 @@ class AppPersistence {
       }
     } catch (e) {
       // The note only words the share text; losing it must not lose the loss.
-      dev.log('AppPersistence: streak note not saved: $e', name: 'AppPersistence');
+      dev.log('AppPersistence: streak note not saved: ${errorKind(e)}', name: 'AppPersistence');
     }
   }
 
@@ -479,7 +477,7 @@ class AppPersistence {
       await prefs.setStringList(_noPuzzleKey(lang), kept);
     } catch (e) {
       // Losing the note costs at most a streak; it must not stop the puzzle.
-      dev.log('AppPersistence: days without a puzzle not saved: $e', name: 'AppPersistence');
+      dev.log('AppPersistence: days without a puzzle not saved: ${errorKind(e)}', name: 'AppPersistence');
     }
   }
 
@@ -513,7 +511,7 @@ class AppPersistence {
           add: missed.where((d) => d.compareTo(first) >= 0 && !listed.contains(d)));
       return true;
     } catch (e) {
-      dev.log('AppPersistence: published days not checked: $e', name: 'AppPersistence');
+      dev.log('AppPersistence: published days not checked: ${errorKind(e)}', name: 'AppPersistence');
       return false;
     }
   }
@@ -604,15 +602,6 @@ class AppPersistence {
   /// Mark the given event [ids] as flushed so they are not re-sent.
   Future<void> markEventsFlushed(List<int> ids) =>
       _store.markEventsFlushed(ids);
-
-  // ---------------------------------------------------------------------------
-  // Reset
-  // ---------------------------------------------------------------------------
-
-  /// Delete ALL game data (day states, stats, analytics).
-  ///
-  /// Exposed for the ?reset=1 developer hook (web only).
-  Future<void> clearAll() => _store.clearAll();
 
   // ---------------------------------------------------------------------------
   // Test utilities

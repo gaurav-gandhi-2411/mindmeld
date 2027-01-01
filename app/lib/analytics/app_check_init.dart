@@ -35,6 +35,8 @@ import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart' show debugPrint, kIsWeb, visibleForTesting;
 
+import 'package:mindmeld/core/error_kind.dart';
+
 /// Build-time reCAPTCHA v3 site key.
 ///
 /// Empty default keeps App Check
@@ -95,6 +97,6 @@ Future<void> ensureAppCheckActivated() async {
     debugPrint('AppCheck: activated (monitor-only until console enforcement is turned on).');
   } catch (e) {
     _appCheckActivated = false; // allow a later call site to retry
-    debugPrint('AppCheck: activate() FAILED: $e');
+    debugPrint('AppCheck: activate() FAILED: ${errorKind(e)}');
   }
 }

@@ -89,13 +89,4 @@ abstract class StorageBackend {
 
   /// Mark the given event [ids] as flushed.
   Future<void> markEventsFlushed(List<int> ids);
-
-  // ---------------------------------------------------------------------------
-  // Reset
-  // ---------------------------------------------------------------------------
-
-  /// Delete ALL game data: day states, stats, analytics.
-  ///
-  /// Used by the ?reset=1 developer hook to simulate a first-time user.
-  Future<void> clearAll();
 }

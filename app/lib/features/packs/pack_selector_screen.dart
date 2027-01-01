@@ -2,6 +2,7 @@ import 'dart:developer' as dev;
 
 import 'package:flutter/material.dart';
 import 'package:mindmeld/core/design_tokens.dart';
+import 'package:mindmeld/core/error_kind.dart';
 import 'package:mindmeld/core/packs.dart';
 import 'package:mindmeld/core/persistence.dart';
 import 'package:mindmeld/features/packs/pack_puzzle_list_screen.dart';
@@ -75,7 +76,7 @@ class _PackSelectorScreenState extends State<PackSelectorScreen> {
       }
     } catch (e, stack) {
       // The error can name files and addresses: the debug log gets it, the player does not.
-      dev.log('Pack list load failed: $e', name: 'PackSelectorScreen', error: e, stackTrace: stack);
+      dev.log('Pack list load failed: ${errorKind(e)}', name: 'PackSelectorScreen', stackTrace: stack);
       if (mounted) {
         setState(() {
           _failed = true;

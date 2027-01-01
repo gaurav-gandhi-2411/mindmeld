@@ -16,6 +16,7 @@ import 'package:mindmeld/analytics/firebase_web_options.dart';
 import 'package:mindmeld/analytics/goatcounter.dart';
 import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/design_tokens.dart';
+import 'package:mindmeld/core/error_kind.dart';
 import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/payload_client.dart';
 import 'package:mindmeld/core/payload_codec.dart';
@@ -39,11 +40,8 @@ import 'package:mindmeld/social/social_service.dart';
 import 'package:mindmeld/stubs/analytics_stub.dart' show AnalyticsEvent;
 // dart.library.js_interop (not dart.library.html): html is FALSE under
 // --wasm, which silently selected these stubs in every wasm production
-// build — ?reset=1 / ?notif=1 / join links dead on live, all DDC-run tests
-// green. js_interop is true for BOTH web compile targets, false on native.
-import 'package:mindmeld/core/reset_stub.dart'
-    // ignore: uri_does_not_exist
-    if (dart.library.js_interop) 'package:mindmeld/core/reset_web.dart';
+// build — join links dead on live, all DDC-run tests green. js_interop is true
+// for BOTH web compile targets, false on native.
 import 'package:mindmeld/social/deep_link_stub.dart'
     // ignore: uri_does_not_exist
     if (dart.library.js_interop) 'package:mindmeld/social/deep_link_web.dart';
@@ -124,20 +122,6 @@ String? buildDateToCheck(AppOverrides? overrides) =>
     overrides?.buildDate ??
     (overrides?.fixedDate == null && overrides?.now == null ? AppConfig.buildDate : null);
 
-/// Pref keys wiped by the `?reset=1` developer hook (web-only, used to
-/// simulate a genuinely first-time user for cold-profile verification) — kept
-/// as a top-level constant (rather than an inline list literal in [_init])
-/// so tests can assert on its membership without needing to exercise the
-/// `kIsWeb`-gated call path itself. See reset_hook_test.dart.
-const List<String> kResetWipedPrefKeys = [
-  kLegacyOnboardingDonePref,
-  kOnboardingStateKey,
-  kOnboardingGraduatedDateKey,
-  'selected_lang',
-  'rival_enabled',
-  'rival_tier',
-];
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await AppPersistence.instance.init(); // production: uses platform default path
@@ -161,13 +145,11 @@ void main() async {
   // deferring this costs nothing functionally, only delays when the FIRST
   // flush/AdMob-load/Crashlytics-wiring happens by a few hundred ms.
   // Web only (no-op stubs on native), and before runApp: back writes the address Flutter first
-  // saw into the bar, so /join/CODE and ?notif=1 must be gone by then, or a reload after back
-  // would act on them again.
+  // saw into the bar, so /join/CODE must be gone by then, or a reload after back would act on it
+  // again.
   final joinCode = kIsWeb ? extractJoinCode() : null;
   if (joinCode != null) clearJoinPath();
-  final fromNotification = kIsWeb && hasNotifOpenParam();
-  if (fromNotification) stripNotifOpenParam();
-  runApp(WarmerApp(exporter: exporter, urlJoinCode: joinCode, fromNotification: fromNotification));
+  runApp(WarmerApp(exporter: exporter, urlJoinCode: joinCode));
   unawaited(loadSelectedLang().then(goatCounter.visit));
 
   // On web, FirebaseOptions must be supplied explicitly (no google-services.json).
@@ -217,14 +199,10 @@ class WarmerApp extends StatelessWidget {
     this.overrides,
     this.exporter,
     this.urlJoinCode,
-    this.fromNotification = false,
   });
 
   /// The code of the `/join/{code}` link the page was opened with.
   final String? urlJoinCode;
-
-  /// The page was opened from a delivered daily notification (`?notif=1`).
-  final bool fromNotification;
 
   /// Test-only overrides; null in production.
   final AppOverrides? overrides;
@@ -248,7 +226,6 @@ class WarmerApp extends StatelessWidget {
         overrides: overrides,
         exporter: exporter,
         urlJoinCode: urlJoinCode,
-        fromNotification: fromNotification,
       ),
     );
   }
@@ -260,11 +237,9 @@ class _AppShell extends StatefulWidget {
     this.overrides,
     this.exporter,
     this.urlJoinCode,
-    this.fromNotification = false,
   });
 
   final String? urlJoinCode;
-  final bool fromNotification;
   final AppOverrides? overrides;
   final AnalyticsExporter? exporter;
 
@@ -444,16 +419,6 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       dbPath: widget.overrides?.dbPath,
     );
 
-    // ?reset=1: wipe all local state to simulate a first-time user (web-only dev hook).
-    if (kIsWeb && hasResetParam()) {
-      await AppPersistence.instance.clearAll();
-      final prefs = await SharedPreferences.getInstance();
-      for (final key in kResetWipedPrefKeys) {
-        await prefs.remove(key);
-      }
-      stripResetParam();
-    }
-
     // First-run gate (first-session-hook wave): resolves whether a brand-new
     // player is routed to the onboarding puzzle before today's real daily.
     // See features/onboarding/first_run.dart for the full grandfather-check
@@ -462,9 +427,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
     var showOnboardingPuzzle = false;
     var fireOnboardingStarted = false;
     if (widget.overrides?.skipOnboarding ?? false) {
-      // Bypass entirely, but still write `done` so downstream logic (the
-      // reset hook, a later boot without the override) is consistent with
-      // having actually gone through onboarding.
+      // Bypass entirely, but still write `done` so downstream logic (a later
+      // boot without the override) is consistent with having actually gone
+      // through onboarding.
       await markOnboardingPuzzleDone(prefs);
     } else {
       final gate = await resolveOnboardingGate(
@@ -481,14 +446,6 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         widget.overrides?.lang ?? await loadSelectedLang();
 
     final joinCode = widget.overrides?.joinCode ?? widget.urlJoinCode;
-
-    // ?notif=1: a real click-through from a delivered daily notification
-    // (phase 6b). Fire-and-forget so a slow/offline analytics write never
-    // delays boot; the app already lands on today's puzzle with no special
-    // routing needed.
-    if (widget.fromNotification) {
-      unawaited(_exporter.logEvent(AnalyticsEvent.notificationOpened));
-    }
 
     if (fireOnboardingStarted) {
       unawaited(
@@ -582,7 +539,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       _board = (lang: lang, date: day, payload: result.payload);
       return result.payload;
     } catch (e, stack) {
-      dev.log('Result puzzle load failed: $e', name: 'AppShell', error: e, stackTrace: stack);
+      dev.log('Result puzzle load failed: ${errorKind(e)}', name: 'AppShell', stackTrace: stack);
       // A finished board leaves the loading screen up for the result screen, which is not coming.
       signalAppReady();
       return null;

@@ -29,6 +29,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:mindmeld/analytics/app_check_init.dart';
 import 'package:mindmeld/analytics/firebase_web_options.dart';
+import 'package:mindmeld/core/error_kind.dart';
 import 'package:mindmeld/social/firebase_loader.dart';
 import 'package:mindmeld/social/group_quota.dart';
 import 'package:mindmeld/social/moderation_blocklist.dart' show isBlockedName;
@@ -309,7 +310,7 @@ class SocialService {
       await ensureAppCheckActivated();
       return true;
     } catch (e) {
-      debugPrint('SocialService: [1/4] Firebase.initializeApp() FAILED: $e');
+      debugPrint('SocialService: [1/4] Firebase.initializeApp() FAILED: ${errorKind(e)}');
       return false;
     }
   }
@@ -336,10 +337,10 @@ class SocialService {
     try {
       debugPrint('SocialService: [2/4] signInAnonymously() starting…');
       final uid = await _client.signInAnonymously().timeout(_kSocialOpTimeout);
-      debugPrint('SocialService: [2/4] signInAnonymously() done (uid=$uid).');
+      debugPrint('SocialService: [2/4] signInAnonymously() done.');
       return uid;
     } catch (e) {
-      debugPrint('SocialService: [2/4] signInAnonymously() FAILED: $e');
+      debugPrint('SocialService: [2/4] signInAnonymously() FAILED: ${errorKind(e)}');
       return null;
     }
   }
@@ -367,11 +368,11 @@ class SocialService {
     }
     final cleaned = validated.cleaned!;
     try {
-      debugPrint('SocialService: [3/4] users/$uid write starting…');
+      debugPrint('SocialService: [3/4] profile write starting…');
       await _client.setDisplayName(uid: uid, displayName: cleaned).timeout(_kSocialOpTimeout);
-      debugPrint('SocialService: [3/4] users/$uid write done.');
+      debugPrint('SocialService: [3/4] profile write done.');
     } catch (e) {
-      debugPrint('SocialService: [3/4] users/$uid write FAILED: $e');
+      debugPrint('SocialService: [3/4] profile write FAILED: ${errorKind(e)}');
       return const SetDisplayNameResult(SetDisplayNameStatus.offline);
     }
     final prefs = await SharedPreferences.getInstance();
@@ -408,11 +409,11 @@ class SocialService {
         break;
     }
     try {
-      debugPrint('SocialService: [4/4] groups/{id} + codes/{code} write starting…');
+      debugPrint('SocialService: [4/4] group write starting…');
       final group = await _client
           .createGroup(uid: uid, name: validatedGroupName.cleaned!)
           .timeout(_kSocialOpTimeout);
-      debugPrint('SocialService: [4/4] group created (id=${group.id}, code=${group.code}).');
+      debugPrint('SocialService: [4/4] group created.');
       return CreateGroupResult(status: CreateGroupStatus.success, group: group);
     } on GroupLimitException catch (e) {
       return CreateGroupResult(
@@ -421,7 +422,7 @@ class SocialService {
             : CreateGroupStatus.tooManyGroups,
       );
     } catch (e) {
-      debugPrint('SocialService: [4/4] createGroup FAILED: $e');
+      debugPrint('SocialService: [4/4] createGroup FAILED: ${errorKind(e)}');
       return const CreateGroupResult(status: CreateGroupStatus.offline);
     }
   }
@@ -455,7 +456,7 @@ class SocialService {
       }
       return JoinCodeResult(status: JoinCodeStatus.success, group: group);
     } catch (e) {
-      debugPrint('SocialService: previewGroupForCode failed: $e');
+      debugPrint('SocialService: previewGroupForCode failed: ${errorKind(e)}');
       return const JoinCodeResult(status: JoinCodeStatus.offline);
     }
   }
@@ -499,7 +500,7 @@ class SocialService {
     } on GroupLimitException {
       return const JoinCodeResult(status: JoinCodeStatus.tooManyGroups);
     } catch (e) {
-      debugPrint('SocialService: joinByCode failed: $e');
+      debugPrint('SocialService: joinByCode failed: ${errorKind(e)}');
       return const JoinCodeResult(status: JoinCodeStatus.offline);
     }
   }
@@ -515,7 +516,7 @@ class SocialService {
       unawaited(_postUnposted(groups));
       return groups;
     } catch (e) {
-      debugPrint('SocialService: myGroups failed: $e');
+      debugPrint('SocialService: myGroups failed: ${errorKind(e)}');
       return [];
     }
   }
@@ -543,7 +544,7 @@ class SocialService {
       }
       return LeaveGroupStatus.left;
     } catch (e) {
-      debugPrint('SocialService: leaveGroup FAILED: $e');
+      debugPrint('SocialService: leaveGroup FAILED: ${errorKind(e)}');
       return LeaveGroupStatus.unconfirmed;
     } finally {
       _leaving.remove(groupId);
@@ -580,7 +581,7 @@ class SocialService {
     try {
       await _postUnposted(await _client.myGroups(_client.currentUid!).timeout(_kSocialOpTimeout));
     } catch (e) {
-      debugPrint('SocialService: writeResultToAllGroups failed: $e');
+      debugPrint('SocialService: writeResultToAllGroups failed: ${errorKind(e)}');
     }
   }
 
@@ -646,7 +647,7 @@ class SocialService {
       ).timeout(_kSocialOpTimeout);
       return true;
     } catch (e) {
-      debugPrint('SocialService: writeResult failed for group $groupId: $e');
+      debugPrint('SocialService: writeResult failed: ${errorKind(e)}');
     }
     try {
       // The rules refuse a second result for the same day, so a refusal can mean "already there".
@@ -740,7 +741,7 @@ class SocialService {
       await prefs.remove(_kDisplayNamePrefsKey);
       await UnpostedResults.clear();
     } catch (e) {
-      debugPrint('SocialService: deleteMyData FAILED: $e');
+      debugPrint('SocialService: deleteMyData FAILED: ${errorKind(e)}');
       return const DeleteMyDataResult(DeleteMyDataStatus.offline);
     } finally {
       _deleting = false;

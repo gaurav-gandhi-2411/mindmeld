@@ -25,8 +25,8 @@ import 'package:mindmeld/core/storage_backend.dart';
 // (UnsupportedError at init, then AppPersistence fell back to PrefsStore) on
 // every production web build since the launch-1 wasm adoption. js_interop is
 // true for BOTH web compile targets (dart2js/DDC and dart2wasm), false on
-// native. See known-limitations entry 19 / reset_web.dart for the same fix
-// pattern applied elsewhere in this repo.
+// native. See known-limitations entry 19 for the same fix pattern applied
+// elsewhere in this repo.
 import 'package:mindmeld/core/storage_factory_stub.dart'
     // ignore: uri_does_not_exist
     if (dart.library.io) 'package:mindmeld/core/storage_factory_io.dart'
@@ -467,14 +467,6 @@ class SqliteStore implements StorageBackend {
       'UPDATE analytics SET flushed = 1 WHERE id IN ($placeholders)',
       ids,
     );
-  }
-
-  @override
-  Future<void> clearAll() async {
-    await _database.delete('day_state');
-    await _database.delete('stats');
-    await _database.delete('analytics');
-    await _database.delete('pack_progress');
   }
 
   // ---------------------------------------------------------------------------

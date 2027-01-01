@@ -85,9 +85,8 @@ DAILY_COPY: dict[str, tuple[str, str]] = {
     ),
 }
 
-# Deep link opened on notification tap. The `?notif=1` query param is load-
-# bearing: the client side listens for it to log a notification_opened event.
-DEEP_LINK = "https://playwarmer.vercel.app/?notif=1"
+# Address opened on notification tap.
+DEEP_LINK = "https://playwarmer.vercel.app/"
 
 
 class MessagingClient(Protocol):

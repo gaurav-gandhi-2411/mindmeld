@@ -117,15 +117,6 @@ class MemoryStore implements StorageBackend {
       }
     }
   }
-
-  @override
-  Future<void> clearAll() async {
-    _days.clear();
-    _stats.clear();
-    _analytics.clear();
-    _packStates.clear();
-    _nextId = 0;
-  }
 }
 
 class _StatsRow {
