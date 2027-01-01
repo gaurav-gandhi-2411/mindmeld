@@ -10,10 +10,12 @@ import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/core/ready_signal.dart';
 
 /// True when [today] is more than one day before [buildDate], both "yyyy-MM-dd". The day of slack
-/// is for a player west of UTC, whose date can be one behind the build's. A malformed [buildDate]
-/// counts as [AppConfig.defaultBuildDate].
+/// is for a player west of UTC, whose date can be one behind the build's. A [buildDate] that is
+/// malformed or earlier than [AppConfig.defaultBuildDate] counts as the default.
 bool isDeviceDateWrong(String today, String buildDate) {
-  final build = _parseDay(buildDate) ?? _parseDay(AppConfig.defaultBuildDate)!;
+  final floor = _parseDay(AppConfig.defaultBuildDate)!;
+  final given = _parseDay(buildDate);
+  final build = given != null && given.isAfter(floor) ? given : floor;
   final earliest = build.subtract(const Duration(days: 1));
   return today.compareTo(earliest.toIso8601String().substring(0, 10)) < 0;
 }
