@@ -1,0 +1,2082 @@
+{
+ "p000": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily context",
+   "safe": "Clue is about a personal experience, not inappropriate content.",
+   "clue_ok": "Clue describes a past time, word is childhood."
+  }
+ },
+ "p001": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily context",
+   "safe": "Clue uses slur against backward people",
+   "clue_ok": "Backward people waste time on prayer"
+  }
+ },
+ "p002": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word for flower in daily context",
+   "safe": "Clue references cultural practices, not offensive content.",
+   "clue_ok": "Garlands and petals are parts of phool."
+  }
+ },
+ "p003": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in astronomy and daily language.",
+   "safe": "Clue is harmless and word is neutral.",
+   "clue_ok": "Three celestial bodies aligning describes syzygy."
+  }
+ },
+ "p004": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common term for sexual harassment in India",
+   "safe": "Clue refers to a violent crime against women.",
+   "clue_ok": "The crime women fear at night is balatkar."
+  }
+ },
+ "p005": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian English for jewelry",
+   "safe": "Clue is harmless and word is common jewelry item.",
+   "clue_ok": "Clue describes a bangle's shape, sound, and movement."
+  }
+ },
+ "p006": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common classroom item",
+   "safe": "Clue is ordinary, non-offensive and suitable for family game",
+   "clue_ok": "Clue describes writing tool, not pencil specifically."
+  }
+ },
+ "p007": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common in Indian context for elephants.",
+   "safe": "Clue is about an animal and its features, not offensive.",
+   "clue_ok": "Clue describes a rickshaw with bell and chain."
+  }
+ },
+ "p008": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common street food item widely known and used daily.",
+   "safe": "Clue is about a common food item, no offensive content.",
+   "clue_ok": "Clue describes samosa as evening meal companion."
+  }
+ },
+ "p009": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in technical and historical contexts.",
+   "safe": "Clue is metaphorical and non-offensive.",
+   "clue_ok": "The clue describes a sundial part that measures time."
+  }
+ },
+ "p010": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common weather term",
+   "safe": "Clue is metaphorical and non-offensive.",
+   "clue_ok": "Sky waters earth when thirsty"
+  }
+ },
+ "p011": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context for silence after tension.",
+   "safe": "Clue is about silence after a conversation.",
+   "clue_ok": "Silence fills a room after a difficult conversation"
+  }
+ },
+ "p012": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word in daily conversation.",
+   "safe": "Clue is metaphorical and non-offensive.",
+   "clue_ok": "A teacher's words can echo long after"
+  }
+ },
+ "p013": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word in daily context",
+   "safe": "Clue is neutral and describes a bridge's function.",
+   "clue_ok": "Spans the gap between what water keeps apart describes a bridge."
+  }
+ },
+ "p014": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common summer fruit in India",
+   "safe": "Clue is harmless and family-friendly.",
+   "clue_ok": "Clue describes watermelon's high water content and seeds, common at picnics."
+  }
+ },
+ "p015": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Hindi for mountainous areas.",
+   "safe": "Clue refers to a common place for relief, not inappropriate.",
+   "clue_ok": "Delhiites drive to hill stations to escape summer heat."
+  }
+ },
+ "p016": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian English for natural features.",
+   "safe": "Clue is harmless and descriptive.",
+   "clue_ok": "Mountains touch clouds from below as natural features."
+  }
+ },
+ "p017": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily context",
+   "safe": "Clue is vague and non-offensive.",
+   "clue_ok": "Market has noise, color, and no fixed prices."
+  }
+ },
+ "p018": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context, refers to kite.",
+   "safe": "Clue references a festival and common emotions.",
+   "clue_ok": "Makar Sankranti refers to kite flying, patang is kite in Hindi."
+  }
+ },
+ "p019": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily speech and media.",
+   "safe": "Clue is metaphorical and non-offensive.",
+   "clue_ok": "Knowledge aged until it knows when to stay quiet describes wisdom."
+  }
+ },
+ "p020": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily life and rituals.",
+   "safe": "Clue refers to fire's role in cooking and rituals.",
+   "clue_ok": "Clue describes fire, which is 'aag' in Hindi."
+  }
+ },
+ "p021": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Hindi for river, used daily.",
+   "safe": "Clue is about water source, word is a river.",
+   "clue_ok": "Clue describes a river's start point, matching 'nadi' meaning river."
+  }
+ },
+ "p022": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in informal Hindi, used for knowledge.",
+   "safe": "Clue is harmless, word is neutral.",
+   "clue_ok": "Dadaji gives gyaan freely; understanding comes later."
+  }
+ },
+ "p023": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily context",
+   "safe": "Clue is neutral and describes a place.",
+   "clue_ok": "Clue describes a place built by hands and visited by hopeful people."
+  }
+ },
+ "p024": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common household item used daily.",
+   "safe": "Clue is harmless and suitable for family game.",
+   "clue_ok": "A candle is a small flame that changes a room's mood."
+  }
+ },
+ "p025": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian cuisine and medicine",
+   "safe": "Word and clue are about food and traditional uses, no inappropriate content.",
+   "clue_ok": "Jewel-red seeds in biryani and remedies refer to anaar."
+  }
+ },
+ "p026": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in everyday context",
+   "safe": "Clue is neutral, word is common occupation.",
+   "clue_ok": "Clue describes a professional you hope never to need."
+  }
+ },
+ "p027": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian cuisine and culture",
+   "safe": "Clue is safe, word is a fruit.",
+   "clue_ok": "Clue describes pomegranate's structure and seeds."
+  }
+ },
+ "p028": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily speech and media.",
+   "safe": "Clue is about bravery, not violent or divisive.",
+   "clue_ok": "Clue describes courage as acting despite fear, not absence of fear."
+  }
+ },
+ "p029": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian kitchens",
+   "safe": "Clue is about a common ingredient, not divisive.",
+   "clue_ok": "Clue refers to a common ingredient in Indian cooking."
+  }
+ },
+ "p030": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common transport word",
+   "safe": "Clue is safe, no offensive content.",
+   "clue_ok": "Steel and schedule refer to train's material and timetable."
+  }
+ },
+ "p031": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common time-related term",
+   "safe": "Clue is neutral and word is common object.",
+   "clue_ok": "Clue describes a timekeeper, which matches 'clock'."
+  }
+ },
+ "p032": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian media and daily context.",
+   "safe": "Word and clue are neutral, no offensive content.",
+   "clue_ok": "Phone, wall, and heart all can show a tasveer (picture)."
+  }
+ },
+ "p033": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context for waiting for replies.",
+   "safe": "Clue refers to waiting for a response, word is neutral.",
+   "clue_ok": "Waiting two weeks for an answer refers to 'khat' in Hinglish."
+  }
+ },
+ "p034": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian cuisine and culture",
+   "safe": "Clue is harmless and word is neutral.",
+   "clue_ok": "Tiny seeds that unlock doors in stories are sesame seeds."
+  }
+ },
+ "p035": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily travel context",
+   "safe": "Clue is about a common travel document.",
+   "clue_ok": "Clue describes a passport used at a border."
+  }
+ },
+ "p036": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in architecture, known in daily contexts.",
+   "safe": "Clue is about architecture, word is neutral.",
+   "clue_ok": "Clue describes spandrel accurately."
+  }
+ },
+ "p037": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian street food context",
+   "safe": "Clue is about food, word is a place.",
+   "clue_ok": "Boiled for ten minutes and eaten with salt describes takiya."
+  }
+ },
+ "p038": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context for drying clothes in sun.",
+   "safe": "Clue refers to a common Indian streetlight.",
+   "clue_ok": "Clue describes something that disappears in dark, matches 'parchhain'."
+  }
+ },
+ "p039": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common word in Indian cuisine",
+   "safe": "Clue is mild and descriptive, no inappropriate content.",
+   "clue_ok": "The clue describes chili's effect, not the word itself."
+  }
+ },
+ "p040": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in music context",
+   "safe": "Clue is harmless and family-friendly.",
+   "clue_ok": "Clue describes guitar's strings, context, and chords."
+  }
+ },
+ "p041": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian markets for sweet treats.",
+   "safe": "Clue refers to a sweet, not inappropriate.",
+   "clue_ok": "Clue describes a fruit with green outside and red inside, sold in summer bazaars."
+  }
+ },
+ "p042": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in education context",
+   "safe": "Clue is about education, not violent, sexual, or divisive.",
+   "clue_ok": "Describes education duration, implies missed opportunity"
+  }
+ },
+ "p043": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily context",
+   "safe": "Clue is gentle and word is common.",
+   "clue_ok": "Clue describes waiting for a garden to bloom."
+  }
+ },
+ "p044": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily life for weddings.",
+   "safe": "Mentions families and menu, no offensive content.",
+   "clue_ok": "Clue describes a wedding combining families and food conflict."
+  }
+ },
+ "p045": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context for hope.",
+   "safe": "Clue is about hope and light, word is positive.",
+   "clue_ok": "Clue describes hope, which matches 'ummeed'."
+  }
+ },
+ "p046": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily context",
+   "safe": "Clue is innocent, word is ordinary.",
+   "clue_ok": "Frozen image on phone or wall"
+  }
+ },
+ "p047": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context for bedding.",
+   "safe": "Clue suggests a cozy, lazy Sunday morning scenario.",
+   "clue_ok": "Clue describes a bedsheet trap, implying a large spread."
+  }
+ },
+ "p048": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word in everyday context",
+   "safe": "Clue is simple and non-offensive.",
+   "clue_ok": "Clue describes honey made by bees, which is the word."
+  }
+ },
+ "p049": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word with clear everyday usage.",
+   "safe": "Clue references sadness, which is a common emotion.",
+   "clue_ok": "Cloudless skies and deep oceans suggest blue. Sad song mood also suggests blue."
+  }
+ },
+ "p050": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common in Indian informal speech",
+   "safe": "Clue is metaphorical, word is a bird.",
+   "clue_ok": "The clue refers to a beetle with wings, not a bird."
+  }
+ },
+ "p051": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common family term in Indian English",
+   "safe": "Clue is family-friendly and non-offensive.",
+   "clue_ok": "Clue describes aunt's relation and traits"
+  }
+ },
+ "p052": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common household item used daily in India.",
+   "safe": "Clue is harmless, word is common kitchen item.",
+   "clue_ok": "Clue describes a dog barking at postman, unrelated to chammach."
+  }
+ },
+ "p053": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in slang and informal contexts",
+   "safe": "Clue refers to drugs, which is not allowed.",
+   "clue_ok": "Clue describes cocaine's form and use."
+  }
+ },
+ "p054": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word with everyday usage.",
+   "safe": "Clue is vague and non-offensive.",
+   "clue_ok": "The clue describes a journey as a distance to a meaningful place."
+  }
+ },
+ "p055": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common bridal jewelry item in India",
+   "safe": "Clue describes traditional wedding jewelry, non-offensive.",
+   "clue_ok": "Clue describes kangan's use on bride's wrist"
+  }
+ },
+ "p056": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in northern India, used daily in context of lakes.",
+   "safe": "Word and clue refer to a lake and its features, no inappropriate content.",
+   "clue_ok": "Clue describes a lake with boats, matching 'jheel' meaning lake in Hindi."
+  }
+ },
+ "p057": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily life and language",
+   "safe": "Clue is harmless and word is ordinary.",
+   "clue_ok": "The clue describes the ocean as the biggest blue thing on a map."
+  }
+ },
+ "p058": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context",
+   "safe": "Clue is about greed, word is currency.",
+   "clue_ok": "Clue refers to desire for more, which relates to 'paisa' as a small unit of money."
+  }
+ },
+ "p059": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common in daily interactions.",
+   "safe": "Clue is harmless and suitable for family game",
+   "clue_ok": "The clue describes a chosen family friend, not the word itself."
+  }
+ },
+ "p060": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common transport word",
+   "safe": "Clue is ordinary and non-offensive.",
+   "clue_ok": "Clue describes a bicycle used to go to school, not the word itself."
+  }
+ },
+ "p061": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common Hindi word for courage.",
+   "safe": "Clue is about preparation, word is positive trait.",
+   "clue_ok": "First day of anything important needs courage."
+  }
+ },
+ "p062": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily context",
+   "safe": "Clue references school experiences, not inappropriate content.",
+   "clue_ok": "Clue describes first experiences at school."
+  }
+ },
+ "p063": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Technical term, not common in daily speech",
+   "safe": "Word and clue are neutral, no offensive content.",
+   "clue_ok": "Clue describes etymology, word's origin. Vyutpatti means etymology."
+  }
+ },
+ "p064": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common profession in India",
+   "safe": "Clue is respectful and non-divisive",
+   "clue_ok": "First person Indian parents want their child to become is a doctor"
+  }
+ },
+ "p065": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word with clear everyday usage.",
+   "safe": "Clue is metaphorical and positive, no inappropriate content.",
+   "clue_ok": "Feathers and hope keep you going through bad days."
+  }
+ },
+ "p066": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common term for hanging in Indian context.",
+   "safe": "Clue refers to hanging, which is violent.",
+   "clue_ok": "Rope around neck at dawn refers to hanging, which relates to phaansi."
+  }
+ },
+ "p067": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily life",
+   "safe": "Clue references children and adults in a non-offensive context.",
+   "clue_ok": "Children bury toys; adults hunt for lost toys."
+  }
+ },
+ "p068": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common Hindi word for nose",
+   "safe": "Clue is harmless, word is a place name.",
+   "clue_ok": "Silence causes sound to escape, like hansi (a type of sound)."
+  }
+ },
+ "p069": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word for memory in Hindi.",
+   "safe": "Clue is about emotions, word is a feeling.",
+   "clue_ok": "The clue describes a memory, which is what 'yaad' means."
+  }
+ },
+ "p070": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian markets, widely understood.",
+   "safe": "Bazar is a common place, clue is about bargaining.",
+   "clue_ok": "Bargaining is part of the price in bazaars."
+  }
+ },
+ "p071": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common transport term in Indian context",
+   "safe": "Clue describes common train station experiences.",
+   "clue_ok": "Clue describes train elements: platform, announcement, and travel."
+  }
+ },
+ "p072": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Hindi for dream, used daily.",
+   "safe": "Clue is metaphorical, word is neutral.",
+   "clue_ok": "Clue describes dreams, which relates to sapna."
+  }
+ },
+ "p073": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context for cricket jersey color",
+   "safe": "Word and clue are neutral, non-offensive, and suitable for family game.",
+   "clue_ok": "Sky and jersey color is blue, nila means blue in Hindi"
+  }
+ },
+ "p074": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian weddings and daily conversation.",
+   "safe": "Clue refers to a wedding ceremony, which is a common and acceptable topic.",
+   "clue_ok": "Clue describes a wedding ceremony with mehendi night and guests."
+  }
+ },
+ "p075": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in nature context",
+   "safe": "Clue is harmless and word is ordinary.",
+   "clue_ok": "Sunlight filtered through leaves describes a forest."
+  }
+ },
+ "p076": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in rural areas, used daily in everyday conversation.",
+   "safe": "Clue is harmless and suitable for family game.",
+   "clue_ok": "Clue describes a place where people know everyone's relatives."
+  }
+ },
+ "p077": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context for meteor showers",
+   "safe": "Clue is about a celestial event, word is a Hindi term for a comet.",
+   "clue_ok": "The clue describes a comet, which is dhoomketu in Hindi."
+  }
+ },
+ "p078": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian military context",
+   "safe": "Clue is metaphorical, word is a military term.",
+   "clue_ok": "Serves others, allows free speech"
+  }
+ },
+ "p079": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian households, refers to cooking.",
+   "safe": "Clue is about daily family activity. Word is common food term.",
+   "clue_ok": "Clue refers to cooking times, word is cooking."
+  }
+ },
+ "p080": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in nature discussions and travel contexts.",
+   "safe": "Clue is metaphorical and non-offensive.",
+   "clue_ok": "A waterfall is a river that falls due to gravity."
+  }
+ },
+ "p081": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common slang for electricity cut",
+   "safe": "Clue refers to electricity coming out, word is harmless.",
+   "clue_ok": "Clue refers to electricity coming out second, relates to mombatti."
+  }
+ },
+ "p082": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context for places of worship.",
+   "safe": "Mandir is a Hindu temple, clue references religious items.",
+   "clue_ok": "Clue describes mandir features and crowd."
+  }
+ },
+ "p083": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word with clear daily relevance.",
+   "safe": "Clue is harmless and suitable for family game.",
+   "clue_ok": "Clue describes moon as Earth's companion visible in daylight"
+  }
+ },
+ "p084": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context, used in everyday life.",
+   "safe": "Mughal reference is historical, not divisive.",
+   "clue_ok": "Clue refers to Mughal era residence, matching 'mahal'."
+  }
+ },
+ "p085": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context, used in media and daily conversation.",
+   "safe": "Clue mentions tiger and eco-resort, no inappropriate content.",
+   "clue_ok": "Tigers hide in jungles; eco-resorts charge more there."
+  }
+ },
+ "p086": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily speech and media.",
+   "safe": "Clue is about laughter, not violent, sexual, or divisive.",
+   "clue_ok": "Clue describes laughter's traits"
+  }
+ },
+ "p087": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common school item known to adults in India",
+   "safe": "Clue is harmless and culturally neutral.",
+   "clue_ok": "Clue describes pencil components in a school bag."
+  }
+ },
+ "p088": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian households for storing valuables.",
+   "safe": "Clue refers to family items, word is neutral.",
+   "clue_ok": "Tin boxes with valuables, sealed until relatives pass away"
+  }
+ },
+ "p089": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common cricket term in India",
+   "safe": "Clue refers to cricket celebrations in India, which is a common and non-offensive topic.",
+   "clue_ok": "Clue refers to cricket celebrations in India, which relate to 'jeet' meaning victory."
+  }
+ },
+ "p090": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian transport context.",
+   "safe": "Clue is about travel, not inappropriate content.",
+   "clue_ok": "Clue describes a journey, which 'safar' means in Hindi."
+  }
+ },
+ "p091": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily life",
+   "safe": "Clue is about a common Indian drink and routine, not offensive.",
+   "clue_ok": "Clue describes chai's popularity in India."
+  }
+ },
+ "p092": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian schools and daily communication.",
+   "safe": "Clue refers to respectful gesture and common communication method.",
+   "clue_ok": "Clue describes a teacher's interaction with students."
+  }
+ },
+ "p093": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word in daily context.",
+   "safe": "Clue is harmless and word is a common place.",
+   "clue_ok": "Clue describes a place where books are borrowed freely."
+  }
+ },
+ "p094": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context for warmth",
+   "safe": "Clue refers to a common Indian winter necessity.",
+   "clue_ok": "Clue refers to a blanket for warmth."
+  }
+ },
+ "p095": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context for window.",
+   "safe": "Clue is about a common activity. Word is a common object.",
+   "clue_ok": "Clue describes watching rain without getting wet, which fits khidki (window)."
+  }
+ },
+ "p096": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in everyday contexts like measuring liquids.",
+   "safe": "Clue is about a bottle's empty space, not inappropriate.",
+   "clue_ok": "Clue describes ullage directly."
+  }
+ },
+ "p097": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian households, refers to mother's sister.",
+   "safe": "Clue refers to family relations, not offensive.",
+   "clue_ok": "Clue describes chachi's role in family"
+  }
+ },
+ "p098": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common in daily context",
+   "safe": "Clue is harmless and suitable for family game",
+   "clue_ok": "Clue describes a small eaten item between meals, not snack itself."
+  }
+ },
+ "p099": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common tool item in daily life",
+   "safe": "Bodkin is a small sewing tool, clue is appropriate for family game.",
+   "clue_ok": "Clue describes a bodkin, which is a small pointed tool used in sewing."
+  }
+ },
+ "p100": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common coastal term in Indian vernacular",
+   "safe": "Clue is about India's coast and word is a Hindi term for sea.",
+   "clue_ok": "Clue describes sea or ocean, word is samunder (ocean)."
+  }
+ },
+ "p101": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian households for morning milk delivery.",
+   "safe": "Clue is about milk delivery, word is neutral.",
+   "clue_ok": "Clue describes milk delivery. Word is milk."
+  }
+ },
+ "p102": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily context",
+   "safe": "Clue is about a natural phenomenon, not inappropriate content.",
+   "clue_ok": "Clue describes rainbow's colors and appearance after rain."
+  }
+ },
+ "p103": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word in daily context",
+   "safe": "Clue describes a peaceful natural setting suitable for family activity.",
+   "clue_ok": "Clue describes a lake, which is the word."
+  }
+ },
+ "p104": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in sports and daily contexts.",
+   "safe": "Clue is about a sports victory, no inappropriate content.",
+   "clue_ok": "Clue describes victory through raised hands and scoreboard favor."
+  }
+ },
+ "p105": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Hindi for nasal sounds",
+   "safe": "Word and clue are neutral, educational, and appropriate for a family game.",
+   "clue_ok": "Clue describes nasal sound, word is anuswar (nasalized vowel)."
+  }
+ },
+ "p106": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common morning term in Hindi-speaking regions.",
+   "safe": "Clue is about morning peace. Word is common Hindi word.",
+   "clue_ok": "Newspaper lands refers to morning. Street quiet refers to early morning."
+  }
+ },
+ "p107": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in English, used daily in contexts like travel and architecture.",
+   "safe": "Clue references a palace and tourist activity.",
+   "clue_ok": "Clue describes a place where rulers slept and tourists take selfies."
+  }
+ },
+ "p108": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context",
+   "safe": "Clue refers to traditional attire and fruit, no offensive content.",
+   "clue_ok": "Red describes both a bride's lehenga and a ripe tomato."
+  }
+ },
+ "p109": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common food item in daily life",
+   "safe": "Clue is about cheese, not inappropriate content",
+   "clue_ok": "Yellow, hanging in bunches from a tree describes cheese made from milk."
+  }
+ },
+ "p110": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common family term in English",
+   "safe": "Clue is acceptable for family game.",
+   "clue_ok": "Clue describes family members essential to life."
+  }
+ },
+ "p111": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context",
+   "safe": "Clue references Bollywood and traffic, no inappropriate content.",
+   "clue_ok": "Clue refers to traffic and Bollywood, which relate to gaana (music)."
+  }
+ },
+ "p112": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word in daily life",
+   "safe": "Clue is misleading but not offensive.",
+   "clue_ok": "Silence is the loudest thing in an empty room."
+  }
+ },
+ "p113": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common term for fair-mindedness in Indian context",
+   "safe": "Clue is about umpire behavior. Word is neutral.",
+   "clue_ok": "Umpire should be neutral, nishpaksh means unbiased."
+  }
+ },
+ "p114": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Scissors are common tools used daily.",
+   "safe": "Clue refers to a river, word is ordinary tool.",
+   "clue_ok": "Clue describes a river, not scissors."
+  }
+ },
+ "p115": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common word in daily life",
+   "safe": "Clue is metaphorical, word is ordinary.",
+   "clue_ok": "The clue describes the sun rising and warming fields, not dentist."
+  }
+ },
+ "p116": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian households for drinks",
+   "safe": "Clue refers to a popular drink, not inappropriate content.",
+   "clue_ok": "Clue describes a drink, sharbat is a type of drink."
+  }
+ },
+ "p117": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common holiday term in India",
+   "safe": "Clue refers to a festival, word is a Hindi term for festival.",
+   "clue_ok": "Sweets and family gatherings indicate a festival, which is tyohar in Hinglish."
+  }
+ },
+ "p118": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common in Indian cooking",
+   "safe": "Clue refers to food items, not inappropriate content.",
+   "clue_ok": "Clue describes sesame seeds and roasted sweets, not 'til'."
+  }
+ },
+ "p119": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common Hindi word for key.",
+   "safe": "Clue is harmless, word is common Hindi word for key.",
+   "clue_ok": "Clue describes a key, which is chabi in Hindi."
+  }
+ },
+ "p120": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian agriculture context.",
+   "safe": "Fasal is a harvest festival, clue is about farming celebration.",
+   "clue_ok": "Farmers celebrate harvest in January."
+  }
+ },
+ "p121": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context for lost items.",
+   "safe": "Clue is metaphorical, word is neutral.",
+   "clue_ok": "Clue refers to a cricket bat."
+  }
+ },
+ "p122": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in construction contexts.",
+   "safe": "Clue is about construction, not inappropriate content.",
+   "clue_ok": "The clue describes a stone used in corners, matching 'quoin'."
+  }
+ },
+ "p123": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in rural India, refers to village.",
+   "safe": "Clue refers to rural areas and food, which are ordinary.",
+   "clue_ok": "Gaon means village; nani's stories come from village, roti tastes different there."
+  }
+ },
+ "p124": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily context of farming and seasons.",
+   "safe": "Clue is about farming and reward, no inappropriate content.",
+   "clue_ok": "Months of soil, sun, and waiting lead to harvest."
+  }
+ },
+ "p125": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily context",
+   "safe": "Safe for family, describes a geographical feature.",
+   "clue_ok": "Clue describes an island accurately."
+  }
+ },
+ "p126": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian contexts for cannabis",
+   "safe": "Clue refers to drug use.",
+   "clue_ok": "Clue describes a substance smoked, which matches 'charas' as a Hindi term for cannabis."
+  }
+ },
+ "p127": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian households for lighting.",
+   "safe": "Clue is about a lamp, ordinary custom.",
+   "clue_ok": "Clue describes diya's components and effect."
+  }
+ },
+ "p128": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common in Indian context for furniture",
+   "safe": "Clue refers to a river, word is a common furniture item.",
+   "clue_ok": "The clue describes the Ganges, not kursi."
+  }
+ },
+ "p129": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily life for scents and personal care.",
+   "safe": "Clue is metaphorical, word is common. No inappropriate content.",
+   "clue_ok": "Clue describes scent triggering memories, matches perfume."
+  }
+ },
+ "p130": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common river term in daily life",
+   "safe": "Clue is harmless and word is ordinary.",
+   "clue_ok": "Clue describes a river's flow from high to low."
+  }
+ },
+ "p131": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily life",
+   "safe": "Clue references common objects and emotions.",
+   "clue_ok": "Red describes stop signs, ripe tomatoes, and embarrassed cheeks."
+  }
+ },
+ "p132": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily context",
+   "safe": "Clue is metaphorical and non-offensive.",
+   "clue_ok": "The clue describes hunger as the body's reason to stop working."
+  }
+ },
+ "p133": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily context",
+   "safe": "Clue implies nudity, may be inappropriate for children",
+   "clue_ok": "Clue describes removing clothing slowly, matching 'strip'."
+  }
+ },
+ "p134": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in legal and historical contexts.",
+   "safe": "Clue references ending a life, which is violent.",
+   "clue_ok": "The clue describes a noose as a rope used to end a life."
+  }
+ },
+ "p135": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in military and everyday contexts",
+   "safe": "Clue suggests combat, which may be violent.",
+   "clue_ok": "Clue describes someone trained for combat, matching 'soldier'."
+  }
+ },
+ "p136": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in informal contexts",
+   "safe": "Clue implies sexual activity, not suitable for family game",
+   "clue_ok": "The clue describes a place where men pay by the hour, which matches 'brothel'."
+  }
+ },
+ "p137": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Hindi for garden, used daily in India.",
+   "safe": "Clue is about a common custom, word is a place.",
+   "clue_ok": "Delhi uncle tends to bagicha with devotion"
+  }
+ },
+ "p138": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Hindi for waterfalls in hill stations.",
+   "safe": "Word and clue are ordinary and non-offensive.",
+   "clue_ok": "Clue describes water sound, word is water source."
+  }
+ },
+ "p139": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common in Indian context for milk delivery.",
+   "safe": "Clue is about a pilot flying between cities. Word is a common Hindi term.",
+   "clue_ok": "Clue describes a pilot, not doodhwala."
+  }
+ },
+ "p140": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily life",
+   "safe": "Clue is metaphorical and non-offensive.",
+   "clue_ok": "A mirror reflects real-time image, updating as you move."
+  }
+ },
+ "p141": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common in Indian geography",
+   "safe": "Clue describes a geographical feature. Word is a Hindi term.",
+   "clue_ok": "Low land between hills is a plain."
+  }
+ },
+ "p142": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common in Indian context, used in travel and geography.",
+   "safe": "Clue refers to tourist destinations, not inappropriate content.",
+   "clue_ok": "Clue refers to Indian island groups, not a single island."
+  }
+ },
+ "p143": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common breakfast item and juice is everyday word",
+   "safe": "Clue is harmless and family-friendly.",
+   "clue_ok": "Oranges give juice when squeezed. Clue describes juice."
+  }
+ },
+ "p144": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common word with clear meaning and frequent usage.",
+   "safe": "Clue is safe, word is common.",
+   "clue_ok": "Clue describes a flying object, not kite."
+  }
+ },
+ "p145": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common slang for hunger in informal Hindi.",
+   "safe": "Clue is harmless, word is neutral.",
+   "clue_ok": "The clue refers to 'bhook' as a smell."
+  }
+ },
+ "p146": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily context",
+   "safe": "Clue is harmless and suitable for family game.",
+   "clue_ok": "Shadow follows you, exists only when light is present."
+  }
+ },
+ "p147": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word with clear meaning and frequent usage in daily life.",
+   "safe": "Clue is metaphorical, not offensive.",
+   "clue_ok": "Flower blooms briefly and communicates without words."
+  }
+ },
+ "p148": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context for fragrance",
+   "safe": "Word and clue refer to common customs and scents.",
+   "clue_ok": "Clue describes fragrance, matching khushbu meaning fragrance."
+  }
+ },
+ "p149": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common word with clear everyday usage.",
+   "safe": "Violent and harmful connotations",
+   "clue_ok": "Clue describes a tool for punishment, not the word 'whip'."
+  }
+ },
+ "p150": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word in daily context",
+   "safe": "Clue is harmless and word is common.",
+   "clue_ok": "Breath can be taken without thinking, held underwater, and fogs up a mirror."
+  }
+ },
+ "p151": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context for childhood.",
+   "safe": "Clue refers to childhood memories, safe and relatable.",
+   "clue_ok": "Clue describes childhood activities and feelings."
+  }
+ },
+ "p152": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily context",
+   "safe": "Clue is metaphorical and non-offensive.",
+   "clue_ok": "Clue describes sunrise as daily reset, free, punctual, unrepeatable."
+  }
+ },
+ "p153": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian English",
+   "safe": "Clue is harmless and family-friendly.",
+   "clue_ok": "The clue describes a bicycle with parts matching the word."
+  }
+ },
+ "p154": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common household item",
+   "safe": "Clue is about historical lighting method.",
+   "clue_ok": "Clue describes a light source before electric switches."
+  }
+ },
+ "p155": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in schools and public places.",
+   "safe": "Clue is harmless, word is ordinary place.",
+   "clue_ok": "Clue describes silence and space for books, matching 'library'."
+  }
+ },
+ "p156": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context for river connections.",
+   "safe": "Clue is vague and word is neutral.",
+   "clue_ok": "Clue describes a bridge, which 'pul' means in Hindi."
+  }
+ },
+ "p157": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily life",
+   "safe": "Clue is harmless and word is ordinary.",
+   "clue_ok": "Hunger becomes cooked food in kitchen"
+  }
+ },
+ "p158": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word in daily life",
+   "safe": "Clue is innocent and word is common.",
+   "clue_ok": "Milk is the first thing most mammals taste after birth."
+  }
+ },
+ "p159": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common term for bowstring in Indian context",
+   "safe": "Clue is non-violent and word is neutral.",
+   "clue_ok": "The string an archer pulls back is a bowstring."
+  }
+ },
+ "p160": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in media and daily conversation.",
+   "safe": "Clue references crime and detective stories, which may be too violent for family game.",
+   "clue_ok": "Clue describes murder as central to detective stories."
+  }
+ },
+ "p161": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in media and news.",
+   "safe": "Violent imagery involving soldiers and killing.",
+   "clue_ok": "Clue describes massacre directly."
+  }
+ },
+ "p162": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word in daily context.",
+   "safe": "Clue is harmless and word is ordinary.",
+   "clue_ok": "Words traveled by hand before internet"
+  }
+ },
+ "p163": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common household item",
+   "safe": "Clue is misleading and could be offensive.",
+   "clue_ok": "Boiled for ten minutes and eaten with salt describes a pillow as a soft item."
+  }
+ },
+ "p164": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common slang for conflict in informal contexts.",
+   "safe": "Religious conflict clue may be divisive",
+   "clue_ok": "Religion burning shops refers to danga, a Hindi term for riots."
+  }
+ },
+ "p165": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common slang for alcohol in Indian context",
+   "safe": "Clue suggests violence and drug use",
+   "clue_ok": "Clue suggests intoxication, matches 'sharab' meaning alcohol."
+  }
+ },
+ "p166": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common medical term for cold-related skin reaction",
+   "safe": "Clue is harmless and word is a medical condition.",
+   "clue_ok": "Cold feet warmed too quickly get chilblains."
+  }
+ },
+ "p167": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common in Indian context",
+   "safe": "Clue refers to a religious building in a negative way.",
+   "clue_ok": "The clue describes a building that should be pulled down, which is not masjid."
+  }
+ },
+ "p168": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily life",
+   "safe": "Clue is mild and describes a common place.",
+   "clue_ok": "Smells like worry and antiseptic"
+  }
+ },
+ "p169": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in informal Hindi for 'man' or 'person'.",
+   "safe": "Word and clue are neutral, no offensive content.",
+   "clue_ok": "Clue describes 'mann' as inner voice, restless, and unreadable."
+  }
+ },
+ "p170": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily contexts.",
+   "safe": "Clue is about shoelace tip, word is neutral.",
+   "clue_ok": "Clue describes aglet's function."
+  }
+ },
+ "p171": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common term for blood in Hindi.",
+   "safe": "Clue implies violence, word is related to blood.",
+   "clue_ok": "Blood sprays on walls when a throat is cut"
+  }
+ },
+ "p172": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word in English",
+   "safe": "Clue is harmless and word is ordinary.",
+   "clue_ok": "Clue describes a window as a view from inside looking out."
+  }
+ },
+ "p173": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in music context",
+   "safe": "Clue is metaphorical, word is neutral.",
+   "clue_ok": "Music reaches minds where words cannot."
+  }
+ },
+ "p174": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word used daily for sleep.",
+   "safe": "Clue is harmless and word is common.",
+   "clue_ok": "Bed is made in morning, unmade at night, missed during afternoon."
+  }
+ },
+ "p175": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily life, refers to moon.",
+   "safe": "Clue references religious festivals, no offensive content.",
+   "clue_ok": "Clue refers to moon, which is 'chaand' in Hindi."
+  }
+ },
+ "p176": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common Hindi term for friend.",
+   "safe": "Clue implies trust and friendship, word is a common Hindi term for friend.",
+   "clue_ok": "The clue describes a close friend who calls despite knowing secrets."
+  }
+ },
+ "p177": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily life for protection and style.",
+   "safe": "Clue is harmless and suitable for family game.",
+   "clue_ok": "Umbrella carries optimism, forgets inconvenience."
+  }
+ },
+ "p178": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian weather context",
+   "safe": "Clue is about weather, word is neutral.",
+   "clue_ok": "Clue describes rain after heat, matching 'baarish' meaning rain in Hindi."
+  }
+ },
+ "p179": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common slang for a womanizer in Indian context",
+   "safe": "Clue implies sexual transaction, not suitable for family game",
+   "clue_ok": "Clue describes a man who pays for a woman's night."
+  }
+ },
+ "p180": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common term for breath in Indian context",
+   "safe": "Word and clue relate to breathing and health.",
+   "clue_ok": "Clue refers to breath, which matches 'saans' meaning breath in Hindi."
+  }
+ },
+ "p181": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian contexts for coconuts.",
+   "safe": "Clue is metaphorical, word is a common fruit.",
+   "clue_ok": "Broken at temple gate refers to coconut husk splitting."
+  }
+ },
+ "p182": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily life and popular culture",
+   "safe": "Clue references diamonds and love, no inappropriate content.",
+   "clue_ok": "Clue describes diamond's formation and symbolism."
+  }
+ },
+ "p183": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context",
+   "safe": "Clue describes a common public place, no inappropriate content.",
+   "clue_ok": "Waiting rooms in hospitals are always crowded"
+  }
+ },
+ "p184": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common in Indian context for honey.",
+   "safe": "Word and clue are neutral, no offensive content.",
+   "clue_ok": "Bees make shahad refers to honey."
+  }
+ },
+ "p185": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian jewelry context",
+   "safe": "Clue refers to jewellery, which is ordinary.",
+   "clue_ok": "Clue refers to a gemstone, which matches 'heera'."
+  }
+ },
+ "p186": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian households for mirrors.",
+   "safe": "Clue is about mirror use in family settings.",
+   "clue_ok": "Clue describes a mirror used before functions and adjusted."
+  }
+ },
+ "p187": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily life",
+   "safe": "Clue is harmless and suitable for family game.",
+   "clue_ok": "Officially yours refers to birthday."
+  }
+ },
+ "p188": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily life",
+   "safe": "Clue is about a daily ritual, not inappropriate.",
+   "clue_ok": "Morning ritual before work often involves coffee."
+  }
+ },
+ "p189": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context",
+   "safe": "Festival is a common word, clue is neutral and family-friendly.",
+   "clue_ok": "Clue describes events celebrated at specific times."
+  }
+ },
+ "p190": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily context",
+   "safe": "Clue is metaphorical, word is neutral.",
+   "clue_ok": "Clue describes a dream as the mind's cinema during sleep."
+  }
+ },
+ "p191": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily context",
+   "safe": "Clue is about money, not inappropriate content.",
+   "clue_ok": "Clue describes desire for money, matches word indirectly."
+  }
+ },
+ "p192": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian context",
+   "safe": "Clue is culturally appropriate and non-offensive.",
+   "clue_ok": "Clue describes family, which matches 'parivar' meaning family in Hindi."
+  }
+ },
+ "p193": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily context of timekeeping.",
+   "safe": "Clue is neutral, word is a common Hindi word for clock.",
+   "clue_ok": "IST refers to Indian Standard Time, ghadi is Hindi for clock."
+  }
+ },
+ "p194": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word with clear meaning in daily context",
+   "safe": "Clue is metaphorical and non-offensive.",
+   "clue_ok": "The clue describes a memory as something from the past that can be revisited but not re-entered."
+  }
+ },
+ "p195": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word for electricity in Hindi.",
+   "safe": "Clue is metaphorical, word is common Hindi word for electricity.",
+   "clue_ok": "Flash and boom describe lightning and thunder."
+  }
+ },
+ "p196": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Common in Indian schools and daily transport.",
+   "safe": "Clue is about a school cycle, no inappropriate content",
+   "clue_ok": "Clue describes a bicycle, not 'cycle'."
+  }
+ },
+ "p197": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in music, used daily in Indian context.",
+   "safe": "Clue mentions Bollywood song, which is acceptable in family game.",
+   "clue_ok": "Clue refers to guitar's use in music."
+  }
+ },
+ "p198": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily life for covering and warmth.",
+   "safe": "Clue is gentle and non-offensive.",
+   "clue_ok": "Clue describes a soft, heavy, winter item."
+  }
+ },
+ "p199": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Rare, historical title",
+   "safe": "Word and clue are neutral, historical terms.",
+   "clue_ok": "A governor in a very old empire refers to kshatrap, an ancient Indian title."
+  }
+ },
+ "p200": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common weather term",
+   "safe": "Clue is harmless and word is common.",
+   "clue_ok": "Brighter than daylight describes lightning. Gone before flinch fits lightning's speed."
+  }
+ },
+ "p201": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily life and language",
+   "safe": "Clue is metaphorical and non-offensive.",
+   "clue_ok": "Colors that appear when needed"
+  }
+ },
+ "p202": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in Indian English, used in daily contexts.",
+   "safe": "Clue is about a food item and its uses.",
+   "clue_ok": "Clue describes coconut's use and source."
+  }
+ },
+ "p203": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word with clear everyday usage.",
+   "safe": "Clue is metaphorical and non-offensive.",
+   "clue_ok": "Clue describes mind as invisible room where thoughts live."
+  }
+ },
+ "p204": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Word is rare and not used in daily life.",
+   "safe": "Clue is about a desert traveler's experience. Word is a name.",
+   "clue_ok": "Desert traveler sees water but never reaches it"
+  }
+ },
+ "p205": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in daily context",
+   "safe": "Clue mentions 'terrifying in the wild' which could be seen as violent.",
+   "clue_ok": "Hearth use and wild terror match 'fire'."
+  }
+ },
+ "p206": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in English-speaking India",
+   "safe": "Clue is metaphorical, not inappropriate.",
+   "clue_ok": "Caterpillar's midlife crisis ends as butterfly"
+  }
+ },
+ "p207": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common in India for celebrations",
+   "safe": "Clue is about a common celebration, no inappropriate content",
+   "clue_ok": "Clue describes a day with cake and calls, matching birthday."
+  }
+ }
+}
