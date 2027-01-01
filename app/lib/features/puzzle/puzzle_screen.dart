@@ -51,6 +51,7 @@ class PuzzleScreen extends StatefulWidget {
     this.onStandIn,
     this.onStandInFinished,
     this.onSaved,
+    this.dayPassed = false,
     this.payloadClient,
     this.hintGate,
     this.iapGateway,
@@ -87,6 +88,9 @@ class PuzzleScreen extends StatefulWidget {
 
   /// Called each time the game on the board has been saved.
   final VoidCallback? onSaved;
+
+  /// The date has moved past [date], so this is no longer today's puzzle.
+  final bool dayPassed;
 
   /// When true, wins and losses are not recorded to persistent stats.
   final bool isPractice;
@@ -1265,7 +1269,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _skipStatsWrites ? 'CLUE' : "TODAY'S CLUE",
+                      _skipStatsWrites || widget.dayPassed ? 'CLUE' : "TODAY'S CLUE",
                       style: microLabel(tokens),
                     ),
                     const SizedBox(height: 6),

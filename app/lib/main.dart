@@ -690,6 +690,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         onPayloadLoaded: (payload) => _board = (lang: _lang, date: _day, payload: payload),
         date: _day,
         onSaved: () => unawaited(_checkDay()),
+        dayPassed: _goingPastDay != null,
         onStandIn: (date) {
           if (day == _day) _noteStandIn(lang, date);
         },
