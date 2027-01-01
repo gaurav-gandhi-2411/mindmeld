@@ -28,7 +28,7 @@ void main() {
   group('group screen', () {
     Future<void> open(WidgetTester tester) async {
       await tester.pumpWidget(MaterialApp(
-        home: SocialHomeScreen(date: '2026-12-31', lang: 'en', socialService: service),
+        home: SocialHomeScreen(date: '2026-12-31', socialService: service),
       ));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Crew'));
@@ -187,7 +187,7 @@ void main() {
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       client.names['g1'] = 'W' * 60;
       await tester.pumpWidget(MaterialApp(
-        home: SocialHomeScreen(date: '2026-12-31', lang: 'en', socialService: service),
+        home: SocialHomeScreen(date: '2026-12-31', socialService: service),
       ));
       await tester.pumpAndSettle();
       await tester.tap(find.text('W' * 60));

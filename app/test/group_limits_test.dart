@@ -159,6 +159,7 @@ void main() {
           date: '2026-12-31',
           lang: 'en',
           onDone: () => done = true,
+          onJoined: (_) {},
           socialService: _service(GroupLimit.member),
         ),
       ));
@@ -177,7 +178,7 @@ void main() {
     ]) {
       testWidgets('$open says why it was refused (${limit.name})', (tester) async {
         await tester.pumpWidget(MaterialApp(
-          home: SocialHomeScreen(date: '2026-12-31', lang: 'en', socialService: _service(limit)),
+          home: SocialHomeScreen(date: '2026-12-31', socialService: _service(limit)),
         ));
         await tester.pumpAndSettle();
         await tester.tap(find.text(open));

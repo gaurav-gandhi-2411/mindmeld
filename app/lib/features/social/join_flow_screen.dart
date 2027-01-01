@@ -18,13 +18,18 @@ class JoinFlowScreen extends StatefulWidget {
     required this.date,
     required this.lang,
     required this.onDone,
+    required this.onJoined,
     this.socialService,
   });
 
   final String code;
   final String date;
   final String lang;
+  /// Leaves the screen without having joined.
   final VoidCallback onDone;
+
+  /// Leaves the screen after a join; the result has the group.
+  final ValueChanged<JoinCodeResult> onJoined;
   final SocialService? socialService;
 
   @override
@@ -121,11 +126,8 @@ class _JoinFlowScreenState extends State<JoinFlowScreen> {
         // as the ONLY route on the stack — no back button, no bottom nav, a
         // dead end for a first-time deep-link joiner (found live 2026-07-07:
         // a fresh user joining via /join/{code} had no way back to the
-        // puzzle). widget.onDone() clears the pending code and rebuilds the
-        // normal home shell, from which the new group's leaderboard is one
-        // tap away on the Friends tab — fully functional, per the earlier
-        // verified in-app navigation path.
-        widget.onDone();
+        // puzzle). The shell opens the group over its Friends tab instead.
+        widget.onJoined(result);
       } else {
         setState(() => _state = _JoinFlowState.offline);
       }

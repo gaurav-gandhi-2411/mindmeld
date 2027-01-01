@@ -87,11 +87,26 @@ class LeaderboardEntry {
     if (ta != tb) return ta.compareTo(tb);
     if (ta == 0) {
       // Both wins: fewest guesses first (guessesUsed is non-null for wins).
-      return (a.guessesUsed ?? 1 << 30).compareTo(b.guessesUsed ?? 1 << 30);
+      final byGuesses = (a.guessesUsed ?? 1 << 30).compareTo(b.guessesUsed ?? 1 << 30);
+      if (byGuesses != 0) return byGuesses;
     }
-    // Losses / not-played: stable by display name for determinism.
+    // Equal results / not-played: by display name for determinism.
     return a.displayName.compareTo(b.displayName);
   }
+}
+
+/// The rank number of each row of a [rankLeaderboard] list. Equal results (wins in as many
+/// guesses, or losses) share one (1, 1, 3); members who haven't played have none.
+List<int?> leaderboardRanks(List<LeaderboardEntry> sorted) {
+  final ranks = <int?>[];
+  for (var i = 0; i < sorted.length; i++) {
+    final e = sorted[i];
+    final tied = i > 0 &&
+        sorted[i - 1].outcome == e.outcome &&
+        (!e.isWin || sorted[i - 1].guessesUsed == e.guessesUsed);
+    ranks.add(!e.played ? null : (tied ? ranks[i - 1] : i + 1));
+  }
+  return ranks;
 }
 
 /// Sort [entries] per the leaderboard ranking rules (see [LeaderboardEntry.compare]).
