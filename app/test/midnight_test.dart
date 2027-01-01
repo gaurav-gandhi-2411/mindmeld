@@ -1,5 +1,6 @@
 /// The date changing while the app is open. The board, its result, the streak and the group result
-/// must all stay with the day the player opened, and a new day must start when they come back.
+/// must all stay with the day the player opened. A new day starts when they come back, or when they
+/// ask for it from the bar shown at midnight.
 library;
 
 import 'dart:convert';
@@ -8,11 +9,13 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/payload_client.dart';
 import 'package:mindmeld/core/payload_codec.dart';
 import 'package:mindmeld/core/persistence.dart';
 import 'package:mindmeld/main.dart';
+import 'package:mindmeld/features/puzzle/day_ready_bar.dart';
 import 'package:mindmeld/features/social/social_home_screen.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -23,11 +26,17 @@ import 'support/pump_until.dart';
 // In the past, so that code reading the real clock instead of the day played breaks the streak.
 const _first = '2026-06-13';
 const _second = '2026-06-14';
+const _older = '2026-06-12';
+const _ready = "Today's puzzle is ready.";
+const _finishThis = '$_ready Finish this one first: it still counts for Jun\u00a013.';
 
 /// The answer is "ocean" on the first day and "river" on the second.
 class _Client extends PayloadClient {
-  _Client(this.maxGuesses);
+  _Client(this.maxGuesses, {this.missing});
   final int maxGuesses;
+
+  /// A day with no puzzle: the day before [_first] stands in for it.
+  final String? missing;
 
   @override
   Future<Set<String>?> publishedDates(String lang, {bool forArchive = false}) async => {
@@ -36,7 +45,8 @@ class _Client extends PayloadClient {
   };
 
   @override
-  Future<PayloadResult> fetch(String lang, String date) async {
+  Future<PayloadResult> fetch(String lang, String requested) async {
+    final date = requested == missing ? _older : requested;
     const salt = '7ca5996a071e2723';
     final answer = date == _second ? 'river' : 'ocean';
     // The hidden answer is stored XORed with a key that depends on the salt only.
@@ -65,6 +75,8 @@ class _Client extends PayloadClient {
     return PayloadResult(
       payload: PayloadCodec.decode(Uint8List.fromList(GZipCodec().encode(utf8.encode(json)))),
       source: PayloadSource.network,
+      servedDate: date,
+      requestedDate: requested,
     );
   }
 }
@@ -95,20 +107,25 @@ void main() {
   Future<void> waitFor(WidgetTester tester, Finder finder, String what) =>
       pumpUntil(tester, () => finder.evaluate().isNotEmpty, what);
 
-  Future<void> open(WidgetTester tester, {int maxGuesses = 10}) async {
+  Future<void> open(
+    WidgetTester tester, {
+    int maxGuesses = 10,
+    String? missing,
+    String shows = _first,
+  }) async {
     tester.view.physicalSize = const Size(600, 3000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       WarmerApp(
         overrides: AppOverrides(
-          payloadClient: _Client(maxGuesses),
+          payloadClient: _Client(maxGuesses, missing: missing),
           skipOnboarding: true,
           now: () => now,
         ),
       ),
     );
-    await waitFor(tester, find.text('Clue of $_first'), 'the first day');
+    await waitFor(tester, find.text('Clue of $shows'), 'the day');
   }
 
   Future<void> guess(WidgetTester tester, String word) async {
@@ -344,6 +361,7 @@ void main() {
     expect(friendsDay(), _first);
     await leave(tester, const Duration(hours: 8));
     expect(friendsDay(), _second);
+    await decided(tester);
   });
 
   testWidgets('coming back on the same day changes nothing', (tester) async {
@@ -353,5 +371,252 @@ void main() {
     await waitFor(tester, winScreen, 'the win screen');
     await leave(tester, const Duration(hours: 8));
     expect(winScreen, findsOneWidget);
+
+    // A result that was closed stays closed: nothing is started again.
+    await pumpUntilLoaded(tester);
+    await tester.ensureVisible(find.widgetWithText(TextButton, 'Back'));
+    await tester.tap(find.widgetWithText(TextButton, 'Back'));
+    await waitFor(tester, find.text('View result'), 'the board');
+    await leave(tester, const Duration(hours: 8));
+    await decided(tester);
+    expect(winScreen, findsNothing);
+  });
+
+  for (final (how, press) in [('guesses', 'Guess'), ('hints', 'Hint (')]) {
+    testWidgets('a streak lost when the $how run out is noted for the day played', (tester) async {
+      await tester.runAsync(
+        () => AppPersistence.instance.recordWin(
+          lang: 'en',
+          guessCount: 3,
+          today: DateTime(2026, 6, 12),
+        ),
+      );
+      await open(tester, maxGuesses: 1);
+      if (press == 'Guess') {
+        await guess(tester, 'sea');
+      } else {
+        await tester.tap(find.textContaining(press));
+        await tester.pump();
+      }
+      await waitFor(tester, lossScreen, 'the loss screen');
+      await pumpUntilLoaded(tester);
+      final ended =
+          await tester.runAsync(() => AppPersistence.instance.streakEndedOn('en', _first));
+      expect(ended, isTrue);
+    });
+  }
+
+  group('the bar at midnight', () {
+    final bar = find.byType(DayReadyBar);
+    final play = find.widgetWithText(FilledButton, 'Play');
+
+    /// Midnight passes with the app in front. A minute later the bar has to be there.
+    Future<void> midnight(WidgetTester tester) async {
+      now = DateTime(2026, 6, 14, 0, 0, 5);
+      await tester.pump(const Duration(minutes: 1));
+      await decided(tester);
+    }
+
+    Future<void> saveGoing(WidgetTester tester, String lang) async {
+      await tester.runAsync(
+        () => AppPersistence.instance.saveDayState(
+          DayState(
+            date: _first,
+            lang: lang,
+            guesses: [Guess(word: 'sea', rank: 2, similarity: 0.8, band: TemperatureBand.hot)],
+            hintsUsed: 0,
+            won: false,
+            gaveUp: false,
+          ),
+        ),
+      );
+    }
+
+    Future<void> choose(WidgetTester tester, String language) async {
+      await tester.tap(find.widgetWithText(NavigationDestination, 'Settings'));
+      await pumpUntilLoaded(tester);
+      await tester.tap(find.textContaining(language).first);
+      await decided(tester);
+    }
+
+    testWidgets('is not there before midnight', (tester) async {
+      await open(tester);
+      now = DateTime(2026, 6, 13, 23, 59, 59);
+      await tester.pump(const Duration(minutes: 2));
+      await decided(tester);
+      expect(bar, findsNothing);
+    });
+
+    testWidgets('offers Play on every tab and changes nothing until it is tapped', (tester) async {
+      await open(tester);
+      await midnight(tester);
+      expect(find.text(_ready), findsOneWidget);
+      expect(find.text('Clue of $_first'), findsOneWidget);
+      for (final tab in ['Practice', 'Stats', 'Settings', 'Friends']) {
+        await tester.tap(find.text(tab));
+        await tester.pump();
+        expect(play, findsOneWidget, reason: tab);
+      }
+      await tester.tap(play);
+      await waitFor(tester, find.text('Clue of $_second'), 'the second day');
+      expect(tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex, 0);
+      expect(bar, findsNothing);
+      await decided(tester);
+    });
+
+    testWidgets('has no button while a game is going; the game counts for its own day', (
+      tester,
+    ) async {
+      await open(tester);
+      await guess(tester, 'sea');
+      await waitFor(tester, find.text('Give up'), 'the first guess');
+      await midnight(tester);
+      expect(find.text(_finishThis), findsOneWidget);
+      expect(find.text('Play'), findsNothing);
+      expect(find.text('Clue of $_first'), findsOneWidget);
+
+      now = DateTime(2026, 6, 14, 0, 10);
+      await guess(tester, 'ocean');
+      await waitFor(tester, find.text(_ready), 'the bar after the win');
+      await waitFor(tester, winScreen, 'the win screen');
+      await pumpUntilLoaded(tester);
+      expect((await saved(tester, _first))!.won, isTrue);
+
+      await tester.tap(play);
+      await waitFor(tester, find.text('Clue of $_second'), 'the second day');
+      expect(winScreen, findsNothing);
+      await guess(tester, 'river');
+      await waitFor(tester, winScreen, 'the second win');
+      await pumpUntilLoaded(tester);
+      final stats = await tester.runAsync(() => AppPersistence.instance.loadStats('en'));
+      expect((stats!.played, stats.currentStreak), (2, 2));
+    });
+
+    testWidgets('loses its button at a first guess and gets it back on giving up', (tester) async {
+      await open(tester);
+      await midnight(tester);
+      expect(play, findsOneWidget);
+      await guess(tester, 'sea');
+      await waitFor(tester, find.text(_finishThis), 'the bar after a guess');
+      expect(play, findsNothing);
+      await tester.tap(find.text('Give up'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.widgetWithText(TextButton, 'Give up').last);
+      await tester.pump();
+      await waitFor(tester, find.text(_ready), 'the bar after giving up');
+      expect(play, findsOneWidget);
+      await waitFor(tester, lossScreen, 'the loss screen');
+      await pumpUntilLoaded(tester);
+    });
+
+    testWidgets('counts a hint as a game going', (tester) async {
+      await open(tester);
+      await tester.tap(find.textContaining('Hint ('));
+      await decided(tester);
+      await midnight(tester);
+      expect(find.text(_finishThis), findsOneWidget);
+    });
+
+    for (final (lang, name, otherName, other) in [
+      ('en', 'Hinglish', 'English', 'hi-en'),
+      ('hi-en', 'English', 'Hinglish', 'en'),
+    ]) {
+      testWidgets('names a $name game going in the other language', (tester) async {
+        SharedPreferences.setMockInitialValues({'selected_lang': lang});
+        await saveGoing(tester, other);
+        await open(tester);
+        await midnight(tester);
+        expect(find.text('$_ready Your $name game still counts for Jun\u00a013.'), findsOneWidget);
+        expect(find.text('Play'), findsNothing);
+
+        // Switched to it, it is the game on the board; switched back, the other one again.
+        await choose(tester, name);
+        expect(find.text(_finishThis), findsOneWidget);
+        await choose(tester, otherName);
+        expect(find.textContaining('Your $name game'), findsOneWidget);
+      });
+    }
+
+    testWidgets('offers Play over a stand-in that is going', (tester) async {
+      await open(tester, missing: _first, shows: _older);
+      await guess(tester, 'sea');
+      await waitFor(tester, find.text('Give up'), 'the first guess');
+      await midnight(tester);
+      expect(find.text(_ready), findsOneWidget);
+      expect(play, findsOneWidget);
+      await tester.tap(play);
+      await waitFor(tester, find.text('Clue of $_second'), 'the second day');
+      await decided(tester);
+    });
+
+    testWidgets('is there at once after a short break that kept the game', (tester) async {
+      await open(tester);
+      await guess(tester, 'sea');
+      await waitFor(tester, find.text('Give up'), 'the first guess');
+      await leave(tester, const Duration(minutes: 5));
+      await decided(tester);
+      expect(find.text(_finishThis), findsOneWidget);
+      expect(find.text('Clue of $_first'), findsOneWidget);
+    });
+
+    testWidgets('is not there, or goes, when the clock is set back', (tester) async {
+      await open(tester);
+      now = DateTime(2026, 6, 12, 12);
+      await tester.pump(const Duration(minutes: 1));
+      await decided(tester);
+      expect(bar, findsNothing);
+
+      await midnight(tester);
+      expect(bar, findsOneWidget);
+      now = DateTime(2026, 6, 12, 12);
+      await tester.pump(const Duration(minutes: 1));
+      await decided(tester);
+      expect(bar, findsNothing);
+    });
+
+    testWidgets('is not shown over How to play', (tester) async {
+      await open(tester);
+      await midnight(tester);
+      await tester.tap(find.text('Settings'));
+      await pumpUntilLoaded(tester);
+      await tester.tap(find.text('How to play'));
+      await tester.pump();
+      expect(find.text('Welcome to Warmer'), findsOneWidget);
+      expect(bar, findsNothing);
+    });
+
+    for (final going in [<String>{}, {'en'}, {'hi-en'}]) {
+      testWidgets('fits 320px with text at 200% and is a live region: $going', (tester) async {
+        tester.view.physicalSize = const Size(320, 568);
+        tester.view.devicePixelRatio = 1;
+        tester.platformDispatcher.textScaleFactorTestValue = 2;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        final semantics = tester.ensureSemantics();
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: buildWarmerTheme(Brightness.light),
+            home: Scaffold(
+              bottomNavigationBar: DayReadyBar(
+                day: _first,
+                lang: 'en',
+                going: going,
+                onPlay: () {},
+              ),
+            ),
+          ),
+        );
+        expect(tester.takeException(), isNull);
+        final message = tester.getSemantics(find.textContaining(_ready));
+        expect(message.flagsCollection.isLiveRegion, isTrue);
+        if (going.isEmpty) {
+          expect(tester.getSize(play).height, greaterThanOrEqualTo(40));
+          await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        }
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+        semantics.dispose();
+      });
+    }
   });
 }

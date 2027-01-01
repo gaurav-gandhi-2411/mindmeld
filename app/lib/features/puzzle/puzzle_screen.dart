@@ -50,6 +50,7 @@ class PuzzleScreen extends StatefulWidget {
     this.onPayloadLoaded,
     this.onStandIn,
     this.onStandInFinished,
+    this.onSaved,
     this.payloadClient,
     this.hintGate,
     this.iapGateway,
@@ -83,6 +84,9 @@ class PuzzleScreen extends StatefulWidget {
 
   /// The stand-in had already been finished when it loaded; true when it was won.
   final ValueChanged<bool>? onStandInFinished;
+
+  /// Called each time the game on the board has been saved.
+  final VoidCallback? onSaved;
 
   /// When true, wins and losses are not recorded to persistent stats.
   final bool isPractice;
@@ -269,6 +273,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     } else {
       await AppPersistence.instance.saveDayState(state);
     }
+    widget.onSaved?.call();
     final par = _payload?.parGuesses;
     if (state.isFinished && par != null && !_skipStatsWrites && !widget.isOnboarding) {
       // Here, not on the win/loss screen: that one downloads the puzzle again first, which can fail.
