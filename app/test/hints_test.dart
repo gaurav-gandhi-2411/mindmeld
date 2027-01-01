@@ -149,6 +149,13 @@ void main() {
       );
       expect(words, ['shore']);
     });
+
+    test('of two words at one rank, only the first: the second would be no closer', () {
+      final words = _words(
+        hints: const [(rank: 8, word: 'wave'), (rank: 8, word: 'tide'), (rank: 3, word: 'shore')],
+      );
+      expect(words, ['wave', 'shore']);
+    });
   });
 
   group('the hint button', () {
@@ -178,6 +185,7 @@ void main() {
       List<String> shown = const [],
       bool isPractice = false,
       String? packId,
+      bool gaveUp = false,
     }) async {
       tester.view.physicalSize = const Size(600, 3000);
       tester.view.devicePixelRatio = 1;
@@ -190,7 +198,7 @@ void main() {
             guesses: guesses,
             hintsUsed: shown.length,
             won: false,
-            gaveUp: false,
+            gaveUp: gaveUp,
             revealedHints: [
               for (final word in shown)
                 RevealedHint(rank: _ladder.firstWhere((h) => h.word == word).rank, word: word),
@@ -251,6 +259,13 @@ void main() {
           await tester.runAsync(() => AppPersistence.instance.loadDayState(_date, 'en'));
       expect((state!.hintsUsed, state.guesses.length), (0, 1));
       expect(find.textContaining('1/20 · 19 left'), findsOneWidget);
+    });
+
+    testWidgets('after the game the message is gone', (tester) async {
+      await pump(tester, guesses: [_guess('reef', 2)], gaveUp: true);
+
+      expect(find.text('View result'), findsOneWidget);
+      expect(find.text(_noneLine), findsNothing);
     });
 
     testWidgets('all five used: today\'s limit, without the other message', (tester) async {
