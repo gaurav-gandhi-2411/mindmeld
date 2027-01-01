@@ -65,15 +65,6 @@ String _manifest(List<String> dates, {String lang = 'en'}) => jsonEncode({
 });
 
 void main() {
-  group('shiftDateBack', () {
-    test('crosses month and year boundaries', () {
-      expect(shiftDateBack('2027-01-01', 1), '2026-12-31');
-      expect(shiftDateBack('2026-03-01', 1), '2026-02-28');
-      expect(shiftDateBack('2028-03-01', 1), '2028-02-29');
-      expect(shiftDateBack('2026-11-03', 14), '2026-10-20');
-    });
-  });
-
   group('PayloadClient lookback (B2)', () {
     test('today 200 is not a fallback', () async {
       final reqs = <String>[];
@@ -83,37 +74,41 @@ void main() {
       expect(reqs, hasLength(1));
     });
 
-    test('today 404 steps back to yesterday', () async {
-      final r = await _client({'2099-05-09'}, []).fetch('en', '2099-05-10');
+    // The stand-in comes only from the manifest now: a day guessed by counting back might be one
+    // that is kept out of the archive.
+    test('today 404 serves the latest listed earlier day', () async {
+      final r = await _client(
+        {'2099-05-09'},
+        [],
+        manifest: _manifest(['2099-05-08', '2099-05-09', '2099-05-10']),
+      ).fetch('en', '2099-05-10');
       expect(r.isFallbackDate, isTrue);
       expect(r.servedDate, '2099-05-09');
       expect(r.requestedDate, '2099-05-10');
       expect(r.source, PayloadSource.network);
     });
 
-    test('finds the Nth previous day', () async {
+    test('a listed file that is gone gives way to the next listed day', () async {
       final reqs = <String>[];
-      final r = await _client({'2099-05-05'}, reqs).fetch('en', '2099-05-10');
-      expect(r.servedDate, '2099-05-05');
-      // The day itself, the manifest (404 here), then five steps back.
-      expect(reqs, hasLength(7));
-    });
-
-    test('lookback crosses a year boundary', () async {
-      final r = await _client({'2026-12-31'}, []).fetch('en', '2027-01-01');
+      final r = await _client(
+        {'2026-12-31'},
+        reqs,
+        manifest: _manifest(['2026-12-31', '2027-01-01']),
+      ).fetch('en', '2027-01-02');
       expect(r.servedDate, '2026-12-31');
+      expect(reqs, hasLength(4));
     });
 
-    test(
-      'throws when nothing is available within the lookback window',
-      () async {
-        final reqs = <String>[];
-        // 15 days back is outside the 14-day window.
-        final c = _client({'2099-04-25'}, reqs);
-        await expectLater(c.fetch('en', '2099-05-10'), throwsException);
-        expect(reqs, hasLength(2 + kMaxPayloadLookbackDays));
-      },
-    );
+    test('stops after a bounded number of missing files', () async {
+      final reqs = <String>[];
+      final c = _client(
+        {},
+        reqs,
+        manifest: _manifest([for (var d = 10; d < 30; d++) '2099-04-$d']),
+      );
+      await expectLater(c.fetch('en', '2099-05-10'), throwsException);
+      expect(reqs, hasLength(2 + kMaxEarlierDaysTried));
+    });
 
     test('manifest covers a gap longer than the day-by-day window', () async {
       // The real outage: 2026-12-01..17 unpublished, 17 days after 11-30.
@@ -138,17 +133,15 @@ void main() {
     });
 
     for (final (name, body) in [
+      ('absent', null),
       ('malformed', '<html>'),
       ('missing this language', _manifest(['2099-05-01'], lang: 'hi-en')),
-      ('stale (names a file that is gone)', _manifest(['2099-05-01'])),
     ]) {
-      test('manifest $name: falls back to the day-by-day walk', () async {
-        final r = await _client(
-          {'2099-05-08'},
-          [],
-          manifest: body,
-        ).fetch('en', '2099-05-10');
-        expect(r.servedDate, '2099-05-08');
+      test('manifest $name: no earlier day is guessed', () async {
+        final reqs = <String>[];
+        final c = _client({'2099-05-08'}, reqs, manifest: body);
+        await expectLater(c.fetch('en', '2099-05-10'), throwsException);
+        expect(reqs, hasLength(2));
       });
     }
 
