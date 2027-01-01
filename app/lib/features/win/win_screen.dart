@@ -24,6 +24,10 @@ import 'share_stub.dart'
     // ignore: uri_does_not_exist
     if (dart.library.js_interop) 'share_web.dart';
 
+/// Says how much of a guess count was hints, which leave no square in the trail.
+String hintNote(int hints) =>
+    hints == 0 ? '' : ' ($hints ${hints == 1 ? 'was a hint' : 'were hints'})';
+
 /// Generate the spoiler-free heat-trail share card text.
 ///
 /// Format for wins (brand name first, URL last):
@@ -91,13 +95,13 @@ String buildShareCard({
           delta == 0 ? 'Par' : (delta > 0 ? 'Par +$delta' : 'Par $delta');
 
       final budgetStr =
-          maxGuesses != null ? '${guesses.length}/$maxGuesses' : '${guesses.length}';
+          '$effectiveGuesses${maxGuesses != null ? '/$maxGuesses' : ''}${hintNote(hintsUsed)}';
 
       String rivalStr = '';
       if (rivalSolveAt != null) {
-        if (guesses.length < rivalSolveAt) {
+        if (effectiveGuesses < rivalSolveAt) {
           rivalStr = ' · Beat the bot 🤖✓';
-        } else if (guesses.length == rivalSolveAt) {
+        } else if (effectiveGuesses == rivalSolveAt) {
           rivalStr = ' · Tied the bot 🤖=';
         } else {
           rivalStr = ' · Bot won 🤖✗';
@@ -142,7 +146,6 @@ class WinScreen extends StatefulWidget {
     this.hintsUsed = 0,
     this.currentStreak = 0,
     this.exporter,
-    this.onChallengeGroup,
     this.notificationService,
     this.packName,
     this.packPuzzleNumber,
@@ -174,10 +177,6 @@ class WinScreen extends StatefulWidget {
   /// When null, [buildAnalyticsExporter] is called to construct the default
   /// exporter.
   final AnalyticsExporter? exporter;
-
-  /// "Challenge your group" CTA — opens the social/groups screen. Null hides
-  /// the button (e.g. in tests that don't wire social navigation).
-  final VoidCallback? onChallengeGroup;
 
   /// Optional [NotificationService] override for tests. When null
   /// [buildNotificationService] is used by [NotificationOptInCard].
@@ -330,7 +329,7 @@ class _WinScreenState extends State<WinScreen> {
     String? closeFinishReaction;
     final rivalSolveAt = widget.rivalSolveAt;
     if (rivalSolveAt != null) {
-      final margin = rivalSolveAt - widget.guesses.length;
+      final margin = rivalSolveAt - effectiveGuesses;
       if (margin > 0) {
         rivalStr = '  Beat $kRivalName 🤖';
         rivalIcon = Icons.check;
@@ -394,6 +393,7 @@ class _WinScreenState extends State<WinScreen> {
   Widget build(BuildContext context) {
     final sorted = List<Guess>.from(widget.guesses)
       ..sort((a, b) => a.rank.compareTo(b.rank));
+    final used = widget.guesses.length + widget.hintsUsed;
 
     return Scaffold(
       appBar: AppBar(title: const Text('You got it!')),
@@ -430,7 +430,7 @@ class _WinScreenState extends State<WinScreen> {
             const SizedBox(height: WarmerSpacing.sm),
             Text(
               '${widget.packName != null ? '${widget.packName} ' : ''}'
-              'Puzzle #$_puzzleNumber · ${widget.guesses.length} guess${widget.guesses.length == 1 ? '' : 'es'}',
+              'Puzzle #$_puzzleNumber · $used guess${used == 1 ? '' : 'es'}${hintNote(widget.hintsUsed)}',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleMedium,
             ),
@@ -477,15 +477,6 @@ class _WinScreenState extends State<WinScreen> {
                 ),
               ],
             ),
-
-            if (widget.onChallengeGroup != null) ...[
-              const SizedBox(height: WarmerSpacing.md),
-              TextButton.icon(
-                onPressed: widget.onChallengeGroup,
-                icon: const Icon(Icons.groups),
-                label: const Text('Challenge your group'),
-              ),
-            ],
 
             if (_showNotifCard) ...[
               const SizedBox(height: WarmerSpacing.lg),
@@ -577,7 +568,6 @@ class LossScreen extends StatefulWidget {
     this.gaveUp = false,
     this.streakEnded = false,
     this.exporter,
-    this.onChallengeGroup,
     this.notificationService,
     this.packName,
     this.packPuzzleNumber,
@@ -613,10 +603,6 @@ class LossScreen extends StatefulWidget {
   /// When null, [buildAnalyticsExporter] is called to construct the default
   /// exporter.
   final AnalyticsExporter? exporter;
-
-  /// "Challenge your group" CTA — opens the social/groups screen. Null hides
-  /// the button (e.g. in tests that don't wire social navigation).
-  final VoidCallback? onChallengeGroup;
 
   /// Optional [NotificationService] override for tests. When null
   /// [buildNotificationService] is used by [NotificationOptInCard].
@@ -761,9 +747,9 @@ class _LossScreenState extends State<LossScreen> {
     final outOfGuesses =
         maxGuesses != null && widget.guesses.length + widget.hintsUsed >= maxGuesses;
     final reasonText = outOfGuesses || !widget.gaveUp ? 'Out of guesses' : 'You gave up';
-    // Turns as the board's bot strip counts them: guesses only, without hints.
+    // Turns as the board's bot strip counts them: guesses and hints.
     final rivalSolveAt = widget.rivalSolveAt;
-    final rivalGotThere = rivalSolveAt != null && rivalSolveAt <= widget.guesses.length;
+    final rivalGotThere = rivalSolveAt != null && rivalSolveAt <= widget.guesses.length + widget.hintsUsed;
 
     return Scaffold(
       // App icons, not emoji, for what first appears with a result: an emoji's font is
@@ -884,14 +870,6 @@ class _LossScreenState extends State<LossScreen> {
                 ),
               ],
             ),
-            if (widget.onChallengeGroup != null) ...[
-              const SizedBox(height: WarmerSpacing.md),
-              TextButton.icon(
-                onPressed: widget.onChallengeGroup,
-                icon: const Icon(Icons.groups),
-                label: const Text('Challenge your group'),
-              ),
-            ],
             if (_showNotifCard) ...[
               const SizedBox(height: WarmerSpacing.lg),
               NotificationOptInCard(
@@ -1007,7 +985,7 @@ class _SharePreviewCard extends StatelessWidget {
   }
 
   String get _resultLine {
-    final n = guesses.length;
+    final n = guesses.length + hintsUsed;
     if (!won) {
       final bestGuess = guesses.isEmpty
           ? null
@@ -1019,11 +997,11 @@ class _SharePreviewCard extends StatelessWidget {
     String base;
     if (parGuesses != null) {
       final budgetStr = maxGuesses != null ? '$n/$maxGuesses guesses' : '$n guesses';
-      final delta = (n + hintsUsed) - parGuesses!;
+      final delta = n - parGuesses!;
       final parStr = delta == 0 ? 'Par' : (delta > 0 ? 'Par +$delta' : 'Par $delta');
-      base = '$budgetStr · $parStr';
+      base = '$budgetStr${hintNote(hintsUsed)} · $parStr';
     } else {
-      base = '$n guess${n == 1 ? '' : 'es'}';
+      base = '$n guess${n == 1 ? '' : 'es'}${hintNote(hintsUsed)}';
     }
 
     final rivalAt = rivalSolveAt;

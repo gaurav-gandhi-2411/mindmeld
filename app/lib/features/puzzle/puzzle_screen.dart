@@ -548,7 +548,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     if (won && !_skipStatsWrites) {
       await AppPersistence.instance.recordWin(
         lang: widget.lang,
-        guessCount: newGuesses.length,
+        guessCount: newGuesses.length + state.hintsUsed,
         today: DateTime.parse(widget.date),
       );
       await _analytics.logEvent(AnalyticsEvent.win, {
@@ -797,6 +797,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       guesses: state.guesses,
       tierData: rivalData.forTier(_rivalTier),
       playerWon: state.won,
+      hintsUsed: state.hintsUsed,
     );
   }
 
@@ -1338,10 +1339,11 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                   final tokens =
                       Theme.of(ctx).extension<WarmerTokens>() ?? WarmerTokens.light;
                   final maxG = payload.maxGuesses;
+                  final used = state.guesses.length + state.hintsUsed;
                   if (maxG != null) {
-                    final remaining = maxG - state.guesses.length - state.hintsUsed;
+                    final remaining = maxG - used;
                     return Text(
-                      '${state.guesses.length}/$maxG · $remaining left',
+                      '$used/$maxG · $remaining left',
                       style: Theme.of(ctx).textTheme.labelMedium?.copyWith(
                             color: remaining <= 3
                                 ? Theme.of(ctx).colorScheme.error
@@ -1350,7 +1352,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                     );
                   }
                   return Text(
-                    '${state.guesses.length} guess${state.guesses.length == 1 ? '' : 'es'}',
+                    '$used guess${used == 1 ? '' : 'es'}',
                     style: Theme.of(ctx)
                         .textTheme
                         .labelMedium

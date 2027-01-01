@@ -30,7 +30,7 @@ class RivalState {
     required this.solveAt,
   });
 
-  /// Number of player guesses so far (equals rival steps revealed).
+  /// Guesses used so far, hints included (equals rival steps revealed).
   final int guessCount;
 
   /// The rival's most recently revealed step, or null before the first guess.
@@ -51,16 +51,18 @@ class RivalState {
   /// Total steps for the rival to solve (from payload tier data).
   final int solveAt;
 
-  /// Build rival state from the current list of player guesses and tier data.
+  /// Build rival state from the player's guesses and tier data. A hint costs a guess, so it
+  /// counts as a turn in the race too.
   static RivalState fromGuesses({
     required List<Guess> guesses,
     required RivalTierData tierData,
     required bool playerWon,
+    int hintsUsed = 0,
   }) {
     final path = tierData.path;
-    final guessCount = guesses.length;
+    final guessCount = guesses.length + hintsUsed;
 
-    // Reveal rival steps equal to the number of player guesses
+    // Reveal rival steps equal to the number of guesses used
     final revealedSteps =
         guessCount > 0 ? path.take(guessCount).toList() : <RivalStep>[];
 

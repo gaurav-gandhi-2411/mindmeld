@@ -363,9 +363,8 @@ wave-launch-1-readiness/`) was **approved with suggestions** — all 5 prior blo
 findings independently re-verified fixed (contrast recomputed from raw hex values,
 not taken on faith). Non-blocking items logged here rather than fixed inline:
 
-- **Win-screen CTA density**: the win screen stacks 5 distinct interactive asks
-  (Copy & Share, Image, Challenge your group, notification opt-in Yes/Not-now,
-  Back) in one view right after the celebratory moment. Not wrong on its own
+- **Win-screen CTA density**: the win screen stacks 4 distinct interactive asks
+  (Copy & Share, Image, notification opt-in Yes/Not-now, Back) in one view right after the celebratory moment. Not wrong on its own
   (Wordle/NYT-style result screens do this too), but approaching CTA fatigue.
   **Revisit if:** analytics (now actually collecting data — see entry above) show
   meaningful drop-off on this screen; a lighter-weight, collapsed-by-default

@@ -267,7 +267,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                           state == null
                               ? formatted
                               : state.won
-                              ? '$formatted · Solved in ${state.guesses.length}'
+                              ? '$formatted · Solved in ${state.guesses.length + state.hintsUsed}'
                               : state.gaveUp
                               ? '$formatted · Not solved'
                               : '$formatted · In progress',

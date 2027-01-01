@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:mindmeld/core/design_tokens.dart';
@@ -16,14 +18,16 @@ class SocialHomeScreen extends StatefulWidget {
   const SocialHomeScreen({
     super.key,
     required this.date,
-    required this.lang,
     this.socialService,
     this.active = true,
+    this.takeJoinedGroup,
   });
 
   final String date;
-  final String lang;
   final SocialService? socialService;
+
+  /// A group just joined from an invite link, to open once. Returns null after the first call.
+  final SocialGroup? Function()? takeJoinedGroup;
 
   /// Whether this tab is the currently-selected destination in the app
   /// shell's [IndexedStack].
@@ -34,9 +38,8 @@ class SocialHomeScreen extends StatefulWidget {
   /// for [StatsScreen] (see its doc comment). Unlike stats, this screen
   /// already has a manual pull-to-refresh, but nothing re-triggered it on
   /// tab reactivation. [_SocialHomeScreenState.didUpdateWidget] reloads
-  /// whenever [active] transitions false→true. Defaults to `true` so direct
-  /// usages (tests, the win/loss "Challenge your group" push) reload on
-  /// every build as before.
+  /// whenever [active] transitions false→true. Defaults to `true` for
+  /// direct usages (tests).
   final bool active;
 
   @override
@@ -52,6 +55,10 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
   void initState() {
     super.initState();
     _refresh();
+    final joined = widget.takeJoinedGroup?.call();
+    if (joined != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _openGroup(joined));
+    }
   }
 
   @override
@@ -194,6 +201,12 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
       switch (result.status) {
         case JoinCodeStatus.success:
           await _refresh();
+          // Joined, but the group could not be read back: the list shows what there is.
+          if (!mounted || result.group == null) return;
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(result.joinedMessage)));
+          // Not awaited: the overlay must go now, not when the player comes back.
+          unawaited(_openGroup(result.group!));
           break;
         case JoinCodeStatus.codeNotFound:
           ScaffoldMessenger.of(context).showSnackBar(
@@ -263,7 +276,6 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
       builder: (_) => GroupLeaderboardScreen(
         group: group,
         date: widget.date,
-        lang: widget.lang,
         socialService: _service,
       ),
     ));
