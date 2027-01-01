@@ -99,6 +99,14 @@ class AppConfig {
   /// Shown in Settings and in the feedback subject; a test holds it equal to pubspec.yaml.
   static const String version = '1.0.0';
 
+  /// Used when the build passes no BUILD_DATE, or a malformed one. Must be at least two days after
+  /// the last day hidden from the archive (2026-12-30).
+  static const String defaultBuildDate = '2027-01-01';
+
+  /// The day the app was built, "yyyy-MM-dd" (UTC). A device date before it is a wrong clock.
+  static const String buildDate =
+      String.fromEnvironment('BUILD_DATE', defaultValue: defaultBuildDate);
+
   static const String feedbackEmail = 'gauravgandhi429@gmail.com';
 
   // ---------------------------------------------------------------------------
