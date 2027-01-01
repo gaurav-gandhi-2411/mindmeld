@@ -28,6 +28,7 @@ import 'package:mindmeld/features/onboarding/onboarding_flow.dart';
 import 'package:mindmeld/features/onboarding/onboarding_screen.dart';
 import 'package:mindmeld/features/puzzle/day_ready_bar.dart';
 import 'package:mindmeld/features/puzzle/puzzle_screen.dart';
+import 'package:mindmeld/features/puzzle/wrong_date.dart';
 import 'package:mindmeld/features/settings/settings_screen.dart';
 import 'package:mindmeld/features/social/join_flow_screen.dart';
 import 'package:mindmeld/features/social/social_home_screen.dart';
@@ -64,6 +65,7 @@ class AppOverrides {
     this.payloadClient,
     this.fixedDate,
     this.now,
+    this.buildDate,
     this.skipOnboarding = false,
     this.lang,
     this.dbPath,
@@ -81,6 +83,10 @@ class AppOverrides {
 
   /// If non-null, the clock to read instead of [DateTime.now], for tests in which the day changes.
   final DateTime Function()? now;
+
+  /// Stands in for [AppConfig.buildDate]. A pinned date or clock without it turns the wrong-clock
+  /// check off, as tests play on days long before any build.
+  final String? buildDate;
 
   /// When true the onboarding gate is bypassed on first launch.
   final bool skipOnboarding;
@@ -110,6 +116,13 @@ class AppOverrides {
   /// If non-null, the Friends screens use this service instead of Firebase.
   final SocialService? socialService;
 }
+
+/// The build date the device's clock is checked against; null: no check, which takes a test
+/// override. The real app has no overrides and is always checked.
+@visibleForTesting
+String? buildDateToCheck(AppOverrides? overrides) =>
+    overrides?.buildDate ??
+    (overrides?.fixedDate == null && overrides?.now == null ? AppConfig.buildDate : null);
 
 /// Pref keys wiped by the `?reset=1` developer hook (web-only, used to
 /// simulate a genuinely first-time user for cold-profile verification) — kept
@@ -352,7 +365,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   /// break of less than an hour, so that looking away just after midnight does not end it; its
   /// guesses stay saved and it can be finished under Practice.
   Future<void> _startNewDay(Duration away) async {
-    if (_day == _today) return;
+    if (_day == _today || _clockWentBack) return;
+    // Nothing was played on a day the clock had wrong.
+    if (_isWrong(_day)) return _showToday();
     if (away < const Duration(hours: 1)) {
       for (final lang in AppConfig.supportedLangs) {
         final going = await _isGoing(_playedDate(lang), lang);
@@ -365,6 +380,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   }
 
   Future<void> _showToday() async {
+    if (_clockWentBack) return;
     setState(() {
       _day = _today;
       _goingPastDay = null;
@@ -384,6 +400,15 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
 
   /// "yyyy-MM-dd" sorts as a date, so a clock set back does not count.
   bool get _dayHasPassed => _today.compareTo(_day) > 0;
+
+  /// [date] is too old to be the real date: its puzzle is neither loaded nor shown.
+  bool _isWrong(String date) {
+    final build = buildDateToCheck(widget.overrides);
+    return build != null && isDeviceDateWrong(date, build);
+  }
+
+  /// A clock set back while a good day is open: that day stays.
+  bool get _clockWentBack => _isWrong(_today) && !_isWrong(_day);
 
   /// Brings the "Today's puzzle is ready" bar up to date. It changes nothing else on screen. A
   /// stand-in is saved under its own day, so one that is going does not count here.
@@ -481,6 +506,11 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       });
       // The database is read only when the bar has to appear or go.
       _dayCheck = Timer.periodic(const Duration(seconds: 30), (_) {
+        // With the wrong-date message up, any change of date is looked at.
+        if (_isWrong(_day)) {
+          if (_day != _today) unawaited(_showToday());
+          return;
+        }
         if (_dayHasPassed != (_goingPastDay != null)) unawaited(_checkDay());
       });
     }
@@ -500,6 +530,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
   /// Shared by [_init] (cold-start/restart routing) and [_onLangChanged]
   /// (re-deriving routing for the newly selected language).
   Future<void> _deriveResultRouting(String lang) async {
+    if (_isWrong(_day)) return;
     final state = await AppPersistence.instance.loadDayState(_day, lang);
     if (!mounted || state == null || !state.isFinished) return;
     // A game saved under today is today's puzzle's; a stand-in never shows it.
@@ -623,7 +654,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         onDone: () {
           setState(() {
             _showOnboardingPuzzle = false;
-            _day = _today;
+            if (!_clockWentBack) _day = _today;
             _goingPastDay = null;
           });
           // Fire-and-forget: today's daily may already be finished (unlikely
@@ -655,7 +686,14 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         ? null
         : standInNotice(playedDate, dayPassed: _goingPastDay != null);
     final Widget puzzleTab;
-    if (_won) {
+    if (_isWrong(day)) {
+      puzzleTab = WrongDateMessage(
+        date: day,
+        onRetry: () {
+          if (_day != _today) unawaited(_showToday());
+        },
+      );
+    } else if (_won) {
       puzzleTab = _WinShell(
         lang: _lang,
         date: playedDate,
@@ -723,7 +761,12 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
             active: _navIndex == 1,
             payloadClient: widget.overrides?.payloadClient,
           ),
-          StatsScreen(lang: _lang, today: DateTime.parse(_day), active: _navIndex == 2),
+          StatsScreen(
+            lang: _lang,
+            today: DateTime.parse(_day),
+            active: _navIndex == 2,
+            checkStreak: !_isWrong(_day),
+          ),
           SettingsScreen(
             currentLang: _lang,
             onLangChanged: _onLangChanged,

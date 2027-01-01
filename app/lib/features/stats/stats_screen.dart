@@ -13,12 +13,16 @@ class StatsScreen extends StatefulWidget {
     required this.lang,
     required this.today,
     this.active = true,
+    this.checkStreak = true,
   });
 
   final String lang;
 
   /// The day being played, which the streak is checked against.
   final DateTime today;
+
+  /// False when [today] comes from a wrong device clock, which must not end or rescue a streak.
+  final bool checkStreak;
 
   /// Whether this tab is the currently-selected destination in the app
   /// shell's [IndexedStack].
@@ -78,7 +82,7 @@ class _StatsScreenState extends State<StatsScreen> {
     // Passive streak check: fix a stale streak display when the player
     // missed day(s), spending an earned streak freeze first if one covers
     // exactly the gap (see AppPersistence.rescueStreakOrReset).
-    if (s.currentStreak > 0) {
+    if (widget.checkStreak && s.currentStreak > 0) {
       final result = await AppPersistence.instance.rescueStreakOrReset(
         lang: widget.lang,
         today: today,
