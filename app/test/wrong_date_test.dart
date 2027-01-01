@@ -299,7 +299,8 @@ void main() {
 
     now = noon('2027-01-02');
     await tap(tester, 'Try again');
-    await waitFor(tester, clue('2027-01-02'));
+    // At once, not waitFor: waiting long enough would let the 30 s day check do it.
+    expect(clue('2027-01-02'), findsOneWidget);
     await guess(tester, 'ocean', find.widgetWithText(AppBar, 'You got it!'));
     expect((await stats(tester)).currentStreak, 2);
     expect(client.asked, isNot(contains(_hidden)));
@@ -308,8 +309,41 @@ void main() {
   testWidgets('correcting the clock and returning brings today', (tester) async {
     await open(tester, _hidden);
     await leaveAndReturn(tester, '2027-01-02');
-    await waitFor(tester, clue('2027-01-02'));
+    expect(clue('2027-01-02'), findsOneWidget);
     expect(find.text(_title), findsNothing);
+    expect(find.byType(DayReadyBar), findsNothing);
+  });
+
+  testWidgets('a guess saved on the wrong day does not hold the message over midnight', (
+    tester,
+  ) async {
+    await tester.runAsync(
+      () => AppPersistence.instance.saveDayState(
+        DayState(
+          date: _hidden,
+          lang: 'en',
+          guesses: [
+            const Guess(word: 'sea', rank: 2, similarity: 0.9, band: TemperatureBand.scorching),
+          ],
+          hintsUsed: 0,
+          won: false,
+          gaveUp: false,
+        ),
+      ),
+    );
+    await open(tester, _hidden);
+    // Two minutes away, across the midnight into the first good day.
+    now = DateTime(2026, 12, 30, 23, 59);
+    for (final state in [AppLifecycleState.inactive, AppLifecycleState.hidden]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    now = DateTime(2026, 12, 31, 0, 1);
+    for (final state in [AppLifecycleState.inactive, AppLifecycleState.resumed]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    await tester.pump();
+    await pumpUntilLoaded(tester);
+    expect(clue('2026-12-31'), findsOneWidget);
     expect(find.byType(DayReadyBar), findsNothing);
   });
 
