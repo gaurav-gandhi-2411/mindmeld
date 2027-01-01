@@ -39,6 +39,7 @@ String hintNote(int hints) =>
 /// Format for losses:
 ///   Warmer #N (English)  🟦🟦🟨🟧🟥💀
 ///   Didn't get it — best: 🟥 · streak reset    (" · streak reset" only with [streakEnded])
+///   Didn't get it — best: 🟦 Cold              (the blue square is named: two bands share it)
 ///   https://playwarmer.vercel.app/
 ///
 /// - [won] controls the terminal emoji (⭐ for win, 💀 for loss).
@@ -120,9 +121,15 @@ String buildShareCard({
     final bestGuess = guesses.isEmpty
         ? null
         : guesses.reduce((a, b) => a.rank < b.rank ? a : b);
-    final bestEmoji = bestGuess?.band.emoji ?? '❓';
+    // The blue square stands for two bands, so alone it would not say which was reached.
+    final best = switch (bestGuess?.band) {
+      null => '❓',
+      final band && (TemperatureBand.cold || TemperatureBand.freezing) =>
+        '${band.emoji} ${band.label}',
+      final band => band.emoji,
+    };
     final streakNote = streakEnded ? ' · streak reset' : '';
-    lines.add("Didn't get it — best: $bestEmoji$streakNote");
+    lines.add("Didn't get it — best: $best$streakNote");
   }
 
   // The only copy of the link: apps join a share's text and url in different ways.

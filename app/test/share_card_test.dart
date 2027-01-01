@@ -34,13 +34,35 @@ void main() {
       ]);
       final text = buildShareCard(
           guesses: guesses, puzzleNumber: 1, lang: 'en', won: false);
-      expect(text, contains('🟦'));
-      expect(text, contains('🟩'));
+      expect(text, contains('🟦🟦🟨')); // Freezing and Cold share the blue square
+      expect(text, isNot(contains('🟩')));
       expect(text, contains('🟨'));
       expect(text, contains('🟧'));
       // Last emoji replaced by 💀 in loss path.
       expect(text, contains('💀'));
     });
+
+    // The whole text. A blue square alone could be either of two bands.
+    for (final (band, best) in [
+      (TemperatureBand.freezing, '🟦 Freezing'),
+      (TemperatureBand.cold, '🟦 Cold'),
+      (TemperatureBand.warm, '🟨'),
+      (TemperatureBand.scorching, '🟥'),
+    ]) {
+      test('loss share text in full, best $best', () {
+        final text = buildShareCard(
+            guesses: makeGuesses([band, TemperatureBand.freezing]),
+            puzzleNumber: 42,
+            lang: 'en',
+            won: false,
+            streakEnded: true);
+        expect(
+            text,
+            'Warmer #42 (English)  ${band.emoji}💀\n'
+            "Didn't get it — best: $best · streak reset\n"
+            'https://playwarmer.vercel.app/');
+      });
+    }
 
     test('won guess replaced by star emoji', () {
       final guesses = [

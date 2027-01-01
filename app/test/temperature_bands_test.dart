@@ -109,10 +109,11 @@ void main() {
   });
 
   group('band color mapping', () {
-    test('each band maps to a distinct emoji', () {
+    test('each band maps to a distinct emoji, but for the one blue square', () {
+      expect(TemperatureBand.cold.emoji, '🟦');
       final emojis = TemperatureBand.values.map((b) => b.emoji).toList();
       // All distinct
-      expect(emojis.toSet().length, equals(TemperatureBand.values.length));
+      expect(emojis.toSet().length, equals(TemperatureBand.values.length - 1));
     });
 
     test('win band has brain emoji', () {
