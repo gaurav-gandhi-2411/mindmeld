@@ -2,7 +2,8 @@
 
 **These 180 secret pairs and their clues are MODEL-GENERATED. They are NOT human-curated.** The owner approved this process (GG decision A, 2026-12-18), and no
 human reviewed the individual words or clues. The 68 epoch-1 pairs in `vocab/secrets_{lang}.txt`
-are the human-curated reference, and every published date before 2026-12-18 still uses them
+are the earlier fixed list, used here as the reference (the repo has no record of a person reviewing
+them), and every published date before 2026-12-18 still uses them
 (`tests/test_schedule_epochs.py`).
 
 Why an epoch and not an append: the schedule cycles, so `schedule[(date - START_DATE) % len]`
@@ -12,7 +13,7 @@ would remap every already-published date if the list grew. `config.EPOCH2_START`
 that would repeat a secret within 365 days, so an epoch 3 is needed before then.
 
 **How the pairs were judged.** Claude judged every pair; qwen2.5:7b ran a permissive second
-check. Acceptance of the 68 existing (human-curated) pairs: Claude 0.9265, qwen 0.9853. Cohen's
+check. Acceptance of the 68 existing pairs: Claude 0.9265, qwen 0.9853. Cohen's
 kappa between the two: 0.248 over all 366 items and -0.025 over the existing pairs alone, so
 this is **not a two-judge consensus**: in practice it is Claude's judgement plus a qwen veto.
 The rubric was revised once, after Claude failed calibration on v1 (0.897 < 0.90). After
@@ -48,7 +49,7 @@ The data files in `reports/warmer-secrets-v2/data/` still show the original sele
 | 1. Generate | Two families, blind to each other, with the same brief (`GEN_BRIEF.md`) | Claude subagents; `qwen_generate.py` (seed 42, checkpointed) | Claude 240 (two batches), qwen 130 (saturated: its last batches added 0 new pairs). After merging: 298 unique candidates, 72 proposed by both |
 | 2. Blind items | Candidates plus the 68 epoch-1 pairs, shuffled with seed 42, origin hidden | `make_items.py` | 366 items (`reports/warmer-secrets-v2/data/items.json`); origins kept apart in `reports/warmer-secrets-v2/data/key.json` |
 | 3. Rate | Each family rates every item on `RUBRIC.md`: valid_word, fair_difficulty, unambiguous, inoffensive. Accept means all four are true | Claude subagent (blind); `qwen_rate.py` (temperature 0) | `reports/warmer-secrets-v2/data/ratings_claude.json`, `reports/warmer-secrets-v2/data/ratings_qwen.json`, 0 unparsed |
-| 4. Calibrate | Each judge must accept at least 90% of the 68 human-curated pairs | `select_pairs.py` | Rubric v1 FAILED: Claude 61/68 = 0.897. Rubric v2 PASSED: Claude 63/68 = 0.926, qwen 67/68 = 0.985 |
+| 4. Calibrate | Each judge must accept at least 90% of the 68 existing pairs | `select_pairs.py` | Rubric v1 FAILED: Claude 61/68 = 0.897. Rubric v2 PASSED: Claude 63/68 = 0.926, qwen 67/68 = 0.985 |
 | 5. Agreement | Cohen's kappa on accept/reject | `select_pairs.py` | 0.248 over all 366 items (321 agree); -0.025 over the 68 existing pairs alone |
 | 6. Accept filter | Keep candidates Claude accepts and qwen does not reject | | 249/298 (0.836) |
 | 7. Game validators | In vocab; not on the blocklists; no epoch-1 secret, including doubled-letter spelling variants; no duplicates; s@10 and s@1000 inside the epoch-1 range for both editions | `select_pairs.py`, `difficulty.py` (the game's own embedding models) | 212 survive |
@@ -82,7 +83,7 @@ from `reports/warmer-secrets-v2/data/stats.json`):
 ## Read these numbers with their limits
 
 - **The rubric was revised once, after calibration failed.** v1 asked for literal translation and
-  a single meaning. That rejected human-curated pairs that follow the list's own documented
+  a single meaning. That rejected existing pairs that follow the list's own documented
   convention: "same concept, different language" and "culturally tuned, not literal
   translations". v2 restates three criteria to that convention; fair_difficulty is unchanged.
   Both judges re-rated all 366 items blind under v2. History is in `RUBRIC_HISTORY.md`, which no
@@ -92,8 +93,8 @@ from `reports/warmer-secrets-v2/data/stats.json`):
   high, so kappa sits near zero even at 88% raw agreement. In practice, the accept filter is Claude's
   stricter judgement plus a qwen veto on 11 candidates. qwen is a weak second judge, not an
   independent equal.
-- Even under v2, the Claude judge still rejects 5 human-curated pairs (coffee/chai, music/gaana,
-  sunrise/subah, letter/khat, lightning/bijli), so it is stricter than the curator.
+- Even under v2, the Claude judge still rejects 5 existing pairs (coffee/chai, music/gaana,
+  sunrise/subah, letter/khat, lightning/bijli), so it is stricter than that list.
 - Difficulty is measured with the game's own embedding models. Players, who decide real
   difficulty, have not seen these words. The par model (`rival.py`) is RNG-based and does not
   use them.

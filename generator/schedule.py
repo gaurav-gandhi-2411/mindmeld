@@ -3,7 +3,7 @@ from __future__ import annotations
 """
 Secret-word schedule for Mindmeld puzzles.
 
-Secrets are hand-curated in vocab/secrets_{lang}.txt, one word per line.
+Secrets are fixed lists in vocab/secrets_{lang}.txt, one word per line.
 The schedule is cyclic: day D uses line[(D - START_DATE).days % len(schedule)].
 
 Both lang schedules are translation-paired line-by-line (same concept, same line)

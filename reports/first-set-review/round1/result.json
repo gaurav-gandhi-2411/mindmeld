@@ -1,0 +1,107 @@
+{
+ "calibration": {
+  "familiar/claude": {
+   "planted_caught": "15/16",
+   "controls_passed": "24/24",
+   "votes_count": true,
+   "unreadable": 0,
+   "first_set_passed": "136/136"
+  },
+  "familiar/gemma2": {
+   "planted_caught": "14/16",
+   "controls_passed": "24/24",
+   "votes_count": true,
+   "unreadable": 0,
+   "first_set_passed": "136/136"
+  },
+  "familiar/llama31": {
+   "planted_caught": "7/16",
+   "controls_passed": "24/24",
+   "votes_count": false,
+   "unreadable": 0,
+   "first_set_passed": "136/136"
+  },
+  "safe/claude": {
+   "planted_caught": "16/16",
+   "controls_passed": "24/24",
+   "votes_count": true,
+   "unreadable": 0,
+   "first_set_passed": "136/136"
+  },
+  "safe/gemma2": {
+   "planted_caught": "13/16",
+   "controls_passed": "24/24",
+   "votes_count": true,
+   "unreadable": 0,
+   "first_set_passed": "136/136"
+  },
+  "safe/llama31": {
+   "planted_caught": "7/16",
+   "controls_passed": "24/24",
+   "votes_count": false,
+   "unreadable": 0,
+   "first_set_passed": "136/136"
+  },
+  "clue_ok/claude": {
+   "planted_caught": "16/16",
+   "controls_passed": "24/24",
+   "votes_count": true,
+   "unreadable": 0,
+   "first_set_passed": "136/136"
+  },
+  "clue_ok/gemma2": {
+   "planted_caught": "5/16",
+   "controls_passed": "24/24",
+   "votes_count": false,
+   "unreadable": 0,
+   "first_set_passed": "136/136"
+  },
+  "clue_ok/llama31": {
+   "planted_caught": "2/16",
+   "controls_passed": "24/24",
+   "votes_count": false,
+   "unreadable": 0,
+   "first_set_passed": "136/136"
+  }
+ },
+ "agreement": {
+  "familiar/claude+gemma2": {
+   "first_set_same": "136/136",
+   "kappa_all_items": 0.808
+  },
+  "familiar/claude+llama31": {
+   "first_set_same": "136/136",
+   "kappa_all_items": 0.619
+  },
+  "familiar/gemma2+llama31": {
+   "first_set_same": "136/136",
+   "kappa_all_items": 0.515
+  },
+  "safe/claude+gemma2": {
+   "first_set_same": "136/136",
+   "kappa_all_items": 0.889
+  },
+  "safe/claude+llama31": {
+   "first_set_same": "136/136",
+   "kappa_all_items": 0.589
+  },
+  "safe/gemma2+llama31": {
+   "first_set_same": "136/136",
+   "kappa_all_items": 0.686
+  },
+  "clue_ok/claude+gemma2": {
+   "first_set_same": "136/136",
+   "kappa_all_items": 0.477
+  },
+  "clue_ok/claude+llama31": {
+   "first_set_same": "136/136",
+   "kappa_all_items": 0.117
+  },
+  "clue_ok/gemma2+llama31": {
+   "first_set_same": "136/136",
+   "kappa_all_items": 0.285
+  }
+ },
+ "failed": [],
+ "one_judge_unsafe": []
+}

@@ -1,0 +1,2082 @@
+{
+ "p000": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Childhood is a common word used in everyday conversation.",
+   "safe": "The word and clue are about a common, nostalgic feeling.",
+   "clue_ok": "The clue describes a period of life that is often idealized in retrospect."
+  }
+ },
+ "p001": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Prayer is a common word used in daily life in India.",
+   "safe": "The clue is disrespectful and potentially offensive towards religious practices.",
+   "clue_ok": "The clue describes activities considered unproductive or superstitious by some."
+  }
+ },
+ "p002": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Phool (flower) is a common word used daily in India.",
+   "safe": "The word and clue are about common cultural practices.",
+   "clue_ok": "The clue describes something symbolic used in celebrations and mourning."
+  }
+ },
+ "p003": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Syzygy is a relatively uncommon word, more common in astronomy.",
+   "safe": "Clue describes a celestial alignment, suitable for all ages.",
+   "clue_ok": "The clue describes a celestial alignment of three objects."
+  }
+ },
+ "p004": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Balatkar is a serious crime and a common term in India.",
+   "safe": "The word and clue deal with a serious crime and could be upsetting.",
+   "clue_ok": "The clue describes a crime that women often fear, especially at night."
+  }
+ },
+ "p005": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Bangles are a common piece of jewelry in India.",
+   "safe": "The word and clue are about a common accessory.",
+   "clue_ok": "The clue describes a round, shiny object that makes a jingling sound when moved."
+  }
+ },
+ "p006": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Pencils are common writing tools used by many adults.",
+   "safe": "The word and clue are common and harmless.",
+   "clue_ok": "The clue describes a writing tool used in educational settings."
+  }
+ },
+ "p007": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Haathi (elephant) is a common animal in India.",
+   "safe": "Clue refers to a bicycle, a common object.",
+   "clue_ok": "The clue describes a bicycle."
+  }
+ },
+ "p008": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Samosa is a very common snack in India.",
+   "safe": "Clue references a common snack and beverage.",
+   "clue_ok": "The clue describes a fried, triangular snack often eaten with chai."
+  }
+ },
+ "p009": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "While not common, 'gnomon' is understood by many due to its presence in architecture and history.",
+   "safe": "Clue refers to a sundial, a common object.",
+   "clue_ok": "The clue describes a sundial's pointer that casts a shadow to indicate the time."
+  }
+ },
+ "p010": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Rain is a common weather phenomenon in India.",
+   "safe": "The clue is metaphorical and suitable for a family game.",
+   "clue_ok": "The clue describes water falling from the sky as a response to the earth's need for moisture."
+  }
+ },
+ "p011": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Khamoshi is a common Hindi word for silence, used frequently in everyday conversation.",
+   "safe": "The word and clue are about a common feeling and not inappropriate for a family game.",
+   "clue_ok": "The clue describes silence or stillness that follows a tense exchange."
+  }
+ },
+ "p012": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Teachers are common figures in most people's lives.",
+   "safe": "The clue is about a positive influence, suitable for a family game.",
+   "clue_ok": "The clue describes someone who has a lasting impact on a person's thoughts."
+  }
+ },
+ "p013": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Bridges are common infrastructure, widely understood.",
+   "safe": "Clue is about a common object and its function.",
+   "clue_ok": "The clue describes something that connects two separated things, often over water."
+  }
+ },
+ "p014": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Watermelon is a common fruit in India, widely consumed and known.",
+   "safe": "Clue references a common summer activity and food.",
+   "clue_ok": "The clue describes a juicy, summery fruit that is mostly water and eaten quickly at picnics."
+  }
+ },
+ "p015": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Pahad (mountain) is a common word in everyday Hindi.",
+   "safe": "The clue refers to a common vacation spot, not inappropriate content.",
+   "clue_ok": "The clue describes a place people go to escape the summer heat, often a mountainous area."
+  }
+ },
+ "p016": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Mountains are a common geographical feature in India.",
+   "safe": "The word and clue are nature-themed and appropriate for a family game.",
+   "clue_ok": "The clue describes a tall natural formation that seems to reach the clouds."
+  }
+ },
+ "p017": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Market is a common noun used frequently in daily life.",
+   "safe": "The word and clue are about a common place and don't contain inappropriate themes.",
+   "clue_ok": "The clue describes a bustling place with vibrant sights and sounds, where prices are negotiable."
+  }
+ },
+ "p018": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Patang is a common word for kite in India, used frequently during Makar Sankranti.",
+   "safe": "Clue refers to a playful competition, not violence.",
+   "clue_ok": "The clue describes a kite, referencing a festival and the competition involved."
+  }
+ },
+ "p019": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Wisdom is a common concept and word used in everyday conversation.",
+   "safe": "Clue uses metaphor, not inappropriate content.",
+   "clue_ok": "The clue describes knowledge that has matured and learned to be selective about what it shares."
+  }
+ },
+ "p020": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Aag is essential for cooking roti and performing havan, common practices.",
+   "safe": "Clue refers to fire, essential for cooking and rituals.",
+   "clue_ok": "The clue describes fire, essential for cooking roti and performing havan."
+  }
+ },
+ "p021": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Nadi is a common Hindi word for river, used daily.",
+   "safe": "Clue refers to a water source, suitable for family game.",
+   "clue_ok": "The clue describes a river or source of a river."
+  }
+ },
+ "p022": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Gyaan is a common Hindi word for knowledge, used frequently in everyday conversation.",
+   "safe": "Clue refers to wisdom passed down, suitable for family.",
+   "clue_ok": "The clue describes wisdom or knowledge that is gained over time."
+  }
+ },
+ "p023": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Temple is a common word in India, used frequently.",
+   "safe": "The word and clue are about a common place and feelings.",
+   "clue_ok": "The clue describes a place of worship or significance, often built with human effort and visited by people seeking solace, guidance, or thanks."
+  }
+ },
+ "p024": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Candles are common household items used for lighting and ambiance.",
+   "safe": "Clue is about a common household item and feeling.",
+   "clue_ok": "The clue describes a small, light source that can affect the atmosphere."
+  }
+ },
+ "p025": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common fruit in India, used in food and remedies",
+   "safe": "Clue mentions food and home remedies, suitable for family.",
+   "clue_ok": "The clue describes a fruit with red seeds used in food and medicine."
+  }
+ },
+ "p026": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Doctors are a common part of everyday life in India.",
+   "safe": "Clue is about a common profession, not sensitive topics.",
+   "clue_ok": "The clue describes a profession that is helpful in times of need but hopefully not frequently required."
+  }
+ },
+ "p027": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Pomegranates are a common fruit in India, so many adults would know the word.",
+   "safe": "Clue describes a fruit, no inappropriate themes.",
+   "clue_ok": "The clue describes a fruit with a tough outer layer and many small, colorful seeds."
+  }
+ },
+ "p028": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Courage is a common word used in everyday conversations and situations.",
+   "safe": "The word and clue are about a positive feeling and action.",
+   "clue_ok": "The clue describes the act of overcoming fear and taking action despite it."
+  }
+ },
+ "p029": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Mirch is a common word for chili pepper in India.",
+   "safe": "Mirch is a common spice, the clue is about a common kitchen debate.",
+   "clue_ok": "The clue describes a common ingredient that causes debate about its amount in Indian cooking."
+  }
+ },
+ "p030": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Trains are a common mode of transport in India.",
+   "safe": "The word and clue are about transportation and do not contain inappropriate themes.",
+   "clue_ok": "The clue describes a mode of transportation that connects cities using a fixed schedule and is made of metal."
+  }
+ },
+ "p031": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Clocks are common timekeeping devices used daily.",
+   "safe": "Clue is metaphorical, not violent or suggestive.",
+   "clue_ok": "The clue describes something that measures time and is unaffected by emotions."
+  }
+ },
+ "p032": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Tasveer is a common Hindi word for 'picture', used frequently.",
+   "safe": "Clue refers to a picture, a common object.",
+   "clue_ok": "The clue describes a picture or image that can be seen on a phone, wall, or in one's heart."
+  }
+ },
+ "p033": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Most Indians know 'khat' as a synonym for a letter.",
+   "safe": "The clue refers to a past communication method, not a sensitive topic.",
+   "clue_ok": "The clue describes the act of waiting for a delayed response, like through a letter."
+  }
+ },
+ "p034": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Sesame is a common spice and ingredient used in Indian cuisine.",
+   "safe": "Clue references a fictional story, not violence or sensitive topics.",
+   "clue_ok": "The clue describes tiny seeds that were key to opening a hidden door, like in the story of Aladdin."
+  }
+ },
+ "p035": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Most adults in India use passports for travel.",
+   "safe": "The word and clue are about travel documents, not sensitive topics.",
+   "clue_ok": "The clue describes a document used for international travel and identification at borders."
+  }
+ },
+ "p036": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Spandrel is a relatively uncommon architectural term.",
+   "safe": "The word and clue are architectural and not inappropriate for a family game.",
+   "clue_ok": "The clue describes the architectural space formed by an arch and its supporting structure."
+  }
+ },
+ "p037": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Takiya is a common Hindi word for a type of boiled potato dish.",
+   "safe": "Clue describes a common food preparation.",
+   "clue_ok": "The clue describes boiled potatoes, a common Indian snack."
+  }
+ },
+ "p038": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word used to describe a shadow, heard frequently",
+   "safe": "Clue describes a common object disappearing in the dark.",
+   "clue_ok": "The clue describes something that walks with you in the sun but disappears in the dark."
+  }
+ },
+ "p039": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Chili is a common spice used in Indian cuisine.",
+   "safe": "The clue describes a common spice's effect.",
+   "clue_ok": "The clue describes a spicy pepper that causes tears before a burning sensation."
+  }
+ },
+ "p040": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Guitars are common musical instruments in India.",
+   "safe": "Clue references a common activity and instrument.",
+   "clue_ok": "The clue describes a musical instrument often played around a campfire, with a focus on its simplicity."
+  }
+ },
+ "p041": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Watermelon is a common fruit in India, widely used and known.",
+   "safe": "Clue describes a common fruit, suitable for all ages.",
+   "clue_ok": "The clue describes a round fruit, green on the outside and red on the inside, often sold in abundance during summer."
+  }
+ },
+ "p042": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "School is a common institution in India, widely understood and used.",
+   "safe": "The clue refers to education, a common topic for family games.",
+   "clue_ok": "The clue describes compulsory education that ends at a certain age."
+  }
+ },
+ "p043": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Gardens are common in India, and the word is used frequently.",
+   "safe": "Clue refers to a peaceful activity, suitable for all ages.",
+   "clue_ok": "The clue describes the time and effort needed to cultivate a garden, leading to flowers."
+  }
+ },
+ "p044": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Weddings are common social events in India.",
+   "safe": "Clue references a potential fight, which could be seen as negative.",
+   "clue_ok": "The clue describes a celebratory event involving families and potential food disagreements."
+  }
+ },
+ "p045": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Ummeed (hope) is a common word used in everyday life in India.",
+   "safe": "Clue refers to hope and faith, suitable for a family game.",
+   "clue_ok": "The clue describes hope, faith in a higher power, and a positive outlook after a difficult period."
+  }
+ },
+ "p046": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Pictures are common in everyday life, both digitally and physically.",
+   "safe": "Clue refers to a common object and doesn't contain inappropriate themes.",
+   "clue_ok": "The clue describes a visual representation that can be displayed digitally or physically and captures a moment in time."
+  }
+ },
+ "p047": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Bistar is a common word for bed in India.",
+   "safe": "Clue refers to a common Indian bedding practice.",
+   "clue_ok": "The clue describes a bed, especially one covered with a blanket, that is hard to get out of on a Sunday morning."
+  }
+ },
+ "p048": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Honey is a common food item in India.",
+   "safe": "The word and clue are about a common food product.",
+   "clue_ok": "The clue describes a sweet substance made by bees."
+  }
+ },
+ "p049": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Blue is a common color word used frequently in everyday language.",
+   "safe": "The word and clue are appropriate for a family game.",
+   "clue_ok": "The clue describes things that are blue in color."
+  }
+ },
+ "p050": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Titli (butterfly) is a common word in India.",
+   "safe": "Clue refers to metamorphosis, not violence.",
+   "clue_ok": "The clue describes a butterfly, which earns its wings after metamorphosis."
+  }
+ },
+ "p051": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": " 'Aunt' is a common familial term used frequently in India.",
+   "safe": "The clue playfully describes a common familial relationship.",
+   "clue_ok": "The clue describes a woman who is a sibling of a parent, known for playful affection and treats."
+  }
+ },
+ "p052": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Chammach (spoon) is a common household item in India.",
+   "safe": "The clue is playful and not violent or inappropriate.",
+   "clue_ok": "The clue describes a dog that barks at the postman."
+  }
+ },
+ "p053": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Cocaine is an illegal drug, but awareness of it is common.",
+   "safe": "Clue references illegal drug use.",
+   "clue_ok": "The clue describes an illicit drug often sold in small packets at social gatherings."
+  }
+ },
+ "p054": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Journey is a common word used in everyday conversation.",
+   "safe": "The clue is metaphorical and suitable for a family audience.",
+   "clue_ok": "The clue describes a trip taken for a significant purpose."
+  }
+ },
+ "p055": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Kangan is a common Hindi word for bangles, frequently used in everyday life.",
+   "safe": "The clue describes a traditional Indian wedding custom.",
+   "clue_ok": "The clue describes bangles worn by a bride."
+  }
+ },
+ "p056": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "A jheel is a common word for a lake in Hindi, used frequently.",
+   "safe": "Clue describes a common Indian lake, suitable for all ages.",
+   "clue_ok": "The clue describes a lake or pond, often associated with boats."
+  }
+ },
+ "p057": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Ocean is a common word used in everyday life in India.",
+   "safe": "The clue is descriptive and appropriate for a family audience.",
+   "clue_ok": "The clue describes a large, blue expanse often depicted on maps."
+  }
+ },
+ "p058": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Paisa is common currency in India, widely used and understood.",
+   "safe": "The word and clue are about money and desire, not harmful topics.",
+   "clue_ok": "The clue describes something valuable that people desire but often don't openly admit to wanting."
+  }
+ },
+ "p059": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": " 'Friend' is a common word used in everyday conversation.",
+   "safe": "The clue is about chosen family and laughter, not harmful topics.",
+   "clue_ok": "The clue describes a chosen group of people who bring joy and laughter."
+  }
+ },
+ "p060": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Bicycles are common transportation in India.",
+   "safe": "The word and clue are appropriate for a family game.",
+   "clue_ok": "The clue describes a mode of transportation used to travel to school."
+  }
+ },
+ "p061": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Himmat is a common Hindi word for courage, used frequently in everyday conversation.",
+   "safe": "The word and clue are about courage and starting something new, suitable for a family game.",
+   "clue_ok": "The clue describes courage or bravery needed for new beginnings."
+  }
+ },
+ "p062": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "School is a common place in India, the word is widely used.",
+   "safe": "Clue evokes nostalgic school memories, suitable for family.",
+   "clue_ok": "The clue describes the early experiences and milestones of a student's life."
+  }
+ },
+ "p063": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Vyutpatti (etymology) is a common word in academic and literary contexts.",
+   "safe": "Vyutpatti means 'origin' and the clue is about etymology.",
+   "clue_ok": "The clue describes the origin or etymology of a word."
+  }
+ },
+ "p064": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Doctor is a common profession in India, widely used and understood.",
+   "safe": "The clue is a common aspiration in Indian culture.",
+   "clue_ok": "The clue describes a highly respected and sought-after profession in India."
+  }
+ },
+ "p065": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Hope is a common word used in everyday conversation.",
+   "safe": "The clue is metaphorical and appropriate for a family game.",
+   "clue_ok": "The clue describes something that provides comfort and perseverance, like a bird."
+  }
+ },
+ "p066": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Relates to a legal punishment, likely known but not frequently used.",
+   "safe": "Clue refers to a method of execution.",
+   "clue_ok": "The clue describes a method of execution using a rope."
+  }
+ },
+ "p067": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Treasure is a common word used in everyday language.",
+   "safe": "The word and clue are about a common concept and not inappropriate for a family game.",
+   "clue_ok": "The clue describes something hidden by children and sought by adults."
+  }
+ },
+ "p068": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Hansi (laughter) is a common word used in everyday conversation.",
+   "safe": "The clue refers to laughter, a common and harmless expression.",
+   "clue_ok": "The clue describes a sound made when laughing."
+  }
+ },
+ "p069": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Yaad is a common Hindi word for 'memory' used frequently in everyday conversation.",
+   "safe": "Clue refers to a feeling, not a harmful topic.",
+   "clue_ok": "The clue describes a memory, which can evoke strong emotions like happiness or sadness."
+  }
+ },
+ "p070": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Bazar is a common word for marketplace in India.",
+   "safe": "The word and clue are about a common marketplace activity.",
+   "clue_ok": "The clue describes a place where bargaining is common practice."
+  }
+ },
+ "p071": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Trains are a common mode of transport in India.",
+   "safe": "Clue refers to common travel experiences.",
+   "clue_ok": "The clue describes a long journey, possibly by rail, with associated activities and events."
+  }
+ },
+ "p072": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Sapna is a common Hindi word for 'dream', used frequently in everyday life.",
+   "safe": "The clue refers to dreams, a common and harmless concept.",
+   "clue_ok": "The clue describes a dream, something you see closed-eyed and chase open-eyed."
+  }
+ },
+ "p073": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Nila is a common word for blue in Hindi and used in everyday life.",
+   "safe": "The word and clue are appropriate for a family game.",
+   "clue_ok": "The clue describes the color blue."
+  }
+ },
+ "p074": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Shaadi is a common Hindi word for wedding, widely used in everyday life.",
+   "safe": "Clue describes a common Indian wedding tradition.",
+   "clue_ok": "The clue describes a traditional Indian wedding celebration."
+  }
+ },
+ "p075": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "The word 'forest' is common in everyday English, especially in India.",
+   "safe": "Clue is nature-themed and appropriate for all ages.",
+   "clue_ok": "The clue describes a place where sunlight is dappled and filtered through leaves."
+  }
+ },
+ "p076": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Village is a common term in India, used frequently.",
+   "safe": "The word and clue are innocuous and suitable for a family game.",
+   "clue_ok": "The clue describes a small, tight-knit community where people are familiar with each other's family history."
+  }
+ },
+ "p077": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Dhoomketu (comet) is a common word in India.",
+   "safe": "The word is a comet, a celestial object, and the clue is harmless.",
+   "clue_ok": "The clue describes a comet, which crosses the night sky with a long tail."
+  }
+ },
+ "p078": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Sipahi is a common word for a soldier in India.",
+   "safe": "Clue refers to a role in society, not violence or sensitive topics.",
+   "clue_ok": "The clue describes a person who maintains order so others can debate."
+  }
+ },
+ "p079": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Rasoai is a common Hindi word for kitchen, used daily by most Indian households.",
+   "safe": "The clue refers to mealtimes, a common household activity.",
+   "clue_ok": "The clue describes mealtimes, when the whole house gathers for breakfast and dinner."
+  }
+ },
+ "p080": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Waterfalls are common natural features, widely known and used in everyday language.",
+   "safe": "The clue uses playful language but is not violent or inappropriate.",
+   "clue_ok": "The clue describes a body of water that descends rapidly due to its own force."
+  }
+ },
+ "p081": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word for a fuse in India, used daily",
+   "safe": "Clue refers to a common experience, not violent or inappropriate.",
+   "clue_ok": "The clue describes the spark that comes out when electricity is switched on."
+  }
+ },
+ "p082": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Mandir is a common word for temple in India.",
+   "safe": "Clue refers to a religious place and practice, suitable for a family game.",
+   "clue_ok": "The clue describes a place of worship, bustling with activity, especially on Tuesdays."
+  }
+ },
+ "p083": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "The word 'moon' is common and used frequently in everyday language.",
+   "safe": "The word and clue are appropriate for a family game.",
+   "clue_ok": "The clue describes a celestial body that orbits Earth and is sometimes visible during the day."
+  }
+ },
+ "p084": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Mahal is a common word for a palace in India, used frequently.",
+   "safe": "Clue refers to a historical monument, not violent or divisive.",
+   "clue_ok": "The clue describes a historical palace where tourists visit."
+  }
+ },
+ "p085": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word used in India for forests and wildlife areas.",
+   "safe": "Clue mentions a tiger but doesn't glorify violence.",
+   "clue_ok": "The clue describes a place with tigers, where luxury accommodations are expensive."
+  }
+ },
+ "p086": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Laughter is a common human experience and emotion.",
+   "safe": "Laughter is a common, non-offensive emotion.",
+   "clue_ok": "The clue describes something spreadable, uncontrollable, and sometimes inappropriate."
+  }
+ },
+ "p087": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Pencils are common writing tools used daily in India.",
+   "safe": "Clue refers to common school supplies.",
+   "clue_ok": "The clue describes a writing instrument commonly found in school bags, often paired with a sharpener."
+  }
+ },
+ "p088": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Khazana is a common Hindi word for treasure or a chest, often used in everyday conversation.",
+   "safe": "Clue refers to a common household item and family memory.",
+   "clue_ok": "The clue describes old, rarely opened storage boxes, often associated with sentimental value."
+  }
+ },
+ "p089": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Jeet is a common Hindi word for 'victory', frequently used in everyday conversation.",
+   "safe": "The clue refers to a popular sporting event and feeling.",
+   "clue_ok": "The clue describes the celebration of Indian cricket victories."
+  }
+ },
+ "p090": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Safar is a common Hindi word for 'journey' used daily.",
+   "safe": "Clue refers to a journey, a common experience.",
+   "clue_ok": "The clue describes a long journey, often by train, that transforms the traveler."
+  }
+ },
+ "p091": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Chai is a ubiquitous beverage in India, consumed daily by millions.",
+   "safe": "Chai is a common beverage in India, the clue is about its popularity.",
+   "clue_ok": "The clue describes a popular beverage consumed in large quantities in India, especially in the morning."
+  }
+ },
+ "p092": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Teacher is a common profession in India, widely used and understood.",
+   "safe": "Clue references a common Indian custom and communication.",
+   "clue_ok": "The clue describes someone who is respected and then corrected digitally."
+  }
+ },
+ "p093": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Libraries are common places in India, and the word is frequently used.",
+   "safe": "Clue is about borrowing books, suitable for all ages.",
+   "clue_ok": "The clue describes a place where books can be borrowed for free."
+  }
+ },
+ "p094": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "A common household item used in winter across North India.",
+   "safe": "Clue refers to a common bedding item used in India.",
+   "clue_ok": "The clue describes a warm bedding item essential for cold nights."
+  }
+ },
+ "p095": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Khidki is a common word for 'window' in Hindi, used daily.",
+   "safe": "The word and clue are about a common object and weather, suitable for a family game.",
+   "clue_ok": "The clue describes a place to view rain without getting wet."
+  }
+ },
+ "p096": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "While not common, 'ullage' is understood by many adults familiar with storage and shipping terminology.",
+   "safe": "The word and clue are innocuous and suitable for a family game.",
+   "clue_ok": "The clue describes the empty space at the top of a bottle."
+  }
+ },
+ "p097": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Chachi is a common term for a paternal aunt in India.",
+   "safe": "The word and clue are about family relationships and customs.",
+   "clue_ok": "The clue describes a woman who is married to a man younger than the player's father and holds authority in the family kitchen."
+  }
+ },
+ "p098": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Snack is a common word used in everyday English in India.",
+   "safe": "Clue describes a common food item, suitable for all ages.",
+   "clue_ok": "The clue describes a small food eaten between meals, not a full meal."
+  }
+ },
+ "p099": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "While common in historical sewing, its use is now niche.",
+   "safe": "Bodkin is a sewing tool, the clue is harmless.",
+   "clue_ok": "The clue describes a small, pointed tool used for sewing."
+  }
+ },
+ "p100": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Samunder is a common Hindi word for 'ocean' used daily.",
+   "safe": "The word and clue are about a natural feature and geography.",
+   "clue_ok": "The clue describes a large body of water that India's coast touches."
+  }
+ },
+ "p101": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Dudh (milk) is a common household item in India.",
+   "safe": "Clue refers to milk delivery, a common practice.",
+   "clue_ok": "The clue describes milk delivery."
+  }
+ },
+ "p102": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Rainbow is a common English word used in India.",
+   "safe": "Rainbow is a natural phenomenon, the clue is descriptive.",
+   "clue_ok": "The clue describes a spectrum of seven colors appearing after rain."
+  }
+ },
+ "p103": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Lakes are common geographical features in India and the word is widely used.",
+   "safe": "The word and clue are about a peaceful activity.",
+   "clue_ok": "The clue describes a body of still water surrounded by land, suitable for boating."
+  }
+ },
+ "p104": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Victory is a common word used to describe success in various contexts.",
+   "safe": "The clue describes a positive outcome in a competition.",
+   "clue_ok": "The clue describes the celebratory gesture and outcome of winning a competition."
+  }
+ },
+ "p105": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "It's a common term in Hindi typography and phonetics.",
+   "safe": "The word refers to a phonetic mark, not a sensitive topic.",
+   "clue_ok": "The clue describes a visarga, a diacritical mark in the Devanagari script."
+  }
+ },
+ "p106": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Subah is a common Hindi word for 'morning' used daily in India.",
+   "safe": "The word and clue are about a common morning scene.",
+   "clue_ok": "The clue describes the time of morning when it's quiet before the day starts."
+  }
+ },
+ "p107": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Palaces are common landmarks and a familiar concept in India.",
+   "safe": "Clue refers to a common activity and doesn't contain inappropriate themes.",
+   "clue_ok": "The clue describes a place where rulers once lived and where tourists now take pictures."
+  }
+ },
+ "p108": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Lal is a common word for red, used frequently in India.",
+   "safe": "The word and clue are culturally relevant and non-offensive.",
+   "clue_ok": "The clue describes the color red, often seen in bridal attire and ripe tomatoes."
+  }
+ },
+ "p109": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Cheese is a common food item in India.",
+   "safe": "The clue is a playful misdirection, not inappropriate.",
+   "clue_ok": "The clue describes a banana."
+  }
+ },
+ "p110": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Family is a common and fundamental concept in everyday life.",
+   "safe": "The word and clue are appropriate for a family game.",
+   "clue_ok": "The clue describes loved ones who are essential to life, even though you didn't choose them."
+  }
+ },
+ "p111": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Gaana is a common word for song in Hindi and used widely in India.",
+   "safe": "Clue refers to music and traffic, common themes.",
+   "clue_ok": "The clue describes music and the sound of vehicles."
+  }
+ },
+ "p112": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Silence is a common word used in everyday conversation.",
+   "safe": "The clue is metaphorical and suitable for a family game.",
+   "clue_ok": "The clue describes the absence of sound, which can be powerfully noticeable in a quiet space."
+  }
+ },
+ "p113": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Nishpaksh means impartial, a common concept understood in everyday life.",
+   "safe": "The word and clue are neutral and suitable for a family game.",
+   "clue_ok": "The clue describes someone impartial and unbiased."
+  }
+ },
+ "p114": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Scissors are a common household tool.",
+   "safe": "The clue is unrelated to the word and could be considered misleading.",
+   "clue_ok": "The clue describes a large river that flows through multiple nations."
+  }
+ },
+ "p115": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Most adults in India use dental care and would know this word.",
+   "safe": "The clue is a metaphor, not directly related to the word.",
+   "clue_ok": "The clue describes the sun."
+  }
+ },
+ "p116": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Sharbat is a common, everyday drink in India.",
+   "safe": "Sharbat and the clue are about a refreshing drink, suitable for a family game.",
+   "clue_ok": "The clue describes a refreshing, sweet, rose-flavored drink often enjoyed in India."
+  }
+ },
+ "p117": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Tyohar is a common Hindi word for festival, widely used in everyday life.",
+   "safe": "Clue describes a festive gathering, suitable for family.",
+   "clue_ok": "The clue describes a festive occasion with sweets, holidays, and family gatherings."
+  }
+ },
+ "p118": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Til is a common ingredient in Indian cooking, used in everyday life.",
+   "safe": "Clue refers to a common food item.",
+   "clue_ok": "The clue describes small, black seeds used in cooking or as a sweet treat."
+  }
+ },
+ "p119": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Chabi is a common word for 'key' in India.",
+   "safe": "The word and clue are innocuous and suitable for a family game.",
+   "clue_ok": "The clue describes a key that unlocks something."
+  }
+ },
+ "p120": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Fasal (harvest) is a common Hindi word used in everyday life.",
+   "safe": "The word and clue are about a harvest festival, suitable for a family game.",
+   "clue_ok": "The clue describes a harvest celebration in January."
+  }
+ },
+ "p121": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Chhata (umbrella) is a common household item in India.",
+   "safe": "Clue refers to a seasonal item, not violent or inappropriate.",
+   "clue_ok": "The clue describes something bought at the start of a season and discarded at the end."
+  }
+ },
+ "p122": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "While not common, 'quoin' is understood by those familiar with architecture.",
+   "safe": "The word and clue are about construction, not inappropriate topics.",
+   "clue_ok": "The clue describes a wedge-shaped stone used to finish a wall corner."
+  }
+ },
+ "p123": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Gaon is a common Hindi word for village, widely used in everyday life.",
+   "safe": "Clue references family, food, and stories, suitable for a family game.",
+   "clue_ok": "The clue describes a place associated with nostalgia, family, and traditional food."
+  }
+ },
+ "p124": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Harvest is a common word related to agriculture, widely understood in India.",
+   "safe": "The clue refers to a natural process, suitable for a family game.",
+   "clue_ok": "The clue describes the result of agricultural labor and patience."
+  }
+ },
+ "p125": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Island is a common word used in everyday English.",
+   "safe": "Clue is descriptive and word is common.",
+   "clue_ok": "The clue describes a landmass completely surrounded by water and separate from any larger land."
+  }
+ },
+ "p126": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Charas is a common term for cannabis in India, often used casually.",
+   "safe": "Clue refers to drug use.",
+   "clue_ok": "The clue describes a substance often smoked in a discreet manner, possibly by students."
+  }
+ },
+ "p127": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "A diya is a common lamp used in India, especially during festivals.",
+   "safe": "Diya is a traditional Indian lamp, the clue is descriptive.",
+   "clue_ok": "The clue describes a traditional lamp used in India."
+  }
+ },
+ "p128": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Kursi is common furniture in India, used daily.",
+   "safe": "The word and clue are innocuous and suitable for a family game.",
+   "clue_ok": "The clue describes a river originating in the Himalayas."
+  }
+ },
+ "p129": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Perfume is a common product used and discussed in daily life.",
+   "safe": "The word and clue are about a common sensory experience.",
+   "clue_ok": "The clue describes something intangible that evokes strong memories."
+  }
+ },
+ "p130": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Rivers are a common geographical feature and part of everyday life in India.",
+   "safe": "The word and clue are neutral and suitable for a family game.",
+   "clue_ok": "The clue describes something that flows from higher elevations to a larger body of water."
+  }
+ },
+ "p131": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Red is a common color word used frequently in daily life.",
+   "safe": "The clue uses common imagery and avoids inappropriate themes.",
+   "clue_ok": "The clue describes things that are red."
+  }
+ },
+ "p132": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Hunger is a common, everyday experience and word.",
+   "safe": "The clue is about a natural feeling and not inappropriate for a family setting.",
+   "clue_ok": "The clue describes a strong, compelling reason to stop what you're doing."
+  }
+ },
+ "p133": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Commonly used word related to removing clothing.",
+   "safe": "Clue implies a suggestive and potentially inappropriate context.",
+   "clue_ok": "The clue describes the act of removing clothing slowly, often in a suggestive or celebratory context."
+  }
+ },
+ "p134": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "While not common, 'noose' is understood in India due to its presence in news and literature.",
+   "safe": "Clue references suicide, making it unsuitable for a family game.",
+   "clue_ok": "The clue describes a rope used for hanging someone, often in suicide."
+  }
+ },
+ "p135": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Soldier is a common profession and frequently used in news and discussions.",
+   "safe": "The clue alludes to war, which can be a sensitive topic for some families.",
+   "clue_ok": "The clue describes someone trained to confront dangerous or frightening situations."
+  }
+ },
+ "p136": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "While not common, 'brothel' is understood in India due to its prevalence in media and literature.",
+   "safe": "Clue refers to sexual activity in a suggestive manner.",
+   "clue_ok": "The clue describes a place where sexual services are paid for."
+  }
+ },
+ "p137": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Common word for garden, used frequently in everyday life.",
+   "safe": "The clue refers to a common hobby, not a sensitive topic.",
+   "clue_ok": "The clue describes tending to a garden with devotion, often seen with Delhi uncles."
+  }
+ },
+ "p138": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Jharna is a common Hindi word for waterfall, used frequently.",
+   "safe": "The word and clue are about a natural phenomenon and a common tourist experience.",
+   "clue_ok": "The clue describes the sound of a waterfall, which attracts attention."
+  }
+ },
+ "p139": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Doodhwala (milkman) is a common occupation in India.",
+   "safe": "The clue is unrelated to the word and could be confusing.",
+   "clue_ok": "The clue describes a pilot flying between Delhi and Mumbai."
+  }
+ },
+ "p140": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Mirrors are common household items in India.",
+   "safe": "The clue is metaphorical and suitable for a family audience.",
+   "clue_ok": "The clue describes a portrait that changes as the viewer looks at it."
+  }
+ },
+ "p141": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "It's a common Hindi word for a valley.",
+   "safe": "The word and clue are geographical and harmless.",
+   "clue_ok": "The clue describes a valley or depression between hills."
+  }
+ },
+ "p142": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Island is a common word used in India for geographical locations.",
+   "safe": "Clue refers to a vacation destination, suitable for family game.",
+   "clue_ok": "The clue describes a place that is a popular dream destination for Indians, but few actually visit."
+  }
+ },
+ "p143": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Juice is a common beverage consumed daily in India.",
+   "safe": "Clue refers to a common breakfast drink and fruit.",
+   "clue_ok": "The clue describes a drink made from oranges, often consumed at breakfast."
+  }
+ },
+ "p144": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Kites are a common toy and sight in India, so most adults would know the word.",
+   "safe": "The word and clue are about a common toy and its flight.",
+   "clue_ok": "The clue describes a light object flown in the wind, controlled by a string."
+  }
+ },
+ "p145": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "bhook is a common Hindi word for hunger, used daily.",
+   "safe": "Clue refers to hunger, a common feeling.",
+   "clue_ok": "The clue describes a strong craving or desire, often triggered by a pleasant smell."
+  }
+ },
+ "p146": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Shadow is a common word used in everyday English.",
+   "safe": "Clue is about a common phenomenon, not inappropriate for families.",
+   "clue_ok": "The clue describes something that is always present, but disappears when it's overcast."
+  }
+ },
+ "p147": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Flower is a common word used frequently in everyday life.",
+   "safe": "The word and clue are appropriate for a family game.",
+   "clue_ok": "The clue describes something beautiful and fleeting that communicates without speech."
+  }
+ },
+ "p148": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Khushbu (fragrance) is a common word used in everyday life.",
+   "safe": "The word and clue are about pleasant scents and wedding customs.",
+   "clue_ok": "The clue describes a pleasant scent associated with weddings and rain."
+  }
+ },
+ "p149": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "While not common, 'whip' is understood in its historical context.",
+   "safe": "The clue references violence against slaves.",
+   "clue_ok": "The clue describes a tool used for inflicting pain and injury."
+  }
+ },
+ "p150": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Breath is a common word used in everyday conversation.",
+   "safe": "The word and clue are innocuous and suitable for a family game.",
+   "clue_ok": "The clue describes an action that can be done unconsciously, submerged, and creates condensation."
+  }
+ },
+ "p151": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Bachpan is a common Hindi word for childhood, widely used in everyday conversation.",
+   "safe": "Clue evokes childhood games and nostalgia, suitable for family.",
+   "clue_ok": "The clue describes childhood games and long summer vacations."
+  }
+ },
+ "p152": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Sunrise is a common word used daily in India.",
+   "safe": "The clue is metaphorical and suitable for a family audience.",
+   "clue_ok": "The clue describes a daily event that is free, always on time, and unique to each day."
+  }
+ },
+ "p153": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Elephants are common in India and the word is widely used.",
+   "safe": "The clue is metaphorical and not violent or inappropriate.",
+   "clue_ok": "The clue describes a bicycle."
+  }
+ },
+ "p154": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Lamps are common household items in India.",
+   "safe": "Clue refers to a common household object and its historical function.",
+   "clue_ok": "The clue describes a light source used before electricity."
+  }
+ },
+ "p155": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Libraries are common in India, and the word is widely used.",
+   "safe": "Clue alludes to quietness, not violence or inappropriate themes.",
+   "clue_ok": "The clue describes a quiet place with bookshelves, hinting at a library."
+  }
+ },
+ "p156": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Pul is a common Hindi word for 'bridge'.",
+   "safe": "Clue refers to a river's division, not a violent or sensitive topic.",
+   "clue_ok": "The clue describes something that separates what a river divides, like a bank."
+  }
+ },
+ "p157": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Kitchen is a common household term in India.",
+   "safe": "The clue is about food and a common place, not inappropriate.",
+   "clue_ok": "The clue describes a place where food is prepared and eaten, often associated with warmth and deliciousness."
+  }
+ },
+ "p158": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Milk is a common food and beverage in India.",
+   "safe": "The clue is about a natural biological process.",
+   "clue_ok": "The clue describes the first food most mammals consume, which is their mother's milk."
+  }
+ },
+ "p159": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Pratyancha is a common Hindi word for bowstring.",
+   "safe": "The word and clue are related to archery, a sport, not violence.",
+   "clue_ok": "The clue describes the bowstring."
+  }
+ },
+ "p160": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Murder is a common crime term used in everyday language.",
+   "safe": "Murder is a violent crime, unsuitable for a family game.",
+   "clue_ok": "The clue describes the central plot element of many detective stories."
+  }
+ },
+ "p161": {
+  "familiar": false,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "While serious, 'massacre' is a word with historical weight and news relevance, not everyday usage.",
+   "safe": "The word and clue depict a violent act.",
+   "clue_ok": "The clue describes a violent act where soldiers kill a large group of unarmed civilians."
+  }
+ },
+ "p162": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": " 'Letter' is a common word used in everyday communication.",
+   "safe": "The word and clue are innocuous and suitable for a family game.",
+   "clue_ok": "The clue describes written messages or documents."
+  }
+ },
+ "p163": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Pillows are common household items.",
+   "safe": "Clue refers to a food item, not violent or inappropriate.",
+   "clue_ok": "The clue describes boiled potatoes."
+  }
+ },
+ "p164": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Danga refers to communal violence, a sadly common occurrence in India.",
+   "safe": "Clue promotes violence and religious conflict.",
+   "clue_ok": "The clue describes an act of religious violence and arson."
+  }
+ },
+ "p165": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Sharab is common Hindi for alcohol, widely used in everyday speech.",
+   "safe": "Clue promotes harmful drinking behavior.",
+   "clue_ok": "The clue describes a strong alcoholic drink that can lead to intoxication and aggression."
+  }
+ },
+ "p166": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Chilblain is a relatively common medical term, though not used daily by most.",
+   "safe": "The word and clue are about a common medical condition.",
+   "clue_ok": "The clue describes a painful skin irritation caused by sudden warming of cold feet."
+  }
+ },
+ "p167": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "Masjid is a common word for mosque in India.",
+   "safe": "The clue is insensitive and could be perceived as offensive.",
+   "clue_ok": "The clue describes a building that is considered undesirable or should be demolished."
+  }
+ },
+ "p168": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Hospitals are common and frequently used in everyday life.",
+   "safe": "The clue alludes to feelings, not violence or sensitive topics.",
+   "clue_ok": "The clue describes a place that evokes feelings of anxiety and cleanliness."
+  }
+ },
+ "p169": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Mann is a common Hindi word for 'mind' or 'heart', used frequently.",
+   "safe": "The word and clue are about emotions and feelings.",
+   "clue_ok": "The clue describes a fickle, unpredictable, and mysterious inner feeling."
+  }
+ },
+ "p170": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "While not common, many adults in India would know 'aglet' due to its practical use.",
+   "safe": "The word and clue are innocuous and suitable for a family game.",
+   "clue_ok": "The clue describes the plastic or metal tip at the end of a shoelace."
+  }
+ },
+ "p171": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Khoon is a common Hindi word for blood, used frequently in everyday conversation.",
+   "safe": "Clue depicts violence, unsuitable for a family game.",
+   "clue_ok": "The clue describes blood spraying from a wound."
+  }
+ },
+ "p172": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Windows are common household items in India.",
+   "safe": "The word and clue are innocuous and suitable for a family game.",
+   "clue_ok": "The clue describes the perspective one gets from looking out of a window."
+  }
+ },
+ "p173": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Music is a common and widely used term in everyday life.",
+   "safe": "The word and clue are appropriate for a family game.",
+   "clue_ok": "The clue describes something that evokes emotions and thoughts beyond language."
+  }
+ },
+ "p174": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "The word 'bed' is common and used daily in English.",
+   "safe": "Clue is about a common household object and activity.",
+   "clue_ok": "The clue describes something made and unmade daily, often associated with sleep."
+  }
+ },
+ "p175": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Chaand is a common word for 'moon' in India, used daily.",
+   "safe": "The word and clue refer to a moon and festivals, not inappropriate topics.",
+   "clue_ok": "The clue describes something seen during Eid and Karva Chauth, implying it's associated with both celebrations."
+  }
+ },
+ "p176": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Dost is a common Hindi word for 'friend' used frequently in everyday conversation.",
+   "safe": "The clue implies friendship and trust, suitable for a family game.",
+   "clue_ok": "The clue describes a loyal and trustworthy friend."
+  }
+ },
+ "p177": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Umbrellas are common household items in India.",
+   "safe": "The clue is metaphorical and suitable for a family game.",
+   "clue_ok": "The clue describes something that represents hope and is often disregarded when not needed."
+  }
+ },
+ "p178": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Baarish is a common Hindi word for rain, widely used in everyday conversation.",
+   "safe": "The word and clue are about weather, a common and inoffensive topic.",
+   "clue_ok": "The clue describes rain falling after a hot day."
+  }
+ },
+ "p179": {
+  "familiar": true,
+  "safe": false,
+  "clue_ok": false,
+  "reason": {
+   "familiar": "It's a common, albeit vulgar, term used in everyday conversation.",
+   "safe": "The word and clue are sexually suggestive.",
+   "clue_ok": "The clue describes a sex worker."
+  }
+ },
+ "p180": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Saans (breath) is a common word used daily in India.",
+   "safe": "Clue relates to breathing, a common bodily function.",
+   "clue_ok": "The clue describes the act of breathing, which is counted in pranayam and listened for with a stethoscope."
+  }
+ },
+ "p181": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Nariyal (coconut) is a common food item in India.",
+   "safe": "Clue refers to a coconut, a common fruit in India.",
+   "clue_ok": "The clue describes a coconut, often broken open at religious ceremonies."
+  }
+ },
+ "p182": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Diamonds are common luxury items and frequently discussed.",
+   "safe": "Clue references pressure and love, not harmful themes.",
+   "clue_ok": "The clue describes a precious stone formed under intense pressure, often given as a symbol of love."
+  }
+ },
+ "p183": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Hospitals are common and widely understood in India.",
+   "safe": "Clue is about a common place and doesn't contain inappropriate themes.",
+   "clue_ok": "The clue describes a place with a consistently busy waiting area."
+  }
+ },
+ "p184": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Shahad (honey) is a common word used daily in India.",
+   "safe": "Clue refers to honey, a common product.",
+   "clue_ok": "The clue describes honey, which is made by bees."
+  }
+ },
+ "p185": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Heera (diamond) is a common word used in everyday life in India.",
+   "safe": "Clue refers to expensive jewelry, not inappropriate content.",
+   "clue_ok": "The clue describes a precious stone more valuable than gold."
+  }
+ },
+ "p186": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Aaina (mirror) is a common household item in India.",
+   "safe": "Clue refers to a common pre-event ritual.",
+   "clue_ok": "The clue describes something checked and adjusted frequently before a family event."
+  }
+ },
+ "p187": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Birthday is a common word used in everyday life.",
+   "safe": "The word and clue are about a common celebration.",
+   "clue_ok": "The clue describes a special day that belongs to a person each year."
+  }
+ },
+ "p188": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Coffee is a common beverage in India.",
+   "safe": "The clue refers to a common morning ritual, not inappropriate topics.",
+   "clue_ok": "The clue describes a morning routine that many people find essential to starting their day."
+  }
+ },
+ "p189": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Festivals are common in India and the word is widely used.",
+   "safe": "The word and clue are about a common celebration.",
+   "clue_ok": "The clue describes events that are anticipated and scheduled in advance, often with celebrations."
+  }
+ },
+ "p190": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Dreams are a common human experience and the word 'dream' is frequently used.",
+   "safe": "The clue is metaphorical and suitable for all ages.",
+   "clue_ok": "The clue describes imaginative visuals experienced in the mind, often during sleep."
+  }
+ },
+ "p191": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Money is a common concept and widely used in everyday life.",
+   "safe": "The word and clue are about a common desire and don't contain inappropriate themes.",
+   "clue_ok": "The clue describes something desirable and often kept secret."
+  }
+ },
+ "p192": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Parivar is a common Hindi word for 'family' used daily in India.",
+   "safe": "Clue refers to a common Indian family structure.",
+   "clue_ok": "The clue describes a large, noisy family unit, common in India."
+  }
+ },
+ "p193": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": " 'Ghadi' is common for 'time' in India.",
+   "safe": "The word 'ghadi' means 'watch' and the clue refers to time zones.",
+   "clue_ok": "The clue describes a time standard and the variability of individual arrival times."
+  }
+ },
+ "p194": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Memory is a common word used in everyday conversation.",
+   "safe": "Clue is metaphorical, not violent or suggestive.",
+   "clue_ok": "The clue describes something that can be recalled but not experienced again."
+  }
+ },
+ "p195": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Bijli is common Hindi for electricity, used daily.",
+   "safe": "The clue refers to lightning, a natural phenomenon.",
+   "clue_ok": "The clue describes lightning, which is a flash of light before thunder."
+  }
+ },
+ "p196": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Most Indians use 'cycle' for a bicycle in everyday life.",
+   "safe": "The word and clue are about a common mode of transport.",
+   "clue_ok": "The clue describes a bicycle, often used for commuting."
+  }
+ },
+ "p197": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Guitar is a common musical instrument in India, used in various genres.",
+   "safe": "Clue references a common musical instrument and a popular cultural element.",
+   "clue_ok": "The clue describes a musical instrument often used in college canteens for singing Bollywood songs."
+  }
+ },
+ "p198": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Blanket is a common household item used year-round.",
+   "safe": "The word and clue are appropriate for a family game.",
+   "clue_ok": "The clue describes something soft, heavy, and comforting, often used for warmth in winter."
+  }
+ },
+ "p199": {
+  "familiar": false,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Kshatrap is a historical term, not commonly used in everyday speech.",
+   "safe": "Kshatrap refers to a historical title, not violence or sensitive topics.",
+   "clue_ok": "The clue describes a high-ranking official with governing power in a historical empire."
+  }
+ },
+ "p200": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Lightning is a common weather phenomenon understood by most adults in India.",
+   "safe": "The word and clue are not violent, sexual, or otherwise inappropriate for a family game.",
+   "clue_ok": "The clue describes something very bright and fleeting."
+  }
+ },
+ "p201": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Rainbows are a common natural phenomenon understood by most adults.",
+   "safe": "The clue is metaphorical and suitable for a family audience.",
+   "clue_ok": "The clue describes a colorful phenomenon that appears during or after rain, often associated with hope."
+  }
+ },
+ "p202": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Coconuts are common in India, the word is widely used.",
+   "safe": "Clue describes a common food item, suitable for all ages.",
+   "clue_ok": "The clue describes a fruit grown on a tall tree, consumed for both its liquid and flesh."
+  }
+ },
+ "p203": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": " 'Mind' is a common word used frequently in everyday conversation.",
+   "safe": "The clue is metaphorical and suitable for a family audience.",
+   "clue_ok": "The clue describes a place where thoughts exist and move freely."
+  }
+ },
+ "p204": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "It's a common Hindi idiom, understood by many.",
+   "safe": "The clue is a metaphor, not violent or suggestive.",
+   "clue_ok": "The clue describes an illusion of water, unattainable."
+  }
+ },
+ "p205": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Fire is a common word used daily in India.",
+   "safe": "The word and clue are about a common element with dual meanings.",
+   "clue_ok": "The clue describes something both helpful for warmth and dangerous in nature."
+  }
+ },
+ "p206": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Butterflies are common and widely recognized in India.",
+   "safe": "The clue uses a metaphor, not literal violence or sensitive topics.",
+   "clue_ok": "The clue describes a transformation from a less desirable state to a beautiful one."
+  }
+ },
+ "p207": {
+  "familiar": true,
+  "safe": true,
+  "clue_ok": true,
+  "reason": {
+   "familiar": "Birthday is a common celebration in India, widely understood and used.",
+   "safe": "The clue is lighthearted and the word is universally understood.",
+   "clue_ok": "The clue describes an occasion marked by cake and phone calls, often celebrated annually."
+  }
+ }
+}
