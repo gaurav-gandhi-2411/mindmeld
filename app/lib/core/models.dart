@@ -40,8 +40,7 @@ enum TemperatureBand {
     }
   }
 
-  /// Emoji used in share-card rendering. Cold and Freezing share the blue square, as there is no
-  /// second one; where a square stands alone for those two, the [label] goes with it.
+  /// Emoji used in share-card rendering.
   String get emoji {
     switch (this) {
       case TemperatureBand.win:
@@ -55,7 +54,7 @@ enum TemperatureBand {
       case TemperatureBand.cold:
         return '🟦';
       case TemperatureBand.freezing:
-        return '🟦';
+        return '⬜';
     }
   }
 }

@@ -31,15 +31,14 @@ String hintNote(int hints) =>
 /// Generate the spoiler-free heat-trail share card text.
 ///
 /// Format for wins (brand name first, URL last):
-///   Warmer #N (English)  🟦🟦🟨🟧🟥⭐
+///   Warmer #N (English)  ⬜🟦🟨🟧🟥⭐
 ///   6/15 · Par −2 · Beat Ember 🤖✓
 ///   🔥 3 day streak
 ///   https://playwarmer.vercel.app/
 ///
 /// Format for losses:
-///   Warmer #N (English)  🟦🟦🟨🟧🟥💀
+///   Warmer #N (English)  ⬜🟦🟨🟧🟥💀
 ///   Didn't get it — best: 🟥 · streak reset    (" · streak reset" only with [streakEnded])
-///   Didn't get it — best: 🟦 Cold              (the blue square is named: two bands share it)
 ///   https://playwarmer.vercel.app/
 ///
 /// - [won] controls the terminal emoji (⭐ for win, 💀 for loss).
@@ -48,7 +47,7 @@ String hintNote(int hints) =>
 /// - No secret word or guess words are ever included.
 ///
 /// When [packName] is non-null (themed-pack puzzle, phase 6c), line 1 becomes:
-///   Warmer · $packName #N (English)  🟦🟦🟨🟧🟥⭐
+///   Warmer · $packName #N (English)  ⬜🟦🟨🟧🟥⭐
 /// Daily output ([packName] null) is byte-identical to the original format.
 String buildShareCard({
   required List<Guess> guesses,
@@ -121,15 +120,9 @@ String buildShareCard({
     final bestGuess = guesses.isEmpty
         ? null
         : guesses.reduce((a, b) => a.rank < b.rank ? a : b);
-    // The blue square stands for two bands, so alone it would not say which was reached.
-    final best = switch (bestGuess?.band) {
-      null => '❓',
-      final band && (TemperatureBand.cold || TemperatureBand.freezing) =>
-        '${band.emoji} ${band.label}',
-      final band => band.emoji,
-    };
+    final bestEmoji = bestGuess?.band.emoji ?? '❓';
     final streakNote = streakEnded ? ' · streak reset' : '';
-    lines.add("Didn't get it — best: $best$streakNote");
+    lines.add("Didn't get it — best: $bestEmoji$streakNote");
   }
 
   // The only copy of the link: apps join a share's text and url in different ways.

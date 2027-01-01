@@ -34,7 +34,7 @@ void main() {
       ]);
       final text = buildShareCard(
           guesses: guesses, puzzleNumber: 1, lang: 'en', won: false);
-      expect(text, contains('🟦🟦🟨')); // Freezing and Cold share the blue square
+      expect(text, contains('⬜🟦🟨'));
       expect(text, isNot(contains('🟩')));
       expect(text, contains('🟨'));
       expect(text, contains('🟧'));
@@ -42,10 +42,10 @@ void main() {
       expect(text, contains('💀'));
     });
 
-    // The whole text. A blue square alone could be either of two bands.
+    // The whole text. Each band has its own square, so the square alone says which was reached.
     for (final (band, best) in [
-      (TemperatureBand.freezing, '🟦 Freezing'),
-      (TemperatureBand.cold, '🟦 Cold'),
+      (TemperatureBand.freezing, '⬜'),
+      (TemperatureBand.cold, '🟦'),
       (TemperatureBand.warm, '🟨'),
       (TemperatureBand.scorching, '🟥'),
     ]) {
@@ -58,11 +58,49 @@ void main() {
             streakEnded: true);
         expect(
             text,
-            'Warmer #42 (English)  ${band.emoji}💀\n'
+            'Warmer #42 (English)  $best💀\n'
             "Didn't get it — best: $best · streak reset\n"
             'https://playwarmer.vercel.app/');
       });
     }
+
+    test('share text in full: a square for every band, then the star', () {
+      final text = buildShareCard(
+          guesses: makeGuesses([
+            TemperatureBand.freezing,
+            TemperatureBand.cold,
+            TemperatureBand.warm,
+            TemperatureBand.hot,
+            TemperatureBand.scorching,
+            TemperatureBand.win,
+          ]),
+          puzzleNumber: 42,
+          lang: 'en',
+          parGuesses: 8,
+          maxGuesses: 15,
+          rivalSolveAt: 9,
+          currentStreak: 3,
+          won: true);
+      expect(
+          text,
+          'Warmer #42 (English)  ⬜🟦🟨🟧🟥⭐\n'
+          '6/15 · Par -2 · Beat Ember 🤖✓\n'
+          '🔥 3 day streak\n'
+          'https://playwarmer.vercel.app/');
+    });
+
+    test('share text in full: a round that stayed Freezing', () {
+      final text = buildShareCard(
+          guesses: makeGuesses(List.generate(8, (_) => TemperatureBand.freezing)),
+          puzzleNumber: 42,
+          lang: 'en',
+          won: false);
+      expect(
+          text,
+          'Warmer #42 (English)  ⬜⬜⬜⬜⬜⬜⬜💀\n'
+          "Didn't get it — best: ⬜\n"
+          'https://playwarmer.vercel.app/');
+    });
 
     test('won guess replaced by star emoji', () {
       final guesses = [
@@ -155,9 +193,9 @@ void main() {
       ]);
       final text = buildShareCard(
           guesses: guesses, puzzleNumber: 1, lang: 'en', won: true);
-      final freezingIdx = text.indexOf('🟦');
+      final freezingIdx = text.indexOf('⬜');
       final scorchingIdx = text.indexOf('🟥');
-      // Both must appear and freezing (🟦) must come before scorching (🟥).
+      // Both must appear and freezing (⬜) must come before scorching (🟥).
       expect(freezingIdx, greaterThanOrEqualTo(0));
       expect(scorchingIdx, greaterThanOrEqualTo(0));
       expect(freezingIdx, lessThan(scorchingIdx));

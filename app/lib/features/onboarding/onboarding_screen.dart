@@ -58,7 +58,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           '🟧 Hot — nearby\n'
           '🟨 Warm — in the neighbourhood\n'
           '🟦 Cold — far away\n'
-          '🟦 Freezing — very far (same blue square)\n\n'
+          '⬜ Freezing — very far\n\n'
           'Work your way up to Scorching!',
     ),
     _OnboardingPage(

@@ -17,7 +17,6 @@ void main() {
     for (final band in TemperatureBand.values.where((b) => b != TemperatureBand.win)) {
       expect(find.textContaining('${band.emoji} ${band.label} — '), findsOneWidget);
     }
-    expect(find.textContaining('(same blue square)'), findsOneWidget);
     expect(find.textContaining('🟩'), findsNothing);
   });
 }
