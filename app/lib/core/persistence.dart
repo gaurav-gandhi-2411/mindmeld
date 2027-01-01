@@ -32,7 +32,7 @@ class StreakResult {
 typedef PublishedDays = Future<Set<String>?> Function(String lang);
 
 /// How many days without a puzzle are kept per language, newest first.
-const int maxNoPuzzleDays = 60;
+const int maxNoPuzzleDays = 400;
 
 /// Pure-Dart streak calculation — no database I/O, fully unit-testable.
 ///
