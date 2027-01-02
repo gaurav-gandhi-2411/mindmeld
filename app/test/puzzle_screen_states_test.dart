@@ -20,6 +20,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/payload_client.dart';
 import 'package:mindmeld/core/payload_codec.dart';
@@ -250,6 +251,10 @@ void main() {
           find.text("Today's puzzle isn't ready yet. This is the one from Jan\u00a01, "
               'for practice. Your streak is safe.'),
           findsOneWidget);
+      // Room under the note, so that it does not sit on the divider that follows.
+      final note = find.textContaining('This is the one from');
+      final box = tester.getRect(find.byKey(const Key('fallback-puzzle-label')));
+      expect(box.bottom - tester.getRect(note).bottom, WarmerSpacing.sm);
 
       await pumpWith('2099-01-02');
       expect(find.byKey(const Key('fallback-puzzle-label')), findsNothing);
