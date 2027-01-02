@@ -19,7 +19,6 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mindmeld/ads/rewarded_ad_service.dart';
 import 'package:mindmeld/analytics/firebase_exporter.dart';
 import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/payload_client.dart';
@@ -63,14 +62,6 @@ class _FakeExporter implements AnalyticsExporter {
 bool _hasPuzzleCompleted(List<(String, Map<String, dynamic>?)> events, String outcome) {
   return events.any((e) =>
       e.$1 == AnalyticsEvent.puzzleCompleted && e.$2?['outcome'] == outcome);
-}
-
-/// Instant-grant hint gate for tests (no ad modal, no simulated delay).
-/// Mirrors flow_hardening_test.dart's `_InstantHintGate`.
-class _InstantHintGate implements HintGate {
-  @override
-  Future<HintGateResult> requestHint(BuildContext context) =>
-      Future.value(const HintGateResult(granted: true, fallback: true));
 }
 
 // ---------------------------------------------------------------------------
@@ -134,7 +125,6 @@ Future<void> _pumpPuzzleScreen(
   required DailyPayload payload,
   bool isPractice = false,
   AnalyticsExporter? exporter,
-  HintGate? hintGate,
 }) async {
   await tester.pumpWidget(
     MaterialApp(
@@ -146,7 +136,6 @@ Future<void> _pumpPuzzleScreen(
         payloadClient: _PreloadedClient(payload),
         isPractice: isPractice,
         exporter: exporter,
-        hintGate: hintGate,
       ),
     ),
   );
@@ -259,7 +248,6 @@ void main() {
         tester,
         payload: payload,
         exporter: exporter,
-        hintGate: _InstantHintGate(),
       );
       await _tapHintAndAwaitOutcome(tester, 'Hint (1 left)');
 

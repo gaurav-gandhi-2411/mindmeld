@@ -7,7 +7,7 @@ import 'package:mindmeld/core/persistence.dart';
 /// Displays player statistics: streak, max streak, played, win %, guess
 /// distribution, and streak-freeze holdings (earned — see
 /// [AppPersistence.recordWin]'s milestone grant and
-/// [AppPersistence.rescueStreakOrReset]'s consumption — never purchased).
+/// [AppPersistence.rescueStreakOrReset]'s consumption).
 class StatsScreen extends StatefulWidget {
   const StatsScreen({
     super.key,

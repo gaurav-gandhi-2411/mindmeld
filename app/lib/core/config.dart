@@ -2,41 +2,12 @@
 
 /// Application-wide configuration constants.
 ///
-/// Single monetisation toggle:
-///   flutter build ... --dart-define=MONETIZED=true
-///
-/// Individual flags can also be set independently:
-///   --dart-define=ADS_ENABLED=true
-///   --dart-define=IAP_ENABLED=true
-///   --dart-define=ANALYTICS_ENABLED=true
-///
-/// Defaults keep everything OFF and point to Google's TEST IDs so that a plain
-/// `flutter run` / `flutter test` never touches production ad inventory.
+/// Set at build time with --dart-define: ANALYTICS_ENABLED, GOATCOUNTER_CODE,
+/// REMINDERS_ENABLED, BUILD_DATE. Everything is off by default, so a plain `flutter run` or
+/// `flutter test` sends nothing.
 class AppConfig {
-  // ---------------------------------------------------------------------------
-  // Monetisation gate
-  // ---------------------------------------------------------------------------
-
-  /// Master switch: set --dart-define=MONETIZED=true to enable all monetised
-  /// features in a single flag. Individual flags below default to this value
-  /// so a single build arg is enough for a full monetised build.
-  static const bool monetized = bool.fromEnvironment('MONETIZED');
-
-  /// Rewarded-ad integration. When true the real AdMob SDK is invoked.
-  /// Defaults to [monetized] so --dart-define=MONETIZED=true turns it on.
-  // ignore: avoid_bool_literals_in_conditional_expressions
-  static const bool adsEnabled =
-      bool.fromEnvironment('ADS_ENABLED') ? true : monetized;
-
-  /// Purchase UI. No purchase SDK is installed; see iap_stub_adapter.dart.
-  // ignore: avoid_bool_literals_in_conditional_expressions
-  static const bool iapEnabled =
-      bool.fromEnvironment('IAP_ENABLED') ? true : monetized;
-
   /// Analytics integration. When true real remote analytics would be sent.
-  // ignore: avoid_bool_literals_in_conditional_expressions
-  static const bool analyticsEnabled =
-      bool.fromEnvironment('ANALYTICS_ENABLED') ? true : monetized;
+  static const bool analyticsEnabled = bool.fromEnvironment('ANALYTICS_ENABLED');
 
   /// GoatCounter site code; empty means nothing is sent. To switch analytics on, put the code in
   /// [defaultValue] (docs/analytics.md).
@@ -49,41 +20,6 @@ class AppConfig {
   /// (docs/spec-phase-c.md section 6).
   static const bool remindersEnabled =
       bool.fromEnvironment('REMINDERS_ENABLED');
-
-  // ---------------------------------------------------------------------------
-  // Effective flags — web guards
-  //
-  // Native-only plugins (google_mobile_ads) must never be
-  // invoked on web. These getters short-circuit to false when kIsWeb is true
-  // so that factory methods and consumption sites always get a safe value
-  // without needing to check kIsWeb themselves.
-  // ---------------------------------------------------------------------------
-
-  /// Effective ads flag: false on web regardless of [adsEnabled].
-  ///
-  /// google_mobile_ads is a native-only plugin; web builds always use the stub.
-  // ignore: do_not_use_environment — kIsWeb is a compile-time const on all targets
-  static bool get adsEnabledEffective {
-    // dart.library.js_interop, not dart.library.html: html is FALSE under the
-    // --wasm production build target, which would let this guard fall through
-    // to `adsEnabled` on web (google_mobile_ads is native-only and must never
-    // be invoked there). js_interop is true for BOTH web compile targets
-    // (dart2js/DDC and dart2wasm), false on native — this must return false on
-    // BOTH web targets. We reference it via a conditional to keep this file
-    // free of dart:html/js_interop imports.
-    if (const bool.fromEnvironment('dart.library.js_interop')) return false;
-    return adsEnabled;
-  }
-
-  /// Effective IAP flag: false on web regardless of [iapEnabled].
-  ///
-  /// No purchase plugin is installed: every build uses the stub gateway.
-  static bool get iapEnabledEffective {
-    // See adsEnabledEffective above: must be false on BOTH web compile
-    // targets, so this keys on dart.library.js_interop, not dart.library.html.
-    if (const bool.fromEnvironment('dart.library.js_interop')) return false;
-    return iapEnabled;
-  }
 
   // ---------------------------------------------------------------------------
   // Play URL — used in share card (viral loop) on all platforms.
@@ -110,40 +46,11 @@ class AppConfig {
   static const String feedbackEmail = 'gauravgandhi429@gmail.com';
 
   // ---------------------------------------------------------------------------
-  // AdMob IDs
+  // Hint cap
   // ---------------------------------------------------------------------------
 
-  /// AdMob rewarded-ad unit ID.
-  ///
-  /// Default: Google's official TEST rewarded ID. Production builds must
-  /// supply the real ID via --dart-define=ADMOB_REWARDED_ID=ca-app-pub-...
-  static const String admobRewardedAdUnitId = String.fromEnvironment(
-    'ADMOB_REWARDED_ID',
-    defaultValue: 'ca-app-pub-3940256099942544/5224354917',
-  );
-
-  /// AdMob application ID.
-  ///
-  /// Default: Google's official TEST app ID. Production builds must supply
-  /// the real ID via --dart-define=ADMOB_APP_ID=ca-app-pub-...
-  ///
-  /// Note: the AndroidManifest.xml cannot read dart-defines at build time, so
-  /// the TEST app ID is also hardcoded in the manifest. Phase-3 nicety: wire
-  /// manifestPlaceholders in build.gradle.kts and use ${admobAppId} in manifest.
-  static const String admobAppId = String.fromEnvironment(
-    'ADMOB_APP_ID',
-    defaultValue: 'ca-app-pub-3940256099942544~3347511713',
-  );
-
-  // ---------------------------------------------------------------------------
-  // Hint / ad frequency cap
-  // ---------------------------------------------------------------------------
-
-  /// Maximum rewarded hints a player may unlock per day per language.
-  ///
-  /// This is a product rule (not an ad rule) — it applies in both stub and
-  /// real AdMob modes. When [DayState.revealedHints.length] reaches this
-  /// value the hint button is disabled with a "No more hints" label.
+  /// The most hints one puzzle gives: a day's puzzle in each language, or a pack puzzle. At
+  /// this many the hint button is disabled.
   static const int maxHintsPerDay = 5;
 
   // ---------------------------------------------------------------------------

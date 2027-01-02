@@ -1,57 +1,24 @@
 /// Wording and small display fixes: Settings, the name dialogs, Stats, the win
-/// badge, the packs banner and the `ad_watched` event.
+/// badge and the packs banner.
 library;
 
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mindmeld/core/models.dart';
-import 'package:mindmeld/core/payload_client.dart';
-import 'package:mindmeld/core/payload_codec.dart';
 import 'package:mindmeld/core/persistence.dart';
 import 'package:mindmeld/features/packs/packs_entry_banner.dart';
-import 'package:mindmeld/features/puzzle/guess_tile.dart';
-import 'package:mindmeld/features/puzzle/puzzle_screen.dart';
 import 'package:mindmeld/features/settings/settings_screen.dart';
 import 'package:mindmeld/features/social/display_name_dialog.dart';
 import 'package:mindmeld/features/stats/stats_screen.dart';
 import 'package:mindmeld/features/win/win_screen.dart';
 import 'package:mindmeld/social/social_service.dart';
-import 'package:mindmeld/stubs/analytics_stub.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'support/pump_until.dart';
-
-/// Returns a one-hint puzzle without any I/O.
-class _HintClient extends PayloadClient {
-  @override
-  Future<PayloadResult> fetch(String lang, String date) async {
-    const salt = '7ca5996a071e2723';
-    final json = jsonEncode({
-      'v': 1,
-      'lang': 'en',
-      'date': '2099-01-01',
-      'model': 'test',
-      'n': 10000,
-      'salt': salt,
-      'words': {
-        PayloadCodec.hashWord('ocean', salt): [1, 65535],
-      },
-      'hints': [
-        [8, 'wave'],
-      ],
-      's': 'TbCpaqQ=', // "ocean" with this salt
-    });
-    return PayloadResult(
-      payload: PayloadCodec.decode(Uint8List.fromList(gzip.encode(utf8.encode(json)))),
-      source: PayloadSource.bundledAsset,
-    );
-  }
-}
 
 /// Opens the name dialog from a button, as the Friends screens do.
 Future<void> _openNameDialog(WidgetTester tester, {required int maxLength, String? errorText}) async {
@@ -195,26 +162,5 @@ void main() {
 
     expect(find.text('Bollywood, Cricket & Indian Kitchen'), findsOneWidget);
     expect(find.textContaining('all live'), findsNothing);
-  });
-
-  testWidgets('a free hint does not log ad_watched', (tester) async {
-    await tester.pumpWidget(MaterialApp(
-      home: PuzzleScreen(
-        lang: 'en',
-        date: '2099-01-01',
-        onWin: () {},
-        onLoss: () {},
-        payloadClient: _HintClient(),
-      ),
-    ));
-    await pumpUntilLoaded(tester);
-
-    await tester.tap(find.widgetWithText(OutlinedButton, 'Hint (1 left)'));
-    await pumpUntil(tester, () => find.byType(HintTile).evaluate().isNotEmpty, 'the hint');
-
-    final events = await tester.runAsync(AppPersistence.instance.exportAnalyticsBuffer) ?? [];
-    final names = [for (final e in events) e['event_name']];
-    expect(names, contains(AnalyticsEvent.hintUsed));
-    expect(names, isNot(contains(AnalyticsEvent.adWatched)));
   });
 }

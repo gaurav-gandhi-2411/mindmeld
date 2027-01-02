@@ -7,10 +7,6 @@ class AnalyticsEvent {
   static const String win = 'win';
   static const String shareTapped = 'share_tapped';
 
-  /// Fired after every rewarded-ad gate pass (real or stub).
-  ///
-  /// Props: `{fallback: bool, lang: String?, day: String?}`
-  static const String adWatched = 'ad_watched';
   static const String puzzleStarted = 'puzzle_started';
 
   /// Fired each time a player types the answer's English name in Hinglish and is asked for the
