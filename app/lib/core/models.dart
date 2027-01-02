@@ -307,7 +307,7 @@ class PlayerStats {
   final Map<String, int> guessDistribution;
 
   /// Number of unconsumed streak-freeze uses held. Earned (see
-  /// `AppPersistence.recordWin`'s milestone grant), never purchased — see
+  /// `AppPersistence.recordWin`'s milestone grant) — see
   /// `AppPersistence.rescueStreakOrReset` for how a freeze is spent.
   final int streakFreezes;
 

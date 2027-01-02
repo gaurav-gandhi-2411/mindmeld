@@ -529,7 +529,7 @@ class AppPersistence {
   /// Passive streak check called on Stats screen open — folds in the earned
   /// streak-freeze mechanic (see [streakFreezeMilestoneDays]/
   /// [maxStreakFreezes]) so callers no longer orchestrate freeze consumption
-  /// separately against an IAP gateway.
+  /// separately.
   ///
   /// - Streak already 0, no prior win, or no missed day: no-op.
   /// - [published] given and needed but unreadable: no-op, decided at a later call.

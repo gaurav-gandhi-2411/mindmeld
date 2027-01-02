@@ -6,10 +6,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:intl/intl.dart';
-import 'package:mindmeld/ads/consent_manager.dart';
-import 'package:mindmeld/ads/rewarded_ad_service.dart';
 import 'package:mindmeld/analytics/app_check_init.dart';
 import 'package:mindmeld/analytics/firebase_exporter.dart';
 import 'package:mindmeld/analytics/firebase_web_options.dart';
@@ -67,7 +64,6 @@ class AppOverrides {
     this.skipOnboarding = false,
     this.lang,
     this.dbPath,
-    this.hintGate,
     this.joinCode,
     this.socialService,
   });
@@ -101,13 +97,6 @@ class AppOverrides {
   /// run so that won/gave-up state from one test cannot bleed into the next.
   final String? dbPath;
 
-  /// If non-null, [PuzzleScreen] uses this hint gate instead of constructing
-  /// one from [buildHintGate].
-  ///
-  /// Use in integration tests to bypass the ad flow entirely (e.g. inject an
-  /// instant-grant gate so hints are revealed with zero delay).
-  final HintGate? hintGate;
-
   /// If non-null, the app boots as if opened from `/join/{joinCode}`.
   final String? joinCode;
 
@@ -131,7 +120,7 @@ void main() async {
   // its async .init() (ring-buffer flush) is deferred below, same as Firebase.
   final exporter = buildAnalyticsExporter();
 
-  // Render the first frame BEFORE awaiting Firebase/AppCheck/Crashlytics/ads.
+  // Render the first frame BEFORE awaiting Firebase/AppCheck/Crashlytics.
   // Launch-1 wave finding: awaiting Firebase.initializeApp() here (it loads
   // several gstatic.com JS SDK modules on web — firestore/auth/analytics/
   // messaging/app-check, ~211KB combined) previously blocked runApp() itself,
@@ -143,7 +132,7 @@ void main() async {
   // frame — analytics events already queue in the local SQLite ring buffer
   // regardless (see firebase_exporter.dart's own flush-semantics doc), so
   // deferring this costs nothing functionally, only delays when the FIRST
-  // flush/AdMob-load/Crashlytics-wiring happens by a few hundred ms.
+  // flush/Crashlytics-wiring happens by a few hundred ms.
   // Web only (no-op stubs on native), and before runApp: back writes the address Flutter first
   // saw into the bar, so /join/CODE must be gone by then, or a reload after back would act on it
   // again.
@@ -154,14 +143,14 @@ void main() async {
 
   // On web, FirebaseOptions must be supplied explicitly (no google-services.json).
   // The placeholder values in firebase_web_options.dart must be replaced before
-  // deploying a monetised web build. See docs/firebase-setup.md for instructions.
+  // deploying a web build with analytics. See docs/firebase-setup.md for instructions.
   // Skip Firebase init if the web config is still placeholder (pre-project-creation).
   final webConfigReady =
       !kIsWeb || firebaseWebOptions.apiKey != 'PLACEHOLDER';
 
   // Firebase init + Crashlytics error hooks — only when analyticsEnabled.
   // When analyticsEnabled=false (the default) zero Firebase calls are made,
-  // keeping cold-start fast for non-monetised builds. Trade-off accepted:
+  // keeping cold-start fast. Trade-off accepted:
   // a Flutter framework error thrown in the brief window between runApp()
   // and this block completing won't reach Crashlytics (it still surfaces in
   // the browser/device console) — an acceptable gap for a real LCP win on
@@ -183,14 +172,6 @@ void main() async {
   }
 
   await exporter.init(); // flush any queued events from previous sessions.
-
-  // AdMob initialisation and UMP consent — only executed in monetised native builds.
-  // adsEnabledEffective is false on web (google_mobile_ads is native-only),
-  // so zero ad/UMP code paths execute on web regardless of dart-defines.
-  if (AppConfig.adsEnabledEffective) {
-    await MobileAds.instance.initialize();
-    await ConsentManager.gatherConsent();
-  }
 }
 
 class WarmerApp extends StatelessWidget {
@@ -699,7 +680,6 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         onWin: () => day == _day && lang == _lang ? _handleWin() : null,
         onLoss: () => day == _day && lang == _lang ? _handleLoss() : null,
         payloadClient: widget.overrides?.payloadClient,
-        hintGate: widget.overrides?.hintGate,
         exporter: _exporter,
         rivalEnabled: _rivalEnabled,
         active: _navIndex == 0,

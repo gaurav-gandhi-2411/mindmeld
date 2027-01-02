@@ -5,7 +5,7 @@
 /// [ensureAppCheckActivated] activates App Check with the reCAPTCHA v3
 /// provider on web ONLY (a deliberate no-op on native). Native (Android/iOS)
 /// App Check wiring — Play Integrity fingerprint registration, App Attest
-/// entitlements — is separate, unscoped work; this file carries zero native
+/// setup — is separate, unscoped work; this file carries zero native
 /// blast radius.
 ///
 /// ## Monitor vs. enforce

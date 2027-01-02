@@ -28,7 +28,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:mindmeld/ads/rewarded_ad_service.dart';
 import 'package:mindmeld/core/payload_client.dart';
 import 'package:mindmeld/core/payload_codec.dart';
 import 'package:mindmeld/core/persistence.dart';
@@ -88,18 +87,6 @@ class _BundleClient extends PayloadClient {
   @override
   Future<PayloadResult> fetch(String lang, String date) =>
       loadBundled(lang, date);
-}
-
-/// Instant-grant hint gate: no ad dialog, zero delay.
-///
-/// Used in screenshots so hint reveals happen synchronously without requiring
-/// the tester to pump through a simulated-ad timer.
-class _InstantHintGate implements HintGate {
-  const _InstantHintGate();
-
-  @override
-  Future<HintGateResult> requestHint(BuildContext context) async =>
-      const HintGateResult(granted: true, fallback: true);
 }
 
 /// Initialise sqflite for the platform (no-op on Android).
@@ -198,7 +185,6 @@ void main() {
           skipOnboarding: true,
           lang: 'en',
           dbPath: dbPath,
-          hintGate: const _InstantHintGate(),
         ),
       ),
     );
@@ -270,7 +256,6 @@ void main() {
           skipOnboarding: true,
           lang: 'en',
           dbPath: dbPath,
-          hintGate: const _InstantHintGate(),
         ),
       ),
     );
@@ -310,7 +295,6 @@ void main() {
           skipOnboarding: true,
           lang: 'hi-en',
           dbPath: dbPath,
-          hintGate: const _InstantHintGate(),
         ),
       ),
     );

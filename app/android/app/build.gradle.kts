@@ -27,7 +27,7 @@ android {
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         //
-        // google_mobile_ads requires minSdk >= 23 (Android 6.0 Marshmallow).
+        // The Firebase plugins require minSdk >= 23 (Android 6.0 Marshmallow).
         minSdk = maxOf(23, flutter.minSdkVersion)
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

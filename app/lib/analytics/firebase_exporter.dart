@@ -2,7 +2,7 @@
 ///
 /// ## Architecture
 ///
-/// Mirrors the thin-client injection pattern from [rewarded_ad_service.dart]:
+/// Thin-client injection pattern:
 ///
 ///   - [AnalyticsExporter] — abstract interface the rest of the app uses.
 ///   - [FirebaseExporter] — real implementation; wraps an [AnalyticsClient] that

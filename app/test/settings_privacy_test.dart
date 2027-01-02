@@ -1,23 +1,9 @@
-/// Widget tests for the privacy-related tiles added to [SettingsScreen].
-///
-/// Acceptance criteria:
-///   1. With all monetisation flags off (default test build):
-///      - "Privacy options" tile is NOT rendered (adsEnabled=false).
-///      - "Privacy policy" tile IS rendered.
-///      - Tapping "Privacy policy" opens a dialog that contains the policy URL
-///        as [SelectableText].
-///   2. Unit contract for [ConsentManager.isPrivacyOptionsRequired]:
-///      returns false immediately when adsEnabled=false (covered in
-///      consent_manager_test.dart; cross-referenced here for traceability).
-///
-/// These tests use the default test build flags (no --dart-define), so
-/// [AppConfig.adsEnabled] is always false and no UMP platform channel is
-/// touched.
+/// Widget tests for the "Privacy policy" tile in [SettingsScreen]: it is shown, and tapping it
+/// opens a dialog with the policy URL as [SelectableText].
 library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/features/settings/settings_screen.dart';
 import 'package:mindmeld/notifications/notification_service.dart';
 import 'package:mindmeld/social/social_service.dart';
@@ -30,8 +16,7 @@ import 'package:mindmeld/social/social_service.dart';
 ///
 /// `firebaseInitializer: () async => false` keeps the Notifications section
 /// (6b) from attempting a real `Firebase.initializeApp()` on the test VM —
-/// see the matching comment in iap_stub_test.dart for why that would
-/// otherwise hang until a 20s timeout and fail the test on a dangling Timer.
+/// that would otherwise hang until a 20s timeout and fail the test on a dangling Timer.
 Widget _buildSettings() {
   return MaterialApp(
     home: SettingsScreen(
@@ -50,43 +35,13 @@ Widget _buildSettings() {
 // ---------------------------------------------------------------------------
 
 void main() {
-  // Sanity-check: adsEnabled must be off so these tests are valid.
-  // Mirrors the guard in consent_manager_test.dart.
-  test('AppConfig.adsEnabled is false — privacy tiles test pre-condition', () {
-    expect(AppConfig.adsEnabled, isFalse,
-        reason: 'All privacy tile tests assume adsEnabled=false. '
-            'Do not run with --dart-define=ADS_ENABLED=true.');
-  });
-
-  // -------------------------------------------------------------------------
-  // "Privacy options" must NOT render when adsEnabled=false
-  // -------------------------------------------------------------------------
-
-  group('"Privacy options" tile — hidden when adsEnabled=false', () {
-    testWidgets(
-      'no "Privacy options" ListTile is present in the widget tree',
-      (tester) async {
-        await tester.pumpWidget(_buildSettings());
-        // Allow initState async calls (isPrivacyOptionsRequired returns false
-        // synchronously but still goes through microtask queue).
-        await tester.pump();
-
-        expect(
-          find.text('Privacy options'),
-          findsNothing,
-          reason: '"Privacy options" must not render when adsEnabled=false',
-        );
-      },
-    );
-  });
-
   // -------------------------------------------------------------------------
   // "Privacy policy" must ALWAYS render
   // -------------------------------------------------------------------------
 
   group('"Privacy policy" tile — always visible', () {
     testWidgets(
-      '"Privacy policy" ListTile is present regardless of adsEnabled',
+      '"Privacy policy" ListTile is present',
       (tester) async {
         await tester.pumpWidget(_buildSettings());
         await tester.pump();

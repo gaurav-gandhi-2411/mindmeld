@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:mindmeld/ads/consent_manager.dart';
 import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/core/rival_state.dart';
@@ -120,13 +119,6 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   late String _lang;
 
-  /// Whether the UMP SDK requires a privacy options entry point in this region.
-  ///
-  /// Starts as false and is set asynchronously in [initState] so the tile
-  /// only appears once the SDK has confirmed it is needed. When adsEnabled is
-  /// false [ConsentManager.isPrivacyOptionsRequired] returns false immediately
-  /// without any platform channel call, so the tile never renders in test builds.
-  bool _privacyOptionsRequired = false;
   bool _rivalEnabled = true;
   String _rivalTier = 'even';
 
@@ -144,7 +136,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _lang = widget.currentLang;
     _notifService = widget.notificationService ?? buildNotificationService();
     _socialService = widget.socialService ?? buildSocialService();
-    _checkPrivacyOptionsRequired();
     _loadRivalSettings();
     _loadNotifState();
   }
@@ -205,11 +196,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return enabled ? 'On' : 'Off';
   }
 
-  Future<void> _checkPrivacyOptionsRequired() async {
-    final required = await ConsentManager.isPrivacyOptionsRequired();
-    if (mounted) setState(() => _privacyOptionsRequired = required);
-  }
-
   Future<void> _loadRivalSettings() async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -250,15 +236,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
       context,
       MaterialPageRoute<void>(builder: (_) => PackSelectorScreen(lang: _lang)),
     );
-  }
-
-  /// Delegates to [ConsentManager.showPrivacyOptions].
-  ///
-  /// Only reachable when [AppConfig.adsEnabled] is true AND
-  /// [_privacyOptionsRequired] is true, so the platform channel call is always
-  /// appropriate.
-  Future<void> _showPrivacyOptions() async {
-    await ConsentManager.showPrivacyOptions();
   }
 
   /// Shows the privacy policy URL in a [SelectableText] dialog.
@@ -394,18 +371,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
           // Privacy section
           //
-          // "Privacy options" — only shown when adsEnabled AND the UMP SDK has
-          // confirmed a privacy-options entry point is required for this user's
-          // region (EEA/UK). In all test builds adsEnabled=false, so this tile
-          // never renders in tests.
-          if (AppConfig.adsEnabledEffective && _privacyOptionsRequired)
-            ListTile(
-              leading: const Icon(Icons.shield_outlined),
-              title: const Text('Privacy options'),
-              onTap: _showPrivacyOptions,
-            ),
-
-          // "Privacy policy" — always visible regardless of monetisation flags.
+          // "Privacy policy" — always visible.
           // Opens a dialog with a selectable URL (url_launcher is not a dep).
           ListTile(
             leading: const Icon(Icons.policy_outlined),

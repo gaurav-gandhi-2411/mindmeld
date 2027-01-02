@@ -6,7 +6,6 @@ import 'package:flutter/gestures.dart' show kDoubleTapTimeout;
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:intl/intl.dart';
-import 'package:mindmeld/ads/rewarded_ad_service.dart';
 import 'package:mindmeld/analytics/firebase_exporter.dart';
 import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/design_tokens.dart';
@@ -55,7 +54,6 @@ class PuzzleScreen extends StatefulWidget {
     this.onSaved,
     this.dayPassed = false,
     this.payloadClient,
-    this.hintGate,
     this.isPractice = false,
     this.exporter,
     this.packId,
@@ -124,13 +122,6 @@ class PuzzleScreen extends StatefulWidget {
   /// When null, a default [PayloadClient] is constructed (production behaviour).
   final PayloadClient? payloadClient;
 
-  /// Optional override for the hint gate (used in tests).
-  ///
-  /// When non-null, this gate is used directly instead of calling
-  /// [buildHintGate]. Allows tests to inject [AdMobRewardedGate] with a
-  /// fake [AdLoader] without touching dart-defines.
-  final HintGate? hintGate;
-
   /// Optional analytics exporter override (used in tests).
   ///
   /// When null, [buildAnalyticsExporter] is called to construct the default
@@ -152,14 +143,12 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   final _controller = TextEditingController();
   final _focusNode = FocusNode();
   late final PayloadClient _client;
-  late final HintGate _hintGate;
   late final AnalyticsExporter _analytics;
 
   @override
   void initState() {
     super.initState();
     _client = widget.payloadClient ?? PayloadClient();
-    _hintGate = widget.hintGate ?? buildHintGate();
     _analytics = widget.exporter ?? buildAnalyticsExporter();
     _load();
     _loadRivalSettings();
@@ -687,7 +676,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
         lang: payload.lang,
       );
 
-  /// Passes the hint gate, then reveals and saves the next hint. Only called by [_useHint], in
+  /// Reveals and saves the next hint. Only called by [_useHint], in
   /// turn, which holds [_hintBusy] for the whole call.
   Future<void> _grantHint() async {
     final payload = _payload!;
@@ -696,17 +685,13 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     // Guard: puzzle already over (race condition with UI hide).
     if (state.isFinished) return;
 
-    // Guard: daily frequency cap — product rule, applies in all modes.
+    // Guard: the hint cap.
     if (state.revealedHints.length >= AppConfig.maxHintsPerDay) return;
 
     // Guard: a guess saved since the tap may have left no hint closer. Nothing is charged, and the
     // button now says so.
     final useful = _usefulHints(payload, state);
     if (useful.isEmpty) return;
-
-    final result = await _hintGate.requestHint(context);
-
-    if (!result.granted) return;
 
     final hint = useful.first;
     final newRevealedHints = [
@@ -1143,7 +1128,6 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     final latestGuess = state.guesses.isEmpty ? null : state.guesses.last;
     final canGiveUp = state.guesses.length >= _giveUpMinGuesses;
     // Frequency cap: max [AppConfig.maxHintsPerDay] revealed hints per day.
-    // This is a product rule — applies in stub and real-AdMob modes alike.
     final dailyCapReached =
         state.revealedHints.length >= AppConfig.maxHintsPerDay;
 

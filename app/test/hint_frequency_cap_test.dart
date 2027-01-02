@@ -1,13 +1,13 @@
 /// Widget tests for the daily hint frequency cap (Phase 2 requirement).
 ///
 /// The cap [AppConfig.maxHintsPerDay] = 5 is a product rule that applies in
-/// all modes (stub and real AdMob). After 5 hints have been revealed:
+/// all modes. After 5 hints have been revealed:
 ///   - The hint button must be disabled (onPressed == null).
 ///   - The button label must read "No more hints".
 ///   - Tapping has no effect — no 6th hint can be revealed.
 ///
 /// Strategy: build a [DayState] with [revealedHints.length] == 5 pre-loaded
-/// into the persistence layer (bypassing the ad gate entirely) and verify the
+/// into the persistence layer (without tapping for them) and verify the
 /// UI reflects the capped state. A separate test verifies that with 4 revealed
 /// hints the button is still enabled, guarding the boundary.
 library;
