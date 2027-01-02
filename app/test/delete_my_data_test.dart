@@ -478,7 +478,31 @@ void main() {
       expect(find.textContaining('Tap to finish.'), findsNothing);
     });
 
-    testWidgets('a double tap starts one deletion, and no old line comes back', (tester) async {
+    testWidgets('the finished line never comes back, however slow storage is', (tester) async {
+      client.groups.remove('g1');
+      useTestPrefs(
+        {'social_display_name': 'Me', _markerKey: '{"total":3,"done":1}'},
+        readDelay: const Duration(seconds: 1),
+      );
+      await tester.pumpWidget(MaterialApp(home: settings()));
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pumpAndSettle();
+      final row = find.textContaining('Tap to finish.');
+      await scrollTo(tester, row);
+      await tester.tap(row);
+      var framesAfter = 0;
+      for (var i = 0; i < 100; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+        if (client.profileDeleted) {
+          framesAfter++;
+          expect(row, findsNothing, reason: 'frame $i');
+        }
+      }
+      expect(framesAfter, greaterThan(20));
+      await tester.pump(const Duration(seconds: 30)); // the slow reads still out.
+    });
+
+    testWidgets('a double tap starts one deletion', (tester) async {
       client.unanswered = 'g2';
       await service.deleteMyData();
       client
@@ -489,13 +513,6 @@ void main() {
       await scrollTo(tester, row);
       await tester.tap(row);
       await tester.tap(row);
-      var over = false;
-      for (var i = 0; i < 40; i++) {
-        await tester.pump(const Duration(milliseconds: 16));
-        over = over || client.profileDeleted && find.text('Deleting…').evaluate().isEmpty;
-        if (over) expect(row, findsNothing, reason: 'frame $i');
-      }
-      expect(over, isTrue);
       await tester.pumpAndSettle();
       expect(client.calls.where((c) => c == 'profile'), hasLength(1));
     });
