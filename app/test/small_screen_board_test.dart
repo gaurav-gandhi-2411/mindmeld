@@ -177,8 +177,14 @@ void main() {
   Future<void> reach(WidgetTester tester, Finder finder, String what) async {
     for (var i = 0; i < 40 && !whole(tester, finder); i++) {
       final area = board(tester);
-      final below = finder.evaluate().isNotEmpty && tester.getRect(finder).top >= area.top;
-      await tester.dragFrom(area.center, Offset(0, below ? -50 : 50));
+      final rect = finder.evaluate().isEmpty ? null : tester.getRect(finder);
+      final below = rect != null && rect.top >= area.top;
+      // No further than is still missing, plus the slop a drag spends: a view only a little
+      // taller than what is looked for must not be jumped over.
+      final missing =
+          rect == null ? 50.0 : (below ? rect.bottom - area.bottom : area.top - rect.top);
+      final by = missing > 0 ? math.min(50.0, missing + kDragSlopDefault) : 50.0;
+      await tester.dragFrom(area.center, Offset(0, below ? -by : by));
       await tester.pump(const Duration(milliseconds: 300));
     }
     expect(whole(tester, finder), isTrue,
