@@ -18,12 +18,6 @@ Before releasing to production, replace it with the real file:
 ## Enabling analytics in a build
 
 ```
-flutter build apk --release --dart-define=MONETIZED=true
-```
-
-Or individually:
-
-```
 flutter build apk --release --dart-define=ANALYTICS_ENABLED=true
 ```
 

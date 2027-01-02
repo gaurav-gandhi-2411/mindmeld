@@ -88,8 +88,7 @@ has used it finishes a daily puzzle.
 
 | Feature | State |
 |---|---|
-| Ads | No ads. Hints are free of charge, but each one uses a guess |
-| In-app purchases | Off. No purchase SDK is installed |
+| Ads and in-app purchases | None, and no code for either. Hints are free of charge, but each one uses a guess |
 | Analytics | Off. No site code is set, so nothing is sent ([details](docs/analytics.md)). Firebase Analytics and Crashlytics are not started |
 | Reminders and notifications | Off. Nothing sends them |
 
