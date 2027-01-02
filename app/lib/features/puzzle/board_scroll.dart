@@ -7,7 +7,11 @@ import 'package:mindmeld/core/design_tokens.dart';
 /// that (large text, the keyboard, the midnight bar) the header and the rows scroll as one page, so
 /// the field can always be reached and no list inside the page catches the drag. The header is the
 /// same element either way, so the field keeps focus when the room changes.
-class BoardScroll extends StatelessWidget {
+///
+/// The list keeps its own place while the page scrolls as one, and returns to it when there is room
+/// again. The page itself starts at the header, not at that place: what takes the room is most often
+/// the keyboard, and the field being typed in has to stay in view.
+class BoardScroll extends StatefulWidget {
   const BoardScroll({
     super.key,
     required this.header,
@@ -25,7 +29,18 @@ class BoardScroll extends StatelessWidget {
   final IndexedWidgetBuilder itemBuilder;
 
   @override
-  Widget build(BuildContext context) {
+  State<BoardScroll> createState() => _BoardScrollState();
+}
+
+class _BoardScrollState extends State<BoardScroll> {
+  /// This board's own, so that a board for another day does not open at this one's place.
+  final _places = PageStorageBucket();
+
+  @override
+  Widget build(BuildContext context) => PageStorage(bucket: _places, child: _page(context));
+
+  Widget _page(BuildContext context) {
+    final BoardScroll(:header, :emptyState, :itemCount, :itemBuilder) = widget;
     const padding = EdgeInsets.symmetric(horizontal: WarmerSpacing.lg);
     // Less than one row's height is no window to read a list through.
     final minList = MediaQuery.textScalerOf(context).scale(kMinInteractiveDimension);
@@ -50,6 +65,7 @@ class BoardScroll extends StatelessWidget {
                 child: SizedBox(
                   height: room,
                   child: ListView.builder(
+                    key: const PageStorageKey<String>('board-rows'),
                     padding: padding,
                     itemCount: itemCount,
                     itemBuilder: itemBuilder,
