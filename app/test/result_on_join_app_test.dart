@@ -137,7 +137,7 @@ void main() {
     ('2027-01-03', '2027-01-03'),
     ('2026-01-01', null), // a wrong date
   ]) {
-    testWidgets('joining from a link passes $sent when the clock then says $later', (tester) async {
+    testWidgetsWithStorage('joining from a link passes $sent when the clock then says $later', (tester) async {
       now = noon('2027-01-02');
       final service = _Recorder();
       await boot(tester, service, joinCode: 'ABC234');
@@ -146,7 +146,7 @@ void main() {
       expect(service.days, [sent]);
     });
 
-    testWidgets('creating and joining from Friends pass $sent when the clock says $later',
+    testWidgetsWithStorage('creating and joining from Friends pass $sent when the clock says $later',
         (tester) async {
       now = noon('2027-01-02');
       SharedPreferences.setMockInitialValues({'social_display_name': 'Asha'});
@@ -168,7 +168,7 @@ void main() {
     });
   }
 
-  testWidgets('a join finishing after back shows nothing, sends the result, and lists the group',
+  testWidgetsWithStorage('a join finishing after back shows nothing, sends the result, and lists the group',
       (tester) async {
     now = noon('2027-01-02');
     SharedPreferences.setMockInitialValues({
