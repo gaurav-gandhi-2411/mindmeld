@@ -1,0 +1,142 @@
+/// What Settings and the Friends tab show while "Delete my data" runs or is unfinished.
+library;
+
+import 'package:flutter/material.dart';
+
+import 'package:mindmeld/core/design_tokens.dart';
+import 'package:mindmeld/social/social_service.dart';
+import 'package:mindmeld/social/unfinished_deletion.dart';
+
+const String kDeletingLabel = 'Deleting…';
+
+/// "Group 2 of 5", or a plain wait when there are not several groups to count.
+String deletionProgressText(DeletionProgress progress) => progress.total > 1 && progress.current > 0
+    ? 'Group ${progress.current} of ${progress.total}'
+    : 'Please wait';
+
+/// How far an unfinished deletion got. Claims only what the server confirmed, and does not say
+/// that anything is still there: an unanswered request may yet go through.
+String unfinishedDeletionText(int done, int total) {
+  if (total == 0) {
+    return 'Not finished: your profile, including any display name, may still be stored.';
+  }
+  if (done == 0) {
+    return 'Not finished: no group is confirmed deleted yet (0 of $total). Your results and '
+        'display name may still be stored.';
+  }
+  if (done >= total) {
+    return 'Deleted from ${total == 1 ? 'your group' : 'all $total groups'}, but your profile, '
+        'including your display name, may still be stored.';
+  }
+  return 'Deleted from $done of $total groups. Not finished: the rest, including your display '
+      'name, may still be stored.';
+}
+
+String _resultText(DeleteMyDataResult result) => switch (result.status) {
+      DeleteMyDataStatus.success => switch (result.total) {
+          0 => 'Deleted your profile and any display name from our servers.',
+          1 => 'Deleted your display name, and your place and results in 1 group.',
+          final n => 'Deleted your display name, and your place and results in $n groups.',
+        },
+      DeleteMyDataStatus.notSignedIn =>
+        "You haven't used Play with Friends, so there's nothing to delete.",
+      DeleteMyDataStatus.offline => "Couldn't connect. Nothing was deleted yet. Try again later.",
+      DeleteMyDataStatus.unfinished => '${unfinishedDeletionText(result.done, result.total)} '
+          'Tap "Delete my data" in Settings to finish.',
+    };
+
+/// Runs or continues the deletion and says how it ended.
+Future<void> deleteAndReport(BuildContext context, SocialService service) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final result = await service.deleteMyData();
+  messenger.showSnackBar(
+    SnackBar(content: Text(_resultText(result)), duration: const Duration(seconds: 8)),
+  );
+}
+
+/// Builds again whenever a deletion starts, moves on, stops or is forgotten. Reads only this
+/// device: no network, and nothing to show for a player who never deleted.
+class DeletionStatus extends StatelessWidget {
+  const DeletionStatus({super.key, required this.builder});
+
+  final Widget Function(DeletionProgress? running, UnfinishedDeletion? unfinished) builder;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: Listenable.merge([UnfinishedDeletion.running, UnfinishedDeletion.changes]),
+        builder: (context, _) => FutureBuilder<UnfinishedDeletion?>(
+          future: UnfinishedDeletion.load(),
+          builder: (context, marker) => builder(UnfinishedDeletion.running.value, marker.data),
+        ),
+      );
+}
+
+/// The Friends tab's card: nothing unless a deletion is running or unfinished.
+class DeletionCard extends StatelessWidget {
+  const DeletionCard({super.key, required this.service, required this.onChanged});
+
+  final SocialService service;
+
+  /// Called after the player has finished the deletion or kept their data.
+  final VoidCallback onChanged;
+
+  Future<void> _finish(BuildContext context) async {
+    await deleteAndReport(context, service);
+    onChanged();
+  }
+
+  Future<void> _keep(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    await service.keepMyData();
+    messenger.showSnackBar(const SnackBar(
+      content: Text('Stopped. What was already deleted stays deleted, and a request already '
+          'sent may still go through.'),
+    ));
+    onChanged();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return DeletionStatus(
+      builder: (running, unfinished) {
+        if (running == null && unfinished == null) return const SizedBox.shrink();
+        return Card(
+          margin: const EdgeInsets.only(bottom: WarmerSpacing.lg),
+          child: Padding(
+            padding: const EdgeInsets.all(WarmerSpacing.lg),
+            child: running != null
+                ? MergeSemantics(
+                    child: Semantics(
+                      liveRegion: true,
+                      child: Column(
+                        children: [
+                          const CircularProgressIndicator(),
+                          const SizedBox(height: WarmerSpacing.md),
+                          const Text(kDeletingLabel),
+                          Text(deletionProgressText(running), textAlign: TextAlign.center),
+                        ],
+                      ),
+                    ),
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(unfinishedDeletionText(unfinished!.done, unfinished.total)),
+                      const SizedBox(height: WarmerSpacing.md),
+                      FilledButton(
+                        onPressed: () => _finish(context),
+                        child: const Text('Finish deleting'),
+                      ),
+                      const SizedBox(height: WarmerSpacing.sm),
+                      TextButton(
+                        onPressed: () => _keep(context),
+                        child: const Text('Keep my data'),
+                      ),
+                    ],
+                  ),
+          ),
+        );
+      },
+    );
+  }
+}

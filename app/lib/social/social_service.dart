@@ -21,6 +21,7 @@
 library;
 
 import 'dart:async';
+import 'dart:math';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -36,6 +37,7 @@ import 'package:mindmeld/social/moderation_blocklist.dart' show isBlockedName;
 import 'package:mindmeld/social/name_sanitizer.dart';
 import 'package:mindmeld/social/social_client.dart';
 import 'package:mindmeld/social/social_models.dart';
+import 'package:mindmeld/social/unfinished_deletion.dart';
 import 'package:mindmeld/social/unposted_results.dart';
 
 export 'package:mindmeld/social/name_sanitizer.dart' show NameRejectionReason, NameSanitizeResult;
@@ -43,6 +45,9 @@ export 'package:mindmeld/social/name_sanitizer.dart' show NameRejectionReason, N
 /// What the player reads when a limit per account stops a create or a join.
 const String kGroupLimitMessage =
     "You're in $kMaxGroupsPerAccount groups, the most one account can join.";
+/// What the player reads when an unfinished deletion stops a create or a join.
+const String kDeletionUnfinishedMessage = 'Deleting your data is not finished. In the Friends tab, '
+    'choose "Finish deleting" or "Keep my data" first.';
 const String kCreatedLimitMessage =
     'You have created $kMaxGroupsPerAccount groups, the most one account can create.';
 
@@ -106,6 +111,9 @@ enum JoinCodeStatus {
 
   /// The account is in as many groups as it can be.
   tooManyGroups,
+
+  /// "Delete my data" has not finished.
+  deletionUnfinished,
 }
 
 class JoinCodeResult {
@@ -158,6 +166,9 @@ enum CreateGroupStatus {
 
   /// The account has created as many groups as it can.
   tooManyCreated,
+
+  /// "Delete my data" has not finished.
+  deletionUnfinished,
 }
 
 class CreateGroupResult {
@@ -187,16 +198,21 @@ enum DeleteMyDataStatus {
   /// There was no local identity to delete in the first place — a no-op.
   notSignedIn,
 
-  /// Could not reach Firebase (offline / misconfigured) — degrade gently;
-  /// nothing was partially deleted in a way the UI needs to reconcile
-  /// (each step is itself idempotent/retry-safe).
+  /// Could not connect, and no delete request has ever been sent: nothing was deleted.
   offline,
+
+  /// A request was sent and not everything is confirmed deleted. Doing it again finishes.
+  unfinished,
 }
 
 class DeleteMyDataResult {
-  const DeleteMyDataResult(this.status);
+  const DeleteMyDataResult(this.status, {this.done = 0, this.total = 0});
 
   final DeleteMyDataStatus status;
+
+  /// Groups confirmed deleted, of those the player was in.
+  final int done;
+  final int total;
 
   bool get isSuccess => status == DeleteMyDataStatus.success;
 }
@@ -411,6 +427,9 @@ class SocialService {
     if (!validatedGroupName.isOk) {
       return const CreateGroupResult(status: CreateGroupStatus.rejectedName);
     }
+    if (await UnfinishedDeletion.load() != null) {
+      return const CreateGroupResult(status: CreateGroupStatus.deletionUnfinished);
+    }
     final uid = await ensureSignedIn();
     if (uid == null) return const CreateGroupResult(status: CreateGroupStatus.offline);
     final nameResult = await setDisplayName(uid, displayName);
@@ -457,6 +476,9 @@ class SocialService {
   /// offline/timeout failure show a misleading "invalid or expired link"
   /// message instead of a retryable connection error.
   Future<JoinCodeResult> previewGroupForCode(String code) async {
+    if (await UnfinishedDeletion.load() != null) {
+      return const JoinCodeResult(status: JoinCodeStatus.deletionUnfinished);
+    }
     final uid = await ensureSignedIn();
     if (uid == null) {
       return const JoinCodeResult(status: JoinCodeStatus.offline);
@@ -490,6 +512,9 @@ class SocialService {
       _oneAtATime(() => _join(code, displayName, today));
 
   Future<JoinCodeResult> _join(String code, String displayName, String? Function() today) async {
+    if (await UnfinishedDeletion.load() != null) {
+      return const JoinCodeResult(status: JoinCodeStatus.deletionUnfinished);
+    }
     final uid = await ensureSignedIn();
     if (uid == null) {
       return const JoinCodeResult(status: JoinCodeStatus.offline);
@@ -590,6 +615,7 @@ class SocialService {
   /// (see [keepResult]), so showing an old result cannot send it to a group joined since.
   Future<void> sendWaiting() async {
     if (await cachedDisplayName() == null) return; // never used Friends: nothing waits.
+    if (await UnfinishedDeletion.load() != null) return; // nothing may be posted.
     if (!await resumeIdentity()) return;
     try {
       await _readAndPost();
@@ -739,7 +765,9 @@ class SocialService {
   /// True if [groupId] now has a result from this player for that day.
   Future<bool> _post(UnpostedResult result, String groupId, String uid, String displayName) async {
     // Not posted, so the result stays saved in case the leave fails.
-    if (_deleting || _leaving.contains(groupId)) return false;
+    if (_deleting || _leaving.contains(groupId) || await UnfinishedDeletion.load() != null) {
+      return false;
+    }
     try {
       await _client.writeResult(
         groupId: groupId,
@@ -827,8 +855,13 @@ class SocialService {
   /// Today's result ([UnpostedResults.keepToday]) stays: it is part of the solo game here, and
   /// goes only to a group joined or created that day.
   ///
-  /// Returns [DeleteMyDataStatus.notSignedIn] when there is no local identity. Returns
-  /// [DeleteMyDataStatus.offline] if any server step fails; every step can be repeated safely.
+  /// An [UnfinishedDeletion] is saved before the first of these requests and removed after the
+  /// last, so a deletion that stops part way is known about. While it is there nothing is posted,
+  /// and no group is created or joined.
+  ///
+  /// Returns [DeleteMyDataStatus.notSignedIn] when there is nothing to delete,
+  /// [DeleteMyDataStatus.offline] if it failed before any delete request, and
+  /// [DeleteMyDataStatus.unfinished] after one; every step can be repeated safely.
   ///
   /// Root-caused live 2026-07-11: this used to gate on [hasLocalIdentity]
   /// alone, which is false on every fresh page load until Firebase is
@@ -846,41 +879,86 @@ class SocialService {
   /// persisted uid rather than minting a new one (verified live: the same
   /// uid was recovered after a full fresh browser-process reload of a
   /// persisted profile) — so this can never orphan the original identity.
-  Future<DeleteMyDataResult> deleteMyData() => _oneAtATime(_delete);
+  Future<DeleteMyDataResult> deleteMyData() async {
+    // Set before waiting for a join or creation in progress, so the screens show it at once.
+    UnfinishedDeletion.running.value = (current: 0, total: 0);
+    try {
+      return await _oneAtATime(_delete);
+    } finally {
+      UnfinishedDeletion.running.value = null;
+    }
+  }
+
+  /// Forgets an unfinished deletion. What was already deleted stays deleted.
+  Future<void> keepMyData() => _oneAtATime(UnfinishedDeletion.clear);
+
+  /// Refusals the server gives for one group. Anything else may mean it cannot be reached, and
+  /// waiting for every other group to fail the same way would take minutes.
+  static const Set<String> _refusals = {
+    'permission-denied',
+    'failed-precondition',
+    'not-found',
+    'aborted',
+  };
 
   Future<DeleteMyDataResult> _delete() async {
     final prefs = await SharedPreferences.getInstance();
-    if (!hasLocalIdentity &&
+    var marker = await UnfinishedDeletion.load();
+    if (marker == null &&
+        !hasLocalIdentity &&
         await cachedDisplayName() == null &&
         !prefs.containsKey(_kReminderPrefsKey)) {
       return const DeleteMyDataResult(DeleteMyDataStatus.notSignedIn);
     }
+    DeleteMyDataResult stopped() => marker == null
+        ? const DeleteMyDataResult(DeleteMyDataStatus.offline)
+        : DeleteMyDataResult(
+            DeleteMyDataStatus.unfinished,
+            done: marker.done,
+            total: marker.total,
+          );
     final uid = await ensureSignedIn();
-    if (uid == null) {
-      return const DeleteMyDataResult(DeleteMyDataStatus.offline);
-    }
+    if (uid == null) return stopped();
 
     _deleting = true;
     try {
       // A result still being posted would land after its group was cleaned.
       await Future.wait([..._posting]);
       final groups = await _client.myGroups(uid).timeout(_kSocialOpTimeout);
-      for (final group in groups) {
-        await _client.leaveGroup(groupId: group.id, uid: uid);
+      // The server says which are left. The total grows if the player was added to more since,
+      // and never shrinks, so what is done never goes back.
+      final total = max(marker?.total ?? 0, (marker?.done ?? 0) + groups.length);
+      final before = total - groups.length;
+      var done = before;
+      marker = UnfinishedDeletion(total: total, done: done);
+      await marker.save();
+      var refused = false;
+      for (final (i, group) in groups.indexed) {
+        UnfinishedDeletion.running.value = (current: before + i + 1, total: total);
+        try {
+          await _client.leaveGroup(groupId: group.id, uid: uid);
+          marker = UnfinishedDeletion(total: total, done: ++done);
+          await marker.save();
+        } on FirebaseException catch (e) {
+          if (!_refusals.contains(e.code)) rethrow;
+          debugPrint('SocialService: deleteMyData refused by a group: ${errorKind(e)}');
+          refused = true;
+        }
       }
+      if (refused) return stopped();
       await _client.deleteOwnProfile(uid).timeout(_kSocialOpTimeout);
       await prefs.remove(_kDisplayNamePrefsKey);
       await UnpostedResults.clear();
+      await prefs.remove(_kReminderPrefsKey);
+      await prefs.remove(_kReminderLangPrefsKey);
+      await UnfinishedDeletion.clear();
+      return DeleteMyDataResult(DeleteMyDataStatus.success, done: total, total: total);
     } catch (e) {
       debugPrint('SocialService: deleteMyData FAILED: ${errorKind(e)}');
-      return const DeleteMyDataResult(DeleteMyDataStatus.offline);
+      return stopped();
     } finally {
       _deleting = false;
     }
-
-    await prefs.remove(_kReminderPrefsKey);
-    await prefs.remove(_kReminderLangPrefsKey);
-    return const DeleteMyDataResult(DeleteMyDataStatus.success);
   }
 }
 

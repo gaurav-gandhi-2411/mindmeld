@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 
 import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/core/error_kind.dart';
+import 'package:mindmeld/features/social/deletion_status.dart';
 import 'package:mindmeld/features/social/display_name_dialog.dart';
 import 'package:mindmeld/features/social/group_leaderboard_screen.dart';
 import 'package:mindmeld/social/social_models.dart';
 import 'package:mindmeld/social/social_service.dart';
+import 'package:mindmeld/social/unfinished_deletion.dart';
 
 /// "Play with friends" home: my groups list + create/join entry points.
 ///
@@ -106,7 +108,18 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
     return promptValidatedName(context, maxLength: kDisplayNameMaxLength);
   }
 
+  /// True, having said why, while a deletion is unfinished: before asking for any name.
+  Future<bool> _refusedForDeletion() async {
+    if (await UnfinishedDeletion.load() == null) return false;
+    if (mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text(kDeletionUnfinishedMessage)));
+    }
+    return true;
+  }
+
   Future<void> _createGroup() async {
+    if (await _refusedForDeletion() || !mounted) return;
     final name = await promptValidatedName(
       context,
       title: 'Name your group',
@@ -154,6 +167,10 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
           ScaffoldMessenger.of(context)
               .showSnackBar(const SnackBar(content: Text(kCreatedLimitMessage)));
           return;
+        case CreateGroupStatus.deletionUnfinished:
+          ScaffoldMessenger.of(context)
+              .showSnackBar(const SnackBar(content: Text(kDeletionUnfinishedMessage)));
+          return;
       }
       final group = result.group;
       if (group == null) return; // unreachable given success above, but keeps this null-safe.
@@ -176,6 +193,7 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
   }
 
   Future<void> _joinByCode() async {
+    if (await _refusedForDeletion() || !mounted) return;
     final code = await showDialog<String>(
       context: context,
       builder: (ctx) {
@@ -242,6 +260,10 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
           ScaffoldMessenger.of(context)
               .showSnackBar(const SnackBar(content: Text(kGroupLimitMessage)));
           break;
+        case JoinCodeStatus.deletionUnfinished:
+          ScaffoldMessenger.of(context)
+              .showSnackBar(const SnackBar(content: Text(kDeletionUnfinishedMessage)));
+          break;
       }
     } catch (e) {
       debugPrint('SocialHomeScreen._joinByCode unexpected error: ${errorKind(e)}');
@@ -304,7 +326,13 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
       body: Stack(
         children: [
           _groups == null
-              ? const Center(child: CircularProgressIndicator())
+              ? ListView(
+                  padding: const EdgeInsets.all(WarmerSpacing.lg),
+                  children: [
+                    _deletionCard(),
+                    const Center(child: CircularProgressIndicator()),
+                  ],
+                )
               : RefreshIndicator(
                   onRefresh: _refresh,
                   child: _buildBody(context),
@@ -345,12 +373,17 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
     );
   }
 
+  Widget _deletionCard() => DeletionCard(service: _service, onChanged: () {
+        if (mounted) _refresh();
+      });
+
   Widget _buildBody(BuildContext context) {
     final groups = _groups!;
     if (groups.isEmpty) {
       return ListView(
         padding: const EdgeInsets.all(WarmerSpacing.xl),
         children: [
+          _deletionCard(),
           const SizedBox(height: 40),
           Icon(Icons.groups_outlined, size: 64, color: Theme.of(context).colorScheme.primary),
           const SizedBox(height: WarmerSpacing.lg),
@@ -384,6 +417,7 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
     return ListView(
       padding: const EdgeInsets.all(WarmerSpacing.lg),
       children: [
+        _deletionCard(),
         for (final g in groups)
           Card(
             child: ListTile(

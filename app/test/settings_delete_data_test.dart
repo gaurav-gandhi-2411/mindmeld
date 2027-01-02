@@ -261,7 +261,7 @@ void main() {
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Your data has been deleted.'), findsOneWidget);
+    expect(find.text('Deleted your display name, and your place and results in 1 group.'), findsOneWidget);
     expect(fake.deleteOwnProfileCalls, 1);
     expect(fake.leaveGroupCalls, 1);
   });
@@ -295,7 +295,7 @@ void main() {
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Your data has been deleted.'), findsOneWidget);
+    expect(find.text('Deleted your display name, and your place and results in 1 group.'), findsOneWidget);
     expect(fake.deleteOwnProfileCalls, 1);
     expect(fake.leaveGroupCalls, 1);
   });

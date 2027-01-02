@@ -41,7 +41,7 @@ class JoinFlowScreen extends StatefulWidget {
   State<JoinFlowScreen> createState() => _JoinFlowScreenState();
 }
 
-enum _JoinFlowState { loading, notFound, offline, confirm, joining, full }
+enum _JoinFlowState { loading, notFound, offline, confirm, joining, full, deleting }
 
 class _JoinFlowScreenState extends State<JoinFlowScreen> {
   late final SocialService _service = widget.socialService ?? buildSocialService();
@@ -75,6 +75,8 @@ class _JoinFlowScreenState extends State<JoinFlowScreen> {
             _state = _JoinFlowState.notFound;
           case JoinCodeStatus.offline:
             _state = _JoinFlowState.offline;
+          case JoinCodeStatus.deletionUnfinished:
+            _state = _JoinFlowState.deleting;
           case JoinCodeStatus.rejectedName:
           case JoinCodeStatus.tooManyGroups:
             // previewGroupForCode neither sets a display name nor joins, so
@@ -124,6 +126,11 @@ class _JoinFlowScreenState extends State<JoinFlowScreen> {
 
       if (result.status == JoinCodeStatus.tooManyGroups) {
         setState(() => _state = _JoinFlowState.full);
+        return;
+      }
+
+      if (result.status == JoinCodeStatus.deletionUnfinished) {
+        setState(() => _state = _JoinFlowState.deleting);
         return;
       }
 
@@ -194,14 +201,23 @@ class _JoinFlowScreenState extends State<JoinFlowScreen> {
       case _JoinFlowState.joining:
         return const CircularProgressIndicator();
       case _JoinFlowState.full:
-        return Padding(
+      case _JoinFlowState.deleting:
+        // Scrolls: the longer message does not fit a small screen at large text.
+        return SingleChildScrollView(
           padding: const EdgeInsets.all(WarmerSpacing.xl),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.groups, size: 64, color: tokens.text3),
+              Icon(
+                _state == _JoinFlowState.full ? Icons.groups : Icons.delete_outline,
+                size: 64,
+                color: tokens.text3,
+              ),
               const SizedBox(height: WarmerSpacing.lg),
-              const Text(kGroupLimitMessage, textAlign: TextAlign.center),
+              Text(
+                _state == _JoinFlowState.full ? kGroupLimitMessage : kDeletionUnfinishedMessage,
+                textAlign: TextAlign.center,
+              ),
               const SizedBox(height: WarmerSpacing.lg),
               FilledButton(onPressed: widget.onDone, child: const Text('Back to Warmer')),
             ],

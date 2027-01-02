@@ -17,6 +17,7 @@ import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/notifications/notification_client.dart';
 import 'package:mindmeld/notifications/notification_service.dart';
+import 'package:mindmeld/social/social_service.dart' show kDeletionUnfinishedMessage;
 import 'package:mindmeld/stubs/analytics_stub.dart' show AnalyticsEvent;
 
 const String _kDismissedPrefsKey = 'notif_win_card_dismissed';
@@ -122,6 +123,9 @@ class _NotificationOptInCardState extends State<NotificationOptInCard> {
               content: Text('Add Warmer to your Home Screen first to enable reminders.'),
             ),
           );
+        case OptInResult.deletionUnfinished:
+          ScaffoldMessenger.of(context)
+              .showSnackBar(const SnackBar(content: Text(kDeletionUnfinishedMessage)));
         case OptInResult.offlineOrError:
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
