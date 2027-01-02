@@ -643,7 +643,8 @@ void main() {
       await tester.pump(const Duration(seconds: 119));
       expect(joined, isNull);
       await tester.pump(const Duration(seconds: 2));
-      expect(joined?.status, JoinCodeStatus.success);
+      // Released, and answered: refused, because that deletion is still not finished.
+      expect(joined?.status, JoinCodeStatus.deletionUnfinished);
       client.slowLeave!.complete();
       await tester.pump();
     });

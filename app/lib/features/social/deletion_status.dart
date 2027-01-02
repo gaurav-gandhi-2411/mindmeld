@@ -101,7 +101,9 @@ class DeletionCard extends StatelessWidget {
       builder: (running, unfinished) {
         if (running == null && unfinished == null) return const SizedBox.shrink();
         return Card(
-          margin: const EdgeInsets.only(bottom: WarmerSpacing.lg),
+          // The side margins of a default card, so it lines up with the group cards.
+          margin: const EdgeInsets.fromLTRB(
+              WarmerSpacing.xs, WarmerSpacing.xs, WarmerSpacing.xs, WarmerSpacing.lg),
           child: Padding(
             padding: const EdgeInsets.all(WarmerSpacing.lg),
             child: running != null
