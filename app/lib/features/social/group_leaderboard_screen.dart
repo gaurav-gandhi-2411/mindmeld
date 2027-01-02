@@ -249,6 +249,7 @@ class _LeaderboardRow extends StatelessWidget {
   final bool isSelf;
 
   String get _resultLabel {
+    if (entry.waiting) return 'Your result is waiting to be sent';
     if (!entry.played) return 'Not played yet';
     if (entry.outcome == 'win') {
       final delta = entry.scoreVsPar;

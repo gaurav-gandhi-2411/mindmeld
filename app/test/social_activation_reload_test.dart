@@ -21,6 +21,8 @@ import 'package:mindmeld/social/social_models.dart';
 import 'package:mindmeld/social/social_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/finish_game.dart';
+
 // ---------------------------------------------------------------------------
 // _FakeSocialClient — in-memory stand-in for the real Firestore/Auth wrapper.
 //
@@ -237,7 +239,7 @@ void main() {
         // via another path) WITHOUT going through the widget's own
         // _createGroup — the point is that the WIDGET never re-fetches on
         // its own.
-        await aliceService.createGroup(groupName: 'Office Crew', displayName: 'Alice');
+        await aliceService.createGroup(groupName: 'Office Crew', displayName: 'Alice', today: () => null);
 
         // A plain rebuild with active UNCHANGED (true -> true) must NOT
         // reload — proves it's the false->true transition that matters,
@@ -294,7 +296,7 @@ void main() {
     testWidgets('a returning group member sees a spinner, then their group', (tester) async {
       final client = _FakeSocialClient(uidToAssign: 'alice');
       await SocialService(client: client, firebaseInitializer: () async => true)
-          .createGroup(groupName: 'Office Crew', displayName: 'Alice');
+          .createGroup(groupName: 'Office Crew', displayName: 'Alice', today: () => null);
 
       final loading = Completer<bool>();
       var loads = 0;
@@ -324,7 +326,7 @@ void main() {
     testWidgets('a puzzle finished while Friends is still loading is posted', (tester) async {
       final client = _FakeSocialClient(uidToAssign: 'alice');
       final group = (await SocialService(client: client, firebaseInitializer: () async => true)
-              .createGroup(groupName: 'Office Crew', displayName: 'Alice'))
+              .createGroup(groupName: 'Office Crew', displayName: 'Alice', today: () => null))
           .group!;
       final loading = Completer<bool>();
       var loads = 0;
@@ -337,7 +339,7 @@ void main() {
       );
       await tester.pumpWidget(screen(afterReload, active: true));
       await tester.pump();
-      final posted = afterReload.writeResultToAllGroups(
+      final posted = afterReload.finishGame(
         date: '2026-07-10',
         outcome: 'win',
         guessesUsed: 3,
@@ -357,7 +359,7 @@ void main() {
     testWidgets('a returning member who is offline gets the normal empty screen', (tester) async {
       final client = _FakeSocialClient(uidToAssign: 'alice');
       await SocialService(client: client, firebaseInitializer: () async => true)
-          .createGroup(groupName: 'Office Crew', displayName: 'Alice');
+          .createGroup(groupName: 'Office Crew', displayName: 'Alice', today: () => null);
       final offline = SocialService(client: client, firebaseInitializer: () async => false);
 
       await tester.pumpWidget(screen(offline, active: true));
@@ -396,17 +398,17 @@ void main() {
         final aliceService =
             SocialService(client: aliceClient, firebaseInitializer: () async => true);
         final group =
-            (await aliceService.createGroup(groupName: 'Friends', displayName: 'Alice')).group;
+            (await aliceService.createGroup(groupName: 'Friends', displayName: 'Alice', today: () => null)).group;
 
         final bobClient = _FakeSocialClient(
             users: users, groups: groups, codes: codes, results: results, uidToAssign: 'bob');
         final bobService =
             SocialService(client: bobClient, firebaseInitializer: () async => true);
-        await bobService.joinByCode(code: group!.code, displayName: 'Bob');
+        await bobService.joinByCode(code: group!.code, displayName: 'Bob', today: () => null);
 
         // Alice already played today — isolates the "not played yet" row to
         // bob alone, so the assertions below target his row specifically.
-        await aliceService.writeResultToAllGroups(
+        await aliceService.finishGame(
           date: '2026-07-10',
           outcome: 'win',
           guessesUsed: 3,
@@ -439,7 +441,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Bob finishes his puzzle.
-        await bobService.writeResultToAllGroups(
+        await bobService.finishGame(
           date: '2026-07-10',
           outcome: 'win',
           guessesUsed: 4,

@@ -22,10 +22,14 @@ class SocialHomeScreen extends StatefulWidget {
     this.socialService,
     this.active = true,
     this.takeJoinedGroup,
+    this.today,
   });
 
   final String date;
   final SocialService? socialService;
+
+  /// The date by the device clock when asked, or null if it is wrong. Without one, [date].
+  final String? Function()? today;
 
   /// A group just joined from an invite link, to open once. Returns null after the first call.
   final SocialGroup? Function()? takeJoinedGroup;
@@ -93,6 +97,8 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
     setState(() => _groups = groups);
   }
 
+  String? Function() get _today => widget.today ?? () => widget.date;
+
   Future<String?> _resolveDisplayName() async {
     final cached = await _service.cachedDisplayName();
     if (cached != null) return cached;
@@ -113,7 +119,11 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
 
     setState(() => _busy = true);
     try {
-      final result = await _service.createGroup(groupName: name, displayName: displayName);
+      final result = await _service.createGroup(
+        groupName: name,
+        displayName: displayName,
+        today: _today,
+      );
       if (!mounted) return;
 
       switch (result.status) {
@@ -196,7 +206,8 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
 
     setState(() => _busy = true);
     try {
-      final result = await _service.joinByCode(code: code, displayName: displayName);
+      final result =
+          await _service.joinByCode(code: code, displayName: displayName, today: _today);
       if (!mounted) return;
 
       switch (result.status) {

@@ -21,7 +21,7 @@ class _BrokenService extends Fake implements SocialService {
   Future<List<SocialGroup>> myGroups() async => [];
 
   @override
-  Future<JoinCodeResult> joinByCode({required String code, required String displayName}) async {
+  Future<JoinCodeResult> joinByCode({required String code, required String displayName, required String? Function() today}) async {
     joined.add(code);
     throw StateError('internal detail');
   }
@@ -30,6 +30,7 @@ class _BrokenService extends Fake implements SocialService {
   Future<CreateGroupResult> createGroup({
     required String groupName,
     required String displayName,
+    required String? Function() today,
   }) async =>
       throw StateError('internal detail');
 }

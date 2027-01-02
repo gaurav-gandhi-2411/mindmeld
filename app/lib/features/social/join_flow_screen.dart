@@ -21,6 +21,7 @@ class JoinFlowScreen extends StatefulWidget {
     required this.onDone,
     required this.onJoined,
     this.socialService,
+    this.today,
   });
 
   final String code;
@@ -32,6 +33,9 @@ class JoinFlowScreen extends StatefulWidget {
   /// Leaves the screen after a join; the result has the group.
   final ValueChanged<JoinCodeResult> onJoined;
   final SocialService? socialService;
+
+  /// The date by the device clock when asked, or null if it is wrong. Without one, [date].
+  final String? Function()? today;
 
   @override
   State<JoinFlowScreen> createState() => _JoinFlowScreenState();
@@ -101,7 +105,11 @@ class _JoinFlowScreenState extends State<JoinFlowScreen> {
     setState(() => _state = _JoinFlowState.joining);
     _retryAction = _confirmJoin;
     try {
-      final result = await _service.joinByCode(code: widget.code, displayName: displayName);
+      final result = await _service.joinByCode(
+        code: widget.code,
+        displayName: displayName,
+        today: widget.today ?? () => widget.date,
+      );
       if (!mounted) return;
 
       if (result.status == JoinCodeStatus.rejectedName) {

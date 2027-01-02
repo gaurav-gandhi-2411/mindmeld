@@ -199,6 +199,7 @@ void main() {
     expect((streak, played), (2, 2));
     expect(events, isEmpty);
     expect(waiting, isEmpty);
+    expect(await tester.runAsync(UnpostedResults.today), isNull);
   }
 
   /// A running streak of two, which a stand-in must neither extend, end nor show.

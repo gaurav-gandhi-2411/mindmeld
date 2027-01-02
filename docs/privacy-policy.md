@@ -1,6 +1,6 @@
 # Warmer Privacy Policy
 
-**Last updated:** 2026-12-30
+**Last updated:** 2027-01-01
 
 <!-- Published copy: privacy.html in gaurav-gandhi-2411/mindmeld-payloads (linked from
 Settings). Change both together. -->
@@ -12,7 +12,9 @@ page says what happens to your data, in plain words.
 
 - **No analytics run today.** Warmer does not track how you play.
 - **No ads and no purchases.** The web game has neither.
-- **Your solo games stay in your browser.** Guesses, streaks and stats are never uploaded.
+- **Your solo games stay in your browser, with one exception.** If you join or create a friends group,
+  your result for today's puzzle, if you have finished it, is sent to it. Guesses, streaks and stats
+  are never uploaded.
 - **Friends is optional.** Only if you use it are a display name and your daily results stored
   online.
 
@@ -42,7 +44,9 @@ Each has its own privacy policy: [Vercel](https://vercel.com/legal/privacy-polic
 
 This starts when you connect in the Friends tab or open a friend's invite link. Opening a link
 creates the anonymous user ID. Your display name is stored when you try to join or create a group, and
-the rest once that succeeds. Warmer stores, using Google Firebase:
+the rest once that succeeds. If you have already finished today's puzzle when you join or create a
+group, that result is sent to the group too. Results from earlier days are not. Warmer stores, using
+Google Firebase:
 
 - an anonymous user ID, not linked to your name, email or phone number;
 - the display name you choose;

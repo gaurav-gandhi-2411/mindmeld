@@ -23,6 +23,9 @@ class JoinService extends Fake implements SocialService {
   Future<String?> cachedDisplayName() async => name;
 
   @override
+  Future<void> sendWaiting() async {}
+
+  @override
   Future<JoinCodeResult> previewGroupForCode(String code) async => JoinCodeResult(
         status: JoinCodeStatus.success,
         group: SocialGroup(
@@ -35,6 +38,6 @@ class JoinService extends Fake implements SocialService {
       );
 
   @override
-  Future<JoinCodeResult> joinByCode({required String code, required String displayName}) =>
+  Future<JoinCodeResult> joinByCode({required String code, required String displayName, required String? Function() today}) =>
       join.future;
 }

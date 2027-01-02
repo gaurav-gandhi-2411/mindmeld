@@ -10,6 +10,7 @@ import 'package:mindmeld/social/social_service.dart';
 import 'package:mindmeld/social/unposted_results.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/finish_game.dart';
 import 'support/leave_client.dart';
 import 'test_helpers.dart';
 
@@ -91,7 +92,7 @@ void main() {
           ..leaveFails = fails;
         final leaving = service.leaveGroup('g1');
         await pumpEventQueue();
-        await service.writeResultToAllGroups(
+        await service.finishGame(
           date: '2026-12-31',
           outcome: 'win',
           guessesUsed: 3,
@@ -102,8 +103,8 @@ void main() {
         expect(client.posted, ['g2/2026-12-31']);
         client.slowLeave!.complete();
         expect(await leaving, fails ? LeaveGroupStatus.unconfirmed : LeaveGroupStatus.left);
-        // Kept until every group has it, so a failed leave does not lose it for g1.
-        expect(await waiting(), ['2026-12-31']);
+        // A failed leave does not lose it for g1; a group left no longer waits for it.
+        expect(await waiting(), fails ? ['2026-12-31'] : isEmpty);
         await service.myGroups();
         await pumpEventQueue();
         expect(client.posted.contains('g1/2026-12-31'), fails);

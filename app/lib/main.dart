@@ -502,6 +502,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
 
   DateTime _now() => (widget.overrides?.now ?? DateTime.now)();
 
+  /// The day whose finished result a group joined now is sent.
+  String? _resultDay() => _isWrong(_today) ? null : _today;
+
   Future<void> _handleWin() async {
     final payload = await _resultPayload();
     if (payload == null || !mounted) return;
@@ -584,6 +587,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         child: JoinFlowScreen(
           code: _pendingJoinCode!,
           date: _today,
+          today: _resultDay,
           lang: _lang,
           socialService: widget.overrides?.socialService,
           onDone: close,
@@ -652,6 +656,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       );
     } else if (_won) {
       puzzleTab = _WinShell(
+        socialService: widget.overrides?.socialService,
         lang: _lang,
         date: playedDate,
         note: standInNote,
@@ -667,6 +672,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       );
     } else if (_lost) {
       puzzleTab = _LossShell(
+        socialService: widget.overrides?.socialService,
         lang: _lang,
         date: playedDate,
         note: standInNote,
@@ -733,6 +739,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
           ),
           SocialHomeScreen(
             date: _day,
+            today: _resultDay,
             active: _navIndex == 4,
             socialService: widget.overrides?.socialService,
             takeJoinedGroup: () {
@@ -787,6 +794,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
 /// Intermediate widget that loads day state from persistence for the win screen.
 class _WinShell extends StatefulWidget {
   const _WinShell({
+    this.socialService,
     required this.lang,
     required this.date,
     required this.secret,
@@ -797,6 +805,7 @@ class _WinShell extends StatefulWidget {
     this.exporter,
   });
 
+  final SocialService? socialService;
   final String lang;
   final String date;
   final String secret;
@@ -838,21 +847,8 @@ class _WinShellState extends State<_WinShell> {
       signalAppReady();
     }
 
-    // Fire-and-forget: writes to every group the player belongs to (no-op
-    // for solo/offline/signed-out players — see SocialService.hasLocalIdentity).
-    // Never awaited so the win screen never blocks on a network round-trip.
-    final par = widget.payload?.parGuesses;
-    if (widget.note == null && state != null && par != null) {
-      final guessesUsed = state.guesses.length + state.hintsUsed;
-      buildSocialService().writeResultToAllGroups(
-        date: widget.date,
-        outcome: 'win',
-        guessesUsed: guessesUsed,
-        par: par,
-        scoreVsPar: guessesUsed - par,
-        lang: widget.lang,
-      );
-    }
+    // Sends what waits, without blocking the screen. Only finishing the game queues a result.
+    if (widget.note == null) unawaited((widget.socialService ?? buildSocialService()).sendWaiting());
   }
 
   @override
@@ -882,6 +878,7 @@ class _WinShellState extends State<_WinShell> {
 /// Intermediate widget that loads day state from persistence for the loss screen.
 class _LossShell extends StatefulWidget {
   const _LossShell({
+    this.socialService,
     required this.lang,
     required this.date,
     required this.secret,
@@ -892,6 +889,7 @@ class _LossShell extends StatefulWidget {
     this.exporter,
   });
 
+  final SocialService? socialService;
   final String lang;
   final String date;
   final String secret;
@@ -934,19 +932,7 @@ class _LossShellState extends State<_LossShell> {
       signalAppReady();
     }
 
-    // Fire-and-forget (see _WinShellState._load for the matching win path).
-    final par = widget.payload?.parGuesses;
-    if (widget.note == null && state != null && par != null) {
-      final guessesUsed = state.guesses.length + state.hintsUsed;
-      buildSocialService().writeResultToAllGroups(
-        date: widget.date,
-        outcome: 'loss',
-        guessesUsed: guessesUsed,
-        par: par,
-        scoreVsPar: guessesUsed - par,
-        lang: widget.lang,
-      );
-    }
+    if (widget.note == null) unawaited((widget.socialService ?? buildSocialService()).sendWaiting());
   }
 
   @override
