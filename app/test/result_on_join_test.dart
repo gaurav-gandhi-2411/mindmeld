@@ -10,12 +10,49 @@ import 'package:mindmeld/social/social_models.dart';
 import 'package:mindmeld/social/social_service.dart';
 import 'package:mindmeld/social/unposted_results.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+// ignore: depend_on_referenced_packages
+import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
+// ignore: depend_on_referenced_packages
+import 'package:shared_preferences_platform_interface/types.dart';
 
+import 'support/finish_game.dart';
 import 'support/group_server.dart';
 
 const _today = '2027-01-02';
 const _yesterday = '2027-01-01';
 const _waitingText = 'Your result is waiting to be sent';
+
+/// The device's store, which can be made to hold the next saving of the waiting list.
+class _HoldingStore extends SharedPreferencesStorePlatform {
+  _HoldingStore(this.inner);
+
+  final SharedPreferencesStorePlatform inner;
+  Completer<void>? hold;
+  bool _held = false;
+
+  @override
+  Future<bool> setValue(String valueType, String key, Object value) async {
+    final saved = await inner.setValue(valueType, key, value);
+    if (hold != null && !_held && key.endsWith('social_unposted_results')) {
+      _held = true;
+      await hold!.future;
+    }
+    return saved;
+  }
+
+  @override
+  Future<bool> remove(String key) => inner.remove(key);
+
+  @override
+  Future<bool> clear() => inner.clear();
+
+  @override
+  Future<Map<String, Object>> getAll() => inner.getAll();
+
+  @override
+  Future<Map<String, Object>> getAllWithParameters(GetAllParameters parameters) =>
+      inner.getAllWithParameters(parameters);
+}
 
 void main() {
   late GroupServer server;
@@ -50,18 +87,14 @@ void main() {
         lang: lang,
       );
 
-  /// What finishing a daily puzzle does.
-  Future<void> finish({String date = _today, String lang = 'en'}) async {
-    await service.keepResult(result(date: date, lang: lang));
-    await service.writeResultToAllGroups(
-      date: date,
-      outcome: 'win',
-      guessesUsed: 3,
-      par: 4,
-      scoreVsPar: -1,
-      lang: lang,
-    );
-  }
+  Future<void> finish({String date = _today, String lang = 'en'}) => service.finishGame(
+        date: date,
+        outcome: 'win',
+        guessesUsed: 3,
+        par: 4,
+        scoreVsPar: -1,
+        lang: lang,
+      );
 
   Future<JoinCodeResult> join(String id, {String? today = _today}) =>
       service.joinByCode(code: id, displayName: 'Alice', today: today);
@@ -103,21 +136,6 @@ void main() {
       await openFriends();
       expect(server.posted, {'g1/$_today', 'g2/$_today'});
       expect(server.writes, ['g1/$_today', 'g2/$_today']);
-    });
-
-    test('for a result the board kept before the player had a name', () async {
-      // The win screen's path, which also runs for a game finished before this was added.
-      await service.writeResultToAllGroups(
-        date: _today,
-        outcome: 'win',
-        guessesUsed: 3,
-        par: 4,
-        scoreVsPar: -1,
-        lang: 'en',
-      );
-      expect(server.writes, isEmpty);
-      await join('g1');
-      expect(server.posted, {'g1/$_today'});
     });
 
     test('in the language finished first', () async {
@@ -169,10 +187,11 @@ void main() {
       expect(server.writes, isEmpty);
     });
 
-    test('a game of an older day finished later does not replace today\'s', () async {
+    test('the slot is the day last finished, even after a clock that was ahead', () async {
+      await finish(date: '2027-03-01');
       await finish();
-      await finish(date: _yesterday);
-      expect((await UnpostedResults.today())?.date, _today);
+      await join('g1');
+      expect(server.posted, {'g1/$_today'});
     });
 
     test('an older waiting result goes to the old group only', () async {
@@ -309,7 +328,9 @@ void main() {
       await finish();
       await openFriends();
       server.groups['g2']!.remove('alice'); // removed elsewhere
+      server.writes.clear();
       await openFriends();
+      expect(server.writes, ['g1/$_today'], reason: 'nothing is tried where not a member');
       expect(await waiting(), {
         _today: ['g1'],
       });
@@ -374,6 +395,169 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(_waitingText), findsNothing);
       expect(find.textContaining('Won in 3'), findsOneWidget);
+    });
+  });
+
+  // A leave the device did not hear about, then the same group again.
+  final unheard = <String, Future<void> Function()>{
+    'a leave that got no answer': () async {
+      client.leaveAnswer = TimeoutException(null);
+      expect(await service.leaveGroup('g1'), LeaveGroupStatus.noAnswer);
+    },
+    'a leave whose answer was lost': () async {
+      client.leaveAnswer = StateError('deadline-exceeded');
+      expect(await service.leaveGroup('g1'), LeaveGroupStatus.unconfirmed);
+    },
+    '"Delete my data" that stopped half way': () async {
+      client.profileFails = true;
+      expect((await service.deleteMyData()).isSuccess, isFalse);
+    },
+    'the app closed between the server\'s leave and the device\'s': () async {
+      server.groups['g1']!.remove('alice');
+    },
+  };
+  for (final MapEntry(key: name, value: leave) in unheard.entries) {
+    test('after $name, joining again does not send the older day', () async {
+      await friends(['g1']);
+      client.broken.add('g1');
+      await finish(date: _yesterday);
+      expect(await waiting(), {
+        _yesterday: ['g1'],
+      });
+      await leave();
+      client.broken.clear();
+      client.leaveAnswer = null;
+      server.writes.clear();
+      await join('g1');
+      await openFriends();
+      expect(server.writes, isEmpty);
+      expect(await waiting(), isEmpty);
+    });
+  }
+
+  test('and today\'s, dropped that way, still goes on joining again', () async {
+    await friends(['g1']);
+    client.broken.add('g1');
+    await finish();
+    server.groups['g1']!.remove('alice');
+    client.broken.clear();
+    await join('g1');
+    expect(server.posted, {'g1/$_today'});
+  });
+
+  group('finished while a join or creation is in flight', () {
+    test('an older day does not reach the new group', () async {
+      await friends(['g1']);
+      client.slowJoin = Completer<void>();
+      final joining = join('g2');
+      await pumpEventQueue();
+      await service.keepResult(result(date: _yesterday));
+      client.slowJoin!.complete();
+      await joining;
+      await openFriends();
+      expect(server.posted, {'g1/$_yesterday'});
+    });
+
+    test('and today\'s does', () async {
+      await friends(['g1']);
+      client.slowJoin = Completer<void>();
+      final joining = join('g2');
+      await pumpEventQueue();
+      await service.keepResult(result());
+      client.slowJoin!.complete();
+      await joining;
+      await openFriends();
+      expect(server.posted, {'g1/$_today', 'g2/$_today'});
+    });
+
+    for (final create in [false, true]) {
+      final what = create ? 'creation' : 'join';
+      final id = create ? 'new' : 'g2';
+      Future<Object> change() => create
+          ? service.createGroup(groupName: 'new', displayName: 'Alice', today: _today)
+          : join('g2');
+
+      test('nor while the server has the $what and has not answered', () async {
+        await friends(['g1']);
+        client.slowAnswer = Completer<void>();
+        final changing = change();
+        await pumpEventQueue();
+        await service.keepResult(result(date: _yesterday));
+        await openFriends(); // the list has the new group already
+        expect(server.writes, isNot(contains('$id/$_yesterday')));
+        client.slowAnswer!.complete();
+        await changing;
+        await openFriends();
+        expect(server.posted, {'g1/$_yesterday'});
+        expect(await waiting(), isEmpty);
+      });
+    }
+
+    test('nor when the join got through and its answer was lost', () async {
+      await friends(['g1']);
+      client.slowJoin = Completer<void>();
+      client.joinAnswer = StateError('deadline-exceeded');
+      final joining = join('g2');
+      await pumpEventQueue();
+      await service.keepResult(result(date: _yesterday));
+      client.slowJoin!.complete();
+      expect((await joining).status, JoinCodeStatus.offline);
+      await openFriends();
+      expect(server.posted, {'g1/$_yesterday'});
+    });
+  });
+
+  group('the join\'s send and leaving or deleting', () {
+    for (final delete in [false, true]) {
+      final what = delete ? '"Delete my data"' : 'leaving';
+      test('$what waits for it', () async {
+        await finish();
+        client.slowWrite = Completer<void>();
+        final joining = join('g1');
+        await pumpEventQueue();
+        expect(server.writes, ['g1/$_today']);
+        var done = false;
+        final Future<Object> removing = delete ? service.deleteMyData() : service.leaveGroup('g1');
+        unawaited(removing.then((_) => done = true));
+        await pumpEventQueue();
+        expect(done, isFalse);
+        client.slowWrite!.complete();
+        await joining;
+        await removing;
+        expect(server.results, isEmpty);
+        expect(await waiting(), isEmpty);
+      });
+    }
+
+    test('"Delete my data" started before the write waits, and nothing is written', () async {
+      await finish();
+      final store = _HoldingStore(SharedPreferencesStorePlatform.instance);
+      SharedPreferencesStorePlatform.instance = store;
+      store.hold = Completer<void>(); // holds the saving of the waiting entry
+      final joining = join('g1');
+      await pumpEventQueue();
+      var done = false;
+      final deleting = service.deleteMyData();
+      unawaited(deleting.then((_) => done = true));
+      await pumpEventQueue();
+      expect(done, isFalse);
+      store.hold!.complete();
+      await joining;
+      expect((await deleting).isSuccess, isTrue);
+      expect(server.writes, isEmpty);
+      expect(await waiting(), isEmpty);
+    });
+
+    test('after a delete that finished during the join, nothing is stored or sent', () async {
+      await finish();
+      client.slowJoin = Completer<void>();
+      final joining = join('g1');
+      await pumpEventQueue();
+      expect((await service.deleteMyData()).isSuccess, isTrue);
+      client.slowJoin!.complete();
+      expect((await joining).status, JoinCodeStatus.success);
+      expect(server.writes, isEmpty);
+      expect(await waiting(), isEmpty);
     });
   });
 

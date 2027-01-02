@@ -843,21 +843,8 @@ class _WinShellState extends State<_WinShell> {
       signalAppReady();
     }
 
-    // Fire-and-forget: writes to every group the player belongs to (no-op
-    // for solo/offline/signed-out players — see SocialService.hasLocalIdentity).
-    // Never awaited so the win screen never blocks on a network round-trip.
-    final par = widget.payload?.parGuesses;
-    if (widget.note == null && state != null && par != null) {
-      final guessesUsed = state.guesses.length + state.hintsUsed;
-      buildSocialService().writeResultToAllGroups(
-        date: widget.date,
-        outcome: 'win',
-        guessesUsed: guessesUsed,
-        par: par,
-        scoreVsPar: guessesUsed - par,
-        lang: widget.lang,
-      );
-    }
+    // Sends what waits, without blocking the screen. Only finishing the game queues a result.
+    if (widget.note == null) unawaited(buildSocialService().sendWaiting());
   }
 
   @override
@@ -939,19 +926,8 @@ class _LossShellState extends State<_LossShell> {
       signalAppReady();
     }
 
-    // Fire-and-forget (see _WinShellState._load for the matching win path).
-    final par = widget.payload?.parGuesses;
-    if (widget.note == null && state != null && par != null) {
-      final guessesUsed = state.guesses.length + state.hintsUsed;
-      buildSocialService().writeResultToAllGroups(
-        date: widget.date,
-        outcome: 'loss',
-        guessesUsed: guessesUsed,
-        par: par,
-        scoreVsPar: guessesUsed - par,
-        lang: widget.lang,
-      );
-    }
+    // Sends what waits, without blocking the screen. Only finishing the game queues a result.
+    if (widget.note == null) unawaited(buildSocialService().sendWaiting());
   }
 
   @override

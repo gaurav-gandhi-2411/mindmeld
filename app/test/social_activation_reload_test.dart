@@ -21,6 +21,8 @@ import 'package:mindmeld/social/social_models.dart';
 import 'package:mindmeld/social/social_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/finish_game.dart';
+
 // ---------------------------------------------------------------------------
 // _FakeSocialClient — in-memory stand-in for the real Firestore/Auth wrapper.
 //
@@ -337,7 +339,7 @@ void main() {
       );
       await tester.pumpWidget(screen(afterReload, active: true));
       await tester.pump();
-      final posted = afterReload.writeResultToAllGroups(
+      final posted = afterReload.finishGame(
         date: '2026-07-10',
         outcome: 'win',
         guessesUsed: 3,
@@ -406,7 +408,7 @@ void main() {
 
         // Alice already played today — isolates the "not played yet" row to
         // bob alone, so the assertions below target his row specifically.
-        await aliceService.writeResultToAllGroups(
+        await aliceService.finishGame(
           date: '2026-07-10',
           outcome: 'win',
           guessesUsed: 3,
@@ -439,7 +441,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Bob finishes his puzzle.
-        await bobService.writeResultToAllGroups(
+        await bobService.finishGame(
           date: '2026-07-10',
           outcome: 'win',
           guessesUsed: 4,

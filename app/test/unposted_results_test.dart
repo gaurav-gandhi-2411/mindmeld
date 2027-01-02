@@ -10,6 +10,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 // ignore: depend_on_referenced_packages
 import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 
+import 'support/finish_game.dart';
+
 /// The server: groups Alice belongs to, and `group/date/uid` -> outcome.
 class _Server {
   final groups = <String>['g1'];
@@ -110,7 +112,7 @@ void main() {
   });
 
   Future<void> finish(SocialService s, {String date = '2026-12-30', String outcome = 'win', String lang = 'en'}) =>
-      s.writeResultToAllGroups(
+      s.finishGame(
         date: date, outcome: outcome, guessesUsed: 3, par: 4, scoreVsPar: -1, lang: lang,
       );
 

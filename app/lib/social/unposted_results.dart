@@ -77,13 +77,20 @@ class UnpostedResults {
     await _write(prefs, [...all.skip(max(0, all.length - _max + 1)), result]);
   }
 
-  /// The first finished result of the newest day, kept for a group joined later that day. It is
-  /// part of the solo game on this device: every player has it, and [clear] leaves it.
+  /// The result of the day last finished, kept for a group joined later that day: another date
+  /// replaces it, the same date keeps the first. It is part of the solo game on this device: every
+  /// player has it, and [clear] leaves it.
   static Future<void> keepToday(UnpostedResult result) async {
     final prefs = await _prefs();
-    final kept = _readToday(prefs);
-    if (kept != null && kept.date.compareTo(result.date) >= 0) return;
+    if (_readToday(prefs)?.date == result.date) return;
     await prefs.setString(_todayKey, jsonEncode(result.withGroups(null).toJson()));
+  }
+
+  /// [keepToday] for a waiting result dropped for want of a group, which may be an old one: it
+  /// does not take the place of a later day.
+  static Future<void> keepDropped(UnpostedResult result) async {
+    final kept = _readToday(await _prefs());
+    if (kept == null || kept.date.compareTo(result.date) < 0) await keepToday(result);
   }
 
   static Future<UnpostedResult?> today() async => _readToday(await _prefs());

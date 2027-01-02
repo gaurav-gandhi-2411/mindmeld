@@ -10,9 +10,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mindmeld/core/payload_client.dart';
 import 'package:mindmeld/core/payload_codec.dart';
 import 'package:mindmeld/core/persistence.dart';
+import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/main.dart';
 import 'package:mindmeld/social/social_models.dart';
 import 'package:mindmeld/social/social_service.dart';
+import 'package:mindmeld/social/unposted_results.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -29,7 +31,7 @@ class _Payloads extends PayloadClient {
   Future<PayloadResult> fetch(String lang, String date) async {
     const salt = '7ca5996a071e2723';
     final json = jsonEncode({
-      'v': 1,
+      'v': 3, // the version with a par, which the result screen needs to queue anything
       'lang': lang,
       'date': date,
       'model': 'test',
@@ -40,6 +42,7 @@ class _Payloads extends PayloadClient {
       },
       'hints': const <List<dynamic>>[],
       's': 'TbCpaqQ=',
+      'parGuesses': 4,
     });
     return PayloadResult(
       payload: PayloadCodec.decode(Uint8List.fromList(GZipCodec().encode(utf8.encode(json)))),
@@ -165,6 +168,49 @@ void main() {
       await pumpUntilLoaded(tester);
 
       expect(service.days, [sent, sent]);
+    });
+  }
+
+  // A result is queued when its game is finished, and by nothing that only shows it.
+  for (final how in ['"View result"', 'a language switch', 'a reload']) {
+    testWidgetsWithStorage('opening a result already finished by $how queues nothing', (
+      tester,
+    ) async {
+        now = noon('2027-01-02');
+        await tester.runAsync(
+          () => AppPersistence.instance.saveDayState(
+            const DayState(
+              date: '2027-01-02',
+              lang: 'en',
+              guesses: [Guess(word: 'ocean', rank: 1, similarity: 1, band: TemperatureBand.win)],
+              hintsUsed: 0,
+              won: true,
+              gaveUp: false,
+            ),
+          ),
+        );
+        // Saved with nothing queued, as for one who first used Friends after the game.
+        SharedPreferences.setMockInitialValues({'social_display_name': 'Asha'});
+        await boot(tester, _Recorder());
+        final result = find.widgetWithText(AppBar, 'You got it!');
+        expect(result, findsOneWidget);
+        // Midnight passes with the app in front: yesterday's result is still to hand.
+        now = noon('2027-01-03');
+        if (how == '"View result"') {
+          await tap(tester, find.widgetWithText(TextButton, 'Back'));
+          await pumpUntilLoaded(tester);
+          await tap(tester, find.widgetWithText(OutlinedButton, 'View result'));
+        } else if (how == 'a language switch') {
+          await tap(tester, tabNamed('Settings'));
+          await tap(tester, find.text('Hinglish'));
+          await tap(tester, find.text('English'));
+          await tap(tester, tabNamed('Puzzle'));
+        }
+        await pumpUntilLoaded(tester);
+        expect(result, findsOneWidget);
+        expect(await tester.runAsync(UnpostedResults.load), isEmpty);
+        expect(await tester.runAsync(UnpostedResults.today), isNull);
+        await tester.pump(const Duration(seconds: 30)); // a Firebase load given up on
     });
   }
 

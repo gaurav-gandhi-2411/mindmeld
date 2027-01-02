@@ -22,6 +22,8 @@ import 'package:mindmeld/social/social_models.dart';
 import 'package:mindmeld/social/social_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/finish_game.dart';
+
 // ---------------------------------------------------------------------------
 // _FakeSocialClient — in-memory stand-in for the real Firestore/Auth wrapper
 // ---------------------------------------------------------------------------
@@ -254,11 +256,11 @@ void main() {
       expect(service.hasLocalIdentity, isFalse);
     });
 
-    test('writeResultToAllGroups() no-ops silently when offline', () async {
+    test('finishing a puzzle no-ops silently when offline', () async {
       final fake = _FakeSocialClient();
       final service = SocialService(client: fake, firebaseInitializer: () async => false);
 
-      await service.writeResultToAllGroups(
+      await service.finishGame(
         date: '2026-07-06',
         outcome: 'win',
         guessesUsed: 5,
@@ -349,7 +351,7 @@ void main() {
       await service.createGroup(groupName: 'Group One', displayName: 'Alice', today: null);
       await service.createGroup(groupName: 'Group Two', displayName: 'Alice', today: null);
 
-      await service.writeResultToAllGroups(
+      await service.finishGame(
         date: '2026-07-06',
         outcome: 'win',
         guessesUsed: 4,
@@ -379,7 +381,7 @@ void main() {
         },
       );
       expect(afterReload.hasLocalIdentity, isFalse);
-      await afterReload.writeResultToAllGroups(
+      await afterReload.finishGame(
         date: '2026-07-06', outcome: 'win', guessesUsed: 4, par: 6, scoreVsPar: -2, lang: 'en',
       );
 
@@ -397,7 +399,7 @@ void main() {
           return true;
         },
       );
-      await service.writeResultToAllGroups(
+      await service.finishGame(
         date: '2026-07-06', outcome: 'win', guessesUsed: 4, par: 6, scoreVsPar: -2, lang: 'en',
       );
 
@@ -410,12 +412,12 @@ void main() {
       final service = SocialService(client: fake, firebaseInitializer: () async => true);
       await service.createGroup(groupName: 'Group One', displayName: 'Alice', today: null);
 
-      await service.writeResultToAllGroups(
+      await service.finishGame(
         date: '2026-07-06', outcome: 'win', guessesUsed: 4, par: 6, scoreVsPar: -2, lang: 'en',
       );
       // Second call for the same day must not throw, even though the fake
       // client rejects the duplicate create exactly like the real rules do.
-      await service.writeResultToAllGroups(
+      await service.finishGame(
         date: '2026-07-06', outcome: 'loss', guessesUsed: 15, par: 6, scoreVsPar: 9, lang: 'en',
       );
 
@@ -448,10 +450,10 @@ void main() {
       await carol.joinByCode(code: group.code, displayName: 'Carol', today: null);
 
       // Alice wins in 6, Bob wins in 3. Carol never plays today.
-      await alice.writeResultToAllGroups(
+      await alice.finishGame(
         date: '2026-07-06', outcome: 'win', guessesUsed: 6, par: 6, scoreVsPar: 0, lang: 'en',
       );
-      await bob.writeResultToAllGroups(
+      await bob.finishGame(
         date: '2026-07-06', outcome: 'win', guessesUsed: 3, par: 6, scoreVsPar: -3, lang: 'en',
       );
 
@@ -526,7 +528,7 @@ void main() {
       final fake = _FakeSocialClient(uidToAssign: 'alice');
       final service = SocialService(client: fake, firebaseInitializer: () async => true);
       final group = (await service.createGroup(groupName: 'Friends', displayName: 'Alice', today: null)).group!;
-      await service.writeResultToAllGroups(
+      await service.finishGame(
         date: '2026-07-06', outcome: 'win', guessesUsed: 4, par: 6, scoreVsPar: -2, lang: 'en',
       );
 

@@ -12,6 +12,7 @@ import 'package:mindmeld/social/social_models.dart';
 import 'package:mindmeld/social/social_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/finish_game.dart';
 import 'support/leave_client.dart';
 
 const _uid = 'uid-Qx7SECRET';
@@ -129,7 +130,7 @@ Future<void> _everyFlow(SocialService service) async {
   await service.previewGroupForCode(_code);
   await service.joinByCode(code: _code, displayName: _name, today: null);
   await service.myGroups();
-  await service.writeResultToAllGroups(
+  await service.finishGame(
     date: '2026-06-12',
     outcome: 'win',
     guessesUsed: 3,

@@ -10,6 +10,7 @@ import 'package:mindmeld/social/social_service.dart';
 import 'package:mindmeld/social/unposted_results.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/finish_game.dart';
 import 'support/leave_client.dart';
 import 'test_helpers.dart';
 
@@ -91,7 +92,7 @@ void main() {
           ..leaveFails = fails;
         final leaving = service.leaveGroup('g1');
         await pumpEventQueue();
-        await service.writeResultToAllGroups(
+        await service.finishGame(
           date: '2026-12-31',
           outcome: 'win',
           guessesUsed: 3,

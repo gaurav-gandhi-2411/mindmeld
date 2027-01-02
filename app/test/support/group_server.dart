@@ -40,6 +40,14 @@ class GroupClient extends Fake implements SocialClient {
   Completer<void>? slowRead;
   Completer<void>? slowJoin;
 
+  /// The server has the join or the new group, and its answer waits.
+  Completer<void>? slowAnswer;
+
+  /// The server does the join or the leave, and this is thrown instead of its answer.
+  Object? joinAnswer;
+  Object? leaveAnswer;
+  bool profileFails = false;
+
   @override
   String? get currentUid => 'alice';
 
@@ -88,6 +96,7 @@ class GroupClient extends Fake implements SocialClient {
   @override
   Future<SocialGroup> createGroup({required String uid, required String name}) async {
     server.groups[name] = [uid];
+    await slowAnswer?.future;
     return _group(name);
   }
 
@@ -99,16 +108,21 @@ class GroupClient extends Fake implements SocialClient {
   }) async {
     await slowJoin?.future;
     if (!server.groups[groupId]!.contains(uid)) server.groups[groupId]!.add(uid);
+    await slowAnswer?.future;
+    if (joinAnswer != null) throw joinAnswer!;
   }
 
   @override
   Future<void> leaveGroup({required String groupId, required String uid}) async {
     server.results.removeWhere((key, _) => key.startsWith('$groupId/'));
     server.groups[groupId]!.remove(uid);
+    if (leaveAnswer != null) throw leaveAnswer!;
   }
 
   @override
-  Future<void> deleteOwnProfile(String uid) async {}
+  Future<void> deleteOwnProfile(String uid) async {
+    if (profileFails) throw StateError('unavailable');
+  }
 
   @override
   Future<void> writeResult({
@@ -125,6 +139,7 @@ class GroupClient extends Fake implements SocialClient {
     server.writes.add('$groupId/$date');
     await slowWrite?.future;
     if (offline || broken.contains(groupId)) throw StateError('unavailable');
+    if (!server.groups[groupId]!.contains(uid)) throw StateError('permission-denied');
     final key = '$groupId/$date/$uid';
     if (server.results.containsKey(key)) throw StateError('permission-denied');
     server.results[key] = '$outcome in $guessesUsed ($lang)';
@@ -137,6 +152,7 @@ class GroupClient extends Fake implements SocialClient {
     required String uid,
   }) async {
     if (offline || broken.contains(groupId)) throw StateError('unavailable');
+    if (!server.groups[groupId]!.contains(uid)) throw StateError('permission-denied');
     return server.results.containsKey('$groupId/$date/$uid');
   }
 
