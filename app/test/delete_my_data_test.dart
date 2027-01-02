@@ -478,12 +478,18 @@ void main() {
     });
 
     testWidgets('a double tap on the row opens one dialog', (tester) async {
-      await show(tester, settings());
+      // Slow storage, so that the second tap comes before the first one's dialog.
+      useTestPrefs({'social_display_name': 'Me'}, readDelay: const Duration(seconds: 1));
+      await tester.pumpWidget(MaterialApp(home: settings()));
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pumpAndSettle();
       await scrollTo(tester, find.text('Delete my data'));
       await tester.tap(find.text('Delete my data'));
       await tester.tap(find.text('Delete my data'));
+      await tester.pump(const Duration(seconds: 3));
       await tester.pumpAndSettle();
       expect(find.text('Delete my data?'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 30)); // the slow reads still out.
     });
 
     testWidgets('a marker forgotten in another tab means the dialog again', (tester) async {
