@@ -8,8 +8,10 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+// `location` counts only as code, so that the word can be written in a text or a comment.
 final _address = RegExp(
-  r'\bUri\s*\.\s*base\b|\blocation\b|\.URL\b|\bdocumentURI\b|\bbaseURI\b|\bdefaultRouteName\b',
+  r'\bUri\s*\.\s*base\b|\b(?:window|document)\s*\.\s*location\b|\blocation\s*(?:\??\.(?=\w)|\[|=)'
+  r'|\.URL\b|\.referrer\b|\bdocumentURI\b|\bbaseURI\b|\bdefaultRouteName\b',
 );
 
 /// The only uses allowed, file by file and to the letter: the path of a join link, the host name
@@ -21,6 +23,21 @@ const _allowed = {
 };
 
 void main() {
+  test('the word location passes; reading the address does not', () {
+    for (final text in ["const title = 'Saved location';", 'final a = 1; // keeps its location']) {
+      expect(_address.hasMatch(text), isFalse, reason: text);
+    }
+    for (final code in [
+      "location.href.contains('reset=1')",
+      'location\n    .search',
+      "location['href']",
+      'final a = web.window.location;',
+      'web.document.referrer',
+    ]) {
+      expect(_address.hasMatch(code), isTrue, reason: code);
+    }
+  });
+
   test('lib/ reads the page address only for the join path and the host name', () {
     final offenders = <String>[];
     for (final file in Directory('lib').listSync(recursive: true).whereType<File>()) {

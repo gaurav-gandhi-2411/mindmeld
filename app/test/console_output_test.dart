@@ -249,6 +249,8 @@ void main() {
       // Ways round the pattern above: passing debugPrint on, or another name for log().
       if (_tearOff.hasMatch(code)) offenders.add('$path: debugPrint passed as a value');
       if (_otherLogImport.hasMatch(code)) offenders.add('$path: dart:developer not "as dev"');
+      // The details are checked where they are written, so they must be written in the call.
+      if (_reportedElsewhere.hasMatch(code)) offenders.add('$path: reportError of a value');
     }
     expect(calls, greaterThan(40), reason: 'the pattern must still find the calls');
     expect(offenders, isEmpty);
@@ -265,12 +267,18 @@ const _alsoAllowed = {
   'lib/notifications/notification_service.dart': {r'$permission', r'${token != null}'},
 };
 
-final _printCall = RegExp(r'(?<![\w.])(?:debugPrint|debugPrintStack|print|dev\.log)\s*\(');
+// FlutterErrorDetails is what FlutterError.reportError prints.
+final _printCall = RegExp(
+  r'(?<![\w.])(?:debugPrint|debugPrintStack|print|dev\.log|FlutterErrorDetails)\s*\(',
+);
+final _reportedElsewhere = RegExp(
+  r'\bFlutterError\s*\.\s*reportError\b(?!\s*\(\s*(?:const\s+)?FlutterErrorDetails\s*\()',
+);
 
 const _literal = r'''(?:'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")''';
-// A message or `name:` made of literals, or the stack trace of a catch.
-const _argument =
-    '(?:(?:(?:name|label):\\s*)?$_literal(?:\\s*$_literal)*|stackTrace:\\s*(?:stack|st2?)\\b)';
+// A message or named text made of literals, or the stack trace of a catch.
+const _argument = '(?:(?:(?:name|label|exception|library):\\s*)?$_literal(?:\\s*$_literal)*'
+    '|(?:stackTrace|stack):\\s*(?:stack|st2?)\\b)';
 final _plainArguments = RegExp('\\s*$_argument(?:\\s*,\\s*$_argument)*\\s*,?\\s*\\)');
 
 final _interpolation = RegExp(r'(?<!\\)\$(\{[^}]*\}|\w+)');
