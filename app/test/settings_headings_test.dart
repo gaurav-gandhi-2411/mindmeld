@@ -33,7 +33,8 @@ void main() {
       ));
       await tester.pump(const Duration(milliseconds: 500));
 
-      for (final title in ['Language', 'Themed Packs', 'Race Ember', 'Notifications']) {
+      final titles = ['Language', 'Themed Packs', 'Race Ember', 'Difficulty', 'Notifications'];
+      for (final title in titles) {
         // "Themed Packs" also names the row under its heading; the heading comes first.
         final heading = find.text(title).first;
         expect(tester.getSemantics(heading), matchesSemantics(label: title, isHeader: true));
@@ -46,11 +47,12 @@ void main() {
           if (widget is FadeTransition) opacity *= widget.opacity.value;
           return true;
         });
-        final color = tester
+        final style = tester
             .widget<RichText>(find.descendant(of: heading, matching: find.byType(RichText)))
             .text
-            .style!
-            .color!;
+            .style!;
+        expect(style.fontWeight, FontWeight.w600, reason: title);
+        final color = style.color!;
         final drawn = Color.alphaBlend(
             color.withValues(alpha: color.a * opacity), theme.scaffoldBackgroundColor);
         final ratio = _contrast(drawn, theme.scaffoldBackgroundColor);

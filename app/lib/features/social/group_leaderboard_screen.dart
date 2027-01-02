@@ -291,7 +291,7 @@ class _LeaderboardRow extends StatelessWidget {
           _subtitle,
           style: TextStyle(
             fontStyle: notPlayed ? FontStyle.italic : FontStyle.normal,
-            color: notPlayed ? tokens.text3 : null,
+            color: notPlayed ? (isSelf ? tokens.text2 : tokens.text3) : null,
           ),
         ),
       ),

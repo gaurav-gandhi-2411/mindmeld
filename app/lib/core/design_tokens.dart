@@ -148,6 +148,9 @@ class WarmerTokens extends ThemeExtension<WarmerTokens> {
   /// Freezing band.
   final HeatSpec freezing;
 
+  /// The white share square (⬜) in the result picture, the same in both themes.
+  static const Color whiteSquare = Color(0xFFFFFFFF);
+
   /// Looks up the [HeatSpec] for a given [TemperatureBand].
   HeatSpec heatFor(TemperatureBand band) {
     switch (band) {

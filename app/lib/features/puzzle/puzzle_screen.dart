@@ -1196,8 +1196,9 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                   Theme.of(ctx).extension<WarmerTokens>() ?? WarmerTokens.light;
               return Padding(
                 key: const Key('fallback-puzzle-label'),
-                padding: const EdgeInsets.fromLTRB(
-                    WarmerSpacing.lg, WarmerSpacing.sm, WarmerSpacing.lg, 0),
+                // Room below too, so that a second line does not sit on the next divider.
+                padding: const EdgeInsets.symmetric(
+                    horizontal: WarmerSpacing.lg, vertical: WarmerSpacing.sm),
                 child: Text(
                   standInNotice(_fallbackDate!, dayPassed: widget.dayPassed),
                   style: Theme.of(ctx).textTheme.bodyMedium?.copyWith(color: tokens.text2),
