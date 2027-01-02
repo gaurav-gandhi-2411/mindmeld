@@ -2,9 +2,8 @@
 manifest, and one real CDN payload — including their loud-failure paths.
 
 Network calls are mocked (via check_uptime._get) so this suite never touches
-the real network; only the parsing/validation logic is under test. A live
-failure of the actual endpoints is caught by the scheduled workflow
-(.github/workflows/uptime-check.yml), not by this suite.
+the real network; only the parsing/validation logic is under test. To check the
+actual endpoints, run check_uptime.py by hand.
 
 Run with:
     uv run pytest scripts/test_check_uptime.py

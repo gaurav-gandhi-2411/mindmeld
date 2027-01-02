@@ -4,18 +4,18 @@ unreachable or malformed — guards against the 2026-07-12 incident class.
 Background: the `playwarmer` Vercel project was deleted from the account
 (cause unknown) and both production domains 404'd for an unknown window
 before anyone noticed — nothing alerted, it was found by accident during an
-unrelated deploy. This script is the fix: a cheap, dependency-free check
-runnable both on a schedule (see .github/workflows/uptime-check.yml, which
-opens a GitHub issue on failure) and by hand after any deploy.
+unrelated deploy. This script is a cheap, dependency-free check to run by hand,
+for instance after a deploy. Nothing runs it on a schedule: the hourly Payload
+monitor in mindmeld-payloads and daily-play-check.yml do the scheduled checking.
 
 Three checks, each independently informative about a different failure mode:
   1. APP    — the Vercel-hosted Flutter shell (catches: deleted/misconfigured
               Vercel project, DNS/alias breakage, a non-200 or wrong page).
   2. CDN    — the GitHub Pages payloads manifest (catches: Pages build
               failure, repo/branch misconfiguration).
-  3. PAYLOAD — one real day file referenced BY that manifest (catches: Pages
-              serving stale/empty content with a healthy-looking 200, or a
-              manifest that lists files that were never actually published).
+  3. PAYLOAD — the first English day file that manifest lists, not today's
+              (catches: Pages serving empty or malformed content with a
+              healthy-looking 200, or a listed file that was never published).
 
 Deliberately stdlib-only (urllib, gzip, json) so it needs no environment
 setup beyond a Python 3 interpreter — same convention as the other

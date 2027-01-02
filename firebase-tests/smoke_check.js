@@ -2,9 +2,8 @@
  * Post-deploy smoke check: fails loudly (non-zero exit) unless the live app
  * actually BOOTS, not just returns HTTP 200 for the shell HTML.
  *
- * scripts/check_uptime.py already covers the HTTP-level checks (app root,
- * CDN manifest, a real CDN payload) and is cheap enough to run every 15
- * minutes in CI. This script is the complement: it drives a real headless
+ * scripts/check_uptime.py, run by hand, covers the HTTP-level checks (app root,
+ * CDN manifest, a real CDN payload). This script is the complement: it drives a real headless
  * Chrome load of the page and verifies the Flutter *engine* actually
  * mounted (its `<flt-glass-pane>` root element exists with a real size)
  * with zero pageerror/requestfailed against the app's own origin.

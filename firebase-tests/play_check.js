@@ -2,8 +2,8 @@
  * Plays one guess on the live site, like a first-time visitor. Run daily by
  * .github/workflows/daily-play-check.yml.
  *
- * smoke_check.js proves the engine started, and scripts/check_uptime.py proves the files are
- * served. Neither notices a page that opens but cannot be played; this does.
+ * smoke_check.js proves the engine started, and the Payload monitor in mindmeld-payloads checks
+ * that the files are served. Neither notices a page that opens but cannot be played; this does.
  *
  *   node firebase-tests/play_check.js [URL] [en|hi-en]     CHROME_PATH overrides the browser.
  *
