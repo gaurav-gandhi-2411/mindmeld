@@ -135,10 +135,12 @@ median of three visits in [run 52790413069](https://github.com/gaurav-gandhi-241
 | Desktop: no throttling | 0.9 / 0.1 | 1.1 / 1.3 | 4,323 / 4,337 |
 
 **A runner's CPU is not a phone's, so these numbers compare versions and are not what a player
-waits.** The two runs also had different CPUs: the version before this one, no faster or slower side by side
-([run 53262557676](https://github.com/gaurav-gandhi-2411/mindmeld/actions/runs/53262557676)), measured 7.6 s to
-playable on mid on another runner ([run 53146157302](https://github.com/gaurav-gandhi-2411/mindmeld/actions/runs/53146157302)). The loading screen made the first paint much earlier. Time to playable
-did not improve. Earlier size work is in the [load report](reports/web-load-2026-12-29.md).
+waits.** They also change from runner to runner: the previous deploy (`f23df87`) took 7.6 s to be
+playable on mid in [run 53146157302](https://github.com/gaurav-gandhi-2411/mindmeld/actions/runs/53146157302),
+yet on one runner it and `897e487` were equally fast on mid and desktop
+([run 53262557676](https://github.com/gaurav-gandhi-2411/mindmeld/actions/runs/53262557676)).
+The loading screen made the first paint much earlier. Time to playable did not improve. Earlier size
+work is in the [load report](reports/web-load-2026-12-29.md).
 
 Budgets set on 2026-07-30: app code (`main.dart.wasm` and `flutter_bootstrap.js`) at most 3,000 KB,
 first paint 1.8 s, blocking time 200 ms, layout shift 0.1. The table above measures first paint and
