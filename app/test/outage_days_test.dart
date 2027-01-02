@@ -375,7 +375,6 @@ void main() {
         ),
       ));
       await pumpUntilLoaded(tester);
-      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
     }
 
     Future<Set<String>> noted(WidgetTester tester) async =>
@@ -398,7 +397,7 @@ void main() {
     Future<void> untilNoted(WidgetTester tester, Set<String> days) => untilStored(
         tester, () async => setEquals(await db.noPuzzleDays('en'), days), 'the days $days');
 
-    testWidgets('a stand-in notes the day; the real puzzle takes that back', (tester) async {
+    testWidgetsWithStorage('a stand-in notes the day; the real puzzle takes that back', (tester) async {
       final server = _Server(files: {'2026-12-29'}, listed: {'2026-12-29': true});
       await pumpBoard(tester, server);
       expect(find.byKey(const Key('fallback-puzzle-label')), findsOneWidget);
@@ -416,7 +415,7 @@ void main() {
     });
 
     for (final (what, offline) in [('a server error', false), ('no connection', true)]) {
-      testWidgets('a load that fails with $what ${offline ? 'is a missed day' : 'notes the day'}',
+      testWidgetsWithStorage('a load that fails with $what ${offline ? 'is a missed day' : 'notes the day'}',
           (tester) async {
         await pumpBoard(
             tester,
@@ -428,23 +427,21 @@ void main() {
       });
     }
 
-    testWidgets('a replay notes nothing', (tester) async {
+    testWidgetsWithStorage('a replay notes nothing', (tester) async {
       await pumpBoard(tester, _Server()..missStatus = 503, practice: true);
       expect(find.text('Retry'), findsOneWidget);
       expect(await noted(tester), isEmpty);
     });
 
     // No Stats tab here: the board reads the list itself, before the win needs it.
-    testWidgets('a win after an unopened outage day adds to the streak', (tester) async {
+    testWidgetsWithStorage('a win after an unopened outage day adds to the streak', (tester) async {
       await tester.runAsync(() => win(_dec(28)));
       await pumpBoard(tester, _Server(files: {today}, listed: _december(gaps: {29})));
       await untilNoted(tester, {'2026-12-29'});
       await tester.enterText(find.byType(TextField), answer);
       await tester.tap(find.text('Guess'));
-      for (var i = 0; i < 40 && await streak(tester) == 1; i++) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-      expect(await streak(tester), 2);
+      await untilStored(tester, () async => (await db.loadStats('en')).currentStreak == 2, 'the win');
+      await finishStorage(tester); // The win timer is made after the last write.
       await tester.pump(const Duration(seconds: 2));
     });
 
@@ -460,14 +457,14 @@ void main() {
       ('ends it after a missed day', <int>{}, true, 0),
       ('leaves it while the list is unreadable', <int>{}, false, 1),
     ]) {
-      testWidgets('Stats $name', (tester) async {
+      testWidgetsWithStorage('Stats $name', (tester) async {
         await tester.runAsync(() => win(_dec(28)));
         await pumpStats(tester, _Server(listed: manifest ? _december(gaps: gaps) : null));
         expect(await streak(tester), left);
       });
     }
 
-    testWidgets('Stats counts a day kept out of the archive as one with a puzzle', (tester) async {
+    testWidgetsWithStorage('Stats counts a day kept out of the archive as one with a puzzle', (tester) async {
       await tester.runAsync(() => win(_dec(28)));
       await pumpStats(tester, _Server(listed: {..._december(), '2026-12-29': false}));
       expect(await streak(tester), 0);
@@ -478,17 +475,9 @@ void main() {
               lang: lang, today: _dec(30), active: active, payloadClient: server.client),
         );
 
-    /// Gives a late answer the time to reach the screen, for checks that nothing changes.
-    Future<void> settle(WidgetTester tester) async {
-      for (var i = 0; i < 5; i++) {
-        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
-        await tester.pump();
-      }
-    }
-
     final spinner = find.byType(CircularProgressIndicator);
 
-    testWidgets('a slow answer for the language left behind is not shown', (tester) async {
+    testWidgetsWithStorage('a slow answer for the language left behind is not shown', (tester) async {
       await tester.runAsync(() => winDays(21, 27));
       final server = _Server(listed: _december())..listGate = Completer<void>();
       await tester.pumpWidget(stats(server, 'en'));
@@ -499,12 +488,12 @@ void main() {
       server.listGate!.complete();
       await untilStored(tester, () async => (await db.loadStats('en')).currentStreak == 0,
           'the English answer');
-      await settle(tester);
+      await finishStorage(tester);
       expect(find.text('No wins yet'), findsOneWidget);
       expect(find.text('7'), findsNothing);
     });
 
-    testWidgets('a language change shows loading, not the other figures', (tester) async {
+    testWidgetsWithStorage('a language change shows loading, not the other figures', (tester) async {
       // English has no running streak, so it loads at once; Hinglish has to wait for the list.
       await tester.runAsync(() async {
         await winDays(21, 27);
@@ -523,7 +512,7 @@ void main() {
       expect(find.text('Played'), findsOneWidget);
     });
 
-    testWidgets('reopening the tab keeps the figures while the list is read', (tester) async {
+    testWidgetsWithStorage('reopening the tab keeps the figures while the list is read', (tester) async {
       await tester.runAsync(() => win(_dec(28)));
       final server = _Server();
       await tester.pumpWidget(stats(server, 'en'));
@@ -535,10 +524,10 @@ void main() {
       expect(spinner, findsNothing);
       expect(find.text('Played'), findsOneWidget);
       server.listGate!.complete();
-      await settle(tester);
+      await finishStorage(tester);
     });
 
-    testWidgets('at start-up the app reads the list once, and keeps the streak', (tester) async {
+    testWidgetsWithStorage('at start-up the app reads the list once, and keeps the streak', (tester) async {
       await tester.runAsync(() => win(_dec(28)));
       final server = _Server(files: {today}, listed: _december(gaps: {29}))
         ..listGate = Completer<void>();
@@ -548,10 +537,10 @@ void main() {
       ));
       await pumpUntil(tester, () => find.byType(TextField).evaluate().isNotEmpty, 'the board');
       await pumpUntil(tester, () => server.listReads > 0, 'the lookup');
-      await settle(tester); // The other caller joins it.
+      await finishStorage(tester); // The other caller joins it.
       server.listGate!.complete();
       await untilNoted(tester, {'2026-12-29'});
-      await settle(tester);
+      await finishStorage(tester);
       expect(server.listReads, 1);
       expect(await streak(tester), 1);
     });

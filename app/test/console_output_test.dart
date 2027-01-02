@@ -218,36 +218,69 @@ void main() {
     expect(errorKind(const FormatException(_thrown)), 'FormatException');
   });
 
-  // The real client cannot run here, so the source of every print is read too.
-  test('no print or log in lib/ passes on an error or an unlisted value', () {
-    final call = RegExp(r'\b(?:debugPrint|print|dev\.log)\(((?:[^;]|;(?!\n))*?)\);');
-    final interpolation = RegExp(r'\$(\{[^}]*\}|\w+)');
-    const allowed = {
-      r'${errorKind(e)}',
-      r'${errorKind(e2)}',
-      r'$permission',
-      r'${token != null}',
-      r'$name', // an analytics event name
-      r'$id', // a row of the local analytics buffer
-      r'$migratedStats',
-      r'${unflushed.length}',
-    };
+  // The real client cannot run here, so the source of every print is read too. This catches
+  // ordinary mistakes, not a determined bypass: only plain string literals may be printed, with
+  // the interpolations listed for that file.
+  test('lib/ prints plain text and the listed values only', () {
     var calls = 0;
     final offenders = <String>[];
     for (final file in Directory('lib').listSync(recursive: true).whereType<File>()) {
       if (!file.path.endsWith('.dart')) continue;
-      final source = file.readAsStringSync().replaceAll('\r\n', '\n');
-      for (final match in call.allMatches(source)) {
+      final path = file.path.replaceAll(r'\', '/');
+      final allowed = {r'${errorKind(e)}', ...?_alsoAllowed[path]};
+      final code = file
+          .readAsStringSync()
+          .replaceAll('\r\n', '\n')
+          .split('\n')
+          .where((line) => !line.trimLeft().startsWith('//'))
+          .join('\n');
+      for (final call in _printCall.allMatches(code)) {
         calls++;
-        final arguments = match.group(1)!;
-        for (final value in interpolation.allMatches(arguments)) {
-          if (!allowed.contains(value.group(0))) offenders.add('${file.path}: ${value.group(0)}');
+        final arguments = _plainArguments.matchAsPrefix(code, call.end);
+        if (arguments == null) {
+          final line = code.substring(call.start).split('\n').first;
+          offenders.add('$path: not a plain literal: $line');
+          continue;
         }
-        // The named argument, not the words "decode error:" in a message.
-        if (RegExp(r',\s*error:').hasMatch(arguments)) offenders.add('${file.path}: error:');
+        for (final value in _interpolation.allMatches(arguments.group(0)!)) {
+          if (!allowed.contains(value.group(0))) offenders.add('$path: ${value.group(0)}');
+        }
       }
+      // Ways round the pattern above: passing debugPrint on, or another name for log().
+      if (_tearOff.hasMatch(code)) offenders.add('$path: debugPrint passed as a value');
+      if (_otherLogImport.hasMatch(code)) offenders.add('$path: dart:developer not "as dev"');
+      // The details are checked where they are written, so they must be written in the call.
+      if (_reportedElsewhere.hasMatch(code)) offenders.add('$path: reportError of a value');
     }
     expect(calls, greaterThan(40), reason: 'the pattern must still find the calls');
     expect(offenders, isEmpty);
   });
 }
+
+/// What may be printed in one file besides `${errorKind(e)}`.
+const _alsoAllowed = {
+  'lib/analytics/firebase_exporter.dart': {
+    r'$name', // an analytics event name
+    r'$id', // a row of the local analytics buffer
+  },
+  'lib/core/persistence.dart': {r'${errorKind(e2)}', r'$migratedStats', r'${unflushed.length}'},
+  'lib/notifications/notification_service.dart': {r'$permission', r'${token != null}'},
+};
+
+// FlutterErrorDetails is what FlutterError.reportError prints.
+final _printCall = RegExp(
+  r'(?<![\w.])(?:debugPrint|debugPrintStack|print|dev\.log|FlutterErrorDetails)\s*\(',
+);
+final _reportedElsewhere = RegExp(
+  r'\bFlutterError\s*\.\s*reportError\b(?!\s*\(\s*(?:const\s+)?FlutterErrorDetails\s*\()',
+);
+
+const _literal = r'''(?:'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")''';
+// A message or named text made of literals, or the stack trace of a catch.
+const _argument = '(?:(?:(?:name|label|exception|library):\\s*)?$_literal(?:\\s*$_literal)*'
+    '|(?:stackTrace|stack):\\s*(?:stack|st2?)\\b)';
+final _plainArguments = RegExp('\\s*$_argument(?:\\s*,\\s*$_argument)*\\s*,?\\s*\\)');
+
+final _interpolation = RegExp(r'(?<!\\)\$(\{[^}]*\}|\w+)');
+final _tearOff = RegExp(r'^(?!import).*\bdebugPrint\b(?!\s*\()', multiLine: true);
+final _otherLogImport = RegExp(r'''import\s+['"]dart:developer['"](?!\s+as dev;)''');
