@@ -656,6 +656,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       );
     } else if (_won) {
       puzzleTab = _WinShell(
+        socialService: widget.overrides?.socialService,
         lang: _lang,
         date: playedDate,
         note: standInNote,
@@ -671,6 +672,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
       );
     } else if (_lost) {
       puzzleTab = _LossShell(
+        socialService: widget.overrides?.socialService,
         lang: _lang,
         date: playedDate,
         note: standInNote,
@@ -792,6 +794,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
 /// Intermediate widget that loads day state from persistence for the win screen.
 class _WinShell extends StatefulWidget {
   const _WinShell({
+    this.socialService,
     required this.lang,
     required this.date,
     required this.secret,
@@ -802,6 +805,7 @@ class _WinShell extends StatefulWidget {
     this.exporter,
   });
 
+  final SocialService? socialService;
   final String lang;
   final String date;
   final String secret;
@@ -844,7 +848,7 @@ class _WinShellState extends State<_WinShell> {
     }
 
     // Sends what waits, without blocking the screen. Only finishing the game queues a result.
-    if (widget.note == null) unawaited(buildSocialService().sendWaiting());
+    if (widget.note == null) unawaited((widget.socialService ?? buildSocialService()).sendWaiting());
   }
 
   @override
@@ -874,6 +878,7 @@ class _WinShellState extends State<_WinShell> {
 /// Intermediate widget that loads day state from persistence for the loss screen.
 class _LossShell extends StatefulWidget {
   const _LossShell({
+    this.socialService,
     required this.lang,
     required this.date,
     required this.secret,
@@ -884,6 +889,7 @@ class _LossShell extends StatefulWidget {
     this.exporter,
   });
 
+  final SocialService? socialService;
   final String lang;
   final String date;
   final String secret;
@@ -926,8 +932,7 @@ class _LossShellState extends State<_LossShell> {
       signalAppReady();
     }
 
-    // Sends what waits, without blocking the screen. Only finishing the game queues a result.
-    if (widget.note == null) unawaited(buildSocialService().sendWaiting());
+    if (widget.note == null) unawaited((widget.socialService ?? buildSocialService()).sendWaiting());
   }
 
   @override

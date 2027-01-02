@@ -393,13 +393,20 @@ class SocialService {
   /// rejected WITHOUT ever reaching the network. [displayName] gets the same
   /// treatment via [setDisplayName].
   ///
-  /// [today] is the date by the device clock, or null if that is judged wrong. The result finished
-  /// for that day is sent to the new group, and no other (the same for [joinByCode]).
+  /// [today] gives the date by the device clock, or null if that is judged wrong, when asked. The
+  /// result finished for that day is sent to the new group, and no other (so too [joinByCode]).
   Future<CreateGroupResult> createGroup({
     required String groupName,
     required String displayName,
-    required String? today,
-  }) async {
+    required String? Function() today,
+  }) =>
+      _oneAtATime(() => _create(groupName, displayName, today));
+
+  Future<CreateGroupResult> _create(
+    String groupName,
+    String displayName,
+    String? Function() today,
+  ) async {
     final validatedGroupName = validateName(groupName, maxLength: kGroupNameMaxLength);
     if (!validatedGroupName.isOk) {
       return const CreateGroupResult(status: CreateGroupStatus.rejectedName);
@@ -478,8 +485,11 @@ class SocialService {
   Future<JoinCodeResult> joinByCode({
     required String code,
     required String displayName,
-    required String? today,
-  }) async {
+    required String? Function() today,
+  }) =>
+      _oneAtATime(() => _join(code, displayName, today));
+
+  Future<JoinCodeResult> _join(String code, String displayName, String? Function() today) async {
     final uid = await ensureSignedIn();
     if (uid == null) {
       return const JoinCodeResult(status: JoinCodeStatus.offline);
@@ -576,10 +586,8 @@ class SocialService {
   // Results + leaderboard
   // ---------------------------------------------------------------------------
 
-  /// Sends what waits on this device. It queues nothing: only finishing a game does that (see
-  /// [keepResult]), so showing an old result cannot send it to a group joined since.
-  ///
-  /// Never throws. What cannot be sent now is sent the next time Friends connects.
+  /// Sends what waits on this device; never throws. It queues nothing: only finishing a game does
+  /// (see [keepResult]), so showing an old result cannot send it to a group joined since.
   Future<void> sendWaiting() async {
     if (await cachedDisplayName() == null) return; // never used Friends: nothing waits.
     if (!await resumeIdentity()) return;
@@ -610,9 +618,8 @@ class SocialService {
     }
   }
 
-  /// Gives every waiting result the groups of [mine] that it is for: all of them if it names none.
-  /// With none left it is dropped. A group it names that is not in [mine] was left, perhaps without
-  /// the device hearing of it.
+  /// Narrows every waiting result to groups in [mine] (all, if it names none), dropping one with
+  /// none left. A named group not in [mine] was left, perhaps without the device hearing of it.
   Future<void> _bindWaiting(List<SocialGroup> mine, {bool onlyUnbound = false}) async {
     final member = [for (final group in mine) group.id];
     List<String> kept(List<String>? groups) =>
@@ -624,22 +631,20 @@ class SocialService {
     }
   }
 
-  /// Sends the result finished on [today], if any, to the group just joined. Never throws: if it
-  /// cannot be sent now, it waits like any other.
-  Future<void> _sendToday(String groupId, String uid, String? today) async {
+  /// Sends [today]'s finished result, if any, to the group just joined. Never throws: if it
+  /// cannot be sent now, it waits. Tracked whole, so leaving and "Delete my data" wait for it.
+  Future<void> _sendToday(String groupId, String uid, String? Function() today) async {
     try {
-      // Tracked from its first step, so that leaving and "Delete my data" wait for all of it.
       await _track(_storeAndSend(groupId, uid, today)).timeout(_kSendWait);
     } catch (e) {
       debugPrint('SocialService: sending today\'s result failed: ${errorKind(e)}');
     }
   }
 
-  Future<void> _storeAndSend(String groupId, String uid, String? today) async {
+  Future<void> _storeAndSend(String groupId, String uid, String? Function() today) async {
     final displayName = await cachedDisplayName();
     final result = await UnpostedResults.today();
-    // No name: "Delete my data" has finished meanwhile, and nothing may be stored after it.
-    if (_deleting || displayName == null || result == null || result.date != today) return;
+    if (_deleting || displayName == null || result == null || result.date != today()) return;
     final waiting = await UnpostedResults.addTarget(result, groupId);
     if (!await _post(waiting, groupId, uid, displayName)) return;
     await UnpostedResults.retarget(waiting.date, (ids) => ids?..remove(groupId));
@@ -650,6 +655,28 @@ class SocialService {
   static final Set<Future<void>> _posting = {};
   static final Set<String> _leaving = {};
   static int _changing = 0;
+  static Future<void>? _lastChange;
+
+  /// Runs joins, creations and deletions one after another, so that none works from a list of
+  /// groups that another is changing, or stores anything after a deletion.
+  Future<T> _oneAtATime<T>(Future<T> Function() change) async {
+    final previous = _lastChange;
+    final done = Completer<void>();
+    _lastChange = done.future;
+    await previous;
+    void release() {
+      if (!done.isCompleted) done.complete();
+      if (identical(_lastChange, done.future)) _lastChange = null;
+    }
+    // Each call inside is bounded; this is for one that never comes back all the same.
+    final limit = Timer(const Duration(minutes: 2), release);
+    try {
+      return await change();
+    } finally {
+      limit.cancel();
+      release();
+    }
+  }
 
   /// Keeps [work] where leaving a group and "Delete my data" can wait for it.
   Future<void> _track(Future<void> work) async {
@@ -668,11 +695,8 @@ class SocialService {
     await _postUnposted(groups, before);
   }
 
-  /// Posts the saved results to the groups they are for. A result stays saved until all of those
-  /// have it.
-  ///
-  /// [groups] is a full list from the server, and [before] is what was waiting when it was asked
-  /// for. Only that is judged by the list: a join since then is not in it.
+  /// Posts the saved results to their groups. [groups] is a full list from the server, and only
+  /// [before], what waited when it was asked for, is judged by it: a later join is not in it.
   Future<void> _postUnposted(List<SocialGroup> groups, List<UnpostedResult> before) =>
       _track(_postAll(groups, before));
 
@@ -687,7 +711,6 @@ class SocialService {
       final changing = _changing > 0;
       final result =
           (await UnpostedResults.load()).where((r) => r.date == asked.date).firstOrNull;
-      // Finished during a join: its groups are about to be set, without the new one.
       if (result == null || (changing && result.groups == null)) continue;
       final targets = [
         for (final id in result.groups ?? member)
@@ -715,7 +738,7 @@ class SocialService {
 
   /// True if [groupId] now has a result from this player for that day.
   Future<bool> _post(UnpostedResult result, String groupId, String uid, String displayName) async {
-    // Not posted, so the result stays saved in case the leave or the deletion fails.
+    // Not posted, so the result stays saved in case the leave fails.
     if (_deleting || _leaving.contains(groupId)) return false;
     try {
       await _client.writeResult(
@@ -801,8 +824,8 @@ class SocialService {
   ///   2. The `users/{uid}` profile doc (display name, notification fields).
   ///   3. The locally cached display name, reminder state and results waiting to be posted.
   ///
-  /// Today's finished result ([UnpostedResults.keepToday]) stays: it belongs to the solo game on
-  /// this device, and goes only to a group the player joins or creates that same day.
+  /// Today's result ([UnpostedResults.keepToday]) stays: it is part of the solo game here, and
+  /// goes only to a group joined or created that day.
   ///
   /// Returns [DeleteMyDataStatus.notSignedIn] when there is no local identity. Returns
   /// [DeleteMyDataStatus.offline] if any server step fails; every step can be repeated safely.
@@ -823,7 +846,9 @@ class SocialService {
   /// persisted uid rather than minting a new one (verified live: the same
   /// uid was recovered after a full fresh browser-process reload of a
   /// persisted profile) — so this can never orphan the original identity.
-  Future<DeleteMyDataResult> deleteMyData() async {
+  Future<DeleteMyDataResult> deleteMyData() => _oneAtATime(_delete);
+
+  Future<DeleteMyDataResult> _delete() async {
     final prefs = await SharedPreferences.getInstance();
     if (!hasLocalIdentity &&
         await cachedDisplayName() == null &&

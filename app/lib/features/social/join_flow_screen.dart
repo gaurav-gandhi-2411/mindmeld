@@ -108,7 +108,7 @@ class _JoinFlowScreenState extends State<JoinFlowScreen> {
       final result = await _service.joinByCode(
         code: widget.code,
         displayName: displayName,
-        today: widget.today == null ? widget.date : widget.today!(),
+        today: widget.today ?? () => widget.date,
       );
       if (!mounted) return;
 

@@ -58,8 +58,8 @@ class UnpostedResult {
 
 /// Finished puzzles waiting on this device until Friends connects.
 ///
-/// A result is saved here before Firebase is touched and removed only once every group it is for has
-/// it, so a slow or failed load cannot lose it.
+/// A result is saved here before Firebase is touched and removed only once every group has it, so
+/// a slow or failed load cannot lose it.
 class UnpostedResults {
   static const String _key = 'social_unposted_results';
   static const String _todayKey = 'social_today_result';
@@ -77,9 +77,8 @@ class UnpostedResults {
     await _write(prefs, [...all.skip(max(0, all.length - _max + 1)), result]);
   }
 
-  /// The result of the day last finished, kept for a group joined later that day: another date
-  /// replaces it, the same date keeps the first. It is part of the solo game on this device: every
-  /// player has it, and [clear] leaves it.
+  /// The day last finished, for a group joined that day: another date replaces it, the same date
+  /// keeps the first. Every player has it, and [clear] leaves it (part of the solo game).
   static Future<void> keepToday(UnpostedResult result) async {
     final prefs = await _prefs();
     if (_readToday(prefs)?.date == result.date) return;
@@ -102,8 +101,7 @@ class UnpostedResults {
     return (await load()).firstWhere((r) => r.date == result.date);
   }
 
-  /// Changes which groups the result of [date] waits for, going by what is stored at this moment.
-  /// With no group left it is removed.
+  /// Changes the groups [date]'s result waits for, as stored now. With none left it is removed.
   static Future<void> retarget(
     String date,
     List<String>? Function(List<String>? groups) change,

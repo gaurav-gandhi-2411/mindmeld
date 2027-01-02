@@ -126,9 +126,9 @@ class _Client extends LeaveClient {
 
 /// Create, join by code, post a result, leave, delete my data.
 Future<void> _everyFlow(SocialService service) async {
-  await service.createGroup(groupName: _groupName, displayName: _name, today: null);
+  await service.createGroup(groupName: _groupName, displayName: _name, today: () => null);
   await service.previewGroupForCode(_code);
-  await service.joinByCode(code: _code, displayName: _name, today: null);
+  await service.joinByCode(code: _code, displayName: _name, today: () => null);
   await service.myGroups();
   await service.finishGame(
     date: '2026-06-12',
@@ -139,7 +139,7 @@ Future<void> _everyFlow(SocialService service) async {
     lang: 'en',
   );
   await service.leaveGroup(_groupId);
-  await service.createGroup(groupName: _groupName, displayName: _name, today: null);
+  await service.createGroup(groupName: _groupName, displayName: _name, today: () => null);
   await service.deleteMyData();
 }
 

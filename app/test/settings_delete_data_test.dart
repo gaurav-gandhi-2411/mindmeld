@@ -250,7 +250,7 @@ void main() {
       (tester) async {
     final fake = _FakeSocialClient();
     final service = SocialService(client: fake, firebaseInitializer: () async => true);
-    await service.createGroup(groupName: 'Friends', displayName: 'Alice', today: null);
+    await service.createGroup(groupName: 'Friends', displayName: 'Alice', today: () => null);
 
     await tester.pumpWidget(_buildSettings(service));
     await tester.pump();

@@ -42,6 +42,7 @@ class GroupClient extends Fake implements SocialClient {
 
   /// The server has the join or the new group, and its answer waits.
   Completer<void>? slowAnswer;
+  Completer<void>? slowLeave;
 
   /// The server does the join or the leave, and this is thrown instead of its answer.
   Object? joinAnswer;
@@ -114,6 +115,7 @@ class GroupClient extends Fake implements SocialClient {
 
   @override
   Future<void> leaveGroup({required String groupId, required String uid}) async {
+    await slowLeave?.future;
     server.results.removeWhere((key, _) => key.startsWith('$groupId/'));
     server.groups[groupId]!.remove(uid);
     if (leaveAnswer != null) throw leaveAnswer!;

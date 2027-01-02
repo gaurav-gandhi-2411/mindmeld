@@ -56,6 +56,10 @@ class _Recorder extends JoinService {
   _Recorder() : super(name: 'Asha');
 
   final days = <String?>[];
+  int sends = 0;
+
+  @override
+  Future<void> sendWaiting() async => sends++;
 
   @override
   bool get hasLocalIdentity => true;
@@ -67,9 +71,9 @@ class _Recorder extends JoinService {
   Future<JoinCodeResult> joinByCode({
     required String code,
     required String displayName,
-    required String? today,
+    required String? Function() today,
   }) async {
-    days.add(today);
+    days.add(today());
     return const JoinCodeResult(status: JoinCodeStatus.offline);
   }
 
@@ -77,9 +81,9 @@ class _Recorder extends JoinService {
   Future<CreateGroupResult> createGroup({
     required String groupName,
     required String displayName,
-    required String? today,
+    required String? Function() today,
   }) async {
-    days.add(today);
+    days.add(today());
     return const CreateGroupResult(status: CreateGroupStatus.offline);
   }
 }
@@ -211,6 +215,35 @@ void main() {
         expect(await tester.runAsync(UnpostedResults.load), isEmpty);
         expect(await tester.runAsync(UnpostedResults.today), isNull);
         await tester.pump(const Duration(seconds: 30)); // a Firebase load given up on
+    });
+  }
+
+  for (final won in [true, false]) {
+    testWidgetsWithStorage('the ${won ? 'win' : 'loss'} screen sends what waits', (tester) async {
+      now = noon('2027-01-02');
+      await tester.runAsync(
+        () => AppPersistence.instance.saveDayState(
+          DayState(
+            date: '2027-01-02',
+            lang: 'en',
+            guesses: const [
+              Guess(word: 'ocean', rank: 1, similarity: 1, band: TemperatureBand.win),
+            ],
+            hintsUsed: 0,
+            won: won,
+            gaveUp: !won,
+          ),
+        ),
+      );
+      final service = _Recorder();
+      await boot(tester, service);
+      expect(
+        won
+            ? find.widgetWithText(AppBar, 'You got it!')
+            : find.textContaining('Better luck next time'),
+        findsOneWidget,
+      );
+      expect(service.sends, 1);
     });
   }
 

@@ -97,7 +97,7 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
     setState(() => _groups = groups);
   }
 
-  String? get _today => widget.today == null ? widget.date : widget.today!();
+  String? Function() get _today => widget.today ?? () => widget.date;
 
   Future<String?> _resolveDisplayName() async {
     final cached = await _service.cachedDisplayName();

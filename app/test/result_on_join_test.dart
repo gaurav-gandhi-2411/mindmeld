@@ -97,7 +97,7 @@ void main() {
       );
 
   Future<JoinCodeResult> join(String id, {String? today = _today}) =>
-      service.joinByCode(code: id, displayName: 'Alice', today: today);
+      service.joinByCode(code: id, displayName: 'Alice', today: () => today);
 
   Future<void> openFriends() async {
     await service.myGroups();
@@ -115,7 +115,7 @@ void main() {
     test('for a player who never used Friends, on creating', () async {
       await finish();
       expect(await waiting(), isEmpty, reason: 'nothing waits without Friends');
-      await service.createGroup(groupName: 'new', displayName: 'Alice', today: _today);
+      await service.createGroup(groupName: 'new', displayName: 'Alice', today: () => _today);
       expect(server.posted, {'new/$_today'});
       expect(await waiting(), isEmpty);
     });
@@ -176,15 +176,23 @@ void main() {
     test('not one finished yesterday', () async {
       await finish(date: _yesterday);
       await join('g1');
-      await service.createGroup(groupName: 'new', displayName: 'Alice', today: _today);
+      await service.createGroup(groupName: 'new', displayName: 'Alice', today: () => _today);
       expect(server.writes, isEmpty);
     });
 
     test('not when the device date is judged wrong', () async {
       await finish();
       await join('g1', today: null);
-      await service.createGroup(groupName: 'new', displayName: 'Alice', today: null);
+      await service.createGroup(groupName: 'new', displayName: 'Alice', today: () => null);
       expect(server.writes, isEmpty);
+    });
+
+    test('an old result dropped for want of a group does not take today\'s place', () async {
+      await friends();
+      await UnpostedResults.keepToday(result());
+      await UnpostedResults.add(result(date: _yesterday));
+      await openFriends();
+      expect((await UnpostedResults.today())?.date, _today);
     });
 
     test('the slot is the day last finished, even after a clock that was ahead', () async {
@@ -215,7 +223,7 @@ void main() {
       client.broken.add('g1');
       await finish(date: _yesterday);
       client.broken.clear();
-      await service.createGroup(groupName: 'new', displayName: 'Alice', today: _today);
+      await service.createGroup(groupName: 'new', displayName: 'Alice', today: () => _today);
       await openFriends();
       expect(server.posted, {'g1/$_yesterday'});
     });
@@ -224,7 +232,7 @@ void main() {
       await friends(['g1']);
       client.offline = true;
       final created =
-          await service.createGroup(groupName: 'new', displayName: 'Alice', today: _today);
+          await service.createGroup(groupName: 'new', displayName: 'Alice', today: () => _today);
       expect(created.status, CreateGroupStatus.offline);
       expect(server.groups.keys, isNot(contains('new')));
     });
@@ -256,7 +264,7 @@ void main() {
     test('creating with no group keeps today\'s from the old list', () async {
       await friends();
       await UnpostedResults.add(result());
-      await service.createGroup(groupName: 'new', displayName: 'Alice', today: _today);
+      await service.createGroup(groupName: 'new', displayName: 'Alice', today: () => _today);
       expect(server.posted, {'new/$_today'});
     });
 
@@ -474,7 +482,7 @@ void main() {
       final what = create ? 'creation' : 'join';
       final id = create ? 'new' : 'g2';
       Future<Object> change() => create
-          ? service.createGroup(groupName: 'new', displayName: 'Alice', today: _today)
+          ? service.createGroup(groupName: 'new', displayName: 'Alice', today: () => _today)
           : join('g2');
 
       test('nor while the server has the $what and has not answered', () async {
@@ -529,36 +537,133 @@ void main() {
       });
     }
 
-    test('"Delete my data" started before the write waits, and nothing is written', () async {
-      await finish();
+    testWidgets('"Delete my data" after the join stopped waiting still waits for its send', (
+      tester,
+    ) async {
+      await tester.runAsync(finish);
       final store = _HoldingStore(SharedPreferencesStorePlatform.instance);
       SharedPreferencesStorePlatform.instance = store;
       store.hold = Completer<void>(); // holds the saving of the waiting entry
-      final joining = join('g1');
-      await pumpEventQueue();
-      var done = false;
-      final deleting = service.deleteMyData();
-      unawaited(deleting.then((_) => done = true));
-      await pumpEventQueue();
-      expect(done, isFalse);
+      JoinCodeResult? joined;
+      unawaited(join('g1').then((r) => joined = r));
+      await tester.pump(const Duration(seconds: 6));
+      expect(joined?.status, JoinCodeStatus.success);
+      DeleteMyDataResult? deleted;
+      unawaited(service.deleteMyData().then((r) => deleted = r));
+      await tester.pump();
+      expect(deleted, isNull);
       store.hold!.complete();
-      await joining;
-      expect((await deleting).isSuccess, isTrue);
+      await tester.pump();
+      expect(deleted?.isSuccess, isTrue);
       expect(server.writes, isEmpty);
       expect(await waiting(), isEmpty);
     });
 
-    test('after a delete that finished during the join, nothing is stored or sent', () async {
+    test('"Delete my data" asked during a join waits for it, then removes it all', () async {
       await finish();
       client.slowJoin = Completer<void>();
       final joining = join('g1');
       await pumpEventQueue();
-      expect((await service.deleteMyData()).isSuccess, isTrue);
+      var done = false;
+      final deleting = service.deleteMyData().then((r) {
+        done = true;
+        return r;
+      });
+      await pumpEventQueue();
+      expect(done, isFalse);
       client.slowJoin!.complete();
       expect((await joining).status, JoinCodeStatus.success);
-      expect(server.writes, isEmpty);
+      expect((await deleting).isSuccess, isTrue);
+      expect(server.groups['g1'], ['bo']);
+      expect(server.results, isEmpty);
       expect(await waiting(), isEmpty);
+      expect(await service.cachedDisplayName(), isNull);
     });
+  });
+
+  group('one change at a time', () {
+    test('a second join reads its groups after the first has ended', () async {
+      await finish();
+      client.broken.add('g1');
+      client.slowJoin = Completer<void>();
+      final first = join('g1');
+      await pumpEventQueue();
+      final read = client.slowRead = Completer<void>(); // holds the second join's list
+      final second = join('g2');
+      await pumpEventQueue();
+      client.slowJoin!.complete();
+      await first;
+      read.complete();
+      await second;
+      client.broken.clear();
+      await openFriends();
+      expect(server.posted, {'g1/$_today', 'g2/$_today'});
+    });
+
+    for (final create in [false, true]) {
+      final what = create ? 'creation' : 'join';
+      test('a $what asked during "Delete my data" comes after it, as a new one', () async {
+        await friends(['g1']);
+        await finish();
+        client.slowLeave = Completer<void>();
+        final deleting = service.deleteMyData();
+        await pumpEventQueue();
+        var done = false;
+        final Future<Object> changing = create
+            ? service.createGroup(groupName: 'new', displayName: 'Alice', today: () => _today)
+            : join('g2');
+        unawaited(changing.then((_) => done = true));
+        await pumpEventQueue();
+        expect(done, isFalse);
+        client.slowLeave!.complete();
+        expect((await deleting).isSuccess, isTrue);
+        await changing;
+        expect(server.posted, {'${create ? 'new' : 'g2'}/$_today'});
+        expect(server.groups['g1'], ['bo']);
+        expect(await service.cachedDisplayName(), 'Alice');
+      });
+    }
+
+    test('one that fails does not stop the next', () async {
+      await finish();
+      client.joinAnswer = StateError('unavailable');
+      final first = join('g1');
+      final second = service.createGroup(groupName: 'new', displayName: 'Alice', today: () => null);
+      expect((await first).status, JoinCodeStatus.offline);
+      expect((await second).status, CreateGroupStatus.success);
+    });
+
+    testWidgets('one that never comes back holds the next for two minutes only', (tester) async {
+      await tester.runAsync(() => friends(['g1']));
+      client.slowLeave = Completer<void>();
+      unawaited(service.deleteMyData());
+      await tester.pump();
+      JoinCodeResult? joined;
+      unawaited(join('g2').then((r) => joined = r));
+      await tester.pump(const Duration(seconds: 119));
+      expect(joined, isNull);
+      await tester.pump(const Duration(seconds: 2));
+      expect(joined?.status, JoinCodeStatus.success);
+      client.slowLeave!.complete();
+      await tester.pump();
+    });
+
+    for (final create in [false, true]) {
+      final what = create ? 'creation' : 'join';
+      test('a $what that crosses midnight does not send yesterday\'s result', () async {
+        await finish();
+        var day = _today;
+        client.slowAnswer = Completer<void>();
+        final Future<Object> changing = create
+            ? service.createGroup(groupName: 'new', displayName: 'Alice', today: () => day)
+            : service.joinByCode(code: 'g1', displayName: 'Alice', today: () => day);
+        await pumpEventQueue();
+        day = '2027-01-03';
+        client.slowAnswer!.complete();
+        await changing;
+        expect(server.writes, isEmpty);
+      });
+    }
   });
 
   group('two sends at once', () {
