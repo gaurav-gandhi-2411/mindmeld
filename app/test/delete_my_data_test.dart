@@ -627,7 +627,7 @@ void main() {
     testWidgets('Create and Join open without waiting for saved storage', (tester) async {
       useTestPrefs(
         {'social_display_name': 'Me'},
-        readDelay: const Duration(seconds: 2),
+        readDelay: const Duration(seconds: 3),
       );
       client.groups.clear();
       await tester.pumpWidget(MaterialApp(home: friends()));
@@ -640,6 +640,7 @@ void main() {
         await tester.tap(find.text('Cancel'));
         await tester.pumpAndSettle();
       }
+      await tester.pump(const Duration(seconds: 30)); // the slow reads still out.
     });
 
     testWidgets('an invite link says why', (tester) async {

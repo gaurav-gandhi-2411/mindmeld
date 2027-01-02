@@ -22,6 +22,7 @@ import 'package:mindmeld/social/social_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/pump_until.dart';
+import 'support/test_prefs.dart';
 
 // ---------------------------------------------------------------------------
 // _FakeSocialClient — minimal in-memory stand-in, mirrors the fakes in
@@ -211,6 +212,17 @@ void main() {
     await _scrollToDeleteMyData(tester);
 
     expect(find.text('Delete my data'), findsOneWidget);
+  });
+
+  testWidgets('the dialog still comes when saved storage is slow', (tester) async {
+    useTestPrefs({}, readDelay: const Duration(seconds: 3));
+    final service =
+        SocialService(client: _FakeSocialClient(), firebaseInitializer: () async => false);
+    await tester.pumpWidget(_buildSettings(service));
+    await _scrollToDeleteMyData(tester);
+    await _tapDeleteMyData(tester);
+    expect(find.text('Delete my data?'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 30)); // the slow reads still out.
   });
 
   testWidgets('tapping it shows a confirmation dialog; Cancel does not call deleteMyData',
