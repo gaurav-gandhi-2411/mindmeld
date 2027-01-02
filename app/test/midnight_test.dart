@@ -742,10 +742,17 @@ void main() {
           ),
         );
         expect(tester.takeException(), isNull);
+        // At 320px with larger text the bar is cramped, and says what to do first.
         expect(
-          find.text('$_ready Finish your Dec\u00a031 Hinglish game before you tap Play, '
-              "or it won't count."),
+          find.text((width - 32) / scale < 240
+              ? "First finish Dec\u00a031 Hinglish, or it won't count once you tap Play. $_ready"
+              : '$_ready Finish your Dec\u00a031 Hinglish game before you tap Play, '
+                  "or it won't count."),
           findsOneWidget,
+        );
+        expect(
+          (tester.getRect(play).top >= tester.getRect(find.byType(SingleChildScrollView)).bottom),
+          (width - 32) / scale < 240,
         );
         await tester.tap(play);
         expect(tapped, isTrue);
