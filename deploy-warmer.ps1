@@ -4,14 +4,11 @@
     Canonical build + deploy pipeline for Warmer (playwarmer.vercel.app).
 
 .DESCRIPTION
-    Formalizes the manual command sequence documented in README.md's "Web / PWA"
-    section into a single reusable script (referenced by spec.md's launch-1 wave
-    and docs/runbook.md). Fails fast and loud at every gate -- a deploy that fails
-    a guard script or the post-deploy smoke check leaves production UNCHANGED
-    (Vercel only promotes a deployment to production once `vercel deploy --prod`
-    completes; a script failure before that point means nothing was deployed).
-
-    Mirrors README.md exactly -- if you change one, change the other.
+    Builds, checks, deploys and verifies in one script (asked for by spec.md's
+    launch-1 wave; outlined in docs/runbook.md). Fails fast and loud at every gate.
+    A failure before the Vercel deploy step leaves production unchanged. A failure
+    after it (alias, live-file check, smoke check) can leave the new build live:
+    see the rollback steps in docs/runbook.md.
 
 .PARAMETER SkipSmokeCheck
     Skip the post-deploy smoke check. Only use this for the rollback exercise's
@@ -101,11 +98,17 @@ function Invoke-VercelCommand {
     return Invoke-NativeCommand -FilePath 'npx' -ArgumentList (@('vercel') + $Arguments) -Description $Description
 }
 
+# The app takes a device date more than a day before this one for a wrong clock
+# (app/lib/features/puzzle/wrong_date.dart). UTC and the invariant culture, so that it
+# reads yyyy-MM-dd on any machine.
+$buildDate = [DateTime]::UtcNow.ToString('yyyy-MM-dd', [Globalization.CultureInfo]::InvariantCulture)
+
 Invoke-Step "flutter build web (--wasm)" {
     Push-Location (Join-Path $repoRoot 'app')
     try {
         Invoke-NativeCommand -FilePath 'flutter' -Description "flutter build web" -ArgumentList @(
-            'build', 'web', '--release', '--no-web-resources-cdn', '--wasm'
+            'build', 'web', '--release', '--no-web-resources-cdn', '--wasm',
+            "--dart-define=BUILD_DATE=$buildDate"
         ) | Out-Null
     } finally {
         Pop-Location
