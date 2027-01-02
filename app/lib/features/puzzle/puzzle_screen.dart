@@ -1140,11 +1140,6 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       AppConfig.maxHintsPerDay - state.revealedHints.length,
     );
 
-    // Beside a button in large text on a very narrow screen, the field and the message under it
-    // get so thin that together they are taller than the screen.
-    final stackGuess =
-        MediaQuery.sizeOf(context).width / MediaQuery.textScalerOf(context).scale(1) < 170;
-
     // Pinned hints sorted by rank ascending (rank 1 = secret = closest,
     // so lowest rank first gives the most-useful hint at the top).
     final pinnedHints = List<RevealedHint>.from(state.revealedHints)
@@ -1275,17 +1270,11 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(
                   WarmerSpacing.lg, WarmerSpacing.md, WarmerSpacing.lg, 0),
-              // One Flex for both arrangements, so that the field keeps its state.
-              child: Flex(
-                direction: stackGuess ? Axis.vertical : Axis.horizontal,
-                mainAxisSize: MainAxisSize.min,
+              child: Row(
                 // Keeps the button beside the field when a message below it wraps.
-                crossAxisAlignment:
-                    stackGuess ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Flexible(
-                    flex: stackGuess ? 0 : 1,
-                    fit: stackGuess ? FlexFit.loose : FlexFit.tight,
+                  Expanded(
                     child: TextField(
                       controller: _controller,
                       focusNode: _focusNode,
@@ -1319,7 +1308,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                       onSubmitted: (_) => _submitGuess(),
                     ),
                   ),
-                  const SizedBox.square(dimension: WarmerSpacing.sm),
+                  const SizedBox(width: WarmerSpacing.sm),
                   // Counts as part of the field, so that tapping it does not drop focus.
                   TextFieldTapRegion(
                     child: FilledButton(

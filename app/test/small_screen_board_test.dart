@@ -85,7 +85,8 @@ class _Client extends PayloadClient {
   }
 }
 
-/// The app's fonts, in place of the test font.
+/// The app's font, in place of the test font. Styles that name no family, such as the buttons',
+/// still use the test font, whose wider letters leave the field less room than a phone would.
 Future<void> _loadRoboto() async {
   final dir = p.join(Platform.environment['FLUTTER_ROOT']!, 'bin', 'cache', 'artifacts',
       'material_fonts');
