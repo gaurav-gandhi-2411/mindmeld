@@ -80,7 +80,10 @@ class _SectionHeading extends StatelessWidget {
             WarmerSpacing.lg, WarmerSpacing.md, WarmerSpacing.lg, WarmerSpacing.xs),
         child: Text(
           title,
-          style: Theme.of(context).textTheme.titleSmall?.copyWith(color: tokens.text2),
+          style: Theme.of(context)
+              .textTheme
+              .titleSmall
+              ?.copyWith(color: tokens.text2, fontWeight: FontWeight.w600),
         ),
       ),
     );
@@ -557,11 +560,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onChanged: _setRivalEnabled,
           ),
           if (_rivalEnabled) ...[
-            const Padding(
-              padding: EdgeInsets.only(left: WarmerSpacing.lg, top: WarmerSpacing.xs, bottom: 2),
-              child: Text('Difficulty',
-                  style: TextStyle(fontWeight: FontWeight.w500)),
-            ),
+            const _SectionHeading('Difficulty'),
             RadioListTile<String>(
               title: const Text('Chill'),
               subtitle: const Text('Easier — slower solver'),
