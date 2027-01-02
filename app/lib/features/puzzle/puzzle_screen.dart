@@ -27,6 +27,7 @@ import 'package:mindmeld/social/unposted_results.dart';
 import 'package:mindmeld/stubs/analytics_stub.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'board_scroll.dart';
 import 'guess_tile.dart';
 
 /// Minimum guesses before the "give up" option is unlocked.
@@ -1139,6 +1140,11 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       AppConfig.maxHintsPerDay - state.revealedHints.length,
     );
 
+    // Beside a button in large text on a very narrow screen, the field and the message under it
+    // get so thin that together they are taller than the screen.
+    final stackGuess =
+        MediaQuery.sizeOf(context).width / MediaQuery.textScalerOf(context).scale(1) < 170;
+
     // Pinned hints sorted by rank ascending (rank 1 = secret = closest,
     // so lowest rank first gives the most-useful hint at the top).
     final pinnedHints = List<RevealedHint>.from(state.revealedHints)
@@ -1146,6 +1152,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        // The list is one level down, inside the board's scroll view.
+        notificationPredicate: (n) => n.depth <= 1,
         title: Column(
           children: [
             widget.isOnboarding
@@ -1173,8 +1181,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
               ]
             : null,
       ),
-      body: Column(
-        children: [
+      body: BoardScroll(
+        header: [
           // Packs entry — pinned to the top of the primary daily play surface
           // so a new pack (e.g. Bollywood) is impossible to miss. Hidden in
           // practice/pack-play modes to avoid recursion into the same screen.
@@ -1267,11 +1275,17 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(
                   WarmerSpacing.lg, WarmerSpacing.md, WarmerSpacing.lg, 0),
-              child: Row(
+              // One Flex for both arrangements, so that the field keeps its state.
+              child: Flex(
+                direction: stackGuess ? Axis.vertical : Axis.horizontal,
+                mainAxisSize: MainAxisSize.min,
                 // Keeps the button beside the field when a message below it wraps.
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment:
+                    stackGuess ? CrossAxisAlignment.end : CrossAxisAlignment.start,
                 children: [
-                  Expanded(
+                  Flexible(
+                    flex: stackGuess ? 0 : 1,
+                    fit: stackGuess ? FlexFit.loose : FlexFit.tight,
                     child: TextField(
                       controller: _controller,
                       focusNode: _focusNode,
@@ -1296,12 +1310,16 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                         isDense: true,
                       ),
                       textInputAction: TextInputAction.done,
+                      // Brought into view with room below it for the message a guess can get.
+                      scrollPadding: const EdgeInsets.all(WarmerSpacing.xl).copyWith(
+                        bottom: MediaQuery.textScalerOf(context).scale(WarmerSpacing.xl) * 3,
+                      ),
                       // Replaces the default, which drops focus and closes the keyboard.
                       onEditingComplete: () {},
                       onSubmitted: (_) => _submitGuess(),
                     ),
                   ),
-                  const SizedBox(width: WarmerSpacing.sm),
+                  const SizedBox.square(dimension: WarmerSpacing.sm),
                   // Counts as part of the field, so that tapping it does not drop focus.
                   TextFieldTapRegion(
                     child: FilledButton(
@@ -1323,7 +1341,10 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(
                   horizontal: WarmerSpacing.lg, vertical: WarmerSpacing.sm),
-              child: Row(
+              // Wraps where large text leaves no room side by side.
+              child: SizedBox(width: double.infinity, child: Wrap(
+                spacing: WarmerSpacing.sm,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   OutlinedButton.icon(
                     onPressed: hintsLeft > 0 && !_hintBusy && !dailyCapReached
@@ -1338,7 +1359,6 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                               : 'No closer hint',
                     ),
                   ),
-                  const SizedBox(width: WarmerSpacing.sm),
                   if (canGiveUp)
                     TextButton(
                       onPressed: _giveUp,
@@ -1349,7 +1369,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                       child: const Text('Give up'),
                     ),
                 ],
-              ),
+              )),
             ),
 
           // Why the hint button is off. Also true when every hint has been shown.
@@ -1375,7 +1395,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
           // Guess count + progress row
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: WarmerSpacing.lg),
-            child: Row(
+            child: SizedBox(width: double.infinity, child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
               children: [
                 Builder(builder: (ctx) {
                   final tokens =
@@ -1401,14 +1422,13 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                         ?.copyWith(color: tokens.text2),
                   );
                 }),
-                const Spacer(),
                 if (latestGuess != null)
                   Text(
                     'Latest: ${latestGuess.word} (#${latestGuess.rank})',
                     style: Theme.of(context).textTheme.labelMedium,
                   ),
               ],
-            ),
+            )),
           ),
           _buildProgressRow(payload, state, context),
 
@@ -1427,59 +1447,53 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
           // existing (distinct) rendering is untouched. Onboarding mode never
           // shows the generic empty-state nudge: the pre-seeded example tile
           // above already fills that role.
-          if (!widget.isOnboarding &&
-              state.guesses.isEmpty &&
-              state.revealedHints.isEmpty &&
-              !state.isFinished)
-            Expanded(child: _buildEmptyGuessState(context))
-          else
-            Expanded(
-              child: ListView.builder(
-                padding: const EdgeInsets.symmetric(horizontal: WarmerSpacing.lg),
-                // Header items: hint section label + one HintTile per revealed hint
-                // + separator divider; guess tiles follow immediately after.
-                itemCount: (pinnedHints.isEmpty ? 0 : pinnedHints.length + 2) +
-                    sorted.length,
-                itemBuilder: (ctx, i) {
-                  // ── Pinned-hints header ─────────────────────────────────────
-                  if (pinnedHints.isNotEmpty) {
-                    // Index 0: section label
-                    if (i == 0) {
-                      return Padding(
-                        padding: const EdgeInsets.only(top: WarmerSpacing.xs, bottom: 2),
-                        child: Text(
-                          'Hints revealed',
-                          style: Theme.of(ctx).textTheme.labelSmall?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                        ),
-                      );
-                    }
-                    // Indices 1 … pinnedHints.length: one HintTile each.
-                    if (i <= pinnedHints.length) {
-                      return HintTile(
-                        hint: pinnedHints[i - 1],
-                        vocabSize: payload.n,
-                      );
-                    }
-                    // Index pinnedHints.length + 1: separator divider.
-                    if (i == pinnedHints.length + 1) {
-                      return const Divider(height: 12);
-                    }
-                  }
-                  // ── Guess tiles ──────────────────────────────────────────────
-                  final guessOffset = pinnedHints.isEmpty ? 0 : pinnedHints.length + 2;
-                  final g = sorted[i - guessOffset];
-                  final isLatest = latestGuess != null && g.word == latestGuess.word;
-                  return GuessTile(
-                    guess: g,
-                    vocabSize: payload.n,
-                    isHighlighted: isLatest,
-                  );
-                },
-              ),
-            ),
         ],
+        emptyState: !widget.isOnboarding &&
+                state.guesses.isEmpty &&
+                state.revealedHints.isEmpty &&
+                !state.isFinished
+            ? _buildEmptyGuessState(context)
+            : null,
+        // Header items: hint section label + one HintTile per revealed hint
+        // + separator divider; guess tiles follow immediately after.
+        itemCount: (pinnedHints.isEmpty ? 0 : pinnedHints.length + 2) + sorted.length,
+        itemBuilder: (ctx, i) {
+          // ── Pinned-hints header ─────────────────────────────────────
+          if (pinnedHints.isNotEmpty) {
+            // Index 0: section label
+            if (i == 0) {
+              return Padding(
+                padding: const EdgeInsets.only(top: WarmerSpacing.xs, bottom: 2),
+                child: Text(
+                  'Hints revealed',
+                  style: Theme.of(ctx).textTheme.labelSmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                ),
+              );
+            }
+            // Indices 1 … pinnedHints.length: one HintTile each.
+            if (i <= pinnedHints.length) {
+              return HintTile(
+                hint: pinnedHints[i - 1],
+                vocabSize: payload.n,
+              );
+            }
+            // Index pinnedHints.length + 1: separator divider.
+            if (i == pinnedHints.length + 1) {
+              return const Divider(height: 12);
+            }
+          }
+          // ── Guess tiles ──────────────────────────────────────────────
+          final guessOffset = pinnedHints.isEmpty ? 0 : pinnedHints.length + 2;
+          final g = sorted[i - guessOffset];
+          final isLatest = latestGuess != null && g.word == latestGuess.word;
+          return GuessTile(
+            guess: g,
+            vocabSize: payload.n,
+            isHighlighted: isLatest,
+          );
+        },
       ),
     );
   }

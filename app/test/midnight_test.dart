@@ -754,9 +754,8 @@ void main() {
 
     for (final going in [<String>{}, {'en'}, {'hi-en'}]) {
       testWidgetsWithStorage('fits 320px with text at 200% and is a live region: $going', (tester) async {
-        // The test font is much wider than the app's, so the long message needs more height here
-        // than on a 320x568 phone.
-        tester.view.physicalSize = const Size(320, 600);
+        // A 320x568 phone. The test font is much wider than the app's, so the long message scrolls.
+        tester.view.physicalSize = const Size(320, 568);
         tester.view.devicePixelRatio = 1;
         tester.platformDispatcher.textScaleFactorTestValue = 2;
         addTearDown(tester.view.reset);
@@ -784,8 +783,8 @@ void main() {
           expect(tester.getSize(play).height, greaterThanOrEqualTo(40));
           await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
           // Beside the short message; under the long one, which needs the whole width here.
-          final text = tester.getRect(find.textContaining(_ready));
-          expect(tester.getRect(play).top >= text.bottom, going.isNotEmpty);
+          final window = tester.getRect(find.byType(SingleChildScrollView));
+          expect(tester.getRect(play).top >= window.bottom, going.isNotEmpty);
         }
         await expectLater(tester, meetsGuideline(textContrastGuideline));
         semantics.dispose();

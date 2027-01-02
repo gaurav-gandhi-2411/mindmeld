@@ -1,6 +1,14 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:mindmeld/core/design_tokens.dart';
+
+/// The share of the screen's height the bar may take before its message scrolls.
+const double _maxHeightShare = 0.3;
+
+/// The bar's height is never capped below this: Play and a few lines of large text need it.
+const double _minMaxHeight = 160;
 
 /// Says that a new day's puzzle is there while the board still shows [day]'s.
 ///
@@ -41,7 +49,11 @@ class DayReadyBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final tokens = theme.extension<WarmerTokens>() ?? WarmerTokens.light;
-    return DecoratedBox(
+    final maxHeight = math.max(
+      MediaQuery.sizeOf(context).height * _maxHeightShare,
+      _minMaxHeight,
+    );
+    final bar = DecoratedBox(
       decoration: BoxDecoration(
         color: tokens.surface,
         border: Border(top: BorderSide(color: tokens.hairline)),
@@ -51,12 +63,14 @@ class DayReadyBar extends StatelessWidget {
             horizontal: WarmerSpacing.lg, vertical: WarmerSpacing.sm),
         child: LayoutBuilder(
           builder: (context, box) {
-            final message = Semantics(
-              container: true,
-              liveRegion: true,
-              child: Text(
-                _message,
-                style: theme.textTheme.bodyMedium?.copyWith(color: tokens.text1),
+            final message = _ScrollingMessage(
+              child: Semantics(
+                container: true,
+                liveRegion: true,
+                child: Text(
+                  _message,
+                  style: theme.textTheme.bodyMedium?.copyWith(color: tokens.text1),
+                ),
               ),
             );
             if (going.contains(lang)) return Row(children: [Expanded(child: message)]);
@@ -69,7 +83,7 @@ class DayReadyBar extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  message,
+                  Flexible(child: message),
                   const SizedBox(height: WarmerSpacing.sm),
                   Align(alignment: Alignment.centerRight, child: play),
                 ],
@@ -86,5 +100,33 @@ class DayReadyBar extends StatelessWidget {
         ),
       ),
     );
+    return ConstrainedBox(constraints: BoxConstraints(maxHeight: maxHeight), child: bar);
   }
+}
+
+/// [child], scrolling with a scroll bar in view when there is not room for all of it.
+class _ScrollingMessage extends StatefulWidget {
+  const _ScrollingMessage({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_ScrollingMessage> createState() => _ScrollingMessageState();
+}
+
+class _ScrollingMessageState extends State<_ScrollingMessage> {
+  final _controller = ScrollController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scrollbar(
+        controller: _controller,
+        thumbVisibility: true,
+        child: SingleChildScrollView(controller: _controller, child: widget.child),
+      );
 }
