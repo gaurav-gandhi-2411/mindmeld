@@ -2,7 +2,7 @@
 
 Written 2027-01-01 from the code (`app/lib/social/social_client.dart` `leaveGroup`, `social_service.dart`
 `leaveGroup` and `deleteMyData`, `firestore.rules`). None has been seen with a real player. **The
-group-limit rules (#150) stay unpublished until the owner has read this.**
+group-limit rules (#150) stay unpublished until the fixes below are live.**
 
 ## Background
 
