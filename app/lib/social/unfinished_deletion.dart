@@ -6,8 +6,9 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// The group a running deletion is on. Both are 0 until the groups have been read.
-typedef DeletionProgress = ({int current, int total});
+/// The group a running deletion is on (both 0 until the groups have been read), and whether it is
+/// still waiting for an earlier request to end.
+typedef DeletionProgress = ({int current, int total, bool waiting});
 
 /// Saved before the first delete request and removed only when everything is deleted.
 ///
@@ -26,6 +27,9 @@ class UnfinishedDeletion {
 
   /// Goes up whenever the saved marker changes.
   static final ValueNotifier<int> changes = ValueNotifier(0);
+
+  /// True while a deletion runs or is unfinished.
+  static Future<bool> pending() async => running.value != null || await load() != null;
 
   /// Reloaded, because another tab may have changed it. An unreadable marker still counts.
   static Future<UnfinishedDeletion?> load() async {

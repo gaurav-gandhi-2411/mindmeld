@@ -8,6 +8,7 @@ import 'package:cloud_firestore/cloud_firestore.dart' show FirebaseException;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mindmeld/features/settings/settings_screen.dart';
+import 'package:mindmeld/features/social/group_leaderboard_screen.dart';
 import 'package:mindmeld/features/social/join_flow_screen.dart';
 import 'package:mindmeld/features/social/social_home_screen.dart';
 import 'package:mindmeld/notifications/notification_client.dart';
@@ -18,6 +19,8 @@ import 'package:mindmeld/social/unposted_results.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/leave_client.dart';
+import 'support/pump_until.dart';
+import 'support/test_prefs.dart';
 
 const _markerKey = 'social_unfinished_deletion';
 
@@ -38,6 +41,16 @@ class _Client extends LeaveClient {
   String? unanswered;
   bool profileFails = false;
   bool profileDeleted = false;
+  String refusal = 'permission-denied';
+
+  /// If set, looking up an invite code waits for it.
+  Completer<void>? slowCode;
+
+  @override
+  Future<String?> resolveCode(String code) async {
+    await slowCode?.future;
+    return null;
+  }
 
   /// The marker as saved when the first delete request went out.
   String? markerAtFirstRequest;
@@ -47,7 +60,7 @@ class _Client extends LeaveClient {
     markerAtFirstRequest ??= (await SharedPreferences.getInstance()).getString(_markerKey);
     if (refused.contains(groupId)) {
       calls.add('leave $groupId');
-      throw FirebaseException(plugin: 'cloud_firestore', code: 'permission-denied');
+      throw FirebaseException(plugin: 'cloud_firestore', code: refusal);
     }
     if (unanswered == groupId) {
       calls.add('leave $groupId');
@@ -66,6 +79,13 @@ class _Client extends LeaveClient {
 
 class _NoNotifications extends Fake implements NotificationClient {
   int writes = 0;
+  int asked = 0;
+
+  @override
+  Future<NotifPermission> requestPermission() async {
+    asked++;
+    return NotifPermission.denied;
+  }
 
   @override
   Future<NotifPermission> currentPermission() async => NotifPermission.notDetermined;
@@ -127,9 +147,15 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> confirmDelete(WidgetTester tester) async {
+  /// Taps the row and waits for the dialog: the row reads the saved marker first.
+  Future<void> openDialog(WidgetTester tester) async {
     await scrollTo(tester, find.text('Delete my data'));
     await tester.tap(find.text('Delete my data'));
+    await pumpUntil(tester, () => find.text('Delete my data?').evaluate().isNotEmpty, 'the dialog');
+  }
+
+  Future<void> confirmDelete(WidgetTester tester) async {
+    await openDialog(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
@@ -175,12 +201,43 @@ void main() {
       expect(await marker(), isNull);
     });
 
-    test('a refusal by one group does not stop the others; the profile waits', () async {
-      client.refused.add('g1');
-      expect(await delete(), DeleteMyDataStatus.unfinished);
-      expect(await marker(), (2, 3));
-      expect(client.calls, containsAll(['leave g2', 'leave g3']));
-      expect(client.calls, isNot(contains('profile')));
+    for (final code in ['permission-denied', 'failed-precondition', 'not-found', 'aborted']) {
+      test('a refusal by one group ($code) does not stop the others; the profile waits', () async {
+        client
+          ..refused.add('g1')
+          ..refusal = code;
+        expect(await delete(), DeleteMyDataStatus.unfinished);
+        expect(await marker(), (2, 3));
+        expect(client.calls, containsAll(['leave g2', 'leave g3']));
+        expect(client.calls, isNot(contains('profile')));
+      });
+    }
+
+    test('a marker that cannot be saved means no request, and none is claimed', () async {
+      useTestPrefs({'social_display_name': 'Me'}, refused: _markerKey);
+      expect(await delete(), DeleteMyDataStatus.offline);
+      expect(client.writes, isEmpty);
+    });
+
+    test('while it runs, create, join and a preview are refused at once, marker or not', () async {
+      final slow = client.slowRead = Completer<void>(); // no marker is saved yet.
+      final deleting = service.deleteMyData();
+      await pumpEventQueue();
+      expect(await marker(), isNull);
+      expect(
+        (await service.createGroup(groupName: 'New', displayName: 'Me', today: () => null)).status,
+        CreateGroupStatus.deletionUnfinished,
+      );
+      expect(
+        (await service.joinByCode(code: 'CODE23', displayName: 'Me', today: () => null)).status,
+        JoinCodeStatus.deletionUnfinished,
+      );
+      expect(
+        (await service.previewGroupForCode('CODE23')).status,
+        JoinCodeStatus.deletionUnfinished,
+      );
+      slow.complete();
+      expect((await deleting).isSuccess, isTrue);
     });
 
     test('added to more groups meanwhile: done never goes back or passes the total', () async {
@@ -271,6 +328,19 @@ void main() {
       await reminders.optOut();
       expect(notifications.writes, 0);
     });
+
+    test('turning reminders on is refused before anything is asked', () async {
+      await stopPartWay();
+      final notifications = _NoNotifications();
+      final reminders = NotificationService(
+        client: notifications,
+        socialService: service,
+        iosNotInstalledCheck: () => false,
+        vapidKey: 'key',
+      );
+      expect(await reminders.optIn(lang: 'en'), OptInResult.deletionUnfinished);
+      expect(notifications.asked, 0);
+    });
   });
 
   group('Settings', () {
@@ -286,8 +356,7 @@ void main() {
               IndexedStack(index: index, children: [settings(), const SizedBox()]),
         ),
       );
-      await scrollTo(tester, find.text('Delete my data'));
-      await tester.tap(find.text('Delete my data'));
+      await openDialog(tester);
       await tester.pumpAndSettle();
       await tester.tap(find.text('Delete'));
       for (var i = 0; i < 5; i++) {
@@ -313,7 +382,7 @@ void main() {
         find.text('Deleted your display name, and your place and results in 3 groups.'),
         findsOneWidget,
       );
-      expect(find.text('Removes your social data from our servers'), findsOneWidget);
+      expect(find.text('Removes your name, your place in groups and your results from our servers'), findsOneWidget);
       semantics.dispose();
     });
 
@@ -321,7 +390,7 @@ void main() {
       (
         'nothing sent',
         (c) => c.offline = true,
-        "Couldn't connect. Nothing was deleted yet. Try again later.",
+        "Couldn't connect, so nothing was deleted this time. Try again later.",
       ),
       (
         'first group unanswered',
@@ -349,6 +418,87 @@ void main() {
         expect(find.text(message), findsOneWidget);
       });
     }
+
+    testWidgets('after Keep my data, going offline claims nothing about before', (tester) async {
+      client.unanswered = 'g3';
+      await service.deleteMyData();
+      await service.keepMyData();
+      client.offline = true;
+      await show(tester, settings());
+      await confirmDelete(tester);
+      expect(find.textContaining('nothing was deleted this time'), findsOneWidget);
+      expect(find.textContaining('deleted yet'), findsNothing);
+    });
+
+    testWidgets('shows a deletion started elsewhere before anything is saved', (tester) async {
+      final slow = client.slowRead = Completer<void>();
+      await show(tester, settings());
+      await scrollTo(tester, find.text('Delete my data'));
+      unawaited(service.deleteMyData());
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('Deleting…'), findsOneWidget);
+      slow.complete();
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('waiting behind a join does not say it is deleting', (tester) async {
+      final slow = client.slowCode = Completer<void>();
+      await show(tester, settings());
+      await scrollTo(tester, find.text('Delete my data'));
+      unawaited(service.joinByCode(code: 'CODE23', displayName: 'Me', today: () => null));
+      await tester.pump();
+      unawaited(service.deleteMyData());
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('Waiting for another request…'), findsOneWidget);
+      expect(find.text('Deleting…'), findsNothing);
+      slow.complete();
+      await tester.pumpAndSettle();
+      expect(client.profileDeleted, isTrue);
+    });
+
+    testWidgets('a marker forgotten in another tab means the dialog again', (tester) async {
+      client.unanswered = 'g2';
+      await service.deleteMyData();
+      client
+        ..unanswered = null
+        ..calls.clear();
+      await show(tester, settings());
+      await scrollTo(tester, find.textContaining('Tap to finish.'));
+      // Another tab: the saved value goes without this one being told.
+      await (await SharedPreferences.getInstance()).remove(_markerKey);
+
+      await tester.tap(find.textContaining('Tap to finish.'));
+      await tester.pumpAndSettle();
+      expect(find.text('Delete my data?'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(client.calls, isEmpty);
+      expect(find.textContaining('Tap to finish.'), findsNothing);
+    });
+
+    testWidgets('a double tap starts one deletion, and no old line comes back', (tester) async {
+      client.unanswered = 'g2';
+      await service.deleteMyData();
+      client
+        ..unanswered = null
+        ..calls.clear();
+      await show(tester, settings());
+      final row = find.textContaining('Tap to finish.');
+      await scrollTo(tester, row);
+      await tester.tap(row);
+      await tester.tap(row);
+      var over = false;
+      for (var i = 0; i < 40; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        over = over || client.profileDeleted && find.text('Deleting…').evaluate().isEmpty;
+        if (over) expect(row, findsNothing, reason: 'frame $i');
+      }
+      expect(over, isTrue);
+      await tester.pumpAndSettle();
+      expect(client.calls.where((c) => c == 'profile'), hasLength(1));
+    });
 
     testWidgets('a new visit reads as unfinished, and one tap finishes it', (tester) async {
       client.unanswered = 'g2';
@@ -401,13 +551,95 @@ void main() {
       expect(client.writes.where((c) => c.startsWith('leave') || c == 'profile'), isEmpty);
     });
 
-    testWidgets('Create and Join say why before asking for a name', (tester) async {
+    /// Only the card's two choices: no board, no create, no join.
+    Future<void> expectNothingElseOffered(WidgetTester tester) async {
+      expect(find.byType(FloatingActionButton), findsNothing);
+      expect(find.text('Create another group'), findsNothing);
+      expect(find.text('Create a group'), findsNothing);
+      expect(find.text('Join a group'), findsNothing);
+      if (find.text('Office').evaluate().isNotEmpty) {
+        await tester.tap(find.text('Office'));
+        for (var i = 0; i < 5; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+        expect(find.byType(GroupLeaderboardScreen), findsNothing);
+      }
+    }
+
+    testWidgets('while unfinished, a game waiting to be sent cannot be looked up', (tester) async {
+      await markUnfinished();
+      await service.keepResult(const UnpostedResult(
+        date: '2027-01-02',
+        outcome: 'win',
+        guessesUsed: 3,
+        par: 4,
+        scoreVsPar: -1,
+        lang: 'en',
+      ));
+      await show(tester, friends());
+      expect(find.text('Office'), findsOneWidget);
+      await expectNothingElseOffered(tester);
+      expect(client.posted, isEmpty);
+    });
+
+    testWidgets('the same while it runs, and with no groups left', (tester) async {
+      await show(tester, friends());
+      expect(find.text('Office'), findsOneWidget);
+      final slow = client.slowLeave = Completer<void>();
+      unawaited(service.deleteMyData());
+      for (var i = 0; i < 6; i++) { // past the floating button's exit.
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.text('Deleting…'), findsOneWidget);
+      await expectNothingElseOffered(tester);
+      slow.complete();
+      await tester.pumpAndSettle();
+
+      client.profileFails = true;
+      client.groups['g9'] = ['me'];
+      client.names['g9'] = 'Late';
+      await service.deleteMyData();
+      await show(tester, friends(newService()));
+      expect(find.text('Finish deleting'), findsOneWidget);
+      await expectNothingElseOffered(tester);
+    });
+
+    testWidgets('a double tap on Finish deleting starts one deletion', (tester) async {
       await markUnfinished();
       await show(tester, friends());
-      await tester.tap(find.byTooltip('Join a group'));
+      await tester.tap(find.text('Finish deleting'));
+      await tester.tap(find.text('Finish deleting'));
       await tester.pumpAndSettle();
-      expect(find.byType(AlertDialog), findsNothing);
-      expect(find.text(kDeletionUnfinishedMessage), findsOneWidget);
+      expect(client.calls.where((c) => c == 'profile'), hasLength(1));
+    });
+
+    testWidgets('Finish deleting after another tab kept the data deletes nothing', (tester) async {
+      await markUnfinished();
+      await show(tester, friends());
+      await (await SharedPreferences.getInstance()).remove(_markerKey);
+      await tester.tap(find.text('Finish deleting'));
+      await tester.pumpAndSettle();
+      expect(client.writes.where((c) => c.startsWith('leave') || c == 'profile'), isEmpty);
+      expect(find.text('Finish deleting'), findsNothing);
+      expect(find.byType(FloatingActionButton), findsOneWidget);
+    });
+
+    testWidgets('Create and Join open without waiting for saved storage', (tester) async {
+      useTestPrefs(
+        {'social_display_name': 'Me'},
+        readDelay: const Duration(seconds: 2),
+      );
+      client.groups.clear();
+      await tester.pumpWidget(MaterialApp(home: friends()));
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      for (final button in ['Create a group', 'Join a group']) {
+        await tester.tap(find.text(button));
+        await tester.pumpAndSettle();
+        expect(find.byType(TextField), findsOneWidget, reason: button);
+        await tester.tap(find.text('Cancel'));
+        await tester.pumpAndSettle();
+      }
     });
 
     testWidgets('an invite link says why', (tester) async {

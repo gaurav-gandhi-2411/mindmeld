@@ -108,18 +108,7 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
     return promptValidatedName(context, maxLength: kDisplayNameMaxLength);
   }
 
-  /// True, having said why, while a deletion is unfinished: before asking for any name.
-  Future<bool> _refusedForDeletion() async {
-    if (await UnfinishedDeletion.load() == null) return false;
-    if (mounted) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text(kDeletionUnfinishedMessage)));
-    }
-    return true;
-  }
-
   Future<void> _createGroup() async {
-    if (await _refusedForDeletion() || !mounted) return;
     final name = await promptValidatedName(
       context,
       title: 'Name your group',
@@ -193,7 +182,6 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
   }
 
   Future<void> _joinByCode() async {
-    if (await _refusedForDeletion() || !mounted) return;
     final code = await showDialog<String>(
       context: context,
       builder: (ctx) {
@@ -320,7 +308,20 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => DeletionStatus(builder: _buildScreen);
+
+  /// While a deletion runs or is unfinished there is only its card: no group can be opened (its
+  /// board would promise to send a result that is blocked), created or joined.
+  Widget _buildScreen(DeletionProgress? running, UnfinishedDeletion? unfinished) {
+    final pending = running != null || unfinished != null;
+    final card = DeletionCard(
+      running: running,
+      unfinished: unfinished,
+      service: _service,
+      onChanged: () {
+        if (mounted) _refresh();
+      },
+    );
     return Scaffold(
       appBar: AppBar(title: const Text('Play with friends')),
       body: Stack(
@@ -329,13 +330,13 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
               ? ListView(
                   padding: const EdgeInsets.all(WarmerSpacing.lg),
                   children: [
-                    _deletionCard(),
+                    card,
                     const Center(child: CircularProgressIndicator()),
                   ],
                 )
               : RefreshIndicator(
                   onRefresh: _refresh,
-                  child: _buildBody(context),
+                  child: _buildBody(context, card, pending: pending),
                 ),
           // Visible loading overlay while a create/join is in flight — not
           // just a disabled button — so "nothing happens" can never be the
@@ -363,7 +364,7 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
             ),
         ],
       ),
-      floatingActionButton: _groups != null && _groups!.isNotEmpty
+      floatingActionButton: !pending && _groups != null && _groups!.isNotEmpty
           ? FloatingActionButton(
               onPressed: _busy ? null : _joinByCode,
               tooltip: 'Join a group',
@@ -373,17 +374,12 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
     );
   }
 
-  Widget _deletionCard() => DeletionCard(service: _service, onChanged: () {
-        if (mounted) _refresh();
-      });
-
-  Widget _buildBody(BuildContext context) {
+  Widget _buildBody(BuildContext context, Widget card, {required bool pending}) {
     final groups = _groups!;
-    if (groups.isEmpty) {
+    if (groups.isEmpty && !pending) {
       return ListView(
         padding: const EdgeInsets.all(WarmerSpacing.xl),
         children: [
-          _deletionCard(),
           const SizedBox(height: 40),
           Icon(Icons.groups_outlined, size: 64, color: Theme.of(context).colorScheme.primary),
           const SizedBox(height: WarmerSpacing.lg),
@@ -417,24 +413,26 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
     return ListView(
       padding: const EdgeInsets.all(WarmerSpacing.lg),
       children: [
-        _deletionCard(),
+        card,
         for (final g in groups)
           Card(
             child: ListTile(
               leading: const Icon(Icons.groups),
               title: Text(g.name),
               subtitle: Text('${g.memberUids.length} member${g.memberUids.length == 1 ? '' : 's'}'),
-              onTap: () => _openGroup(g),
+              onTap: pending ? null : () => _openGroup(g),
             ),
           ),
-        const SizedBox(height: WarmerSpacing.lg),
-        Center(
-          child: OutlinedButton.icon(
-            onPressed: _busy ? null : _createGroup,
-            icon: const Icon(Icons.add),
-            label: const Text('Create another group'),
+        if (!pending) ...[
+          const SizedBox(height: WarmerSpacing.lg),
+          Center(
+            child: OutlinedButton.icon(
+              onPressed: _busy ? null : _createGroup,
+              icon: const Icon(Icons.add),
+              label: const Text('Create another group'),
+            ),
           ),
-        ),
+        ],
       ],
     );
   }

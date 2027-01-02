@@ -170,7 +170,7 @@ class NotificationService {
       return OptInResult.offlineOrError;
     }
 
-    if (await UnfinishedDeletion.load() != null) return OptInResult.deletionUnfinished;
+    if (await UnfinishedDeletion.pending()) return OptInResult.deletionUnfinished;
 
     try {
       // ensureSignedIn() FIRST (not after the denial check below) — this is
@@ -232,8 +232,8 @@ class NotificationService {
   /// "off" (the cron job's next run is idempotent regardless).
   Future<void> optOut() async {
     try {
-      final unfinished = await UnfinishedDeletion.load() != null;
-      final uid = unfinished ? null : await _socialService.ensureSignedIn();
+      final pending = await UnfinishedDeletion.pending();
+      final uid = pending ? null : await _socialService.ensureSignedIn();
       if (uid != null) {
         await _client.writeOptOut(uid: uid).timeout(_kNotifOpTimeout);
       }

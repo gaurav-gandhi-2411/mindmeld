@@ -198,7 +198,8 @@ enum DeleteMyDataStatus {
   /// There was no local identity to delete in the first place — a no-op.
   notSignedIn,
 
-  /// Could not connect, and no delete request has ever been sent: nothing was deleted.
+  /// Could not connect, and this attempt sent no delete request. An earlier, forgotten one may
+  /// have.
   offline,
 
   /// A request was sent and not everything is confirmed deleted. Doing it again finishes.
@@ -415,8 +416,13 @@ class SocialService {
     required String groupName,
     required String displayName,
     required String? Function() today,
-  }) =>
-      _oneAtATime(() => _create(groupName, displayName, today));
+  }) {
+    // Asked now, not when its turn comes: it must not queue behind a deletion and undo it.
+    if (UnfinishedDeletion.running.value != null) {
+      return Future.value(const CreateGroupResult(status: CreateGroupStatus.deletionUnfinished));
+    }
+    return _oneAtATime(() => _create(groupName, displayName, today));
+  }
 
   Future<CreateGroupResult> _create(
     String groupName,
@@ -476,7 +482,7 @@ class SocialService {
   /// offline/timeout failure show a misleading "invalid or expired link"
   /// message instead of a retryable connection error.
   Future<JoinCodeResult> previewGroupForCode(String code) async {
-    if (await UnfinishedDeletion.load() != null) {
+    if (await UnfinishedDeletion.pending()) {
       return const JoinCodeResult(status: JoinCodeStatus.deletionUnfinished);
     }
     final uid = await ensureSignedIn();
@@ -508,8 +514,12 @@ class SocialService {
     required String code,
     required String displayName,
     required String? Function() today,
-  }) =>
-      _oneAtATime(() => _join(code, displayName, today));
+  }) {
+    if (UnfinishedDeletion.running.value != null) {
+      return Future.value(const JoinCodeResult(status: JoinCodeStatus.deletionUnfinished));
+    }
+    return _oneAtATime(() => _join(code, displayName, today));
+  }
 
   Future<JoinCodeResult> _join(String code, String displayName, String? Function() today) async {
     if (await UnfinishedDeletion.load() != null) {
@@ -881,7 +891,7 @@ class SocialService {
   /// persisted profile) — so this can never orphan the original identity.
   Future<DeleteMyDataResult> deleteMyData() async {
     // Set before waiting for a join or creation in progress, so the screens show it at once.
-    UnfinishedDeletion.running.value = (current: 0, total: 0);
+    UnfinishedDeletion.running.value = (current: 0, total: 0, waiting: _lastChange != null);
     try {
       return await _oneAtATime(_delete);
     } finally {
@@ -902,6 +912,7 @@ class SocialService {
   };
 
   Future<DeleteMyDataResult> _delete() async {
+    UnfinishedDeletion.running.value = (current: 0, total: 0, waiting: false);
     final prefs = await SharedPreferences.getInstance();
     var marker = await UnfinishedDeletion.load();
     if (marker == null &&
@@ -930,15 +941,19 @@ class SocialService {
       final total = max(marker?.total ?? 0, (marker?.done ?? 0) + groups.length);
       final before = total - groups.length;
       var done = before;
-      marker = UnfinishedDeletion(total: total, done: done);
-      await marker.save();
+      // Kept only once saved: a failed save means no request is sent and nothing is remembered.
+      final first = UnfinishedDeletion(total: total, done: done);
+      await first.save();
+      marker = first;
       var refused = false;
       for (final (i, group) in groups.indexed) {
-        UnfinishedDeletion.running.value = (current: before + i + 1, total: total);
+        UnfinishedDeletion.running.value =
+            (current: before + i + 1, total: total, waiting: false);
         try {
           await _client.leaveGroup(groupId: group.id, uid: uid);
-          marker = UnfinishedDeletion(total: total, done: ++done);
-          await marker.save();
+          final next = UnfinishedDeletion(total: total, done: ++done);
+          await next.save();
+          marker = next;
         } on FirebaseException catch (e) {
           if (!_refusals.contains(e.code)) rethrow;
           debugPrint('SocialService: deleteMyData refused by a group: ${errorKind(e)}');

@@ -21,6 +21,8 @@ import 'package:mindmeld/social/social_models.dart';
 import 'package:mindmeld/social/social_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/pump_until.dart';
+
 // ---------------------------------------------------------------------------
 // _FakeSocialClient — minimal in-memory stand-in, mirrors the fakes in
 // social_service_test.dart / social_activation_reload_test.dart (duplicated
@@ -187,6 +189,13 @@ Future<void> _scrollToDeleteMyData(WidgetTester tester) async {
   );
 }
 
+/// Taps the row and waits for the dialog: the row reads the saved marker first.
+Future<void> _tapDeleteMyData(WidgetTester tester) async {
+  await tester.tap(find.text('Delete my data'));
+  await pumpUntil(tester, () => find.text('Delete my data?').evaluate().isNotEmpty, 'the dialog');
+  await tester.pumpAndSettle();
+}
+
 // ---------------------------------------------------------------------------
 // Tests
 // ---------------------------------------------------------------------------
@@ -214,8 +223,7 @@ void main() {
     await tester.pump();
 
     await _scrollToDeleteMyData(tester);
-    await tester.tap(find.text('Delete my data'));
-    await tester.pumpAndSettle();
+    await _tapDeleteMyData(tester);
 
     expect(find.text('Delete my data?'), findsOneWidget);
 
@@ -234,8 +242,7 @@ void main() {
     await tester.pump();
 
     await _scrollToDeleteMyData(tester);
-    await tester.tap(find.text('Delete my data'));
-    await tester.pumpAndSettle();
+    await _tapDeleteMyData(tester);
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
 
@@ -256,8 +263,7 @@ void main() {
     await tester.pump();
 
     await _scrollToDeleteMyData(tester);
-    await tester.tap(find.text('Delete my data'));
-    await tester.pumpAndSettle();
+    await _tapDeleteMyData(tester);
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
 
@@ -290,8 +296,7 @@ void main() {
     await tester.pump();
 
     await _scrollToDeleteMyData(tester);
-    await tester.tap(find.text('Delete my data'));
-    await tester.pumpAndSettle();
+    await _tapDeleteMyData(tester);
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
 

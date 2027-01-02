@@ -8,6 +8,7 @@ import 'package:mindmeld/features/social/deletion_status.dart';
 import 'package:mindmeld/notifications/notification_client.dart';
 import 'package:mindmeld/notifications/notification_service.dart';
 import 'package:mindmeld/social/social_service.dart';
+import 'package:mindmeld/social/unfinished_deletion.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 // js_interop, not html: html is false under --wasm (see main.dart).
@@ -132,6 +133,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _notifBusy = false;
 
   late final SocialService _socialService;
+  bool _openingDelete = false;
 
   @override
   void initState() {
@@ -318,6 +320,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
     await deleteAndReport(context, _socialService);
   }
 
+  /// A tap on the row. The marker is read again, because another tab may have changed it: nothing
+  /// is deleted without the dialog unless the row said a deletion is unfinished and it still is.
+  Future<void> _tapDelete({required bool saysUnfinished}) async {
+    if (_openingDelete) return;
+    _openingDelete = true;
+    try {
+      final unfinished = await UnfinishedDeletion.load() != null;
+      if (!mounted) return;
+      if (unfinished != saysUnfinished) setState(() {}); // the row catches up.
+      if (unfinished && saysUnfinished) {
+        await deleteAndReport(context, _socialService);
+      } else {
+        await _deleteMyData();
+      }
+    } finally {
+      _openingDelete = false;
+    }
+  }
+
   /// The "Delete my data" row. An unfinished deletion continues on a tap, without asking again:
   /// the player confirmed it before, and the row says what the tap does.
   Widget _deleteRow() => DeletionStatus(
@@ -331,7 +352,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     dimension: WarmerSpacing.xl,
                     child: CircularProgressIndicator(),
                   ),
-                  title: const Text(kDeletingLabel),
+                  title: Text(deletionTitle(running)),
                   subtitle: Text(deletionProgressText(running)),
                 ),
               ),
@@ -341,11 +362,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             leading: const Icon(Icons.delete_outline),
             title: const Text('Delete my data'),
             subtitle: Text(unfinished == null
-                ? 'Removes your social data from our servers'
+                ? 'Removes your name, your place in groups and your results from our servers'
                 : '${unfinishedDeletionText(unfinished.done, unfinished.total)} Tap to finish.'),
-            onTap: unfinished == null
-                ? _deleteMyData
-                : () => deleteAndReport(context, _socialService),
+            onTap: () => _tapDelete(saysUnfinished: unfinished != null),
           );
         },
       );
