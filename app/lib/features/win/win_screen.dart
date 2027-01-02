@@ -1047,6 +1047,10 @@ class _SharePreviewCard extends StatelessWidget {
     return base;
   }
 
+  /// Whether the copied text writes a white square for guess [i]. It decides for the picture
+  /// too, so that the two agree; the last guess has a mark of its own.
+  bool _isWhite(int i) => i < guesses.length - 1 && guesses[i].band.emoji == '⬜';
+
   @override
   Widget build(BuildContext context) {
     final tokens = Theme.of(context).extension<WarmerTokens>() ?? WarmerTokens.light;
@@ -1084,7 +1088,11 @@ class _SharePreviewCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: i == guesses.length - 1
                         ? (won ? tokens.accent : tokens.text3)
-                        : heatForBand(context, guesses[i].band).base,
+                        : _isWhite(i)
+                            ? WarmerTokens.whiteSquare
+                            : heatForBand(context, guesses[i].band).base,
+                    // White would be lost on the light picture without an edge.
+                    border: _isWhite(i) ? Border.all(color: tokens.text3) : null,
                     borderRadius: BorderRadius.circular(5),
                   ),
                   child: i == guesses.length - 1 && won
