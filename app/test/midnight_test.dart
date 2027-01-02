@@ -742,10 +742,17 @@ void main() {
           ),
         );
         expect(tester.takeException(), isNull);
+        // At 320px with larger text the bar is cramped, and says what to do first.
         expect(
-          find.text('$_ready Finish your Dec\u00a031 Hinglish game before you tap Play, '
-              "or it won't count."),
+          find.text((width - 32) / scale < 240
+              ? "First finish Dec\u00a031 Hinglish, or it won't count once you tap Play. $_ready"
+              : '$_ready Finish your Dec\u00a031 Hinglish game before you tap Play, '
+                  "or it won't count."),
           findsOneWidget,
+        );
+        expect(
+          (tester.getRect(play).top >= tester.getRect(find.byType(SingleChildScrollView)).bottom),
+          (width - 32) / scale < 240,
         );
         await tester.tap(play);
         expect(tapped, isTrue);
@@ -754,9 +761,8 @@ void main() {
 
     for (final going in [<String>{}, {'en'}, {'hi-en'}]) {
       testWidgetsWithStorage('fits 320px with text at 200% and is a live region: $going', (tester) async {
-        // The test font is much wider than the app's, so the long message needs more height here
-        // than on a 320x568 phone.
-        tester.view.physicalSize = const Size(320, 600);
+        // A 320x568 phone. The test font is much wider than the app's, so the long message scrolls.
+        tester.view.physicalSize = const Size(320, 568);
         tester.view.devicePixelRatio = 1;
         tester.platformDispatcher.textScaleFactorTestValue = 2;
         addTearDown(tester.view.reset);
@@ -784,8 +790,8 @@ void main() {
           expect(tester.getSize(play).height, greaterThanOrEqualTo(40));
           await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
           // Beside the short message; under the long one, which needs the whole width here.
-          final text = tester.getRect(find.textContaining(_ready));
-          expect(tester.getRect(play).top >= text.bottom, going.isNotEmpty);
+          final window = tester.getRect(find.byType(SingleChildScrollView));
+          expect(tester.getRect(play).top >= window.bottom, going.isNotEmpty);
         }
         await expectLater(tester, meetsGuideline(textContrastGuideline));
         semantics.dispose();
