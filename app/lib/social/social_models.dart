@@ -50,6 +50,7 @@ class LeaderboardEntry {
     this.scoreVsPar,
     this.lang,
     this.finishedAt,
+    this.waiting = false,
   });
 
   final String uid;
@@ -67,6 +68,9 @@ class LeaderboardEntry {
   final int? scoreVsPar;
   final String? lang;
   final DateTime? finishedAt;
+
+  /// The player's own row when the result is still on this device, not yet sent. Not [played].
+  final bool waiting;
 
   bool get isWin => outcome == 'win';
 

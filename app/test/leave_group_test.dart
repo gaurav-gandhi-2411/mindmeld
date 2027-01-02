@@ -102,8 +102,8 @@ void main() {
         expect(client.posted, ['g2/2026-12-31']);
         client.slowLeave!.complete();
         expect(await leaving, fails ? LeaveGroupStatus.unconfirmed : LeaveGroupStatus.left);
-        // Kept until every group has it, so a failed leave does not lose it for g1.
-        expect(await waiting(), ['2026-12-31']);
+        // A failed leave does not lose it for g1; a group left no longer waits for it.
+        expect(await waiting(), fails ? ['2026-12-31'] : isEmpty);
         await service.myGroups();
         await pumpEventQueue();
         expect(client.posted.contains('g1/2026-12-31'), fails);

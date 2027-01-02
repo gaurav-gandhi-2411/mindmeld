@@ -35,6 +35,6 @@ class JoinService extends Fake implements SocialService {
       );
 
   @override
-  Future<JoinCodeResult> joinByCode({required String code, required String displayName}) =>
+  Future<JoinCodeResult> joinByCode({required String code, required String displayName, required String? today}) =>
       join.future;
 }

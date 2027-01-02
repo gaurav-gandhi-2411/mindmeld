@@ -688,6 +688,8 @@ void main() {
       // Kept for the player's groups, which the result screen never got to post to.
       final kept = await tester.runAsync(UnpostedResults.load);
       expect(kept!.map((r) => r.date), [_first]);
+      // Under the puzzle's day, so a group joined on the new day does not get it as today's.
+      expect((await tester.runAsync(UnpostedResults.today))?.date, _first);
     });
 
     testWidgets('is there after a pushed page is closed, if midnight passed meanwhile', (

@@ -232,20 +232,16 @@ void main() {
     expect(await waiting(), isEmpty);
   });
 
-  test('a player with a name but no group yet keeps the latest result for the group they join', () async {
+  test('with no group, results wait for none; only today\'s is kept, for a join', () async {
     server.groups.clear();
     final offline = failures['offline']!(server);
     await finish(offline, date: '2026-12-28');
     await finish(offline, date: '2026-12-29');
     final service = SocialService(client: _Client(server), firebaseInitializer: () async => true);
     await finish(service);
-    expect(await waiting(), ['2026-12-30']);
-
-    server.groups.add('g1');
-    await service.myGroups();
-    await pumpEventQueue();
-    expect(server.results.keys, {'g1/2026-12-30/alice'});
     expect(await waiting(), isEmpty);
+    expect((await UnpostedResults.today())?.date, '2026-12-30');
+    expect(server.results, isEmpty);
   });
 
   test('a result saved by another tab is not overwritten', () async {

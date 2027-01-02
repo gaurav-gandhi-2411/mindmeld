@@ -87,6 +87,9 @@ NameSanitizeResult validateName(String raw, {required int maxLength}) {
 /// feedback — every social action must eventually resolve, one way or another.
 const Duration _kSocialOpTimeout = Duration(seconds: 20);
 
+/// How long a join or a group page waits for a result to be sent before going on without it.
+const Duration _kSendWait = Duration(seconds: 5);
+
 /// Outcome of a join-by-code attempt.
 enum JoinCodeStatus {
   /// Joined (or was already a member of) the group.
@@ -389,9 +392,13 @@ class SocialService {
   /// Sanitizes and moderates [groupName] first (see [validateName]) —
   /// rejected WITHOUT ever reaching the network. [displayName] gets the same
   /// treatment via [setDisplayName].
+  ///
+  /// [today] is the date by the device clock, or null if that is judged wrong. The result finished
+  /// for that day is sent to the new group, and no other (the same for [joinByCode]).
   Future<CreateGroupResult> createGroup({
     required String groupName,
     required String displayName,
+    required String? today,
   }) async {
     final validatedGroupName = validateName(groupName, maxLength: kGroupNameMaxLength);
     if (!validatedGroupName.isOk) {
@@ -409,11 +416,13 @@ class SocialService {
         break;
     }
     try {
+      await _bindWaiting(await _client.myGroups(uid).timeout(_kSocialOpTimeout));
       debugPrint('SocialService: [4/4] group write starting…');
       final group = await _client
           .createGroup(uid: uid, name: validatedGroupName.cleaned!)
           .timeout(_kSocialOpTimeout);
       debugPrint('SocialService: [4/4] group created.');
+      await _sendToday(group.id, uid, today);
       return CreateGroupResult(status: CreateGroupStatus.success, group: group);
     } on GroupLimitException catch (e) {
       return CreateGroupResult(
@@ -466,6 +475,7 @@ class SocialService {
   Future<JoinCodeResult> joinByCode({
     required String code,
     required String displayName,
+    required String? today,
   }) async {
     final uid = await ensureSignedIn();
     if (uid == null) {
@@ -488,9 +498,11 @@ class SocialService {
       }
       // Asked before joining: afterwards, everyone is a member.
       final mine = await _client.myGroups(uid).timeout(_kSocialOpTimeout);
+      await _bindWaiting(mine);
       await _client
           .joinGroup(groupId: groupId, uid: uid, code: cleanCode)
           .timeout(_kSocialOpTimeout);
+      await _sendToday(groupId, uid, today);
       final group = await _client.getGroup(groupId).timeout(_kSocialOpTimeout);
       return JoinCodeResult(
         status: JoinCodeStatus.success,
@@ -512,8 +524,9 @@ class SocialService {
     if (!hasLocalIdentity) return [];
     final uid = _client.currentUid!;
     try {
+      final before = await UnpostedResults.load();
       final groups = await _client.myGroups(uid).timeout(_kSocialOpTimeout);
-      unawaited(_postUnposted(groups));
+      unawaited(_postUnposted(groups, before));
       return groups;
     } catch (e) {
       debugPrint('SocialService: myGroups failed: ${errorKind(e)}');
@@ -542,6 +555,9 @@ class SocialService {
           return LeaveGroupStatus.noAnswer;
         }
       }
+      for (final result in await UnpostedResults.load()) {
+        await UnpostedResults.retarget(result.date, (ids) => ids?..remove(groupId));
+      }
       return LeaveGroupStatus.left;
     } catch (e) {
       debugPrint('SocialService: leaveGroup FAILED: ${errorKind(e)}');
@@ -568,7 +584,6 @@ class SocialService {
     required int scoreVsPar,
     required String lang,
   }) async {
-    if (await cachedDisplayName() == null) return; // never used Friends — nothing to do.
     await keepResult(UnpostedResult(
       date: date,
       outcome: outcome,
@@ -577,17 +592,50 @@ class SocialService {
       scoreVsPar: scoreVsPar,
       lang: lang,
     ));
+    if (await cachedDisplayName() == null) return; // never used Friends: nothing to send to.
     if (!await resumeIdentity()) return;
     try {
-      await _postUnposted(await _client.myGroups(_client.currentUid!).timeout(_kSocialOpTimeout));
+      await _readAndPost();
     } catch (e) {
       debugPrint('SocialService: writeResultToAllGroups failed: ${errorKind(e)}');
     }
   }
 
-  /// Saves a finished result on the device, for a player who has used Friends. Uses no network.
+  /// Saves a finished result on the device: as today's for every player, and as waiting to be sent
+  /// for one who has used Friends. Uses no network.
   Future<void> keepResult(UnpostedResult result) async {
+    await UnpostedResults.keepToday(result);
     if (await cachedDisplayName() != null) await UnpostedResults.add(result);
+  }
+
+  /// Called before a join or a creation changes the membership: a result waiting for "my groups"
+  /// means the groups of now, so it never reaches one joined later. With none, it was for no group.
+  Future<void> _bindWaiting(List<SocialGroup> groups) async {
+    final ids = [for (final group in groups) group.id];
+    for (final result in await UnpostedResults.load()) {
+      if (result.groups != null) continue;
+      if (ids.isEmpty) await UnpostedResults.keepToday(result);
+      await UnpostedResults.retarget(result.date, (stored) => stored ?? ids);
+    }
+  }
+
+  /// Sends the result finished on [today], if any, to the group just joined. Never throws: if it
+  /// cannot be sent now, it waits like any other.
+  Future<void> _sendToday(String groupId, String uid, String? today) async {
+    try {
+      final result = await UnpostedResults.today();
+      if (_deleting || result == null || result.date != today) return;
+      final waiting = await UnpostedResults.addTarget(result, groupId);
+      final displayName = (await cachedDisplayName())!;
+      Future<void> send() async {
+        if (!await _post(waiting, groupId, uid, displayName)) return;
+        await UnpostedResults.retarget(waiting.date, (ids) => ids?..remove(groupId));
+      }
+
+      await _track(send()).timeout(_kSendWait);
+    } catch (e) {
+      debugPrint('SocialService: sending today\'s result failed: ${errorKind(e)}');
+    }
   }
 
   // Shared by every instance, because screens build their own [SocialService].
@@ -595,37 +643,62 @@ class SocialService {
   static final Set<Future<void>> _posting = {};
   static final Set<String> _leaving = {};
 
-  /// Posts every saved result to [groups]. A result stays saved until all of them have it.
-  Future<void> _postUnposted(List<SocialGroup> groups) async {
-    final post = _postAll(groups);
-    _posting.add(post);
+  /// Keeps [work] where leaving a group and "Delete my data" can wait for it.
+  Future<void> _track(Future<void> work) async {
+    _posting.add(work);
     try {
-      await post;
+      await work;
     } finally {
-      _posting.remove(post);
+      _posting.remove(work);
     }
   }
 
-  Future<void> _postAll(List<SocialGroup> groups) async {
+  /// Reads the groups from the server and posts what is waiting to them.
+  Future<void> _readAndPost() async {
+    final before = await UnpostedResults.load();
+    final groups = await _client.myGroups(_client.currentUid!).timeout(_kSocialOpTimeout);
+    await _postUnposted(groups, before);
+  }
+
+  /// Posts the saved results to the groups they are for. A result stays saved until all of those
+  /// have it.
+  ///
+  /// [groups] is a full list from the server, and [before] is what was waiting when it was asked
+  /// for. Only that is judged by the list: a join since then is not in it.
+  Future<void> _postUnposted(List<SocialGroup> groups, List<UnpostedResult> before) =>
+      _track(_postAll(groups, before));
+
+  Future<void> _postAll(List<SocialGroup> groups, List<UnpostedResult> before) async {
     final uid = _client.currentUid;
     final displayName = await cachedDisplayName();
     if (uid == null || displayName == null) return;
-    final waiting = await UnpostedResults.load();
-    if (waiting.isEmpty) return;
-    if (groups.isEmpty) {
-      // Not in a group yet. Keep the latest, so that joining one later today still shows it; older
-      // ones were never meant for a group.
-      for (final old in waiting.take(waiting.length - 1)) {
-        await UnpostedResults.remove(old.date);
-      }
-      return;
-    }
-    for (final result in waiting) {
+    final member = {for (final group in groups) group.id};
+    for (final asked in before) {
       if (_deleting) return;
+      final result =
+          (await UnpostedResults.load()).where((r) => r.date == asked.date).firstOrNull;
+      if (result == null) continue;
+      final targets = [
+        for (final id in result.groups ?? member)
+          if (member.contains(id)) id,
+      ];
       final posted = await Future.wait([
-        for (final group in groups) _post(result, group.id, uid, displayName),
+        for (final id in targets) _post(result, id, uid, displayName),
       ]);
-      if (!posted.contains(false)) await UnpostedResults.remove(result.date);
+      final done = {
+        for (var i = 0; i < targets.length; i++)
+          if (posted[i]) targets[i],
+        // Groups the player is no longer in.
+        ...?asked.groups?.where((id) => !member.contains(id)),
+      };
+      if (member.isEmpty) await UnpostedResults.keepToday(result);
+      await UnpostedResults.retarget(
+        result.date,
+        (stored) => [
+          for (final id in stored ?? member)
+            if (!done.contains(id)) id,
+        ],
+      );
     }
   }
 
@@ -661,13 +734,22 @@ class SocialService {
 
   /// Ranked leaderboard for one group/day, with "not played yet" rows
   /// synthesized for members that have no result doc. Spoiler-safe: those
-  /// rows carry no outcome/score fields.
+  /// rows carry no outcome/score fields. A result still waiting on this device is sent first, and
+  /// if it still waits the player's own row says so.
   Future<List<LeaderboardEntry>> leaderboardFor({
     required String groupId,
     required String date,
   }) async {
     final group = await _client.getGroup(groupId).timeout(_kSocialOpTimeout);
     if (group == null) return [];
+
+    if (await _isWaiting(groupId, date)) {
+      try {
+        await _readAndPost().timeout(_kSendWait);
+      } catch (e) {
+        debugPrint('SocialService: could not send a waiting result: ${errorKind(e)}');
+      }
+    }
 
     final results =
         await _client.fetchResults(groupId: groupId, date: date).timeout(_kSocialOpTimeout);
@@ -681,10 +763,20 @@ class SocialService {
       }
       final name =
           await _client.getDisplayName(memberUid).timeout(_kSocialOpTimeout) ?? 'Anonymous';
-      entries.add(LeaderboardEntry(uid: memberUid, displayName: name, played: false));
+      entries.add(LeaderboardEntry(
+        uid: memberUid,
+        displayName: name,
+        played: false,
+        waiting: memberUid == selfUidOrNull && await _isWaiting(groupId, date),
+      ));
     }
     return rankLeaderboard(entries);
   }
+
+  Future<bool> _isWaiting(String groupId, String date) async =>
+      hasLocalIdentity &&
+      (await UnpostedResults.load())
+          .any((r) => r.date == date && (r.groups?.contains(groupId) ?? true));
 
   // ---------------------------------------------------------------------------
   // Data deletion (Play/GDPR)
@@ -697,6 +789,9 @@ class SocialService {
   ///      [SocialClient.leaveGroup]).
   ///   2. The `users/{uid}` profile doc (display name, notification fields).
   ///   3. The locally cached display name, reminder state and results waiting to be posted.
+  ///
+  /// Today's finished result ([UnpostedResults.keepToday]) stays: it belongs to the solo game on
+  /// this device, and goes only to a group the player joins or creates that same day.
   ///
   /// Returns [DeleteMyDataStatus.notSignedIn] when there is no local identity. Returns
   /// [DeleteMyDataStatus.offline] if any server step fails; every step can be repeated safely.

@@ -291,6 +291,9 @@ void main() {
       await pumpUntil(tester, () => won, 'the win');
       final saved = await tester.runAsync(UnpostedResults.load);
       expect(saved, hasLength(mode == 'daily' ? 1 : 0));
+      // Nor as today's result, which a group joined later would get.
+      final today = await tester.runAsync(UnpostedResults.today);
+      expect(today?.date, mode == 'daily' ? '2099-01-01' : null);
     });
   }
 

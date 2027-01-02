@@ -274,7 +274,7 @@ void main() {
       final fake = _FakeSocialClient();
       final service = SocialService(client: fake, firebaseInitializer: () async => false);
 
-      final result = await service.createGroup(groupName: 'Friends', displayName: 'Alice');
+      final result = await service.createGroup(groupName: 'Friends', displayName: 'Alice', today: null);
 
       expect(result.status, CreateGroupStatus.offline);
       expect(result.group, isNull);
@@ -295,7 +295,7 @@ void main() {
       final fake = _FakeSocialClient();
       final service = SocialService(client: fake, firebaseInitializer: () async => true);
 
-      final result = await service.createGroup(groupName: 'Office Crew', displayName: 'Alice');
+      final result = await service.createGroup(groupName: 'Office Crew', displayName: 'Alice', today: null);
 
       expect(result.status, CreateGroupStatus.success);
       final group = result.group;
@@ -314,11 +314,11 @@ void main() {
 
       final aliceClient = _FakeSocialClient(users: users, groups: groups, codes: codes, uidToAssign: 'alice');
       final alice = SocialService(client: aliceClient, firebaseInitializer: () async => true);
-      final group = (await alice.createGroup(groupName: 'Friends', displayName: 'Alice')).group;
+      final group = (await alice.createGroup(groupName: 'Friends', displayName: 'Alice', today: null)).group;
 
       final bobClient = _FakeSocialClient(users: users, groups: groups, codes: codes, uidToAssign: 'bob');
       final bob = SocialService(client: bobClient, firebaseInitializer: () async => true);
-      final result = await bob.joinByCode(code: group!.code, displayName: 'Bob');
+      final result = await bob.joinByCode(code: group!.code, displayName: 'Bob', today: null);
 
       expect(result.status, JoinCodeStatus.success);
       expect(result.group!.memberUids, containsAll(['alice', 'bob']));
@@ -326,7 +326,7 @@ void main() {
 
     test('joining an unknown code returns codeNotFound', () async {
       final service = SocialService(client: _FakeSocialClient(), firebaseInitializer: () async => true);
-      final result = await service.joinByCode(code: 'NOSUCH', displayName: 'Alice');
+      final result = await service.joinByCode(code: 'NOSUCH', displayName: 'Alice', today: null);
       expect(result.status, JoinCodeStatus.codeNotFound);
     });
 
@@ -334,8 +334,8 @@ void main() {
       final fake = _FakeSocialClient(uidToAssign: 'alice');
       final service = SocialService(client: fake, firebaseInitializer: () async => true);
 
-      await service.createGroup(groupName: 'Group One', displayName: 'Alice');
-      await service.createGroup(groupName: 'Group Two', displayName: 'Alice');
+      await service.createGroup(groupName: 'Group One', displayName: 'Alice', today: null);
+      await service.createGroup(groupName: 'Group Two', displayName: 'Alice', today: null);
 
       final mine = await service.myGroups();
       expect(mine.map((g) => g.name).toSet(), {'Group One', 'Group Two'});
@@ -346,8 +346,8 @@ void main() {
     test('writes to every group the player belongs to', () async {
       final fake = _FakeSocialClient(uidToAssign: 'alice');
       final service = SocialService(client: fake, firebaseInitializer: () async => true);
-      await service.createGroup(groupName: 'Group One', displayName: 'Alice');
-      await service.createGroup(groupName: 'Group Two', displayName: 'Alice');
+      await service.createGroup(groupName: 'Group One', displayName: 'Alice', today: null);
+      await service.createGroup(groupName: 'Group Two', displayName: 'Alice', today: null);
 
       await service.writeResultToAllGroups(
         date: '2026-07-06',
@@ -368,7 +368,7 @@ void main() {
     test('a group member who has not opened Friends since a reload still has the win posted', () async {
       final fake = _FakeSocialClient(uidToAssign: 'alice');
       final before = SocialService(client: fake, firebaseInitializer: () async => true);
-      await before.createGroup(groupName: 'Group One', displayName: 'Alice');
+      await before.createGroup(groupName: 'Group One', displayName: 'Alice', today: null);
 
       var loads = 0;
       final afterReload = SocialService(
@@ -408,7 +408,7 @@ void main() {
     test('a duplicate write for the same day is swallowed, not thrown (create-only)', () async {
       final fake = _FakeSocialClient(uidToAssign: 'alice');
       final service = SocialService(client: fake, firebaseInitializer: () async => true);
-      await service.createGroup(groupName: 'Group One', displayName: 'Alice');
+      await service.createGroup(groupName: 'Group One', displayName: 'Alice', today: null);
 
       await service.writeResultToAllGroups(
         date: '2026-07-06', outcome: 'win', guessesUsed: 4, par: 6, scoreVsPar: -2, lang: 'en',
@@ -435,17 +435,17 @@ void main() {
       final aliceClient = _FakeSocialClient(
           users: users, groups: groups, codes: codes, results: results, uidToAssign: 'alice');
       final alice = SocialService(client: aliceClient, firebaseInitializer: () async => true);
-      final group = (await alice.createGroup(groupName: 'Friends', displayName: 'Alice')).group;
+      final group = (await alice.createGroup(groupName: 'Friends', displayName: 'Alice', today: null)).group;
 
       final bobClient = _FakeSocialClient(
           users: users, groups: groups, codes: codes, results: results, uidToAssign: 'bob');
       final bob = SocialService(client: bobClient, firebaseInitializer: () async => true);
-      await bob.joinByCode(code: group!.code, displayName: 'Bob');
+      await bob.joinByCode(code: group!.code, displayName: 'Bob', today: null);
 
       final carolClient = _FakeSocialClient(
           users: users, groups: groups, codes: codes, results: results, uidToAssign: 'carol');
       final carol = SocialService(client: carolClient, firebaseInitializer: () async => true);
-      await carol.joinByCode(code: group.code, displayName: 'Carol');
+      await carol.joinByCode(code: group.code, displayName: 'Carol', today: null);
 
       // Alice wins in 6, Bob wins in 3. Carol never plays today.
       await alice.writeResultToAllGroups(
@@ -488,8 +488,8 @@ void main() {
     test('removes the user from every group, deletes the profile, clears cached name', () async {
       final fake = _FakeSocialClient(uidToAssign: 'alice');
       final service = SocialService(client: fake, firebaseInitializer: () async => true);
-      final groupOne = (await service.createGroup(groupName: 'Group One', displayName: 'Alice')).group!;
-      final groupTwo = (await service.createGroup(groupName: 'Group Two', displayName: 'Alice')).group!;
+      final groupOne = (await service.createGroup(groupName: 'Group One', displayName: 'Alice', today: null)).group!;
+      final groupTwo = (await service.createGroup(groupName: 'Group Two', displayName: 'Alice', today: null)).group!;
 
       final result = await service.deleteMyData();
 
@@ -509,11 +509,11 @@ void main() {
 
       final aliceClient = _FakeSocialClient(users: users, groups: groups, codes: codes, uidToAssign: 'alice');
       final alice = SocialService(client: aliceClient, firebaseInitializer: () async => true);
-      final group = (await alice.createGroup(groupName: 'Friends', displayName: 'Alice')).group!;
+      final group = (await alice.createGroup(groupName: 'Friends', displayName: 'Alice', today: null)).group!;
 
       final bobClient = _FakeSocialClient(users: users, groups: groups, codes: codes, uidToAssign: 'bob');
       final bob = SocialService(client: bobClient, firebaseInitializer: () async => true);
-      await bob.joinByCode(code: group.code, displayName: 'Bob');
+      await bob.joinByCode(code: group.code, displayName: 'Bob', today: null);
 
       await alice.deleteMyData();
 
@@ -525,7 +525,7 @@ void main() {
     test('result deletion removes only the deleting user\'s own rows', () async {
       final fake = _FakeSocialClient(uidToAssign: 'alice');
       final service = SocialService(client: fake, firebaseInitializer: () async => true);
-      final group = (await service.createGroup(groupName: 'Friends', displayName: 'Alice')).group!;
+      final group = (await service.createGroup(groupName: 'Friends', displayName: 'Alice', today: null)).group!;
       await service.writeResultToAllGroups(
         date: '2026-07-06', outcome: 'win', guessesUsed: 4, par: 6, scoreVsPar: -2, lang: 'en',
       );
@@ -538,7 +538,7 @@ void main() {
     test('a refused result deletion is not reported as deleted, and can be retried', () async {
       final fake = _FakeSocialClient(uidToAssign: 'alice')..failResultDeletion = true;
       final service = SocialService(client: fake, firebaseInitializer: () async => true);
-      final group = (await service.createGroup(groupName: 'Friends', displayName: 'Alice')).group!;
+      final group = (await service.createGroup(groupName: 'Friends', displayName: 'Alice', today: null)).group!;
 
       expect((await service.deleteMyData()).isSuccess, isFalse);
       expect(fake.groups[group.id]!['memberUids'], contains('alice'));

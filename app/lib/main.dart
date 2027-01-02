@@ -502,6 +502,9 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
 
   DateTime _now() => (widget.overrides?.now ?? DateTime.now)();
 
+  /// The day whose finished result a group joined now is sent.
+  String? _resultDay() => _isWrong(_today) ? null : _today;
+
   Future<void> _handleWin() async {
     final payload = await _resultPayload();
     if (payload == null || !mounted) return;
@@ -584,6 +587,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
         child: JoinFlowScreen(
           code: _pendingJoinCode!,
           date: _today,
+          today: _resultDay,
           lang: _lang,
           socialService: widget.overrides?.socialService,
           onDone: close,
@@ -733,6 +737,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
           ),
           SocialHomeScreen(
             date: _day,
+            today: _resultDay,
             active: _navIndex == 4,
             socialService: widget.overrides?.socialService,
             takeJoinedGroup: () {
