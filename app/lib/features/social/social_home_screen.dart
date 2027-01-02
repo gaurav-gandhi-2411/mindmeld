@@ -375,6 +375,10 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
   }
 
   Widget _buildBody(BuildContext context, Widget card, {required bool pending}) {
+    // A tile that cannot be opened looks it. Set here: ListTile's own disabled colour is too
+    // faint to read.
+    final tokens = Theme.of(context).extension<WarmerTokens>() ?? WarmerTokens.light;
+    final off = pending ? TextStyle(color: tokens.text2) : null;
     final groups = _groups!;
     if (groups.isEmpty && !pending) {
       return ListView(
@@ -417,10 +421,14 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
         for (final g in groups)
           Card(
             child: ListTile(
-              leading: const Icon(Icons.groups),
-              title: Text(g.name),
-              subtitle: Text('${g.memberUids.length} member${g.memberUids.length == 1 ? '' : 's'}'),
-              onTap: pending ? null : () => _openGroup(g),
+              enabled: !pending,
+              leading: Icon(Icons.groups, color: pending ? tokens.text3 : null),
+              title: Text(g.name, style: off),
+              subtitle: Text(
+                '${g.memberUids.length} member${g.memberUids.length == 1 ? '' : 's'}',
+                style: off,
+              ),
+              onTap: () => _openGroup(g),
             ),
           ),
         if (!pending) ...[

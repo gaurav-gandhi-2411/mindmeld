@@ -198,8 +198,8 @@ enum DeleteMyDataStatus {
   /// There was no local identity to delete in the first place — a no-op.
   notSignedIn,
 
-  /// Could not connect, and this attempt sent no delete request. An earlier, forgotten one may
-  /// have.
+  /// Could not connect or save the marker, and this attempt sent no delete request. An earlier,
+  /// forgotten one may have.
   offline,
 
   /// A request was sent and not everything is confirmed deleted. Doing it again finishes.

@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart' show FirebaseException;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/features/settings/settings_screen.dart';
 import 'package:mindmeld/features/social/group_leaderboard_screen.dart';
 import 'package:mindmeld/features/social/join_flow_screen.dart';
@@ -390,7 +391,8 @@ void main() {
       (
         'nothing sent',
         (c) => c.offline = true,
-        "Couldn't connect, so nothing was deleted this time. Try again later.",
+        'Something went wrong, so nothing was deleted this time. Check your connection and '
+            'try again.',
       ),
       (
         'first group unanswered',
@@ -456,6 +458,32 @@ void main() {
       slow.complete();
       await tester.pumpAndSettle();
       expect(client.profileDeleted, isTrue);
+    });
+
+    testWidgets('storage that cannot be read does not leave the spinner up', (tester) async {
+      final store = useTestPrefs({'social_display_name': 'Me'});
+      final slow = client.slowLeave = Completer<void>();
+      await show(tester, settings());
+      await scrollTo(tester, find.text('Delete my data'));
+      unawaited(service.deleteMyData());
+      for (var i = 0; i < 3; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.text('Deleting…'), findsOneWidget);
+      store.failReads = true;
+      slow.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('Deleting…'), findsNothing);
+      expect(find.text('Delete my data'), findsOneWidget);
+    });
+
+    testWidgets('a double tap on the row opens one dialog', (tester) async {
+      await show(tester, settings());
+      await scrollTo(tester, find.text('Delete my data'));
+      await tester.tap(find.text('Delete my data'));
+      await tester.tap(find.text('Delete my data'));
+      await tester.pumpAndSettle();
+      expect(find.text('Delete my data?'), findsOneWidget);
     });
 
     testWidgets('a marker forgotten in another tab means the dialog again', (tester) async {
@@ -582,6 +610,35 @@ void main() {
         expect(find.byType(GroupLeaderboardScreen), findsNothing);
       }
     }
+
+    testWidgets('a group that cannot be opened looks it, and can still be read', (tester) async {
+      Color colour(String text) => tester
+          .widget<RichText>(
+              find.descendant(of: find.text(text), matching: find.byType(RichText)))
+          .text
+          .style!
+          .color!;
+      await markUnfinished();
+      for (final brightness in Brightness.values) {
+        final theme = buildWarmerTheme(brightness);
+        final tokens = theme.extension<WarmerTokens>()!;
+        await tester.pumpWidget(MaterialApp(key: UniqueKey(), theme: theme, home: friends()));
+        await tester.pumpAndSettle();
+        final tile = find.widgetWithText(ListTile, 'Office');
+        expect(tester.widget<ListTile>(tile).enabled, isFalse, reason: brightness.name);
+        expect(colour('Office'), tokens.text2, reason: brightness.name);
+        final icon = tester.widget<Icon>(
+            find.descendant(of: tile, matching: find.byIcon(Icons.groups)));
+        expect(icon.color, tokens.text3, reason: brightness.name);
+      }
+      await tester.tap(find.text('Keep my data'));
+      await tester.pumpAndSettle();
+      final tile = find.widgetWithText(ListTile, 'Office');
+      expect(tester.widget<ListTile>(tile).enabled, isTrue);
+      expect(colour('Office'), isNot(buildWarmerTheme(Brightness.dark)
+          .extension<WarmerTokens>()!
+          .text2));
+    });
 
     testWidgets('while unfinished, a game waiting to be sent cannot be looked up', (tester) async {
       await markUnfinished();

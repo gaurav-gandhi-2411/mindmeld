@@ -259,7 +259,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.text("You haven't used Play with Friends, so there's nothing to delete."),
+      find.text("There's nothing to delete: no Play with Friends data was found for this device."),
       findsOneWidget,
     );
     expect(fake.deleteOwnProfileCalls, 0);

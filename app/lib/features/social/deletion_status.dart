@@ -4,6 +4,7 @@ library;
 import 'package:flutter/material.dart';
 
 import 'package:mindmeld/core/design_tokens.dart';
+import 'package:mindmeld/core/error_kind.dart';
 import 'package:mindmeld/social/social_service.dart';
 import 'package:mindmeld/social/unfinished_deletion.dart';
 
@@ -43,9 +44,10 @@ String _resultText(DeleteMyDataResult result) => switch (result.status) {
           final n => 'Deleted your display name, and your place and results in $n groups.',
         },
       DeleteMyDataStatus.notSignedIn =>
-        "You haven't used Play with Friends, so there's nothing to delete.",
+        "There's nothing to delete: no Play with Friends data was found for this device.",
       DeleteMyDataStatus.offline =>
-        "Couldn't connect, so nothing was deleted this time. Try again later.",
+        'Something went wrong, so nothing was deleted this time. Check your connection and '
+            'try again.',
       DeleteMyDataStatus.unfinished => '${unfinishedDeletionText(result.done, result.total)} '
           'Tap "Delete my data" in Settings to finish.',
     };
@@ -106,7 +108,13 @@ class _DeletionStatusState extends State<DeletionStatus> {
       return;
     }
     // Until the marker is read the last state stays up, so a finished one never shows again.
-    final unfinished = await UnfinishedDeletion.load();
+    var unfinished = _unfinished;
+    try {
+      unfinished = await UnfinishedDeletion.load();
+    } catch (e) {
+      // Storage cannot be read: keep what was known, and do not leave the spinner up.
+      debugPrint('DeletionStatus: could not read the marker: ${errorKind(e)}');
+    }
     if (!mounted || read != _reads) return;
     setState(() {
       _running = null;
