@@ -23,8 +23,6 @@ import 'package:mindmeld/features/onboarding/first_run.dart';
 import 'package:mindmeld/features/onboarding/onboarding_config.dart';
 import 'package:mindmeld/features/packs/pack_selector_screen.dart';
 import 'package:mindmeld/features/packs/packs_entry_banner.dart';
-import 'package:mindmeld/iap/entitlements.dart';
-import 'package:mindmeld/iap/iap_stub_adapter.dart';
 import 'package:mindmeld/social/social_service.dart';
 import 'package:mindmeld/social/unposted_results.dart';
 import 'package:mindmeld/stubs/analytics_stub.dart';
@@ -58,7 +56,6 @@ class PuzzleScreen extends StatefulWidget {
     this.dayPassed = false,
     this.payloadClient,
     this.hintGate,
-    this.iapGateway,
     this.isPractice = false,
     this.exporter,
     this.packId,
@@ -134,13 +131,6 @@ class PuzzleScreen extends StatefulWidget {
   /// fake [AdLoader] without touching dart-defines.
   final HintGate? hintGate;
 
-  /// Optional IAP gateway override (used in tests).
-  ///
-  /// When non-null, entitlements are fetched from this gateway instead of
-  /// building one from [AppConfig]. Allows tests to grant removeAds without
-  /// touching dart-defines.
-  final IapGateway? iapGateway;
-
   /// Optional analytics exporter override (used in tests).
   ///
   /// When null, [buildAnalyticsExporter] is called to construct the default
@@ -163,16 +153,13 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   final _focusNode = FocusNode();
   late final PayloadClient _client;
   late final HintGate _hintGate;
-  late final IapGateway _iapGateway;
   late final AnalyticsExporter _analytics;
-  Entitlements _entitlements = Entitlements.empty;
 
   @override
   void initState() {
     super.initState();
     _client = widget.payloadClient ?? PayloadClient();
     _hintGate = widget.hintGate ?? buildHintGate();
-    _iapGateway = widget.iapGateway ?? buildIapGateway();
     _analytics = widget.exporter ?? buildAnalyticsExporter();
     _load();
     _loadRivalSettings();
@@ -302,15 +289,11 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
 
   Future<void> _load() async {
     try {
-      // Fetch payload and entitlements concurrently.
-      final payloadFuture = widget.isOnboarding
+      final payloadResult = await (widget.isOnboarding
           ? _client.fetchOnboarding(widget.lang)
           : _isPackMode
               ? _client.fetchPack(widget.packId!, widget.packIdx!, widget.lang)
-              : _client.fetch(widget.lang, widget.date);
-      final entitlementsFuture = _iapGateway.current();
-      final payloadResult = await payloadFuture;
-      final entitlements = await entitlementsFuture;
+              : _client.fetch(widget.lang, widget.date));
       final standIn = !_isPackMode && !widget.isOnboarding && payloadResult.isFallbackDate
           ? payloadResult.servedDate
           : null;
@@ -334,7 +317,6 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
         widget.onPayloadLoaded?.call(payloadResult.payload);
         setState(() {
           _payload = payloadResult.payload;
-          _entitlements = entitlements;
           _dayState = existing ??
               DayState(
                 date: _date,
@@ -722,14 +704,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     final useful = _usefulHints(payload, state);
     if (useful.isEmpty) return;
 
-    // removeAds entitlement: skip the ad entirely — grant hint instantly
-    // (still subject to the daily cap above).
-    final HintGateResult result;
-    if (_entitlements.removeAds) {
-      result = const HintGateResult(granted: true, fallback: true);
-    } else {
-      result = await _hintGate.requestHint(context);
-    }
+    final result = await _hintGate.requestHint(context);
 
     if (!result.granted) return;
 

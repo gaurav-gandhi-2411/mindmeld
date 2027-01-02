@@ -5,12 +5,9 @@ import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/core/rival_state.dart';
 import 'package:mindmeld/features/packs/pack_selector_screen.dart';
-import 'package:mindmeld/iap/entitlements.dart';
-import 'package:mindmeld/iap/iap_stub_adapter.dart';
 import 'package:mindmeld/notifications/notification_client.dart';
 import 'package:mindmeld/notifications/notification_service.dart';
 import 'package:mindmeld/social/social_service.dart';
-import 'package:mindmeld/stubs/iap_stub.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 // js_interop, not html: html is false under --wasm (see main.dart).
@@ -46,10 +43,6 @@ Future<void> setSelectedLang(String lang) async {
   final prefs = await SharedPreferences.getInstance();
   await prefs.setString(_kLangPref, lang);
 }
-
-/// Snackbar text shown after a purchase attempt in stub / coming-soon mode.
-const String _kComingSoonMessage =
-    'Coming soon! In-app purchases will be available in the next update.';
 
 /// The `mailto:` link behind "Send feedback", with the version and edition in the subject.
 Uri feedbackUri(String lang) {
@@ -87,7 +80,7 @@ class _SectionHeading extends StatelessWidget {
   }
 }
 
-/// Settings screen: language toggle, IAP, replay onboarding, about.
+/// Settings screen: language toggle, themed packs, replay onboarding, about.
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({
     super.key,
@@ -95,8 +88,6 @@ class SettingsScreen extends StatefulWidget {
     required this.onLangChanged,
     required this.onReplayOnboarding,
     this.onRivalEnabledChanged,
-    /// Optional gateway override for tests. When null [buildIapGateway] is used.
-    this.iapGateway,
     /// Optional notification service override for tests. When null
     /// [buildNotificationService] is used.
     this.notificationService,
@@ -113,9 +104,6 @@ class SettingsScreen extends StatefulWidget {
   /// Told when the bot opponent is switched on or off, so screens already open can follow.
   final ValueChanged<bool>? onRivalEnabledChanged;
 
-  /// Optional IAP gateway; package-private for test injection.
-  final IapGateway? iapGateway;
-
   /// Optional notification service override; package-private for test injection.
   final NotificationService? notificationService;
 
@@ -130,10 +118,7 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  // The gateway: provided by test or built from AppConfig.
-  late final IapGateway _gateway;
   late String _lang;
-  Entitlements _entitlements = Entitlements.empty;
 
   /// Whether the UMP SDK requires a privacy options entry point in this region.
   ///
@@ -157,10 +142,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void initState() {
     super.initState();
     _lang = widget.currentLang;
-    _gateway = widget.iapGateway ?? buildIapGateway();
     _notifService = widget.notificationService ?? buildNotificationService();
     _socialService = widget.socialService ?? buildSocialService();
-    _loadEntitlements();
     _checkPrivacyOptionsRequired();
     _loadRivalSettings();
     _loadNotifState();
@@ -255,54 +238,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (mounted) setState(() => _rivalTier = tier);
   }
 
-  Future<void> _loadEntitlements() async {
-    final e = await _gateway.current();
-    if (mounted) setState(() => _entitlements = e);
-  }
-
   Future<void> _setLang(String lang) async {
     await setSelectedLang(lang);
     setState(() => _lang = lang);
     widget.onLangChanged(lang);
   }
 
-  Future<void> _purchase(IapProduct product) async {
-    final outcome = await _gateway.purchase(product);
-    if (!mounted) return;
-
-    final message = switch (outcome) {
-      PurchaseOutcome.success => 'Purchase successful!',
-      PurchaseOutcome.cancelled => 'Purchase cancelled.',
-      PurchaseOutcome.failed => 'Purchase failed. Please try again.',
-      // Stub mode always returns comingSoon — preserves Phase 1 snackbar text.
-      PurchaseOutcome.comingSoon => _kComingSoonMessage,
-    };
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
-
-    if (outcome == PurchaseOutcome.success) {
-      // Refresh entitlement cache after a successful purchase.
-      await _loadEntitlements();
-    }
-  }
-
-  /// Opens the themed-pack selector (phase 6c) — replaces the old "Soon"
-  /// stub row now that packs have a real purchase/play flow.
+  /// Opens the themed-pack selector.
   void _openPacks() {
     Navigator.push(
       context,
       MaterialPageRoute<void>(builder: (_) => PackSelectorScreen(lang: _lang)),
-    );
-  }
-
-  Future<void> _restore() async {
-    await _gateway.restore();
-    await _loadEntitlements();
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Purchases restored.')),
     );
   }
 
@@ -408,7 +354,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = Theme.of(context).extension<WarmerTokens>() ?? WarmerTokens.light;
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
       body: ListView(
@@ -436,63 +381,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
           const Divider(),
 
-          // Packs and purchases
+          // Themed packs
           const _SectionHeading('Themed Packs'),
-          // Themed Packs (phase 6c) is a navigation row, not a purchase row —
-          // it opens the pack selector rather than IapGateway.purchase().
-          // Puzzle Archive shipped free (the "Practice" tab, see
-          // ArchiveScreen) and Streak Freeze shipped as an earned mechanic
-          // (see AppPersistence.recordWin/rescueStreakOrReset, surfaced on
-          // the Stats tab), neither as a purchase — both excluded from the
-          // generic products loop below, same as themedPacks.
-          //
-          // The remaining product (removeAds) is real, unimplemented-but-
-          // planned native functionality — genuinely "coming soon" is an
-          // honest label there, but ONLY on a platform where ads exist to
-          // remove. On web (the only shipped platform), adsEnabledEffective
-          // and iapEnabledEffective are both hard-false (native-only plugins,
-          // stubbed on web) — there is no ad to remove and no purchase path
-          // to reach, so showing this row there is dead UI, not an honest
-          // "not yet available" state. Gated the same way "Restore purchases"
-          // below already is.
-          if (AppConfig.iapEnabledEffective)
-            ...IapProduct.values
-                .where((p) =>
-                    p != IapProduct.themedPacks &&
-                    p != IapProduct.archive &&
-                    p != IapProduct.streakFreeze)
-                .map(
-              (p) {
-                final available = IapStub.isAvailable(p);
-                final subtitle = available ? 'Coming soon' : 'Coming in a future update';
-                return ListTile(
-                  title: Text(IapStub.productNames[p] ?? p.name),
-                  subtitle: Text(subtitle),
-                  trailing: available
-                      ? (_entitlements.removeAds && p == IapProduct.removeAds
-                          ? Icon(Icons.check_circle, color: tokens.accentText)
-                          : const Icon(Icons.chevron_right))
-                      : const Chip(label: Text('Soon')),
-                  enabled: available,
-                  onTap: available ? () => _purchase(p) : null,
-                );
-              },
-            ),
           ListTile(
-            title: Text(IapStub.productNames[IapProduct.themedPacks] ?? 'Themed Packs'),
+            title: const Text('Themed Packs'),
             subtitle: const Text('Bollywood, Cricket & Indian Kitchen'),
             trailing: const Icon(Icons.chevron_right),
             onTap: _openPacks,
           ),
-
-          // Restore purchases (only visible when iap is wired up on native).
-          // iapEnabledEffective is false on web (there is no web store).
-          if (AppConfig.iapEnabledEffective)
-            ListTile(
-              leading: const Icon(Icons.restore),
-              title: const Text('Restore Purchases'),
-              onTap: _restore,
-            ),
 
           const Divider(),
 

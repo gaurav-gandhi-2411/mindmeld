@@ -2,7 +2,7 @@
 ///
 /// These are plain Dart classes — no Firestore/Auth SDK types leak out of
 /// [SocialClient] (see social_client.dart), mirroring the thin-client
-/// injection pattern used by [AnalyticsExporter] / [IapGateway].
+/// injection pattern used by [AnalyticsExporter].
 library;
 
 /// A friend group. Membership is by uid; display names live on [users/{uid}]

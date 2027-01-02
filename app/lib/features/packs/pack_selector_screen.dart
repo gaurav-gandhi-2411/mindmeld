@@ -6,22 +6,17 @@ import 'package:mindmeld/core/error_kind.dart';
 import 'package:mindmeld/core/packs.dart';
 import 'package:mindmeld/core/persistence.dart';
 import 'package:mindmeld/features/packs/pack_puzzle_list_screen.dart';
-import 'package:mindmeld/iap/entitlements.dart';
-import 'package:mindmeld/iap/iap_stub_adapter.dart';
 
 /// Grid of themed-pack tiles (phase 6c) — entry point pushed from the
 /// Practice tab and from the Settings "Themed Packs" row.
 ///
-/// Live + unlocked packs show "won/count" progress and are tappable.
-/// Live + locked packs (native only — web is always unlocked, see
-/// [packUnlocked]) show a lock chip and open a purchase sheet.
+/// Live packs show "won/count" progress and are tappable.
 /// "coming_soon" packs are dimmed and not tappable.
 class PackSelectorScreen extends StatefulWidget {
   const PackSelectorScreen({
     super.key,
     required this.lang,
     this.catalog,
-    this.iapGateway,
   });
 
   final String lang;
@@ -31,21 +26,15 @@ class PackSelectorScreen extends StatefulWidget {
   /// bundled-asset fallback).
   final PackCatalog? catalog;
 
-  /// Optional [IapGateway] override (used in tests). When null
-  /// [buildIapGateway] is used.
-  final IapGateway? iapGateway;
-
   @override
   State<PackSelectorScreen> createState() => _PackSelectorScreenState();
 }
 
 class _PackSelectorScreenState extends State<PackSelectorScreen> {
   late final PackCatalog _catalog;
-  late final IapGateway _gateway;
 
   List<Pack> _packs = const [];
   Map<String, int> _progress = const {};
-  Entitlements _entitlements = Entitlements.empty;
   bool _loading = true;
   bool _failed = false;
 
@@ -53,14 +42,12 @@ class _PackSelectorScreenState extends State<PackSelectorScreen> {
   void initState() {
     super.initState();
     _catalog = widget.catalog ?? PackCatalog();
-    _gateway = widget.iapGateway ?? buildIapGateway();
     _load();
   }
 
   Future<void> _load() async {
     try {
       final result = await _catalog.fetch();
-      final entitlements = await _gateway.current();
       final progress = <String, int>{};
       for (final pack in result.manifest.packs) {
         progress[pack.id] =
@@ -69,7 +56,6 @@ class _PackSelectorScreenState extends State<PackSelectorScreen> {
       if (mounted) {
         setState(() {
           _packs = result.manifest.packs;
-          _entitlements = entitlements;
           _progress = progress;
           _loading = false;
         });
@@ -98,38 +84,9 @@ class _PackSelectorScreenState extends State<PackSelectorScreen> {
     Navigator.push(
       context,
       MaterialPageRoute<void>(
-        builder: (_) => PackPuzzleListScreen(
-          pack: pack,
-          lang: widget.lang,
-          iapGateway: _gateway,
-        ),
+        builder: (_) => PackPuzzleListScreen(pack: pack, lang: widget.lang),
       ),
     ).then((_) => _load()); // refresh progress after returning from play.
-  }
-
-  Future<void> _showUnlockSheet(Pack pack) async {
-    final confirmed = await showModalBottomSheet<bool>(
-      context: context,
-      builder: (_) => _PackUnlockSheet(pack: pack, lang: widget.lang),
-    );
-    if (confirmed != true) return;
-
-    final outcome = await _gateway.purchasePack(pack.id);
-    if (!mounted) return;
-
-    final message = switch (outcome) {
-      PurchaseOutcome.success => '${pack.titleFor(widget.lang)} unlocked!',
-      PurchaseOutcome.cancelled => 'Purchase cancelled.',
-      PurchaseOutcome.failed => 'Purchase failed. Please try again.',
-      PurchaseOutcome.comingSoon =>
-        'Coming soon! Pack purchases will be available in a future update.',
-    };
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
-
-    if (outcome == PurchaseOutcome.success) {
-      final entitlements = await _gateway.current();
-      if (mounted) setState(() => _entitlements = entitlements);
-    }
   }
 
   @override
@@ -173,7 +130,6 @@ class _PackSelectorScreenState extends State<PackSelectorScreen> {
 
   Widget _buildTile(Pack pack) {
     final comingSoon = !pack.isLive;
-    final unlocked = packUnlocked(pack, _entitlements);
     final won = _progress[pack.id] ?? 0;
     final tokens = Theme.of(context).extension<WarmerTokens>() ?? WarmerTokens.light;
 
@@ -183,9 +139,7 @@ class _PackSelectorScreenState extends State<PackSelectorScreen> {
         clipBehavior: Clip.antiAlias,
         margin: EdgeInsets.zero,
         child: InkWell(
-          onTap: comingSoon
-              ? null
-              : (unlocked ? () => _openPack(pack) : () => _showUnlockSheet(pack)),
+          onTap: comingSoon ? null : () => _openPack(pack),
           child: Padding(
             padding: const EdgeInsets.all(14),
             child: Column(
@@ -229,12 +183,6 @@ class _PackSelectorScreenState extends State<PackSelectorScreen> {
                     label: Text('Coming soon'),
                     visualDensity: VisualDensity.compact,
                   )
-                else if (!unlocked)
-                  const Chip(
-                    avatar: Icon(Icons.lock, size: 14),
-                    label: Text('Unlock'),
-                    visualDensity: VisualDensity.compact,
-                  )
                 else
                   Text(
                     '$won/${pack.count}',
@@ -246,43 +194,6 @@ class _PackSelectorScreenState extends State<PackSelectorScreen> {
               ],
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Bottom sheet shown when tapping a locked (native-only) pack tile.
-class _PackUnlockSheet extends StatelessWidget {
-  const _PackUnlockSheet({required this.pack, required this.lang});
-
-  final Pack pack;
-  final String lang;
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(WarmerSpacing.xl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Unlock ${pack.titleFor(lang)}',
-                style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: WarmerSpacing.sm),
-            Text('Get all ${pack.count} puzzles in this pack.'),
-            const SizedBox(height: 20),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: const Text('Unlock pack'),
-            ),
-            const SizedBox(height: WarmerSpacing.xs),
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text('Not now'),
-            ),
-          ],
         ),
       ),
     );

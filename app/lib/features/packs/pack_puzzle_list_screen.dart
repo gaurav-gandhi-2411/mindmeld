@@ -7,7 +7,6 @@ import 'package:mindmeld/core/payload_codec.dart';
 import 'package:mindmeld/core/persistence.dart';
 import 'package:mindmeld/features/puzzle/puzzle_screen.dart';
 import 'package:mindmeld/features/win/win_screen.dart';
-import 'package:mindmeld/iap/entitlements.dart';
 
 /// Pack date key used both for [PuzzleScreen.date] and for constructing the
 /// contract's synthetic pack payload date ("{packId}-{NNN}").
@@ -25,17 +24,11 @@ class PackPuzzleListScreen extends StatefulWidget {
     super.key,
     required this.pack,
     required this.lang,
-    this.iapGateway,
     this.payloadClient,
   });
 
   final Pack pack;
   final String lang;
-
-  /// Optional [IapGateway] override (used in tests); currently unused
-  /// directly by this screen but threaded through so a future re-lock check
-  /// (e.g. subscription expiry) has a single injection point.
-  final IapGateway? iapGateway;
 
   /// Test override for the puzzle screen's client.
   final PayloadClient? payloadClient;

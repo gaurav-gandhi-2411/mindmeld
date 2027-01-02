@@ -12,7 +12,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:mindmeld/core/packs.dart';
-import 'package:mindmeld/iap/entitlements.dart';
 
 /// A minimal [AssetBundle] that loads files directly from the file system
 /// (relative to app/) so tests run without the Flutter asset system.
@@ -58,9 +57,8 @@ void main() {
           containsAll(['bollywood', 'cricket', 'indian-food']));
     });
 
-    test('bollywood is free, live, count 25, icon film', () {
+    test('bollywood is live, count 25, icon film', () {
       final bollywood = manifest.packs.firstWhere((p) => p.id == 'bollywood');
-      expect(bollywood.free, isTrue);
       expect(bollywood.isLive, isTrue);
       expect(bollywood.count, equals(25));
       expect(bollywood.iconData, equals(Icons.movie_filter));
@@ -68,9 +66,8 @@ void main() {
       expect(bollywood.titleFor('hi-en'), equals('Bollywood'));
     });
 
-    test('cricket is paid, live, count 25, icon sports_cricket', () {
+    test('cricket is live, count 25, icon sports_cricket', () {
       final cricket = manifest.packs.firstWhere((p) => p.id == 'cricket');
-      expect(cricket.free, isFalse);
       expect(cricket.isLive, isTrue);
       expect(cricket.count, equals(25));
       expect(cricket.iconData, equals(Icons.sports_cricket));
@@ -78,9 +75,8 @@ void main() {
       expect(cricket.titleFor('hi-en'), equals('Cricket'));
     });
 
-    test('indian-food is paid, live, count 25, icon restaurant', () {
+    test('indian-food is live, count 25, icon restaurant', () {
       final indianFood = manifest.packs.firstWhere((p) => p.id == 'indian-food');
-      expect(indianFood.free, isFalse);
       expect(indianFood.isLive, isTrue);
       expect(indianFood.count, equals(25));
       expect(indianFood.iconData, equals(Icons.restaurant));
@@ -95,7 +91,6 @@ void main() {
         'id': 'mystery',
         'title': {'en': 'Mystery'},
         'tagline': <String, dynamic>{},
-        'free': false,
         'status': 'coming_soon',
         'accent': '#123456',
         'accentDark': '#000000',
@@ -110,7 +105,6 @@ void main() {
       final pack = Pack.fromJson({
         'id': 'mystery',
         'title': {'en': 'Mystery'},
-        'free': false,
         'status': 'coming_soon',
         'accent': '#123456',
         'accentDark': '#000000',
@@ -126,7 +120,6 @@ void main() {
         'id': 'broken',
         'title': {'en': 'Broken'},
         'tagline': {'en': 'x'},
-        'free': false,
         'status': 'live',
         'accent': 'not-a-color',
         'accentDark': '#zzzzzz',
@@ -143,7 +136,6 @@ void main() {
         'id': 'x',
         'title': {'en': 'X'},
         'tagline': {'en': 'x'},
-        'free': false,
         'accent': '#123456',
         'accentDark': '#000000',
         'icon': 'film',
@@ -208,71 +200,6 @@ void main() {
       final result = await catalog.loadBundled();
       expect(result.source, equals(PackManifestSource.bundledAsset));
       expect(result.manifest.packs, hasLength(3));
-    });
-  });
-
-  group('packUnlocked', () {
-    final freePack = Pack.fromJson({
-      'id': 'bollywood',
-      'title': {'en': 'Bollywood'},
-      'tagline': {'en': 'x'},
-      'free': true,
-      'status': 'live',
-      'accent': '#E8B23A',
-      'accentDark': '#8E1A2B',
-      'icon': 'film',
-      'langs': ['en'],
-      'count': 25,
-    });
-
-    final paidPack = Pack.fromJson({
-      'id': 'cricket',
-      'title': {'en': 'Cricket'},
-      'tagline': {'en': 'x'},
-      'free': false,
-      'status': 'live',
-      'accent': '#2E7D32',
-      'accentDark': '#1B4D20',
-      'icon': 'cricket',
-      'langs': ['en'],
-      'count': 10,
-    });
-
-    test('free pack is always unlocked, even when IAP is gated natively', () {
-      expect(
-        packUnlocked(freePack, Entitlements.empty, iapEnabledEffective: true),
-        isTrue,
-      );
-    });
-
-    test('web (iapEnabledEffective=false) unlocks every pack regardless of entitlements', () {
-      expect(
-        packUnlocked(paidPack, Entitlements.empty, iapEnabledEffective: false),
-        isTrue,
-      );
-    });
-
-    test('native + not entitled + not free → locked', () {
-      expect(
-        packUnlocked(paidPack, Entitlements.empty, iapEnabledEffective: true),
-        isFalse,
-      );
-    });
-
-    test('native + entitled → unlocked', () {
-      const entitled = Entitlements(packs: {'cricket'});
-      expect(
-        packUnlocked(paidPack, entitled, iapEnabledEffective: true),
-        isTrue,
-      );
-    });
-
-    test('native + entitled to a DIFFERENT pack → still locked', () {
-      const entitled = Entitlements(packs: {'indian-food'});
-      expect(
-        packUnlocked(paidPack, entitled, iapEnabledEffective: true),
-        isFalse,
-      );
     });
   });
 }

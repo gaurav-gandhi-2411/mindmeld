@@ -79,7 +79,7 @@ StreakResult updateStreak({
 
 /// Streak-freeze earning rule: one freeze granted every this-many-day streak
 /// milestone (7, 14, 21, ...), capped at [maxStreakFreezes] held at once.
-/// Earned, never purchased — see `AppPersistence.recordWin`'s grant and
+/// Earned by playing — see `AppPersistence.recordWin`'s grant and
 /// `AppPersistence.rescueStreakOrReset`'s consumption.
 const int streakFreezeMilestoneDays = 7;
 

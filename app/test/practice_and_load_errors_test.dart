@@ -30,7 +30,6 @@ const _pack = Pack(
   id: 'bollywood',
   title: {'en': 'Bollywood'},
   tagline: {'en': 'Films'},
-  free: true,
   status: 'live',
   accent: Colors.amber,
   accentDark: Colors.brown,

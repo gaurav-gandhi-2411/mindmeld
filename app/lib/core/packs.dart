@@ -16,7 +16,6 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/design_tokens.dart';
-import 'package:mindmeld/iap/entitlements.dart';
 
 /// Describes where a pack manifest was ultimately loaded from.
 enum PackManifestSource { network, bundledAsset }
@@ -32,7 +31,6 @@ class Pack {
     required this.id,
     required this.title,
     required this.tagline,
-    required this.free,
     required this.status,
     required this.accent,
     required this.accentDark,
@@ -48,9 +46,6 @@ class Pack {
 
   /// Lang key -> localized tagline. Missing entries resolve to ''.
   final Map<String, String> tagline;
-
-  /// Whether the pack is playable without a purchase.
-  final bool free;
 
   /// "live" or "coming_soon" (any other/missing value treated as coming_soon).
   final String status;
@@ -77,7 +72,6 @@ class Pack {
       id: json['id'] as String,
       title: rawTitle.map((k, v) => MapEntry(k, v as String)),
       tagline: rawTagline.map((k, v) => MapEntry(k, v as String)),
-      free: json['free'] as bool? ?? false,
       status: json['status'] as String? ?? 'coming_soon',
       accent: colorFromHex(json['accent'] as String?),
       accentDark: colorFromHex(json['accentDark'] as String?),
@@ -122,23 +116,6 @@ IconData packIconForKey(String key) {
     default:
       return Icons.extension;
   }
-}
-
-/// True when [pack] should be playable without a purchase:
-///   - free packs are always unlocked
-///   - web builds never gate packs behind IAP (there is no web store)
-///   - native builds require [pack.id] to be present in [entitlements.packs]
-///
-/// [iapEnabledEffective] defaults to [AppConfig.iapEnabledEffective] (the real
-/// compile-time flag) but can be overridden — used in tests to simulate a
-/// native build without needing a --dart-define at `flutter test` invocation.
-bool packUnlocked(
-  Pack pack,
-  Entitlements entitlements, {
-  bool? iapEnabledEffective,
-}) {
-  final gated = iapEnabledEffective ?? AppConfig.iapEnabledEffective;
-  return pack.free || !gated || entitlements.packs.contains(pack.id);
 }
 
 /// The full pack manifest (`{"v":1,"packs":[...]}`).
