@@ -166,6 +166,17 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
         if (mounted && saved != null) setState(() => _dayState = saved);
       }));
     }
+    // The bar that comes with a new day takes room from the board, and can take the field with it.
+    if (widget.dayPassed && !oldWidget.dayPassed && _focusNode.hasFocus) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _showField());
+    }
+  }
+
+  /// Scrolls the field being typed in back into view.
+  void _showField() {
+    final box = _focusNode.context?.findRenderObject();
+    if (box is! RenderBox) return;
+    box.showOnScreen(rect: const EdgeInsets.all(WarmerSpacing.xl).inflateRect(box.paintBounds));
   }
 
   DailyPayload? _payload;
