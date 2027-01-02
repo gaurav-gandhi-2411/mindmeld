@@ -21,6 +21,9 @@ import 'package:mindmeld/social/social_models.dart';
 import 'package:mindmeld/social/social_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/pump_until.dart';
+import 'support/test_prefs.dart';
+
 // ---------------------------------------------------------------------------
 // _FakeSocialClient — minimal in-memory stand-in, mirrors the fakes in
 // social_service_test.dart / social_activation_reload_test.dart (duplicated
@@ -187,6 +190,13 @@ Future<void> _scrollToDeleteMyData(WidgetTester tester) async {
   );
 }
 
+/// Taps the row and waits for the dialog: the row reads the saved marker first.
+Future<void> _tapDeleteMyData(WidgetTester tester) async {
+  await tester.tap(find.text('Delete my data'));
+  await pumpUntil(tester, () => find.text('Delete my data?').evaluate().isNotEmpty, 'the dialog');
+  await tester.pumpAndSettle();
+}
+
 // ---------------------------------------------------------------------------
 // Tests
 // ---------------------------------------------------------------------------
@@ -204,6 +214,17 @@ void main() {
     expect(find.text('Delete my data'), findsOneWidget);
   });
 
+  testWidgets('the dialog still comes when saved storage is slow', (tester) async {
+    useTestPrefs({}, readDelay: const Duration(seconds: 3));
+    final service =
+        SocialService(client: _FakeSocialClient(), firebaseInitializer: () async => false);
+    await tester.pumpWidget(_buildSettings(service));
+    await _scrollToDeleteMyData(tester);
+    await _tapDeleteMyData(tester);
+    expect(find.text('Delete my data?'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 30)); // the slow reads still out.
+  });
+
   testWidgets('tapping it shows a confirmation dialog; Cancel does not call deleteMyData',
       (tester) async {
     final fake = _FakeSocialClient();
@@ -214,8 +235,7 @@ void main() {
     await tester.pump();
 
     await _scrollToDeleteMyData(tester);
-    await tester.tap(find.text('Delete my data'));
-    await tester.pumpAndSettle();
+    await _tapDeleteMyData(tester);
 
     expect(find.text('Delete my data?'), findsOneWidget);
 
@@ -234,13 +254,12 @@ void main() {
     await tester.pump();
 
     await _scrollToDeleteMyData(tester);
-    await tester.tap(find.text('Delete my data'));
-    await tester.pumpAndSettle();
+    await _tapDeleteMyData(tester);
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
 
     expect(
-      find.text("You haven't used Play with Friends, so there's nothing to delete."),
+      find.text("There's nothing to delete: no Play with Friends data was found for this device."),
       findsOneWidget,
     );
     expect(fake.deleteOwnProfileCalls, 0);
@@ -256,12 +275,11 @@ void main() {
     await tester.pump();
 
     await _scrollToDeleteMyData(tester);
-    await tester.tap(find.text('Delete my data'));
-    await tester.pumpAndSettle();
+    await _tapDeleteMyData(tester);
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Your data has been deleted.'), findsOneWidget);
+    expect(find.text('Deleted your display name, and your place and results in 1 group.'), findsOneWidget);
     expect(fake.deleteOwnProfileCalls, 1);
     expect(fake.leaveGroupCalls, 1);
   });
@@ -290,12 +308,11 @@ void main() {
     await tester.pump();
 
     await _scrollToDeleteMyData(tester);
-    await tester.tap(find.text('Delete my data'));
-    await tester.pumpAndSettle();
+    await _tapDeleteMyData(tester);
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Your data has been deleted.'), findsOneWidget);
+    expect(find.text('Deleted your display name, and your place and results in 1 group.'), findsOneWidget);
     expect(fake.deleteOwnProfileCalls, 1);
     expect(fake.leaveGroupCalls, 1);
   });

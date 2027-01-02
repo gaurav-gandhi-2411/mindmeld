@@ -4,9 +4,11 @@ import 'package:mindmeld/core/config.dart';
 import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/core/rival_state.dart';
 import 'package:mindmeld/features/packs/pack_selector_screen.dart';
+import 'package:mindmeld/features/social/deletion_status.dart';
 import 'package:mindmeld/notifications/notification_client.dart';
 import 'package:mindmeld/notifications/notification_service.dart';
 import 'package:mindmeld/social/social_service.dart';
+import 'package:mindmeld/social/unfinished_deletion.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 // js_interop, not html: html is false under --wasm (see main.dart).
@@ -131,7 +133,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _notifBusy = false;
 
   late final SocialService _socialService;
-  bool _deletingData = false;
+  bool _openingDelete = false;
 
   @override
   void initState() {
@@ -172,6 +174,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             'Add Warmer to your Home Screen first to enable reminders.',
           OptInResult.offlineOrError =>
             "Couldn't turn on reminders — check your connection and try again.",
+          OptInResult.deletionUnfinished => kDeletionUnfinishedMessage,
         };
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
       } else {
@@ -295,10 +298,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
       builder: (ctx) => AlertDialog(
         title: const Text('Delete my data?'),
         content: const Text(
-          'This removes your display name, group memberships, and past '
-          'leaderboard results from our servers. Your local gameplay '
-          'history (guesses, streaks) stays on this device and is not '
-          'affected. This cannot be undone.',
+          'This removes your display name, your place in your groups and your '
+          'results there from our servers. Groups you made stay, with their '
+          'names, and so does the anonymous ID behind your account. Your '
+          'guesses and streaks stay on this device. This cannot be undone.',
         ),
         actions: [
           TextButton(
@@ -314,23 +317,57 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
     if (confirmed != true) return;
     if (!mounted) return;
+    await deleteAndReport(context, _socialService);
+  }
 
-    setState(() => _deletingData = true);
+  /// A tap on the row. The marker is read again, because another tab may have changed it: nothing
+  /// is deleted without the dialog unless the row said a deletion is unfinished and it still is.
+  Future<void> _tapDelete({required bool saysUnfinished}) async {
+    if (_openingDelete) return;
+    _openingDelete = true;
     try {
-      final result = await _socialService.deleteMyData();
+      final unfinished = await UnfinishedDeletion.load() != null;
       if (!mounted) return;
-      final message = switch (result.status) {
-        DeleteMyDataStatus.success => 'Your data has been deleted.',
-        DeleteMyDataStatus.notSignedIn =>
-          "You haven't used Play with Friends, so there's nothing to delete.",
-        DeleteMyDataStatus.offline =>
-          "Couldn't delete your data — check your connection and try again.",
-      };
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+      if (unfinished != saysUnfinished) setState(() {}); // the row catches up.
+      if (unfinished && saysUnfinished) {
+        await deleteAndReport(context, _socialService);
+      } else {
+        await _deleteMyData();
+      }
     } finally {
-      if (mounted) setState(() => _deletingData = false);
+      _openingDelete = false;
     }
   }
+
+  /// The "Delete my data" row. An unfinished deletion continues on a tap, without asking again:
+  /// the player confirmed it before, and the row says what the tap does.
+  Widget _deleteRow() => DeletionStatus(
+        builder: (running, unfinished) {
+          if (running != null) {
+            return MergeSemantics(
+              child: Semantics(
+                liveRegion: true,
+                child: ListTile(
+                  leading: const SizedBox.square(
+                    dimension: WarmerSpacing.xl,
+                    child: CircularProgressIndicator(),
+                  ),
+                  title: Text(deletionTitle(running)),
+                  subtitle: Text(deletionProgressText(running)),
+                ),
+              ),
+            );
+          }
+          return ListTile(
+            leading: const Icon(Icons.delete_outline),
+            title: const Text('Delete my data'),
+            subtitle: Text(unfinished == null
+                ? 'Removes your name, your place in groups and your results from our servers'
+                : '${unfinishedDeletionText(unfinished.done, unfinished.total)} Tap to finish.'),
+            onTap: () => _tapDelete(saysUnfinished: unfinished != null),
+          );
+        },
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -385,13 +422,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // "Delete my data" — always visible; deleteMyData() itself
           // degrades gracefully to a friendly "nothing to delete" message
           // for a player who has never used Play with Friends.
-          ListTile(
-            leading: const Icon(Icons.delete_outline),
-            title: const Text('Delete my data'),
-            subtitle: const Text('Removes your social data from our servers'),
-            enabled: !_deletingData,
-            onTap: _deleteMyData,
-          ),
+          _deleteRow(),
 
           // Onboarding + About
           ListTile(

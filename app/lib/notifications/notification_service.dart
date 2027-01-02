@@ -52,6 +52,7 @@ import 'package:mindmeld/notifications/timezone_stub.dart'
     // ignore: uri_does_not_exist
     if (dart.library.js_interop) 'package:mindmeld/notifications/timezone_web.dart';
 import 'package:mindmeld/social/social_service.dart';
+import 'package:mindmeld/social/unfinished_deletion.dart';
 
 /// Hard ceiling on every individual Firebase Messaging/Firestore call made
 /// from this service. Mirrors social_service.dart's `_kSocialOpTimeout` (same
@@ -78,6 +79,9 @@ enum OptInResult {
 
   /// Offline, misconfigured (placeholder VAPID key), or any other failure.
   offlineOrError,
+
+  /// "Delete my data" has not finished, so nothing may write the profile again.
+  deletionUnfinished,
 }
 
 /// High-level notification operations used by the UI layer.
@@ -166,6 +170,8 @@ class NotificationService {
       return OptInResult.offlineOrError;
     }
 
+    if (await UnfinishedDeletion.pending()) return OptInResult.deletionUnfinished;
+
     try {
       // ensureSignedIn() FIRST (not after the denial check below) — this is
       // always safe here because optIn() is only ever reached from an
@@ -226,7 +232,8 @@ class NotificationService {
   /// "off" (the cron job's next run is idempotent regardless).
   Future<void> optOut() async {
     try {
-      final uid = await _socialService.ensureSignedIn();
+      final pending = await UnfinishedDeletion.pending();
+      final uid = pending ? null : await _socialService.ensureSignedIn();
       if (uid != null) {
         await _client.writeOptOut(uid: uid).timeout(_kNotifOpTimeout);
       }

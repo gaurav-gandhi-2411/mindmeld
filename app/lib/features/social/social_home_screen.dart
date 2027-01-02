@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 
 import 'package:mindmeld/core/design_tokens.dart';
 import 'package:mindmeld/core/error_kind.dart';
+import 'package:mindmeld/features/social/deletion_status.dart';
 import 'package:mindmeld/features/social/display_name_dialog.dart';
 import 'package:mindmeld/features/social/group_leaderboard_screen.dart';
 import 'package:mindmeld/social/social_models.dart';
 import 'package:mindmeld/social/social_service.dart';
+import 'package:mindmeld/social/unfinished_deletion.dart';
 
 /// "Play with friends" home: my groups list + create/join entry points.
 ///
@@ -154,6 +156,10 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
           ScaffoldMessenger.of(context)
               .showSnackBar(const SnackBar(content: Text(kCreatedLimitMessage)));
           return;
+        case CreateGroupStatus.deletionUnfinished:
+          ScaffoldMessenger.of(context)
+              .showSnackBar(const SnackBar(content: Text(kDeletionUnfinishedMessage)));
+          return;
       }
       final group = result.group;
       if (group == null) return; // unreachable given success above, but keeps this null-safe.
@@ -242,6 +248,10 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
           ScaffoldMessenger.of(context)
               .showSnackBar(const SnackBar(content: Text(kGroupLimitMessage)));
           break;
+        case JoinCodeStatus.deletionUnfinished:
+          ScaffoldMessenger.of(context)
+              .showSnackBar(const SnackBar(content: Text(kDeletionUnfinishedMessage)));
+          break;
       }
     } catch (e) {
       debugPrint('SocialHomeScreen._joinByCode unexpected error: ${errorKind(e)}');
@@ -298,16 +308,35 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => DeletionStatus(builder: _buildScreen);
+
+  /// While a deletion runs or is unfinished there is only its card: no group can be opened (its
+  /// board would promise to send a result that is blocked), created or joined.
+  Widget _buildScreen(DeletionProgress? running, UnfinishedDeletion? unfinished) {
+    final pending = running != null || unfinished != null;
+    final card = DeletionCard(
+      running: running,
+      unfinished: unfinished,
+      service: _service,
+      onChanged: () {
+        if (mounted) _refresh();
+      },
+    );
     return Scaffold(
       appBar: AppBar(title: const Text('Play with friends')),
       body: Stack(
         children: [
           _groups == null
-              ? const Center(child: CircularProgressIndicator())
+              ? ListView(
+                  padding: const EdgeInsets.all(WarmerSpacing.lg),
+                  children: [
+                    card,
+                    const Center(child: CircularProgressIndicator()),
+                  ],
+                )
               : RefreshIndicator(
                   onRefresh: _refresh,
-                  child: _buildBody(context),
+                  child: _buildBody(context, card, pending: pending),
                 ),
           // Visible loading overlay while a create/join is in flight — not
           // just a disabled button — so "nothing happens" can never be the
@@ -335,7 +364,7 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
             ),
         ],
       ),
-      floatingActionButton: _groups != null && _groups!.isNotEmpty
+      floatingActionButton: !pending && _groups != null && _groups!.isNotEmpty
           ? FloatingActionButton(
               onPressed: _busy ? null : _joinByCode,
               tooltip: 'Join a group',
@@ -345,9 +374,13 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
     );
   }
 
-  Widget _buildBody(BuildContext context) {
+  Widget _buildBody(BuildContext context, Widget card, {required bool pending}) {
+    // A tile that cannot be opened looks it. Set here: ListTile's own disabled colour is too
+    // faint to read.
+    final tokens = Theme.of(context).extension<WarmerTokens>() ?? WarmerTokens.light;
+    final off = pending ? TextStyle(color: tokens.text2) : null;
     final groups = _groups!;
-    if (groups.isEmpty) {
+    if (groups.isEmpty && !pending) {
       return ListView(
         padding: const EdgeInsets.all(WarmerSpacing.xl),
         children: [
@@ -384,23 +417,30 @@ class _SocialHomeScreenState extends State<SocialHomeScreen> {
     return ListView(
       padding: const EdgeInsets.all(WarmerSpacing.lg),
       children: [
+        card,
         for (final g in groups)
           Card(
             child: ListTile(
-              leading: const Icon(Icons.groups),
-              title: Text(g.name),
-              subtitle: Text('${g.memberUids.length} member${g.memberUids.length == 1 ? '' : 's'}'),
+              enabled: !pending,
+              leading: Icon(Icons.groups, color: pending ? tokens.text3 : null),
+              title: Text(g.name, style: off),
+              subtitle: Text(
+                '${g.memberUids.length} member${g.memberUids.length == 1 ? '' : 's'}',
+                style: off,
+              ),
               onTap: () => _openGroup(g),
             ),
           ),
-        const SizedBox(height: WarmerSpacing.lg),
-        Center(
-          child: OutlinedButton.icon(
-            onPressed: _busy ? null : _createGroup,
-            icon: const Icon(Icons.add),
-            label: const Text('Create another group'),
+        if (!pending) ...[
+          const SizedBox(height: WarmerSpacing.lg),
+          Center(
+            child: OutlinedButton.icon(
+              onPressed: _busy ? null : _createGroup,
+              icon: const Icon(Icons.add),
+              label: const Text('Create another group'),
+            ),
           ),
-        ),
+        ],
       ],
     );
   }

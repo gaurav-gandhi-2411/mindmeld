@@ -602,25 +602,24 @@ void main() {
 
     for (final create in [false, true]) {
       final what = create ? 'creation' : 'join';
-      test('a $what asked during "Delete my data" comes after it, as a new one', () async {
+      test('a $what asked during "Delete my data" is refused, not queued behind it', () async {
         await friends(['g1']);
         await finish();
         client.slowLeave = Completer<void>();
         final deleting = service.deleteMyData();
         await pumpEventQueue();
-        var done = false;
-        final Future<Object> changing = create
-            ? service.createGroup(groupName: 'new', displayName: 'Alice', today: () => _today)
-            : join('g2');
-        unawaited(changing.then((_) => done = true));
-        await pumpEventQueue();
-        expect(done, isFalse);
+        if (create) {
+          final made = await service.createGroup(
+              groupName: 'new', displayName: 'Alice', today: () => _today);
+          expect(made.status, CreateGroupStatus.deletionUnfinished);
+        } else {
+          expect((await join('g2')).status, JoinCodeStatus.deletionUnfinished);
+        }
         client.slowLeave!.complete();
         expect((await deleting).isSuccess, isTrue);
-        await changing;
-        expect(server.posted, {'${create ? 'new' : 'g2'}/$_today'});
+        expect(server.posted, isEmpty);
         expect(server.groups['g1'], ['bo']);
-        expect(await service.cachedDisplayName(), 'Alice');
+        expect(await service.cachedDisplayName(), isNull);
       });
     }
 
@@ -638,12 +637,13 @@ void main() {
       client.slowLeave = Completer<void>();
       unawaited(service.deleteMyData());
       await tester.pump();
-      JoinCodeResult? joined;
-      unawaited(join('g2').then((r) => joined = r));
+      // Only something that may be asked for during a deletion can queue behind one.
+      var kept = false;
+      unawaited(service.keepMyData().then((_) => kept = true));
       await tester.pump(const Duration(seconds: 119));
-      expect(joined, isNull);
+      expect(kept, isFalse);
       await tester.pump(const Duration(seconds: 2));
-      expect(joined?.status, JoinCodeStatus.success);
+      expect(kept, isTrue);
       client.slowLeave!.complete();
       await tester.pump();
     });

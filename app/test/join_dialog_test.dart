@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mindmeld/features/social/social_home_screen.dart';
 import 'package:mindmeld/social/social_models.dart';
 import 'package:mindmeld/social/social_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Signed in, with a name and no groups. Every create and join fails.
 class _BrokenService extends Fake implements SocialService {
@@ -36,6 +37,8 @@ class _BrokenService extends Fake implements SocialService {
 }
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   Future<_BrokenService> open(WidgetTester tester, String button) async {
     final service = _BrokenService();
     await tester.pumpWidget(MaterialApp(
