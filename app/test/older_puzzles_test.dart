@@ -212,7 +212,7 @@ void main() {
   final anyToday = find.textContaining(RegExp('today', caseSensitive: false));
 
   for (final end in ['win', 'give up', 'last guess']) {
-    testWidgets('a stand-in puzzle ended by $end is saved under its own day and counted nowhere',
+    testWidgetsWithStorage('a stand-in puzzle ended by $end is saved under its own day and counted nowhere',
         (tester) async {
       await startStreak(tester);
       // One guess short of the budget, so that the next wrong one ends the game.
@@ -259,7 +259,7 @@ void main() {
     });
   }
 
-  testWidgets('when the real puzzle arrives later the same day its board is unsolved',
+  testWidgetsWithStorage('when the real puzzle arrives later the same day its board is unsolved',
       (tester) async {
     final client = _Client(served: _older);
     await pump(tester, app(client));
@@ -277,7 +277,7 @@ void main() {
   });
 
   for (final won in [true, false]) {
-    testWidgets('after its day, the ${won ? 'win' : 'loss'} screen of a stand-in drops "today"',
+    testWidgetsWithStorage('after its day, the ${won ? 'win' : 'loss'} screen of a stand-in drops "today"',
         (tester) async {
       var now = DateTime(2026, 12, 31, 23, 59);
       await save(tester, _older, won ? 'ocean' : 'sea', won: won);
@@ -298,7 +298,7 @@ void main() {
     });
   }
 
-  testWidgets('a stand-in already finished shows its result, once', (tester) async {
+  testWidgetsWithStorage('a stand-in already finished shows its result, once', (tester) async {
     await startStreak(tester);
     await save(tester, _older, 'ocean', won: true);
     await pump(tester, app(_Client(served: _older)));
@@ -315,7 +315,7 @@ void main() {
     await expectNothingCounted(tester);
   });
 
-  testWidgets('a stand-in half played carries on', (tester) async {
+  testWidgetsWithStorage('a stand-in half played carries on', (tester) async {
     await save(tester, _older, 'sea', won: false);
     await pump(tester, app(_Client(served: _older)));
     await waitFor(tester, find.textContaining('Latest: sea'));
@@ -325,7 +325,7 @@ void main() {
     expect(await saved(tester, _today), isNull);
   });
 
-  testWidgets('switching language and back keeps the stand-in apart from today', (tester) async {
+  testWidgetsWithStorage('switching language and back keeps the stand-in apart from today', (tester) async {
     await pump(tester, app(_Client(served: _older)));
     await waitFor(tester, find.text('Salt water'));
     await guess(tester, 'ocean', winScreen);
@@ -352,7 +352,7 @@ void main() {
   });
 
   // Before this change a stand-in game was saved under today.
-  testWidgets("a game saved under today is not shown as the stand-in's result", (tester) async {
+  testWidgetsWithStorage("a game saved under today is not shown as the stand-in's result", (tester) async {
     await save(tester, _today, 'ocean', won: true);
     await pump(tester, app(_Client(served: _older)));
     await waitFor(tester, find.text('Salt water'));
@@ -363,7 +363,7 @@ void main() {
     expect(find.text('Make your first guess above'), findsOneWidget);
   });
 
-  testWidgets('a stand-in being played is kept through a short break at midnight', (tester) async {
+  testWidgetsWithStorage('a stand-in being played is kept through a short break at midnight', (tester) async {
     var now = DateTime(2026, 12, 31, 23, 58);
     final client = _Client(served: _older);
     await pump(tester, app(client, now: () => now));
@@ -383,7 +383,7 @@ void main() {
     expect(find.textContaining('Latest: sea'), findsOneWidget);
   });
 
-  testWidgets('a replay whose file is missing says it could not load', (tester) async {
+  testWidgetsWithStorage('a replay whose file is missing says it could not load', (tester) async {
     await pump(
       tester,
       MaterialApp(
@@ -402,7 +402,7 @@ void main() {
     expect(await saved(tester, _older), isNull);
   });
 
-  testWidgets('a stand-in puzzle with every hint shown does not speak of today', (tester) async {
+  testWidgetsWithStorage('a stand-in puzzle with every hint shown does not speak of today', (tester) async {
     await tester.runAsync(() => AppPersistence.instance.saveDayState(DayState(
           date: _older,
           lang: 'en',
@@ -420,7 +420,7 @@ void main() {
     expect(anyToday, findsOneWidget);
   });
 
-  testWidgets("today's own puzzle is worded as before", (tester) async {
+  testWidgetsWithStorage("today's own puzzle is worded as before", (tester) async {
     await pump(tester, app(_Client()));
     await waitFor(tester, find.text('Salt water'));
 
@@ -436,7 +436,7 @@ void main() {
     expect(events, containsAll({'puzzle_started', 'win', 'puzzle_completed'}));
   });
 
-  testWidgets('a daily finished on its day is not called practice when reopened', (tester) async {
+  testWidgetsWithStorage('a daily finished on its day is not called practice when reopened', (tester) async {
     await tester.runAsync(() => AppPersistence.instance.saveDayState(const DayState(
           date: _older,
           lang: 'en',
@@ -465,7 +465,7 @@ void main() {
     expect(await share(tester), startsWith('Warmer #$_olderNumber (English)'));
   });
 
-  testWidgets('a past day played from the archive is called practice', (tester) async {
+  testWidgetsWithStorage('a past day played from the archive is called practice', (tester) async {
     await pump(
       tester,
       MaterialApp(
@@ -483,7 +483,7 @@ void main() {
     expect(await share(tester), startsWith('Warmer · Practice #$_olderNumber (English)'));
   });
 
-  testWidgets('a list that cannot be read shows no days; Retry shows them', (tester) async {
+  testWidgetsWithStorage('a list that cannot be read shows no days; Retry shows them', (tester) async {
     final client = _Client();
     await pump(
       tester,
@@ -511,7 +511,7 @@ void main() {
   final back = find.widgetWithText(TextButton, 'Back');
 
   // The board stays mounted behind the Practice tab, which can play the same older day.
-  testWidgets('the stand-in board does not overwrite the day as played from Practice',
+  testWidgetsWithStorage('the stand-in board does not overwrite the day as played from Practice',
       (tester) async {
     await pump(tester, app(_Client(served: _older, published: {_older})));
     await waitFor(tester, find.text('Salt water'));
@@ -537,7 +537,7 @@ void main() {
     expect(find.text('View result'), findsOneWidget);
   });
 
-  testWidgets('a stand-in finished after the list was loaded is not then called practice',
+  testWidgetsWithStorage('a stand-in finished after the list was loaded is not then called practice',
       (tester) async {
     await pump(tester, app(_Client(served: _older, published: {_older})));
     await waitFor(tester, find.text('Salt water'));
@@ -554,7 +554,7 @@ void main() {
     expect(find.textContaining('Practice Puzzle'), findsNothing);
   });
 
-  testWidgets('a half-played day finished from the archive is called practice', (tester) async {
+  testWidgetsWithStorage('a half-played day finished from the archive is called practice', (tester) async {
     await save(tester, _older, 'sea', won: false);
     await pump(
       tester,
@@ -573,7 +573,7 @@ void main() {
   });
 
   // The day may have ended a streak when it was the daily game; the stand-in result says nothing.
-  testWidgets('a lost day standing in does not speak of the streak it ended', (tester) async {
+  testWidgetsWithStorage('a lost day standing in does not speak of the streak it ended', (tester) async {
     await tester.runAsync(() async {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('streak_ended_en', _older);
@@ -587,7 +587,7 @@ void main() {
     expect(await share(tester), isNot(contains('streak')));
   });
 
-  testWidgets('a hint on a stand-in is reported for its own day', (tester) async {
+  testWidgetsWithStorage('a hint on a stand-in is reported for its own day', (tester) async {
     await pump(tester, app(_Client(served: _older)));
     await waitFor(tester, find.text('Salt water'));
     await tap(tester, find.textContaining('Hint ('), find.text('Hints revealed'));
@@ -597,7 +597,7 @@ void main() {
     expect((jsonDecode(hint['props_json'] as String) as Map)['day'], _older);
   });
 
-  testWidgets('a new day forgets which days stood in', (tester) async {
+  testWidgetsWithStorage('a new day forgets which days stood in', (tester) async {
     var now = DateTime(2026, 12, 31, 12);
     final client = _Client(served: _older);
     await pump(tester, app(client, now: () => now));
