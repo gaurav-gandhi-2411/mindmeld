@@ -123,23 +123,24 @@ sign-in fails ([setup notes](docs/firebase-setup.md)).
 
 ### Load time
 
-First visit to the live site, measured by the Web speed workflow on a GitHub runner. Medians of
-three runs. "Before" is [run 52790413069](https://github.com/gaurav-gandhi-2411/mindmeld/actions/runs/52790413069);
-"after" is [run 52881470389](https://github.com/gaurav-gandhi-2411/mindmeld/actions/runs/52881470389),
-site built from `a9ebbce`.
+First visit to the live site, measured by the Web speed workflow on a GitHub runner. "Before" is the
+median of three visits in [run 52790413069](https://github.com/gaurav-gandhi-2411/mindmeld/actions/runs/52790413069);
+"now" is the median of five in [run 53261706679](https://github.com/gaurav-gandhi-2411/mindmeld/actions/runs/53261706679),
+2027-01-02, site built from `897e487`.
 
-| Profile | First paint (s), before / after | Playable (s), before / after | Downloaded (KB of 1,024 bytes), before / after |
+| Profile | First paint (s), before / now | Playable (s), before / now | Downloaded (KB of 1,024 bytes), before / now |
 |---|---|---|---|
-| Slow: 1.6 Mbps, 150 ms, 4x CPU, mobile | 21.0 / 0.8 | 25.2 / 25.6 | 4,326 / 4,330 |
-| Mid: 9 Mbps, 60 ms, 4x CPU, mobile | 4.7 / 0.3 | 6.1 / 6.6 | 4,322 / 4,330 |
-| Desktop: no throttling | 0.9 / 0.1 | 1.1 / 1.4 | 4,323 / 4,335 |
+| Slow: 1.6 Mbps, 150 ms, 4x CPU, mobile | 21.0 / 0.7 | 25.2 / 25.5 | 4,326 / 4,337 |
+| Mid: 9 Mbps, 60 ms, 4x CPU, mobile | 4.7 / 0.4 | 6.1 / 6.7 | 4,322 / 4,337 |
+| Desktop: no throttling | 0.9 / 0.1 | 1.1 / 1.3 | 4,323 / 4,337 |
 
 **A runner's CPU is not a phone's, so these numbers compare versions and are not what a player
-waits.** The loading screen made the first paint much earlier. Time to playable did not improve,
-and was 0.3 to 0.5 s higher in these runs. Part of that was the loading screen's fade, removed
-later in [#158](https://github.com/gaurav-gandhi-2411/mindmeld/pull/158); the table is from before
-that change. Earlier size work is in the
-[load report](reports/web-load-2026-12-29.md).
+waits.** They also change from runner to runner: the previous deploy (`f23df87`) took 7.6 s to be
+playable on mid in [run 53146157302](https://github.com/gaurav-gandhi-2411/mindmeld/actions/runs/53146157302),
+yet on one runner it and `897e487` were equally fast on mid and desktop
+([run 53262557676](https://github.com/gaurav-gandhi-2411/mindmeld/actions/runs/53262557676)).
+The loading screen made the first paint much earlier. Time to playable did not improve. Earlier size
+work is in the [load report](reports/web-load-2026-12-29.md).
 
 Budgets set on 2026-07-30: app code (`main.dart.wasm` and `flutter_bootstrap.js`) at most 3,000 KB,
 first paint 1.8 s, blocking time 200 ms, layout shift 0.1. The table above measures first paint and
