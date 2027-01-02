@@ -7,7 +7,7 @@ session-by-session history) rather than duplicating them.
 
 ## Deploy
 
-Canonical flow: `./deploy-warmer.ps1` (repo root). In outline: build (`--wasm`) → guard scripts (web-plugin registrant, Firebase
+Canonical flow: `./deploy-warmer.ps1` (repo root). In outline: build (`--wasm`, with today's UTC date as `BUILD_DATE`) → guard scripts (web-plugin registrant, Firebase
 Auth authorized domains) → generate service worker → **guard: verify `web-dist/` is linked
 to the real `playwarmer` Vercel project, not a stray one (see Gotcha 1 below)** → stage into
 `web-dist/` → `vercel deploy --prod` → post-deploy smoke check (`firebase-tests/smoke_check.js`).

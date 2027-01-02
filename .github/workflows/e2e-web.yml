@@ -35,7 +35,7 @@ name: E2E web (integration_test)
 # live GitHub Pages payload host (gaurav-gandhi-2411.github.io/mindmeld-payloads)
 # by design (see the test file's own docstring) -- this is intentional, not
 # something to mock, but it does mean this job's result depends on that
-# host's availability, same as uptime-check.yml.
+# host's availability.
 #
 # Expected runtime: ~3-5 minutes per `flutter drive` invocation (cold DDC
 # compile of a Firebase-heavy app is the dominant cost, not the test body
@@ -109,7 +109,7 @@ jobs:
   # `flutter build web --wasm`, where dart.library.html is FALSE: any
   # conditional import keyed on it silently compiles the no-op stub in
   # production while the DDC-compiled job above stays green (this is exactly
-  # how ?reset=1, /join links, share, and the SQLite storage backend were all
+  # how /join links, share, and the SQLite storage backend were all
   # dead/stubbed on live between 2026-07-12 and 2026-07-17). This job runs the
   # SAME integration suite against a dart2wasm compile, plus a storage-backend
   # probe against the real production build artifact, so a dart:html-era stub

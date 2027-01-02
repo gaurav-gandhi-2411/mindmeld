@@ -1,8 +1,8 @@
 name: Daily play check
 
 # Once a day, open the live site in a real browser and play one guess. A failure opens an issue
-# assigned to the owner; the next success closes it. uptime-check.yml covers the served files
-# every 15 minutes; this covers a page that loads but cannot be played.
+# assigned to the owner; the next success closes it. The hourly Payload monitor in
+# mindmeld-payloads covers the served files; this covers a page that loads but cannot be played.
 #
 # To test the alert, dispatch with `url` set to a page that is not the game. That uses its own
 # issue title, so it never touches a real alert.

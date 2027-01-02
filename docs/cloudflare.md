@@ -79,8 +79,7 @@ as in step 5 above. **CC:** everything below, as pull requests that you merge.
    `Content-Encoding`, which is what the app expects.
 3. Check that every file listed in `manifest.json` is identical at both addresses.
 4. Make `scripts/monitor.py` in `mindmeld-payloads` check both addresses. It runs hourly and is the
-   only scheduled check of the puzzle files. (`uptime-check.yml` here has been switched off since
-   2026-11-02, so `scripts/check_uptime.py` only runs by hand.)
+   scheduled check made for the puzzle files. (`scripts/check_uptime.py` here only runs by hand.)
 5. Point the app at the new address, in one pull request:
    - `app/lib/core/config.dart` (`payloadBaseUrl`)
    - `scripts/web_sw/flutter_service_worker.js` (`PUZZLE_ORIGIN`; without it, offline play breaks)
@@ -203,7 +202,7 @@ Links shared at this point still say vercel.app.
 anything added since. `play/index.html` in `mindmeld-payloads` points to `playmindmeld.vercel.app`;
 change it too. Also
 `docs/firebase-setup.md`, `ops/runbooks/clean-break-migration.md`, `docs/drafts/how-warmer-works.md`, `docs/known-limitations.md`, and the examples in
-`scripts/check_authorized_domains.py`, `e2e-web.yml` and `uptime-check.yml`. Leave dated records
+`scripts/check_authorized_domains.py` and `e2e-web.yml`. Leave dated records
 (`PLAN.md`, `spec-*.md`, `reports/`, `generator/evals/`) as they are.
 
 Outside these two repositories the old address is also on the public Hugging Face model card
