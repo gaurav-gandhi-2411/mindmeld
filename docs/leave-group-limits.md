@@ -50,20 +50,24 @@ be stricter, but then a player whose list is missing or damaged could not leave 
 
 ## 3. "Delete my data" can report a failure and still finish
 
-**When:** a player in several groups deletes their data and one answer does not arrive. Groups are
-cleaned one after another, and the profile is deleted last.
+**Done.** The app now says what the server has confirmed, and remembers a deletion that stopped.
 
-**What the player sees:** a message that it failed and to try again. Some groups may already be gone, and
-the unanswered one may go a moment later. Their name can still be shown in the groups not reached yet.
+**When:** a player in several groups deletes their data and an answer does not arrive, or a group
+refuses. Groups are cleaned one after another, and the profile is deleted last.
 
-**What can go wrong:** the player believes nothing was deleted, or gives up with their data half deleted.
-Trying again is safe: it continues with what is left.
+**What the player sees:** "Deleting…" with the group it is on. If it stops: how many groups are
+confirmed ("Deleted from 3 of 5 groups"), and that the rest, including the display name, may still be
+stored. Settings and the Friends tab offer to finish it on later visits; Friends also offers "Keep my
+data", which forgets the deletion (what was deleted stays deleted).
 
-**Proposed fix:** say what happened ("Deleted from 3 of 5 groups. Tap to finish the rest."), remember
-that a deletion is unfinished, and offer to continue it on the next visit. Small to medium, no rules
-change.
+**How:** a saved value with two counts, written before the first delete request and removed after the
+last. While it is there no result is posted, and no group is created or joined. A refusal by one group
+does not stop the others; no answer does.
+
+**What can still happen:** an unanswered request goes through later; the next attempt asks the server
+and counts it. The saved value is on one device, so another device does not know about it.
 
 ## Which first
 
-Case 3 first: it is a privacy promise, and the message can be wrong. Then case 1. Case 2 repairs itself, so
+Case 3 was first, being a privacy promise, and is done. Then case 1. Case 2 repairs itself, so
 it does not have to block publishing the rules; it is the only one of the three that the rules affect.
