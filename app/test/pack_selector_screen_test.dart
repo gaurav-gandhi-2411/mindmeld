@@ -2,14 +2,18 @@
 /// [PackCatalog] pointed at the bundled manifest fixture (no real network).
 library;
 
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:mindmeld/core/models.dart';
 import 'package:mindmeld/core/packs.dart';
 import 'package:mindmeld/core/persistence.dart';
+import 'package:mindmeld/features/packs/pack_puzzle_list_screen.dart';
 import 'package:mindmeld/features/packs/pack_selector_screen.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -97,14 +101,67 @@ void main() {
     expect(find.text('Cricket'), findsOneWidget);
     expect(find.text('Indian Kitchen'), findsOneWidget);
 
-    // All 3 packs are live + unlocked → each shows won/count progress.
-    // The Nature & Wild coming_soon stub was deleted at launch (spec-
-    // warmer-closeout.md: "no coming soon tiles at launch") — there is no
-    // longer a fixture pack to exercise the coming_soon-tap-does-nothing
-    // path against; that behavior is otherwise untested pending a new
-    // coming_soon pack being added as a future content drop.
+    // All 3 packs are live, so each shows won/count progress.
     expect(find.text('0/25'), findsNWidgets(3));
     expect(find.widgetWithText(Chip, 'Coming soon'), findsNothing);
+  });
+
+  testWidgets('a pack that is coming soon does not open when tapped', (tester) async {
+    // The shipped manifest has no such pack, so the server sends one.
+    final catalog = PackCatalog(
+      baseUrl: 'https://example.invalid',
+      httpClient: MockClient((_) async => http.Response(
+            jsonEncode({
+              'v': 1,
+              'packs': [
+                {
+                  'id': 'nature',
+                  'title': {'en': 'Nature'},
+                  'status': 'coming_soon',
+                  'count': 25,
+                },
+              ],
+            }),
+            200,
+          )),
+      assetBundle: _FileSystemAssetBundle(),
+    );
+    await tester.pumpWidget(MaterialApp(home: PackSelectorScreen(lang: 'en', catalog: catalog)));
+    await settle(tester);
+    expect(find.widgetWithText(Chip, 'Coming soon'), findsOneWidget);
+
+    await tester.tap(find.text('Nature'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.byType(PackPuzzleListScreen), findsNothing);
+  });
+
+  testWidgets('a tile counts the puzzles won in its pack and language', (tester) async {
+    await tester.runAsync(() async {
+      for (final (idx, lang, won) in [
+        (1, 'en', true),
+        (2, 'en', true),
+        (3, 'en', false), // given up
+        (4, 'hi-en', true),
+      ]) {
+        await AppPersistence.instance.savePackState(PackPuzzleState(
+          packId: 'cricket',
+          idx: idx,
+          lang: lang,
+          guesses: const [],
+          hintsUsed: 0,
+          won: won,
+          gaveUp: !won,
+        ));
+      }
+    });
+    await tester.pumpWidget(buildScreen());
+    await settle(tester);
+
+    final cricket = find.widgetWithText(Card, 'Cricket');
+    expect(find.descendant(of: cricket, matching: find.text('2/25')), findsOneWidget);
+    expect(find.text('0/25'), findsNWidgets(2));
   });
 
   testWidgets('tapping the Indian Kitchen tile opens the puzzle list',

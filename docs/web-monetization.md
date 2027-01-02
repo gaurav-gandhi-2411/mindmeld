@@ -3,7 +3,7 @@
 ## Current state
 
 The app has no ad or purchase code on any platform. It was removed on 2027-01-02: web, the
-one shipped platform, never showed an ad or sold anything. Hints are given at once, and each
+one shipped platform, never showed a real ad or sold anything. Hints are given at once, and each
 one uses a guess. The old code is in git history.
 
 ## Phase 4: rewarded web ads (not built)
