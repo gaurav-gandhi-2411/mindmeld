@@ -34,7 +34,7 @@ class DayReadyBar extends StatelessWidget {
     final date = DateFormat('MMM\u00a0d').format(DateTime.parse(day));
     if (going.contains(lang)) return '$ready Finish this one first: it still counts for $date.';
     final other = going.first == 'hi-en' ? 'Hinglish' : 'English';
-    return '$ready Your $other game counts for $date only if you finish it first.';
+    return '$ready Finish your $date $other game before you tap Play, or it won\'t count.';
   }
 
   @override

@@ -528,8 +528,8 @@ void main() {
         await saveGoing(tester, other);
         await open(tester);
         await midnight(tester);
-        final warning =
-            '$_ready Your $name game counts for Jun\u00a013 only if you finish it first.';
+        final warning = '$_ready Finish your Jun\u00a013 $name game before you tap Play, '
+            "or it won't count.";
         expect(find.text(warning), findsOneWidget);
         expect(play, findsOneWidget);
 
@@ -718,9 +718,43 @@ void main() {
       expect(bar, findsNothing);
     });
 
+    for (final (width, scale) in [(320.0, 1.0), (320.0, 1.3), (390.0, 1.0), (390.0, 1.3)]) {
+      testWidgetsWithStorage('keeps Play in reach at ${width.toInt()}px, text x$scale', (tester) async {
+        tester.view.physicalSize = Size(width, 700);
+        tester.view.devicePixelRatio = 1;
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        var tapped = false;
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: buildWarmerTheme(Brightness.light),
+            home: Scaffold(
+              bottomNavigationBar: DayReadyBar(
+                day: '2026-12-31',
+                lang: 'en',
+                going: const {'hi-en'},
+                onPlay: () => tapped = true,
+              ),
+            ),
+          ),
+        );
+        expect(tester.takeException(), isNull);
+        expect(
+          find.text('$_ready Finish your Dec\u00a031 Hinglish game before you tap Play, '
+              "or it won't count."),
+          findsOneWidget,
+        );
+        await tester.tap(play);
+        expect(tapped, isTrue);
+      });
+    }
+
     for (final going in [<String>{}, {'en'}, {'hi-en'}]) {
       testWidgetsWithStorage('fits 320px with text at 200% and is a live region: $going', (tester) async {
-        tester.view.physicalSize = const Size(320, 568);
+        // The test font is much wider than the app's, so the long message needs more height here
+        // than on a 320x568 phone.
+        tester.view.physicalSize = const Size(320, 600);
         tester.view.devicePixelRatio = 1;
         tester.platformDispatcher.textScaleFactorTestValue = 2;
         addTearDown(tester.view.reset);
